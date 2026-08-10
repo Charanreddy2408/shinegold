@@ -1931,11 +1931,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get markFarmBoundaryOnMap => 'Mark farm boundary on map';
 
   @override
-  String yourLocationShownOnMap(int pins, String acres) {
-    return 'Your location shown on map · $pins boundary pins · $acres acres';
-  }
-
-  @override
   String get yourCurrentGpsShown =>
       'Your current GPS is shown on the map — tap the button to mark boundary pins';
 
@@ -1961,9 +1956,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get totalAcresInput => 'Total Acres';
-
-  @override
-  String get calculatedFromBoundary => 'Calculated from boundary pins';
 
   @override
   String get numberOfPlantsInput => 'Number of Plants';
@@ -2068,11 +2060,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get farmBoundaryStatus => 'Farm boundary — status';
-
-  @override
-  String readyToConfirm(int pins, String acres) {
-    return 'Ready to confirm · $pins pins, $acres acres';
-  }
 
   @override
   String get tapMapToDropBoundary => 'Tap the map to drop boundary corners';
@@ -2253,10 +2240,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveInteractionButton => 'Save interaction';
 
   @override
-  String get pleaseSelectCropAndMonths =>
-      'Please select crop and planned months';
-
-  @override
   String get enterTheCropName => 'Enter the crop name';
 
   @override
@@ -2294,11 +2277,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recordButton => 'Record';
-
-  @override
-  String planningMonthsLabel(int months, String plural, String date) {
-    return 'Planning $months month$plural · $date';
-  }
 
   @override
   String get visitReportTitle => 'Visit Report';
@@ -2603,11 +2581,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String acresCount(String acres) {
-    return '$acres acres';
-  }
-
-  @override
   String get indiaOnly => 'India only';
 
   @override
@@ -2752,4 +2725,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visitInformation => 'Visit Information';
+
+  @override
+  String get timelineOneWeek => '1 week';
+
+  @override
+  String get timelineTwoWeeks => '2 weeks';
+
+  @override
+  String get timelineThreeWeeks => '3 weeks';
+
+  @override
+  String get timelineFourWeeks => '4 weeks';
+
+  @override
+  String get timelineTwoMonths => '2 months';
+
+  @override
+  String get timelineFourPlusMonths => '4+ months';
+
+  @override
+  String planningTimelineLabel(String timeline, String date) {
+    return 'Planning in $timeline · $date';
+  }
+
+  @override
+  String boundaryPinsMarkedOnMap(int pins) {
+    return 'Your location shown on map · $pins boundary pins';
+  }
+
+  @override
+  String readyToConfirmPins(int pins) {
+    return 'Ready to confirm · $pins pins';
+  }
+
+  @override
+  String get boundaryReady => 'Boundary ready';
+
+  @override
+  String get enterAcresManually => 'Enter acres measured on the ground';
+
+  @override
+  String get enterTotalAcres => 'Enter total acres';
 }

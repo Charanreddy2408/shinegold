@@ -13,7 +13,7 @@ class FarmerInteraction {
     required this.landLocation,
     required this.acres,
     required this.currentCrop,
-    required this.plannedMonths,
+    required this.plannedTimeline,
     required this.status,
     this.notes,
     required this.createdAt,
@@ -27,7 +27,7 @@ class FarmerInteraction {
   final String landLocation;
   final double acres;
   final String currentCrop;
-  final int plannedMonths;
+  final InteractionTimeline plannedTimeline;
   final InteractionStatus status;
   final String? notes;
   final DateTime createdAt;
@@ -42,7 +42,8 @@ class FarmerInteraction {
       landLocation: json['land_location'] as String? ?? '',
       acres: (json['acres'] as num?)?.toDouble() ?? 0,
       currentCrop: json['current_crop'] as String? ?? '',
-      plannedMonths: json['planned_months'] as int? ?? 0,
+      plannedTimeline:
+          parseInteractionTimeline(json['planned_timeline'] as String? ?? ''),
       status: parseInteractionStatus(json['status'] as String? ?? ''),
       notes: json['notes'] as String?,
       createdAt: DateTime.tryParse(json['created_at'] as String? ?? '') ??
@@ -61,7 +62,7 @@ class CreateInteractionRequest {
     required this.landLocation,
     required this.acres,
     required this.currentCrop,
-    required this.plannedMonths,
+    required this.plannedTimeline,
     required this.status,
     this.notes,
   });
@@ -71,7 +72,7 @@ class CreateInteractionRequest {
   final String landLocation;
   final double acres;
   final String currentCrop;
-  final int plannedMonths;
+  final InteractionTimeline plannedTimeline;
   final InteractionStatus status;
   final String? notes;
 
@@ -81,7 +82,7 @@ class CreateInteractionRequest {
         'land_location': landLocation,
         'acres': acres,
         'current_crop': currentCrop,
-        'planned_months': plannedMonths,
+        'planned_timeline': interactionTimelineToApi(plannedTimeline),
         'status': interactionStatusToApi(status),
         if (notes != null && notes!.trim().isNotEmpty) 'notes': notes!.trim(),
       };
@@ -95,7 +96,7 @@ class UpdateInteractionRequest {
     this.landLocation,
     this.acres,
     this.currentCrop,
-    this.plannedMonths,
+    this.plannedTimeline,
     this.status,
     this.notes,
   });
@@ -105,7 +106,7 @@ class UpdateInteractionRequest {
   final String? landLocation;
   final double? acres;
   final String? currentCrop;
-  final int? plannedMonths;
+  final InteractionTimeline? plannedTimeline;
   final InteractionStatus? status;
   final String? notes;
 
@@ -116,7 +117,8 @@ class UpdateInteractionRequest {
       if (landLocation != null) 'land_location': landLocation,
       if (acres != null) 'acres': acres,
       if (currentCrop != null) 'current_crop': currentCrop,
-      if (plannedMonths != null) 'planned_months': plannedMonths,
+      if (plannedTimeline != null)
+        'planned_timeline': interactionTimelineToApi(plannedTimeline!),
       if (status != null) 'status': interactionStatusToApi(status!),
       if (notes != null) 'notes': notes,
     };

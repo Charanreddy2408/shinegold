@@ -11,6 +11,7 @@ import '../../../data/models/interaction.dart';
 import '../../../shared/providers/repository_providers.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/shine_buttons.dart';
+import '../../../shared/utils/interaction_timeline_label.dart';
 import '../../../shared/utils/l10n_ext.dart';
 
 const _cropOptions = <String>[
@@ -26,8 +27,6 @@ const _cropOptions = <String>[
   'Millets',
   'Other',
 ];
-
-const _monthOptions = <int>[1, 2, 3, 4, 5, 6, 9, 12, 18, 24];
 
 /// Crop values are stored and sent to the API in English; only the label the
 /// executive reads is translated.
@@ -78,7 +77,7 @@ class _InteractionFormScreenState extends ConsumerState<InteractionFormScreen> {
   late final TextEditingController _otherCrop;
 
   String? _crop;
-  int? _plannedMonths;
+  late InteractionTimeline _plannedTimeline;
   InteractionStatus _status = InteractionStatus.uncertain;
   bool _saving = false;
 
@@ -96,17 +95,15 @@ class _InteractionFormScreenState extends ConsumerState<InteractionFormScreen> {
     );
     _notes = TextEditingController(text: e?.notes ?? '');
     _otherCrop = TextEditingController();
+    _plannedTimeline = e?.plannedTimeline ?? InteractionTimeline.fourWeeks;
     if (e != null) {
       _status = e.status;
-      _plannedMonths = e.plannedMonths;
       if (_cropOptions.contains(e.currentCrop)) {
         _crop = e.currentCrop;
       } else {
         _crop = 'Other';
         _otherCrop.text = e.currentCrop;
       }
-    } else {
-      _plannedMonths = 6;
     }
   }
 
@@ -128,9 +125,9 @@ class _InteractionFormScreenState extends ConsumerState<InteractionFormScreen> {
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    if (_crop == null || _plannedMonths == null) {
+    if (_crop == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.pleaseSelectCropAndMonths)),
+        SnackBar(content: Text(context.l10n.selectACrop)),
       );
       return;
     }
@@ -153,7 +150,7 @@ class _InteractionFormScreenState extends ConsumerState<InteractionFormScreen> {
             landLocation: _location.text.trim(),
             acres: double.parse(_acres.text.trim()),
             currentCrop: _resolvedCrop,
-            plannedMonths: _plannedMonths!,
+            plannedTimeline: _plannedTimeline,
             status: _status,
             notes: _notes.text.trim().isEmpty ? '' : _notes.text.trim(),
           ),
@@ -166,7 +163,7 @@ class _InteractionFormScreenState extends ConsumerState<InteractionFormScreen> {
             landLocation: _location.text.trim(),
             acres: double.parse(_acres.text.trim()),
             currentCrop: _resolvedCrop,
-            plannedMonths: _plannedMonths!,
+            plannedTimeline: _plannedTimeline,
             status: _status,
             notes: _notes.text.trim().isEmpty ? null : _notes.text.trim(),
           ),
@@ -301,10 +298,10 @@ class _InteractionFormScreenState extends ConsumerState<InteractionFormScreen> {
                 ),
               ],
               SizedBox(height: AppSpacing.md),
-              _PlannedMonthsSlider(
-                options: _monthOptions,
-                value: _plannedMonths ?? 6,
-                onChanged: (months) => setState(() => _plannedMonths = months),
+              _PlannedTimelinePicker(
+                value: _plannedTimeline,
+                onChanged: (timeline) =>
+                    setState(() => _plannedTimeline = timeline),
               ),
               SizedBox(height: AppSpacing.lg),
               _OnboardingStatusPicker(
@@ -337,29 +334,27 @@ class _InteractionFormScreenState extends ConsumerState<InteractionFormScreen> {
   }
 }
 
-class _PlannedMonthsSlider extends StatelessWidget {
-  const _PlannedMonthsSlider({
-    required this.options,
+/// Fixed timeline buckets. A slider forced a false precision the farmer never
+/// gave — these are the answers executives actually hear.
+class _PlannedTimelinePicker extends StatelessWidget {
+  const _PlannedTimelinePicker({
     required this.value,
     required this.onChanged,
   });
 
-  final List<int> options;
-  final int value;
-  final ValueChanged<int> onChanged;
+  final InteractionTimeline value;
+  final ValueChanged<InteractionTimeline> onChanged;
 
   @override
   Widget build(BuildContext context) {
-    var index = options.indexOf(value);
-    if (index < 0) index = options.indexOf(6).clamp(0, options.length - 1);
-
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       decoration: AppColors.cardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(context.l10n.planningToTake,
+          Text(
+            context.l10n.planningToTake,
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   color: AppColors.textSecondary,
                   fontWeight: FontWeight.w600,
@@ -367,51 +362,40 @@ class _PlannedMonthsSlider extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            '${options[index]} month${options[index] == 1 ? '' : 's'}',
+            interactionTimelineLabel(context, value),
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                   color: AppColors.primaryDark,
                 ),
           ),
-          SliderTheme(
-            data: SliderTheme.of(context).copyWith(
-              activeTrackColor: AppColors.primary,
-              inactiveTrackColor: AppColors.primarySoft,
-              thumbColor: AppColors.primary,
-              overlayColor: AppColors.primary.withValues(alpha: 0.12),
-              trackHeight: 5,
-              tickMarkShape: const RoundSliderTickMarkShape(),
-              activeTickMarkColor: AppColors.primaryDark.withValues(alpha: 0.5),
-              inactiveTickMarkColor: AppColors.borderSubtle,
-            ),
-            child: Slider(
-              value: index.toDouble(),
-              min: 0,
-              max: (options.length - 1).toDouble(),
-              divisions: options.length - 1,
-              label: '${options[index]} mo',
-              onChanged: (v) => onChanged(options[v.round()]),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  '${options.first} mo',
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: AppColors.textMuted,
-                      ),
+          const SizedBox(height: AppSpacing.md),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final option in interactionTimelineOptions)
+                ChoiceChip(
+                  label: Text(interactionTimelineLabel(context, option)),
+                  selected: option == value,
+                  onSelected: (_) => onChanged(option),
+                  showCheckmark: false,
+                  selectedColor: AppColors.primary.withValues(alpha: 0.18),
+                  backgroundColor: AppColors.surfaceCard,
+                  labelStyle: TextStyle(
+                    color: option == value
+                        ? AppColors.primaryDark
+                        : AppColors.textSecondary,
+                    fontWeight:
+                        option == value ? FontWeight.w700 : FontWeight.w500,
+                    fontSize: 13,
+                  ),
+                  side: BorderSide(
+                    color: option == value
+                        ? AppColors.primary.withValues(alpha: 0.4)
+                        : AppColors.borderSubtle,
+                  ),
                 ),
-                Text(
-                  '${options.last} mo',
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: AppColors.textMuted,
-                      ),
-                ),
-              ],
-            ),
+            ],
           ),
         ],
       ),

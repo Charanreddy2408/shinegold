@@ -171,12 +171,13 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
 
       if (result == null || !mounted) return;
 
+      // Acreage is never derived from the pins — the executive measures and
+      // types it so the recorded figure is the accurate one.
       setState(() {
         _boundary = result;
         if (result.address != null && result.address!.isNotEmpty) {
           _location.text = result.address!;
         }
-        _acres.text = result.totalAcres.toStringAsFixed(2);
       });
       if (result.pins.isNotEmpty) {
         centerFarmMapOn(
@@ -241,6 +242,11 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
       _showError(context.l10n.enterCropName);
       return false;
     }
+    final acres = double.tryParse(_acres.text.trim());
+    if (acres == null || acres <= 0) {
+      _showError(context.l10n.enterTotalAcres);
+      return false;
+    }
     final plants = int.tryParse(_plantCount.text.trim());
     if (plants == null || plants < 1) {
       _showError(context.l10n.enterNumberOfPlants);
@@ -278,6 +284,11 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
     }
     if (_boundary == null || _boundary!.pins.length < 3) {
       _showError(context.l10n.farmBoundaryRequiredGoBack);
+      return false;
+    }
+    final acres = double.tryParse(_acres.text.trim());
+    if (acres == null || acres <= 0) {
+      _showError(context.l10n.enterTotalAcres);
       return false;
     }
     return true;
@@ -350,7 +361,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
         crop: _crop.text.trim(),
         harvestDate: _harvestDate,
         harvestType: _harvestType.text.trim(),
-        totalAcres: boundary.totalAcres,
+        totalAcres: double.parse(_acres.text.trim()),
         plantCount: int.parse(_plantCount.text.trim()),
         boundaryGeojson: boundary.boundaryGeojson,
         farmerName: _farmerName.text.trim(),
@@ -598,9 +609,8 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
               child: Text(
                 employeeLocation != null
                     ? hasBoundary
-                        ? context.l10n.yourLocationShownOnMap(
+                        ? context.l10n.boundaryPinsMarkedOnMap(
                             _boundary!.pins.length,
-                            _boundary!.totalAcres.toStringAsFixed(2),
                           )
                         : context.l10n.yourCurrentGpsShown
                     : context.l10n.waitingForGpsEnableLocation,
@@ -654,13 +664,9 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
         TextField(
           controller: _acres,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          readOnly: hasBoundary,
           decoration: InputDecoration(
             labelText: context.l10n.totalAcresInput,
-            hintText: hasBoundary ? null : context.l10n.calculatedFromBoundary,
-            suffixIcon: hasBoundary
-                ? const Icon(Icons.lock_outline, size: 18)
-                : null,
+            hintText: context.l10n.enterAcresManually,
           ),
         ),
         SizedBox(height: AppSpacing.md),

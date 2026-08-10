@@ -16,6 +16,7 @@ import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/ux_components.dart';
+import '../../../shared/utils/interaction_timeline_label.dart';
 import '../../../shared/utils/l10n_ext.dart';
 
 class InteractionsListScreen extends ConsumerStatefulWidget {
@@ -335,9 +336,8 @@ class _InteractionCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    context.l10n.planningMonthsLabel(
-                      item.plannedMonths,
-                      item.plannedMonths == 1 ? '' : 's',
+                    context.l10n.planningTimelineLabel(
+                      interactionTimelineLabel(context, item.plannedTimeline),
                       dateStr,
                     ),
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(

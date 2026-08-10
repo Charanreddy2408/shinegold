@@ -3568,12 +3568,6 @@ abstract class AppLocalizations {
   /// **'Mark farm boundary on map'**
   String get markFarmBoundaryOnMap;
 
-  /// No description provided for @yourLocationShownOnMap.
-  ///
-  /// In en, this message translates to:
-  /// **'Your location shown on map · {pins} boundary pins · {acres} acres'**
-  String yourLocationShownOnMap(int pins, String acres);
-
   /// No description provided for @yourCurrentGpsShown.
   ///
   /// In en, this message translates to:
@@ -3621,12 +3615,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total Acres'**
   String get totalAcresInput;
-
-  /// No description provided for @calculatedFromBoundary.
-  ///
-  /// In en, this message translates to:
-  /// **'Calculated from boundary pins'**
-  String get calculatedFromBoundary;
 
   /// No description provided for @numberOfPlantsInput.
   ///
@@ -3819,12 +3807,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Farm boundary — status'**
   String get farmBoundaryStatus;
-
-  /// No description provided for @readyToConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Ready to confirm · {pins} pins, {acres} acres'**
-  String readyToConfirm(int pins, String acres);
 
   /// No description provided for @tapMapToDropBoundary.
   ///
@@ -4126,12 +4108,6 @@ abstract class AppLocalizations {
   /// **'Save interaction'**
   String get saveInteractionButton;
 
-  /// No description provided for @pleaseSelectCropAndMonths.
-  ///
-  /// In en, this message translates to:
-  /// **'Please select crop and planned months'**
-  String get pleaseSelectCropAndMonths;
-
   /// No description provided for @enterTheCropName.
   ///
   /// In en, this message translates to:
@@ -4203,12 +4179,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record'**
   String get recordButton;
-
-  /// No description provided for @planningMonthsLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Planning {months} month{plural} · {date}'**
-  String planningMonthsLabel(int months, String plural, String date);
 
   /// No description provided for @visitReportTitle.
   ///
@@ -4732,12 +4702,6 @@ abstract class AppLocalizations {
   /// **'Could not fetch address: {error}'**
   String couldNotFetchAddress(String error);
 
-  /// No description provided for @acresCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{acres} acres'**
-  String acresCount(String acres);
-
   /// No description provided for @indiaOnly.
   ///
   /// In en, this message translates to:
@@ -4983,6 +4947,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Visit Information'**
   String get visitInformation;
+
+  /// No description provided for @timelineOneWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'1 week'**
+  String get timelineOneWeek;
+
+  /// No description provided for @timelineTwoWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'2 weeks'**
+  String get timelineTwoWeeks;
+
+  /// No description provided for @timelineThreeWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'3 weeks'**
+  String get timelineThreeWeeks;
+
+  /// No description provided for @timelineFourWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'4 weeks'**
+  String get timelineFourWeeks;
+
+  /// No description provided for @timelineTwoMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'2 months'**
+  String get timelineTwoMonths;
+
+  /// No description provided for @timelineFourPlusMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'4+ months'**
+  String get timelineFourPlusMonths;
+
+  /// No description provided for @planningTimelineLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning in {timeline} · {date}'**
+  String planningTimelineLabel(String timeline, String date);
+
+  /// No description provided for @boundaryPinsMarkedOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location shown on map · {pins} boundary pins'**
+  String boundaryPinsMarkedOnMap(int pins);
+
+  /// No description provided for @readyToConfirmPins.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to confirm · {pins} pins'**
+  String readyToConfirmPins(int pins);
+
+  /// No description provided for @boundaryReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Boundary ready'**
+  String get boundaryReady;
+
+  /// No description provided for @enterAcresManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter acres measured on the ground'**
+  String get enterAcresManually;
+
+  /// No description provided for @enterTotalAcres.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter total acres'**
+  String get enterTotalAcres;
 }
 
 class _AppLocalizationsDelegate

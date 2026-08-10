@@ -1940,11 +1940,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get markFarmBoundaryOnMap => 'మ్యాప్‌లో ఫారమ్ సరిహద్దు గుర్తించండి';
 
   @override
-  String yourLocationShownOnMap(int pins, String acres) {
-    return 'మీ స్థానం మ్యాప్‌లో చూపబడింది · $pins సరిహద్దు పిన్‌లు · $acres ఎకరాలు';
-  }
-
-  @override
   String get yourCurrentGpsShown =>
       'మీ ప్రస్తుత GPS మ్యాప్‌లో చూపబడింది — సరిహద్దు పిన్‌లను గుర్తించడానికి బటన్‌ను ట్యాప్ చేయండి';
 
@@ -1970,9 +1965,6 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get totalAcresInput => 'మొత్తం ఎకరాలు';
-
-  @override
-  String get calculatedFromBoundary => 'సరిహద్దు పిన్‌ల నుండి లెక్కించబడింది';
 
   @override
   String get numberOfPlantsInput => 'మొక్కల సంఖ్య';
@@ -2080,11 +2072,6 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get farmBoundaryStatus => 'ఫారమ్ సరిహద్దు — స్థితి';
-
-  @override
-  String readyToConfirm(int pins, String acres) {
-    return 'నిర్ధారించడానికి సిద్ధంగా ఉంది · $pins పిన్‌లు, $acres ఎకరాలు';
-  }
 
   @override
   String get tapMapToDropBoundary =>
@@ -2269,10 +2256,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get saveInteractionButton => 'ఇంటరాక్షన్ సేవ్ చేయండి';
 
   @override
-  String get pleaseSelectCropAndMonths =>
-      'దయచేసి పంట మరియు ప్లాన్ చేసిన నెలలను ఎంచుకోండి';
-
-  @override
   String get enterTheCropName => 'పంట పేరు నమోదు చేయండి';
 
   @override
@@ -2311,11 +2294,6 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get recordButton => 'రికార్డ్';
-
-  @override
-  String planningMonthsLabel(int months, String plural, String date) {
-    return '$months నెల$plural ప్లాన్ చేస్తోంది · $date';
-  }
 
   @override
   String get visitReportTitle => 'సందర్శన నివేదిక';
@@ -2623,11 +2601,6 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String acresCount(String acres) {
-    return '$acres ఎకరాలు';
-  }
-
-  @override
   String get indiaOnly => 'భారతదేశం మాత్రమే';
 
   @override
@@ -2773,4 +2746,46 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get visitInformation => 'సందర్శన సమాచారం';
+
+  @override
+  String get timelineOneWeek => '1 వారం';
+
+  @override
+  String get timelineTwoWeeks => '2 వారాలు';
+
+  @override
+  String get timelineThreeWeeks => '3 వారాలు';
+
+  @override
+  String get timelineFourWeeks => '4 వారాలు';
+
+  @override
+  String get timelineTwoMonths => '2 నెలలు';
+
+  @override
+  String get timelineFourPlusMonths => '4+ నెలలు';
+
+  @override
+  String planningTimelineLabel(String timeline, String date) {
+    return 'ప్లాన్: $timeline · $date';
+  }
+
+  @override
+  String boundaryPinsMarkedOnMap(int pins) {
+    return 'మీ లొకేషన్ మ్యాప్‌లో చూపబడింది · $pins సరిహద్దు పిన్‌లు';
+  }
+
+  @override
+  String readyToConfirmPins(int pins) {
+    return 'నిర్ధారించడానికి సిద్ధంగా ఉంది · $pins పిన్‌లు';
+  }
+
+  @override
+  String get boundaryReady => 'సరిహద్దు సిద్ధం';
+
+  @override
+  String get enterAcresManually => 'ఎకరాలను మాన్యువల్‌గా నమోదు చేయండి';
+
+  @override
+  String get enterTotalAcres => 'మొత్తం ఎకరాలను నమోదు చేయండి';
 }

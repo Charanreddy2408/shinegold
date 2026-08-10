@@ -16,6 +16,17 @@ enum Gender { male, female, other }
 
 enum InteractionStatus { readyToOnboard, takingTime, uncertain }
 
+/// How soon a prospect plans to hand the land over. Fixed buckets — the
+/// executive picks what the farmer actually said, no month slider.
+enum InteractionTimeline {
+  oneWeek,
+  twoWeeks,
+  threeWeeks,
+  fourWeeks,
+  twoMonths,
+  fourPlusMonths,
+}
+
 enum FarmHealthStatus { healthy, needsWater, needsAttention, critical, urgentVisit }
 
 enum SyncStatus { synced, pendingSync, syncFailed }

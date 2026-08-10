@@ -117,6 +117,42 @@ String interactionStatusToApi(InteractionStatus status) {
   }
 }
 
+InteractionTimeline parseInteractionTimeline(String value) {
+  switch (value) {
+    case 'one_week':
+      return InteractionTimeline.oneWeek;
+    case 'two_weeks':
+      return InteractionTimeline.twoWeeks;
+    case 'three_weeks':
+      return InteractionTimeline.threeWeeks;
+    case 'four_weeks':
+      return InteractionTimeline.fourWeeks;
+    case 'two_months':
+      return InteractionTimeline.twoMonths;
+    case 'four_plus_months':
+      return InteractionTimeline.fourPlusMonths;
+    default:
+      return InteractionTimeline.fourWeeks;
+  }
+}
+
+String interactionTimelineToApi(InteractionTimeline timeline) {
+  switch (timeline) {
+    case InteractionTimeline.oneWeek:
+      return 'one_week';
+    case InteractionTimeline.twoWeeks:
+      return 'two_weeks';
+    case InteractionTimeline.threeWeeks:
+      return 'three_weeks';
+    case InteractionTimeline.fourWeeks:
+      return 'four_weeks';
+    case InteractionTimeline.twoMonths:
+      return 'two_months';
+    case InteractionTimeline.fourPlusMonths:
+      return 'four_plus_months';
+  }
+}
+
 String? sortOrderToApi(SortOrder order) {
   switch (order) {
     case SortOrder.nearbyToFarthest:

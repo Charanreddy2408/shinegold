@@ -69,8 +69,6 @@ class _FarmBoundaryPickerScreenState
 
   static const _employeeZoom = 16.5;
 
-  double get _areaAcres => GeoArea.polygonAreaAcres(_pins);
-
   bool get _canConfirm => _pins.length >= 3;
 
   bool get _hasEmployeeLocation => _employeeLocation != null;
@@ -322,7 +320,7 @@ class _FarmBoundaryPickerScreenState
         label: context.l10n.boundaryPinsLabel,
         status: hasPins ? DiagnosticStatus.ok : DiagnosticStatus.failed,
         detail: hasPins
-            ? '${_pins.length} pins · ${_areaAcres.toStringAsFixed(2)} acres'
+            ? '${_pins.length} pins placed'
             : '${_pins.length} of 3 minimum pins placed',
         hint: hasPins ? null : context.l10n.tapMapAtEachCorner,
       ),
@@ -428,13 +426,6 @@ class _FarmBoundaryPickerScreenState
       };
     }
 
-    var acres = 0.0;
-    try {
-      acres = GeoArea.polygonAreaAcres(pins);
-    } catch (_) {
-      acres = 0.0;
-    }
-
     if (!mounted) return;
     setState(() => _confirming = false);
     Navigator.of(context).pop(
@@ -442,7 +433,6 @@ class _FarmBoundaryPickerScreenState
         pins: pins,
         latitude: center.latitude,
         longitude: center.longitude,
-        totalAcres: acres,
         address: address,
         boundaryGeojson: geojson,
       ),
@@ -537,10 +527,7 @@ class _FarmBoundaryPickerScreenState
             child: StateDiagnosticsBar(
               title: context.l10n.farmBoundaryStatus,
               okMessage: _canConfirm
-                  ? context.l10n.readyToConfirm(
-                      _pins.length,
-                      _areaAcres.toStringAsFixed(2),
-                    )
+                  ? context.l10n.readyToConfirmPins(_pins.length)
                   : context.l10n.tapMapToDropBoundary,
               items: _diagnostics(),
             ),
@@ -621,11 +608,11 @@ class _FarmBoundaryPickerScreenState
                       ),
                       SizedBox(width: AppSpacing.sm),
                       _statChip(
-                        Icons.square_foot_rounded,
                         _pins.length >= 3
-                            ? context.l10n.acresCount(
-                                _areaAcres.toStringAsFixed(2),
-                              )
+                            ? Icons.check_circle_rounded
+                            : Icons.info_outline_rounded,
+                        _pins.length >= 3
+                            ? context.l10n.boundaryReady
                             : context.l10n.min3Pins,
                       ),
                     ],

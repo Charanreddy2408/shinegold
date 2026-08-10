@@ -6,7 +6,6 @@ class FarmBoundarySelection {
     required this.pins,
     required this.latitude,
     required this.longitude,
-    required this.totalAcres,
     required this.boundaryGeojson,
     this.address,
   });
@@ -14,7 +13,6 @@ class FarmBoundarySelection {
   final List<LatLng> pins;
   final double latitude;
   final double longitude;
-  final double totalAcres;
   final String? address;
   final Map<String, dynamic> boundaryGeojson;
 }

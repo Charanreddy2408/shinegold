@@ -1936,11 +1936,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get markFarmBoundaryOnMap => 'ನಕ್ಷೆಯಲ್ಲಿ ಫಾರ್ಮ್ ಗಡಿ ಗುರುತಿಸಿ';
 
   @override
-  String yourLocationShownOnMap(int pins, String acres) {
-    return 'ನಕ್ಷೆಯಲ್ಲಿ ನಿಮ್ಮ ಸ್ಥಳ ತೋರಿಸಲಾಗಿದೆ · $pins ಗಡಿ ಪಿನ್‌ಗಳು · $acres ಎಕರೆಗಳು';
-  }
-
-  @override
   String get yourCurrentGpsShown =>
       'ನಿಮ್ಮ ಪ್ರಸ್ತುತ GPS ನಕ್ಷೆಯಲ್ಲಿ ತೋರಿಸಲಾಗಿದೆ — ಗಡಿ ಪಿನ್‌ಗಳನ್ನು ಗುರುತಿಸಲು ಬಟನ್ ಟ್ಯಾಪ್ ಮಾಡಿ';
 
@@ -1966,9 +1961,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get totalAcresInput => 'ಒಟ್ಟು ಎಕರೆಗಳು';
-
-  @override
-  String get calculatedFromBoundary => 'ಗಡಿ ಪಿನ್‌ಗಳಿಂದ ಲೆಕ್ಕಹಾಕಲಾಗಿದೆ';
 
   @override
   String get numberOfPlantsInput => 'ಸಸಿಗಳ ಸಂಖ್ಯೆ';
@@ -2074,11 +2066,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get farmBoundaryStatus => 'ಫಾರ್ಮ್ ಗಡಿ — ಸ್ಥಿತಿ';
-
-  @override
-  String readyToConfirm(int pins, String acres) {
-    return 'ದೃಢೀಕರಿಸಲು ಸಿದ್ಧ · $pins ಪಿನ್‌ಗಳು, $acres ಎಕರೆಗಳು';
-  }
 
   @override
   String get tapMapToDropBoundary =>
@@ -2262,10 +2249,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get saveInteractionButton => 'ಸಂವಹನ ಉಳಿಸಿ';
 
   @override
-  String get pleaseSelectCropAndMonths =>
-      'ದಯವಿಟ್ಟು ಬೆಳೆ ಮತ್ತು ಯೋಜಿತ ತಿಂಗಳುಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ';
-
-  @override
   String get enterTheCropName => 'ಬೆಳೆ ಹೆಸರು ನಮೂದಿಸಿ';
 
   @override
@@ -2303,11 +2286,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get recordButton => 'ರೆಕಾರ್ಡ್';
-
-  @override
-  String planningMonthsLabel(int months, String plural, String date) {
-    return 'ಯೋಜನೆ $months ತಿಂಗಳು$plural · $date';
-  }
 
   @override
   String get visitReportTitle => 'ಭೇಟಿ ವರದಿ';
@@ -2614,11 +2592,6 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String acresCount(String acres) {
-    return '$acres ಎಕರೆ';
-  }
-
-  @override
   String get indiaOnly => 'ಭಾರತ ಮಾತ್ರ';
 
   @override
@@ -2764,4 +2737,46 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get visitInformation => 'ಭೇಟಿ ಮಾಹಿತಿ';
+
+  @override
+  String get timelineOneWeek => '1 ವಾರ';
+
+  @override
+  String get timelineTwoWeeks => '2 ವಾರಗಳು';
+
+  @override
+  String get timelineThreeWeeks => '3 ವಾರಗಳು';
+
+  @override
+  String get timelineFourWeeks => '4 ವಾರಗಳು';
+
+  @override
+  String get timelineTwoMonths => '2 ತಿಂಗಳು';
+
+  @override
+  String get timelineFourPlusMonths => '4+ ತಿಂಗಳು';
+
+  @override
+  String planningTimelineLabel(String timeline, String date) {
+    return 'ಯોಜನೆ: $timeline · $date';
+  }
+
+  @override
+  String boundaryPinsMarkedOnMap(int pins) {
+    return 'ನಿಮ್ಮ ಸ್ಥಳ ನಕ್ಷೆಯಲ್ಲಿ ತોರಿಸಲಾಗಿದೆ · $pins ಗಡಿ ಪಿನ್‌ಗಳು';
+  }
+
+  @override
+  String readyToConfirmPins(int pins) {
+    return 'ದೃಢೀಕರಿಸಲು ಸಿದ್ಧ · $pins ಪಿನ್‌ಗಳು';
+  }
+
+  @override
+  String get boundaryReady => 'ಗಡಿ ಸಿದ್ಧವಾಗಿದೆ';
+
+  @override
+  String get enterAcresManually => 'ಎಕರೆಗಳನ್ನು ಕೈಯಿಂದ ನಮೂದಿಸಿ';
+
+  @override
+  String get enterTotalAcres => 'ಒಟ್ಟು ಎಕರೆಗಳನ್ನು ನಮೂದಿಸಿ';
 }

@@ -1079,17 +1079,6 @@
   "farmNameInput": "Farm Name",
   "editFarmBoundary": "Edit farm boundary",
   "markFarmBoundaryOnMap": "Mark farm boundary on map",
-  "yourLocationShownOnMap": "Your location shown on map · {pins} boundary pins · {acres} acres",
-  "@yourLocationShownOnMap": {
-    "placeholders": {
-      "pins": {
-        "type": "int"
-      },
-      "acres": {
-        "type": "String"
-      }
-    }
-  },
   "yourCurrentGpsShown": "Your current GPS is shown on the map — tap the button to mark boundary pins",
   "waitingForGpsEnableLocation": "Waiting for GPS… enable location to center the map on you",
   "locationAddressOptional": "Location address (optional)",
@@ -1098,7 +1087,6 @@
   "harvestTypeInput": "Harvest Type",
   "harvestDateInput": "Harvest Date",
   "totalAcresInput": "Total Acres",
-  "calculatedFromBoundary": "Calculated from boundary pins",
   "numberOfPlantsInput": "Number of Plants",
   "totalPlantsOnFarm": "Total plants on this farm",
   "farmPhotosSectionLabel": "Farm Photos",
@@ -1145,17 +1133,6 @@
   "showIndia": "Show India",
   "searchVillageDistrict": "Search village, district in India...",
   "farmBoundaryStatus": "Farm boundary — status",
-  "readyToConfirm": "Ready to confirm · {pins} pins, {acres} acres",
-  "@readyToConfirm": {
-    "placeholders": {
-      "pins": {
-        "type": "int"
-      },
-      "acres": {
-        "type": "String"
-      }
-    }
-  },
   "tapMapToDropBoundary": "Tap the map to drop boundary corners",
   "boundaryPinsLabel": "Boundary pins",
   "pinsPlaced": "{pins} pins · {acres} acres",
@@ -1278,7 +1255,6 @@
   "notesOptionalInput": "Notes (optional)",
   "saveChanges": "Save changes",
   "saveInteractionButton": "Save interaction",
-  "pleaseSelectCropAndMonths": "Please select crop and planned months",
   "enterTheCropName": "Enter the crop name",
   "interactionUpdated": "Interaction updated",
   "interactionSaved": "Interaction saved",
@@ -1301,20 +1277,6 @@
   "noInteractionsYetTitle": "No interactions yet",
   "logConversationsWithFarmers": "Log conversations with farmers you are trying to bring into the plan",
   "recordButton": "Record",
-  "planningMonthsLabel": "Planning {months} month{plural} · {date}",
-  "@planningMonthsLabel": {
-    "placeholders": {
-      "months": {
-        "type": "int"
-      },
-      "plural": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "visitReportTitle": "Visit Report",
   "pdfLabel": "PDF",
   "savingPdf": "Saving…",
@@ -1520,14 +1482,6 @@
       }
     }
   },
-  "acresCount": "{acres} acres",
-  "@acresCount": {
-    "placeholders": {
-      "acres": {
-        "type": "String"
-      }
-    }
-  },
   "indiaOnly": "India only",
   "recenterOnMe": "Recenter on me",
   "openInGoogleMaps": "Open in Google Maps",
@@ -1630,5 +1584,41 @@
   "enterYourResponse": "Enter your response",
   "visitDateLabel": "Visit date",
   "farmLocationLabel": "Farm location",
-  "visitInformation": "Visit Information"
+  "visitInformation": "Visit Information",
+  "timelineOneWeek": "1 week",
+  "timelineTwoWeeks": "2 weeks",
+  "timelineThreeWeeks": "3 weeks",
+  "timelineFourWeeks": "4 weeks",
+  "timelineTwoMonths": "2 months",
+  "timelineFourPlusMonths": "4+ months",
+  "planningTimelineLabel": "Planning in {timeline} · {date}",
+  "@planningTimelineLabel": {
+    "placeholders": {
+      "timeline": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "boundaryPinsMarkedOnMap": "Your location shown on map · {pins} boundary pins",
+  "@boundaryPinsMarkedOnMap": {
+    "placeholders": {
+      "pins": {
+        "type": "int"
+      }
+    }
+  },
+  "readyToConfirmPins": "Ready to confirm · {pins} pins",
+  "@readyToConfirmPins": {
+    "placeholders": {
+      "pins": {
+        "type": "int"
+      }
+    }
+  },
+  "boundaryReady": "Boundary ready",
+  "enterAcresManually": "Enter acres measured on the ground",
+  "enterTotalAcres": "Enter total acres"
 }
