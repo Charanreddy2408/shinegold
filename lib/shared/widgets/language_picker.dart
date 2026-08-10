@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -28,43 +30,91 @@ Future<void> showLanguagePicker(
           // language the moment a new one is picked.
           final l10n = AppLocalizations.of(context);
           final current = ref.watch(localeProvider);
+          final theme = Theme.of(context);
+          final media = MediaQuery.of(context);
+
+          // An AlertDialog sizes itself to whatever its text happens to
+          // measure, and every string in here is translated — so the box
+          // changed shape under the user's finger as they tried the options.
+          // Pin the width, and reserve the tallest each line of text gets in
+          // any language, so only the tick moves.
+          //
+          // 128 = the dialog's own inset padding (40 a side) plus its content
+          // padding (24 a side), so this never overflows on a small screen.
+          final width = math.min(300.0, media.size.width - 128);
+          final titleStyle = theme.textTheme.headlineSmall;
+          final hintStyle = theme.textTheme.bodyMedium;
+          final titleHeight = _tallestInAnyLanguage(
+            (l) => l.chooseLanguage,
+            style: titleStyle,
+            width: width,
+            textScaler: media.textScaler,
+          );
+          final hintHeight = _tallestInAnyLanguage(
+            (l) => l.chooseLanguageSubtitle,
+            style: hintStyle,
+            width: width,
+            textScaler: media.textScaler,
+          );
 
           void select(Locale locale) {
             ref.read(localeProvider.notifier).setLocale(locale);
           }
 
           return AlertDialog(
-            title: Text(l10n.chooseLanguage),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  l10n.chooseLanguageSubtitle,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 16),
-                _LanguageOption(
-                  label: l10n.english,
-                  selected: current.languageCode == 'en',
-                  onTap: () => select(const Locale('en')),
-                ),
-                _LanguageOption(
-                  label: l10n.telugu,
-                  selected: current.languageCode == 'te',
-                  onTap: () => select(const Locale('te')),
-                ),
-                _LanguageOption(
-                  label: l10n.kannada,
-                  selected: current.languageCode == 'kn',
-                  onTap: () => select(const Locale('kn')),
-                ),
-              ],
+            // A small phone at the app's 1.3x text cap leaves the three rows
+            // a couple of pixels short of fitting; without this they overflow
+            // with the striped bar instead of scrolling.
+            scrollable: true,
+            title: SizedBox(
+              width: width,
+              height: titleHeight,
+              child: Text(l10n.chooseLanguage, style: titleStyle),
+            ),
+            content: SizedBox(
+              width: width,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
+                    height: hintHeight,
+                    child: Text(
+                      l10n.chooseLanguageSubtitle,
+                      style: hintStyle,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  _LanguageOption(
+                    label: l10n.english,
+                    selected: current.languageCode == 'en',
+                    onTap: () => select(const Locale('en')),
+                  ),
+                  _LanguageOption(
+                    label: l10n.telugu,
+                    selected: current.languageCode == 'te',
+                    onTap: () => select(const Locale('te')),
+                  ),
+                  _LanguageOption(
+                    label: l10n.kannada,
+                    selected: current.languageCode == 'kn',
+                    onTap: () => select(const Locale('kn')),
+                  ),
+                ],
+              ),
             ),
             actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: Text(l10n.continueLabel),
+              // Pinned too: "Continue" is a different length in every language
+              // and would otherwise set the dialog's width on its own.
+              SizedBox(
+                width: width,
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: Text(l10n.continueLabel),
+                  ),
+                ),
               ),
             ],
           );
@@ -72,6 +122,30 @@ Future<void> showLanguagePicker(
       );
     },
   );
+}
+
+/// Height of the tallest translation of [pick], laid out at [width].
+///
+/// Reserving this rather than the current language's height is what keeps the
+/// dialog one size: a string that wraps to two lines in Kannada and one in
+/// English no longer moves everything below it.
+double _tallestInAnyLanguage(
+  String Function(AppLocalizations) pick, {
+  required TextStyle? style,
+  required double width,
+  required TextScaler textScaler,
+}) {
+  var tallest = 0.0;
+  for (final locale in supportedAppLocales) {
+    final painter = TextPainter(
+      text: TextSpan(text: pick(lookupAppLocalizations(locale)), style: style),
+      textDirection: TextDirection.ltr,
+      textScaler: textScaler,
+    )..layout(maxWidth: width);
+    tallest = math.max(tallest, painter.height);
+    painter.dispose();
+  }
+  return tallest;
 }
 
 class _LanguageOption extends StatelessWidget {

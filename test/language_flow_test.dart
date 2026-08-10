@@ -152,6 +152,49 @@ void main() {
     expect(capturedRef.read(localeProvider).languageCode, 'te');
   });
 
+  testWidgets(
+    'the pinned-size dialog survives a small screen at max text scale',
+    (tester) async {
+      // The dialog reserves fixed width and height so switching language
+      // cannot resize it. Those fixed boxes are what could clip or overflow,
+      // so exercise the worst case: smallest screen, largest scale the app
+      // allows, every language. (Whether the box is *identical* per language
+      // can only be seen on a device — the test font gives every glyph the
+      // same width, so no widget test can measure that.)
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1.0;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+      await tester.pumpWidget(
+        _app(
+          Builder(
+            builder: (context) => Scaffold(
+              body: Center(
+                child: ElevatedButton(
+                  onPressed: () => showLanguagePicker(context),
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      for (final language in const ['తెలుగు', 'ಕನ್ನಡ', 'English']) {
+        await tester.tap(find.text(language));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: '$language overflowed');
+        expect(find.text(language), findsOneWidget);
+      }
+    },
+  );
+
   testWidgets('language prompt is re-armed only by a deliberate logout',
       (tester) async {
     expect(await LocaleNotifier.isLanguagePromptDone(), isFalse);
