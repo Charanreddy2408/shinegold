@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/icon_swap.dart';
 import '../../../shared/widgets/press_scale.dart';
 import '../../../shared/widgets/shine_card.dart';
 
@@ -53,7 +54,7 @@ class VoiceRecorder extends StatelessWidget {
                           recording ? l10n.stopRecording : l10n.recordAudio,
                       child: SizedBox.square(
                         dimension: 56,
-                        child: Icon(
+                        child: IconSwap.icon(
                           recording ? Icons.stop_rounded : Icons.mic_rounded,
                           size: 28,
                           color: recording ? Colors.white : AppColors.leaf,

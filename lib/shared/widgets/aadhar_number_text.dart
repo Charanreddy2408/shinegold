@@ -6,6 +6,7 @@ import '../../data/models/enums.dart';
 import '../providers/auth_provider.dart';
 import '../utils/aadhar_format.dart';
 import '../utils/l10n_ext.dart';
+import 'icon_swap.dart';
 
 /// Aadhar number that stays masked until a super admin taps the eye icon.
 /// Other roles only ever see the last 4 digits.
@@ -59,7 +60,7 @@ class _AadharNumberTextState extends ConsumerState<AadharNumberText> {
             iconSize: 20,
             color: AppColors.textMuted,
             onPressed: () => setState(() => _revealed = !_revealed),
-            icon: Icon(
+            icon: IconSwap.icon(
               revealed
                   ? Icons.visibility_off_outlined
                   : Icons.visibility_outlined,

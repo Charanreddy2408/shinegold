@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/theme/app_spacing.dart';
 import '../../shared/utils/l10n_ext.dart';
+import '../../shared/widgets/icon_swap.dart';
 
 /// 111111, 123456 and 654321: the first ones anybody would try.
 bool isEasyPassword(String password) {
@@ -67,7 +68,7 @@ class _PasswordFieldState extends State<PasswordField> {
           suffixIcon: IconButton(
             tooltip:
                 _hidden ? context.l10n.showPassword : context.l10n.hidePassword,
-            icon: Icon(
+            icon: IconSwap.icon(
               _hidden
                   ? Icons.visibility_outlined
                   : Icons.visibility_off_outlined,
@@ -105,9 +106,8 @@ class NewPasswordFields extends StatelessWidget {
             label: l10n.newPassword,
             hint: AutofillHints.newPassword,
             action: TextInputAction.next,
-            validator: (text) => (text ?? '').length < minLength
-                ? l10n.passwordTooShort
-                : null,
+            validator: (text) =>
+                (text ?? '').length < minLength ? l10n.passwordTooShort : null,
           ),
           PasswordField(
             controller: again,

@@ -14,6 +14,12 @@ class AppMotion {
   /// A graph or a big number drawing itself the first time it is seen.
   static const Duration reveal = Duration(milliseconds: 700);
 
+  /// A form that was refused shakes its head.
+  static const Duration shake = Duration(milliseconds: 320);
+
+  /// Something with weight coming to rest, such as a crate on the truck.
+  static const Duration land = Duration(milliseconds: 420);
+
   /// Exits are shorter than entrances.
   static const Duration exit = Duration(milliseconds: 150);
 

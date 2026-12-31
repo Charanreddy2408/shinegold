@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
+import 'icon_swap.dart';
 import 'press_scale.dart';
 import 'sun_loader.dart';
 
@@ -111,13 +113,26 @@ class _ButtonLabel extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (isLoading) ...[
-          const SunLoader(),
-          const SizedBox(width: AppSpacing.sm),
-        ] else if (icon != null) ...[
-          Icon(icon, size: 20),
-          const SizedBox(width: AppSpacing.sm),
-        ],
+        // The label moves over for the sun instead of jumping.
+        AnimatedSize(
+          duration:
+              AppMotion.reduced(context) ? Duration.zero : AppMotion.quick,
+          curve: AppMotion.easeOut,
+          child: IconSwap(
+            child: isLoading
+                ? const Padding(
+                    padding: EdgeInsets.only(right: AppSpacing.sm),
+                    child: SunLoader(size: 20),
+                  )
+                : icon == null
+                    ? const SizedBox.shrink()
+                    : Padding(
+                        key: ValueKey(icon),
+                        padding: const EdgeInsets.only(right: AppSpacing.sm),
+                        child: Icon(icon, size: 20),
+                      ),
+          ),
+        ),
         // Two lines, because Telugu and Kannada labels run long and a clipped
         // action is worse than a taller button.
         Flexible(

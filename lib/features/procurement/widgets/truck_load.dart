@@ -41,7 +41,7 @@ class TruckLoad extends StatelessWidget {
             tween: Tween(end: math.min(crates, most).toDouble()),
             duration: AppMotion.reduced(context)
                 ? Duration.zero
-                : const Duration(milliseconds: 420),
+                : AppMotion.land,
             curve: AppMotion.easeOut,
             builder: (_, on, __) => RepaintBoundary(
               child: CustomPaint(

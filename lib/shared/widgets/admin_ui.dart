@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/network/api_exception.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import 'icon_swap.dart';
 import 'shine_buttons.dart';
 import 'shine_sheet.dart';
 import 'ux_components.dart';
@@ -201,10 +202,10 @@ class _AdminFormFieldState extends State<AdminFormField> {
                 tooltip: _obscured
                     ? context.l10n.showPassword
                     : context.l10n.hidePassword,
-                icon: Icon(
+                icon: IconSwap.icon(
                   _obscured
-                      ? Icons.visibility_off_outlined
-                      : Icons.visibility_outlined,
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
                   color: AppColors.textMuted,
                 ),
                 onPressed: () => setState(() => _obscured = !_obscured),

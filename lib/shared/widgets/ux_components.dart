@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -9,9 +8,9 @@ import '../../data/models/enums.dart';
 import '../utils/cramped.dart';
 import '../utils/enum_l10n.dart';
 import '../utils/l10n_ext.dart';
+import 'nudge.dart';
 import 'shine_card.dart';
 import 'status_chip.dart';
-
 
 /// A problem or a hint above the content, with one thing to do about it.
 class FriendlyErrorBanner extends StatelessWidget {
@@ -43,7 +42,7 @@ class FriendlyErrorBanner extends StatelessWidget {
             child: Text(actionLabel ?? context.l10n.retry),
           );
     final below = button != null && isCramped(context);
-    return Semantics(
+    final banner = Semantics(
       liveRegion: true,
       child: DecoratedBox(
         decoration: ShapeDecoration(
@@ -86,6 +85,10 @@ class FriendlyErrorBanner extends StatelessWidget {
         ),
       ),
     );
+    // An answer that was refused, not a page that could not load.
+    return isError && button == null
+        ? Nudge(message: message, child: banner)
+        : banner;
   }
 }
 

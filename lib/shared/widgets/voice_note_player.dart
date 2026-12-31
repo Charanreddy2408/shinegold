@@ -11,6 +11,7 @@ import '../../core/theme/app_spacing.dart';
 import '../utils/l10n_ext.dart';
 import '../utils/media_url.dart';
 import '../utils/voice_audio_cache.dart';
+import 'icon_swap.dart';
 import 'shine_card.dart';
 import 'sun_loader.dart';
 
@@ -265,8 +266,8 @@ class _VoiceNotePlayerState extends State<VoiceNotePlayer> {
             tooltip: _playing ? l10n.pauseVoiceNote : l10n.playVoiceNote,
             onPressed: _loading ? null : _togglePlayback,
             icon: _loading
-                ? const SunLoader()
-                : Icon(
+                ? const IconSwap(child: SunLoader())
+                : IconSwap.icon(
                     _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
                   ),
           ),
