@@ -55,7 +55,7 @@ class VisitLogRow extends StatelessWidget {
                           if (log.photoUrls.isNotEmpty)
                             _Attachment(
                               icon: Icons.photo_outlined,
-                              label: l10n.photosCountLabel(
+                              label: l10n.photoCount(
                                 log.photoUrls.length,
                               ),
                             ),

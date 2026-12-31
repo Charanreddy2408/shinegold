@@ -22,8 +22,7 @@ String pickupDay(BuildContext context, DateTime day) {
 }
 
 /// One pickup on one line: the day as a leaf off the calendar, whose crop, and
-/// the number that matters at this stage, kilos before the money is known and
-/// rupees after.
+/// the rupees once they are known.
 class PickupRow extends StatelessWidget {
   const PickupRow({
     super.key,
@@ -49,16 +48,16 @@ class PickupRow extends StatelessWidget {
     final stacked = isCramped(context);
     final planned = pickup.stage == PickupStage.planned;
     final cancelled = pickup.stage == PickupStage.cancelled;
-    final figure = planned
-        ? l10n.aboutKg(kilos(pickup.expectedKg))
-        : cancelled
-            ? ''
-            : pickup.amount == 0
-                ? l10n.priceToCome
-                : rupees(pickup.amount);
-    final weight = planned || cancelled || pickup.kg == 0
+    final figure = planned || cancelled
         ? ''
-        : l10n.kgAmount(kilos(pickup.kg));
+        : pickup.amount == 0
+            ? l10n.priceToCome
+            : rupees(pickup.amount);
+    final weight = cancelled || pickup.kg == 0
+        ? ''
+        : planned
+            ? l10n.aboutKg(kilos(pickup.expectedKg))
+            : l10n.kgAmount(kilos(pickup.kg));
     final late = planned &&
         DateUtils.dateOnly(pickup.day)
             .isBefore(DateUtils.dateOnly(DateTime.now()));

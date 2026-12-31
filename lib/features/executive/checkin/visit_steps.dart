@@ -159,9 +159,10 @@ class ReviewStep extends StatelessWidget {
           indent: AppSpacing.lg,
           children: [
             for (final q in form.template.inputQuestions)
-              AnswerRow(
+              AnswerRow.given(
                 question: q.label,
-                answer: given[q.questionKey] == null
+                template: form.template,
+                given: given[q.questionKey] == null
                     ? null
                     : FormAnswerDisplay(
                         questionKey: q.questionKey,
@@ -169,7 +170,7 @@ class ReviewStep extends StatelessWidget {
                         questionType: q.questionType,
                         answer: given[q.questionKey]!.answer,
                         answerJson: given[q.questionKey]!.answerJson,
-                      ).displayValue(template: form.template),
+                      ),
                 onTap: () => onQuestion(q.questionKey),
               ),
           ],

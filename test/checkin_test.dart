@@ -13,6 +13,7 @@ import 'package:shine_gold/data/models/farm.dart';
 import 'package:shine_gold/data/models/user.dart';
 import 'package:shine_gold/data/models/visit.dart';
 import 'package:shine_gold/data/models/visit_form.dart';
+import 'package:shine_gold/features/visits/presentation/widgets/dynamic_visit_form.dart';
 import 'package:shine_gold/data/repositories/farm_repository.dart';
 import 'package:shine_gold/data/repositories/visit_repository.dart';
 import 'package:shine_gold/features/executive/checkin/checkin_screen.dart';
@@ -254,6 +255,59 @@ void main() {
     await _open(tester);
     final choices = tester.widgetList<ShineChoice>(find.byType(ShineChoice));
     expect(choices.where((c) => c.selected), isEmpty);
+  });
+
+  testWidgets('no pest and a pest are never both ticked', (tester) async {
+    var given = <String, dynamic>{};
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: Material(
+          child: StatefulBuilder(
+            builder: (_, set) => DynamicVisitForm(
+              answers: given,
+              onChanged: (next) => set(() => given = next),
+              template: const VisitFormTemplate(
+                id: 't',
+                name: 'Visit',
+                questions: [
+                  FormQuestion(
+                    id: '1',
+                    questionKey: 'pests',
+                    label: 'Pests',
+                    questionType: FormQuestionType.multiChoice,
+                    sortOrder: 1,
+                    options: [
+                      FormQuestionOption(id: 'a', value: 'rust', label: 'Rust'),
+                      FormQuestionOption(
+                        id: 'b',
+                        value: 'aphids',
+                        label: 'Aphids',
+                      ),
+                      FormQuestionOption(
+                        id: 'c',
+                        value: 'no_major_issues',
+                        label: 'None',
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    for (final (tap, expected) in [
+      ('Rust', ['rust']),
+      ('Aphids', ['rust', 'aphids']),
+      ('None', ['no_major_issues']),
+      ('Rust', ['rust']),
+    ]) {
+      await tester.tap(find.text(tap));
+      await tester.pump();
+      expect(given['pests'], expected);
+    }
   });
 
   testWidgets('a missing answer is shown and scrolled to', (tester) async {

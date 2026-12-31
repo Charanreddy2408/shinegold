@@ -13,8 +13,7 @@ class MockSeedData {
     employeeId: 'EXEC001',
     name: 'Rahul Sharma',
     role: UserRole.executive,
-    profilePhotoUrl:
-        'https://i.pravatar.cc/150?u=rahul',
+    profilePhotoUrl: 'https://i.pravatar.cc/150?u=rahul',
     address: '12 Green Valley, Pune, Maharashtra',
     mobile: '+91 98765 43210',
     farmsVisitedCount: 24,
@@ -26,8 +25,7 @@ class MockSeedData {
     employeeId: 'ADMIN001',
     name: 'Priya Mehta',
     role: UserRole.superAdmin,
-    profilePhotoUrl:
-        'https://i.pravatar.cc/150?u=priya',
+    profilePhotoUrl: 'https://i.pravatar.cc/150?u=priya',
     address: 'Shine Gold HQ, Hyderabad',
     mobile: '+91 91234 56789',
   );
@@ -267,7 +265,7 @@ class MockSeedData {
           startedAt: DateTime.now().subtract(const Duration(days: 5, hours: 2)),
           endedAt: DateTime.now().subtract(const Duration(days: 5, hours: 1)),
           status: VisitStatus.completed,
-          textNote: 'Crop in excellent condition.',
+          textNote: 'Crop in good condition.',
           photos: const [
             'https://example.com/visit-2-a.jpg',
             'https://example.com/visit-2-b.jpg',
@@ -394,7 +392,8 @@ class MockSeedData {
           FormQuestion(
             id: 'q-tree',
             questionKey: 'tree_health',
-            label: 'General Health Assessment of Trees',
+            label:
+                'General Health Assessment of Trees (Overall Canopy and Leaf Quality)',
             questionType: FormQuestionType.singleChoice,
             sortOrder: 10,
             isRequired: true,
@@ -402,22 +401,22 @@ class MockSeedData {
               const FormQuestionOption(
                 id: 'o1',
                 value: 'excellent',
-                label: 'Excellent',
+                label: 'Excellent (Vibrant, dense canopy)',
               ),
               const FormQuestionOption(
                 id: 'o2',
                 value: 'good',
-                label: 'Good',
+                label: 'Good (Minor issues, full growth)',
               ),
               const FormQuestionOption(
                 id: 'o3',
                 value: 'fair',
-                label: 'Fair',
+                label: 'Fair (Visible stress, moderate defoliation)',
               ),
               const FormQuestionOption(
                 id: 'o4',
                 value: 'poor',
-                label: 'Poor',
+                label: 'Poor (Severe disease/pest damage, stunted growth)',
               ),
             ],
           ),
@@ -430,9 +429,44 @@ class MockSeedData {
             isRequired: true,
             options: [
               const FormQuestionOption(
+                id: 'hairy_caterpillar',
+                value: 'hairy_caterpillar',
+                label: 'Hairy Caterpillar',
+              ),
+              const FormQuestionOption(
+                id: 'stem_borer',
+                value: 'stem_borer',
+                label: 'Stem Borer',
+              ),
+              const FormQuestionOption(
+                id: 'mealybugs',
+                value: 'mealybugs',
+                label: 'Mealybugs',
+              ),
+              const FormQuestionOption(
+                id: 'fruit_rot',
+                value: 'fruit_rot',
+                label: 'Fruit Rot',
+              ),
+              const FormQuestionOption(
+                id: 'die_back',
+                value: 'die_back',
+                label: 'Die Back',
+              ),
+              const FormQuestionOption(
+                id: 'rust',
+                value: 'rust',
+                label: 'Rust',
+              ),
+              const FormQuestionOption(
+                id: 'leaf_spot',
+                value: 'leaf_spot',
+                label: 'Leaf Spot',
+              ),
+              const FormQuestionOption(
                 id: 'p1',
                 value: 'no_major_issues',
-                label: 'No major issues',
+                label: 'No major issues observed',
               ),
               const FormQuestionOption(
                 id: 'p2',
@@ -444,14 +478,21 @@ class MockSeedData {
           FormQuestion(
             id: 'q-matrix',
             questionKey: 'infrastructure_matrix',
-            label: 'Farm Infrastructure Condition',
+            label:
+                'Farm Infrastructure Condition (Irrigation, Fencing, Storage)',
             questionType: FormQuestionType.matrix,
             sortOrder: 30,
             isRequired: true,
             config: {
               'rows': [
-                {'key': 'irrigation_system', 'label': 'Irrigation System'},
-                {'key': 'field_fencing', 'label': 'Field Fencing'},
+                {
+                  'key': 'irrigation_system',
+                  'label': 'Irrigation System Functionality'
+                },
+                {
+                  'key': 'field_fencing',
+                  'label': 'Field Fencing/Boundary Integrity'
+                },
                 {'key': 'weed_management', 'label': 'Weed Management'},
                 {'key': 'fertigation_system', 'label': 'Fertigation System'},
               ],
@@ -466,34 +507,36 @@ class MockSeedData {
           FormQuestion(
             id: 'q-rating',
             questionKey: 'agronomic_adoption',
-            label: 'Farmer adoption of agronomic practices',
+            label:
+                "Rate the Farmer's adoption of recommended agronomic practices (Pruning, Fertilization, Pest Management)",
             questionType: FormQuestionType.ratingScale,
             sortOrder: 40,
             isRequired: true,
             config: {
               'min': 1,
               'max': 5,
-              'min_label': 'Poor',
-              'max_label': 'Excellent',
+              'min_label': 'Low Adoption',
+              'max_label': 'High Adoption',
             },
           ),
           FormQuestion(
             id: 'q-assist',
             questionKey: 'assistance_needed',
-            label: 'Does the farmer require immediate assistance?',
+            label:
+                'Does the farmer require immediate assistance or further training?',
             questionType: FormQuestionType.singleChoice,
             sortOrder: 50,
             isRequired: true,
             options: [
               const FormQuestionOption(
                 id: 'a1',
-                value: 'none',
-                label: 'No assistance needed',
+                value: 'no_assistance',
+                label: 'No, farm is operating smoothly',
               ),
               const FormQuestionOption(
                 id: 'a2',
                 value: 'follow_up_training',
-                label: 'Follow-up training',
+                label: 'Yes, follow-up training session recommended',
               ),
             ],
           ),

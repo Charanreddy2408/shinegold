@@ -3,9 +3,12 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../data/models/visit_form.dart';
+import '../../../../shared/utils/aside.dart';
 import '../../../../shared/utils/l10n_ext.dart';
 import '../../../../shared/widgets/shine_card.dart';
 import '../../../../shared/widgets/choice_grid.dart';
+import '../../../../shared/widgets/plant_mark.dart';
+import '../../../../shared/widgets/plant_scale.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/app_theme.dart';
 
@@ -82,11 +85,22 @@ class DynamicVisitForm extends StatelessWidget {
     final answer = answers[q.questionKey];
     void set(dynamic value) => _setAnswer(q.questionKey, value);
     return switch (q.questionType) {
+      FormQuestionType.singleChoice
+          when PlantScale.fits(q.options.map((o) => o.value)) &&
+              q.options.every((o) => splitAside(o.label).$2 == null) =>
+        PlantScale<FormQuestionOption>(
+          values: q.options,
+          selected: q.options.where((o) => o.value == answer).firstOrNull,
+          healthOf: (o) => PlantMark.healthOf(o.value)!,
+          nameOf: (o) => o.label,
+          onSelected: (o) => set(o.value),
+        ),
       FormQuestionType.singleChoice => Column(
           children: [
             for (final o in q.options)
               _OptionRow(
                 label: o.label,
+                health: PlantMark.healthOf(o.value),
                 selected: answer == o.value,
                 single: true,
                 onTap: () => set(o.value),
@@ -192,12 +206,14 @@ class _QuestionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final (label, aside) = splitAside(question.label);
     final help = question.helpText?.trim() ?? '';
     return ShineCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(question.label, style: text.titleMedium),
+          Text(label, style: text.titleMedium),
+          if (aside != null) Text(aside, style: text.bodyMedium),
           // Nearly every question needs an answer, so only the few that do
           // not are marked.
           if (!question.isRequired) Text(context.l10n.optionalQuestion),
@@ -242,9 +258,13 @@ class _OptionRow extends StatelessWidget {
     required this.selected,
     required this.single,
     required this.onTap,
+    this.health,
   });
 
   final String label;
+
+  /// Draws a plant next to an answer that says how something is doing.
+  final double? health;
   final bool selected;
 
   /// One answer only, or as many as apply.
@@ -259,6 +279,8 @@ class _OptionRow extends StatelessWidget {
       (false, true) => Icons.check_box_rounded,
       (false, false) => Icons.check_box_outline_blank_rounded,
     };
+    final text = Theme.of(context).textTheme;
+    final (word, aside) = splitAside(label);
     return Semantics(
       checked: selected,
       inMutuallyExclusiveGroup: single,
@@ -288,14 +310,18 @@ class _OptionRow extends StatelessWidget {
                   color: selected ? AppColors.leaf : AppColors.textMuted),
               const SizedBox(width: AppSpacing.md),
               Expanded(
-                child: Text(
-                  label,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyLarge
-                      ?.copyWith(color: AppColors.ink),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      word,
+                      style: text.bodyLarge?.copyWith(color: AppColors.ink),
+                    ),
+                    if (aside != null) Text(aside, style: text.bodyMedium),
+                  ],
                 ),
               ),
+              if (health case final health?) PlantMark(health, size: 44),
             ],
           ),
         ),
@@ -315,6 +341,17 @@ class _MultiChoice extends StatelessWidget {
   final List<String> values;
   final ValueChanged<List<String>> onChanged;
 
+  /// "No major issues" and a pest cannot both be true.
+  static bool _isNothing(String value) =>
+      value == 'none' || value.startsWith('no_');
+
+  List<String> _toggled(String value) => values.contains(value)
+      ? [...values.where((v) => v != value)]
+      : [
+          ...values.where((v) => _isNothing(v) == _isNothing(value)),
+          value,
+        ];
+
   @override
   Widget build(BuildContext context) => Column(
         children: [
@@ -323,11 +360,7 @@ class _MultiChoice extends StatelessWidget {
               label: o.label,
               selected: values.contains(o.value),
               single: false,
-              onTap: () => onChanged(
-                values.contains(o.value)
-                    ? [...values.where((v) => v != o.value)]
-                    : [...values, o.value],
-              ),
+              onTap: () => onChanged(_toggled(o.value)),
             ),
         ],
       );
@@ -363,11 +396,18 @@ class _RatingScale extends StatelessWidget {
         if (low != null || high != null)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.sm),
-            child: Text(
-              [
-                if (low != null) '$min = $low',
-                if (high != null) '$max = $high',
-              ].join('   '),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.lg,
+              children: [
+                Expanded(child: Text(low == null ? '' : '$min = $low')),
+                Expanded(
+                  child: Text(
+                    high == null ? '' : '$max = $high',
+                    textAlign: TextAlign.end,
+                  ),
+                ),
+              ],
             ),
           ),
       ],
@@ -394,6 +434,7 @@ class _Matrix extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final columns = _entries('columns');
+    final plants = PlantScale.fits(columns.map((c) => c.$1));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
@@ -416,13 +457,23 @@ class _Matrix extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                ChoiceGrid<(String, String)>(
-                  values: columns,
-                  selected:
-                      columns.where((c) => c.$1 == values[row]).firstOrNull,
-                  nameOf: (c) => c.$2,
-                  onSelected: (c) => onChanged({...values, row: c.$1}),
-                ),
+                if (plants)
+                  PlantScale<(String, String)>(
+                    values: columns,
+                    selected:
+                        columns.where((c) => c.$1 == values[row]).firstOrNull,
+                    healthOf: (c) => PlantMark.healthOf(c.$1)!,
+                    nameOf: (c) => c.$2,
+                    onSelected: (c) => onChanged({...values, row: c.$1}),
+                  )
+                else
+                  ChoiceGrid<(String, String)>(
+                    values: columns,
+                    selected:
+                        columns.where((c) => c.$1 == values[row]).firstOrNull,
+                    nameOf: (c) => c.$2,
+                    onSelected: (c) => onChanged({...values, row: c.$1}),
+                  ),
               ],
             ),
           ),

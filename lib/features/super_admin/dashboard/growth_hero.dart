@@ -143,7 +143,10 @@ class _GrowthHeroState extends ConsumerState<GrowthHero> {
                         onPressed: ref
                             .read(adminTrendProvider(_span).notifier)
                             .refresh,
-                        icon: const Icon(Icons.refresh_rounded),
+                        icon: const Padding(
+                          padding: EdgeInsets.only(top: 3),
+                          child: Icon(Icons.refresh_rounded),
+                        ),
                         label: Text(l10n.retry),
                       ),
                     ),

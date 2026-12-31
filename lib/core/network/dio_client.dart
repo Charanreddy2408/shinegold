@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../l10n/app_text.dart';
 import '../config/app_config.dart';
 import 'api_exception.dart';
 import 'health_watch.dart';
@@ -59,6 +60,9 @@ class DioClient {
           // Authorization header — some providers reject unexpected auth.
           if (options.extra['_skipAuth'] == true) {
             options.headers.remove('Authorization');
+          } else {
+            // For words that come from the server, such as the visit questions.
+            options.headers['Accept-Language'] = AppText.now.localeName;
           }
           handler.next(options);
         },

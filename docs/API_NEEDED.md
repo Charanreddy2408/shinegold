@@ -406,6 +406,8 @@ Exists. It must answer without a login and stay fast. The app asks it after a fa
 | `preview_url` on photos and videos in `GET /media`, about 40 pixels wide | The app shows it, out of focus, until the picture has loaded. Without it there is a plain coloured one |
 | Gzip on all JSON answers | Farm lists get about ten times smaller on a slow line. `GZipMiddleware`, `minimum_size=1000` |
 | `ETag` or `Cache-Control` on `GET /config` and `GET /procurement/rates` | They are asked for often and hardly ever change |
+| The visit questions in Telugu and Kannada | They are stored in English only, so half of the form stays English. The app now sends `Accept-Language: en`, `te` or `kn` with every request. Add `label_te` and `label_kn` beside each `label` (questions, options, matrix rows and columns), and answer with the one that was asked for in the same `label` field. Keep `value` and `key` as they are: the app draws a plant for `excellent`, `good`, `fair` and `poor`. Words in brackets at the end of a label, as in `Good (Minor issues, full growth)`, are shown smaller on a second line |
+| `detail` in the asked language | The app shows it to the person as it is |
 | Keep one server awake | After a quiet time the first request waits for the server to start. The app now says "Waking up Shine Gold", but the wait is still there |
 
 ---

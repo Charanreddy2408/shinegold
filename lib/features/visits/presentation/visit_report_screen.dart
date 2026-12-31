@@ -2,12 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/enums.dart';
 import '../../../data/models/visit.dart';
 import '../../../data/models/visit_form.dart';
+import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/repository_providers.dart';
 import '../../../shared/utils/cramped.dart';
@@ -113,14 +115,31 @@ class _VisitReportScreenState extends ConsumerState<VisitReportScreen> {
       ),
       bottomNavigationBar: loading || visit == null
           ? null
-          : BottomAction(
-              child: ShinePrimaryButton(
-                label: _sharing ? l10n.preparingPdf : l10n.sharePdf,
-                icon: Icons.ios_share_rounded,
-                isLoading: _sharing,
-                onPressed: () => unawaited(_share(visit, form.data?.template)),
-              ),
-            ),
+          : visit.status == VisitStatus.ongoing
+              ? _continue(visit)
+              : BottomAction(
+                  child: ShinePrimaryButton(
+                    label: _sharing ? l10n.preparingPdf : l10n.sharePdf,
+                    icon: Icons.ios_share_rounded,
+                    isLoading: _sharing,
+                    onPressed: () =>
+                        unawaited(_share(visit, form.data?.template)),
+                  ),
+                ),
+    );
+  }
+
+  /// There is nothing to share until the visit is finished, and only the
+  /// person who started it can do that.
+  Widget? _continue(Visit visit) {
+    final me = ref.watch(authProvider).valueOrNull?.user.id;
+    if (visit.executiveId != me) return null;
+    return BottomAction(
+      child: ShinePrimaryButton(
+        label: context.l10n.continueVisit,
+        icon: Icons.play_arrow_rounded,
+        onPressed: () => unawaited(context.push('/checkin/${visit.farmId}')),
+      ),
     );
   }
 
@@ -165,12 +184,10 @@ class _VisitReportScreenState extends ConsumerState<VisitReportScreen> {
           children: [
             for (final a in visit.formAnswers)
               if (a.questionType != FormQuestionType.sectionHeader)
-                AnswerRow(
+                AnswerRow.given(
                   question: a.questionLabel,
-                  answer: switch (a.displayValue(template: template)) {
-                    '' || '—' => null,
-                    final value => value,
-                  },
+                  given: a,
+                  template: template,
                 ),
             if (note.isNotEmpty)
               AnswerRow(question: l10n.additionalNotesLabel, answer: note),

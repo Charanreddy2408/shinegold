@@ -121,14 +121,18 @@ class _ButtonLabel extends StatelessWidget {
           child: IconSwap(
             child: isLoading
                 ? const Padding(
-                    padding: EdgeInsets.only(right: AppSpacing.sm),
+                    padding: EdgeInsets.only(top: 3, right: AppSpacing.sm),
                     child: SunLoader(size: 20),
                   )
                 : icon == null
                     ? const SizedBox.shrink()
                     : Padding(
                         key: ValueKey(icon),
-                        padding: const EdgeInsets.only(right: AppSpacing.sm),
+                        // Letters sit a little low in their line.
+                        padding: const EdgeInsets.only(
+                          top: 3,
+                          right: AppSpacing.sm,
+                        ),
                         child: Icon(icon, size: 20),
                       ),
           ),
