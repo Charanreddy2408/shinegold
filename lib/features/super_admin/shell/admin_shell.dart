@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../shared/providers/admin_nearby_farms_provider.dart';
 import '../../../shared/providers/harvest_reminder_provider.dart';
 import '../../../shared/utils/l10n_ext.dart';
@@ -100,25 +99,17 @@ class _AdminShellState extends ConsumerState<AdminShell>
     // Keep nearby-farm tracking alive for the whole admin session.
     ref.watch(adminNearbyFarmsProvider);
 
-    return Scaffold(
-      backgroundColor: AppColors.canvasDeep,
-      // IndexedStack avoids AnimatedSwitcher teardown of InheritedWidgets
-      // while dependents are still attached (debug _dependents.isEmpty).
-      body: IndexedStack(
-        index: _index,
-        children: _screens,
-      ),
-      bottomNavigationBar: ShineBottomNav(
-        currentIndex: _index,
-        onTap: (i) {
-          if (i == 4) {
-            _openMore();
-          } else {
-            setState(() => _index = i);
-          }
-        },
-        items: _buildNavItems(context),
-      ),
+    return ShineShell(
+      currentIndex: _index,
+      onTap: (i) {
+        if (i == 4) {
+          _openMore();
+        } else {
+          setState(() => _index = i);
+        }
+      },
+      items: _buildNavItems(context),
+      tabs: _screens,
     );
   }
 }

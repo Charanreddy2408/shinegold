@@ -3,8 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../farms/farms_screen.dart';
 import '../home/home_screen.dart';
@@ -20,6 +18,7 @@ import '../../../shared/providers/visit_sync_provider.dart';
 import '../../../shared/services/offline_visit_store.dart';
 import '../../../shared/services/visit_sync_service.dart';
 import '../../../shared/widgets/animated_loading.dart';
+import '../../../shared/widgets/shine_bottom_nav.dart';
 
 class ExecutiveShell extends ConsumerStatefulWidget {
   const ExecutiveShell({super.key});
@@ -129,83 +128,47 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
   Widget build(BuildContext context) {
     final tabIndex = ref.watch(executiveTabIndexProvider);
 
-    return Scaffold(
-      backgroundColor: AppColors.canvasDeep,
-      body: Column(
-        children: [
-          ValueListenableBuilder<bool>(
-            valueListenable: ref.watch(visitSyncCoordinatorProvider).isSyncing,
-            builder: (_, syncing, __) => SoftRefreshBar(visible: syncing),
-          ),
-          Expanded(
-            child: IndexedStack(
-              index: tabIndex,
-              children: const [
-                HomeScreen(),
-                FarmsScreen(),
-                MyVisitsScreen(),
-                OnboardFarmScreen(),
-                ExecutiveProfileScreen(),
-              ],
-            ),
-          ),
-        ],
+    return ShineShell(
+      currentIndex: tabIndex,
+      onTap: _onTabSelected,
+      busy: ValueListenableBuilder<bool>(
+        valueListenable: ref.watch(visitSyncCoordinatorProvider).isSyncing,
+        builder: (_, syncing, __) => SoftRefreshBar(visible: syncing),
       ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: AppColors.surfaceCard,
-          border: const Border(
-            top: BorderSide(color: AppColors.borderSubtle),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.shadowLight,
-              blurRadius: 16,
-              offset: const Offset(0, -4),
-            ),
-          ],
+      tabs: const [
+        HomeScreen(),
+        FarmsScreen(),
+        MyVisitsScreen(),
+        OnboardFarmScreen(),
+        ExecutiveProfileScreen(),
+      ],
+      items: [
+        ShineNavItem(
+          icon: Icons.home_outlined,
+          activeIcon: Icons.home_rounded,
+          label: context.l10n.navHome,
         ),
-        child: SafeArea(
-          top: false,
-          child: NavigationBar(
-            selectedIndex: tabIndex,
-            backgroundColor: Colors.transparent,
-            indicatorColor: AppColors.primarySoft,
-            surfaceTintColor: Colors.transparent,
-            elevation: 0,
-            height: AppSpacing.navBarHeight,
-            labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-            onDestinationSelected: _onTabSelected,
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.home_outlined),
-                selectedIcon: const Icon(Icons.home_rounded),
-                label: context.l10n.navHome,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.eco_outlined),
-                selectedIcon: const Icon(Icons.eco_rounded),
-                label: context.l10n.navFarms,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.history_outlined),
-                selectedIcon: const Icon(Icons.history_rounded),
-                label: context.l10n.navVisits,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.add_location_alt_outlined),
-                selectedIcon: const Icon(Icons.add_location_alt_rounded),
-                label: context.l10n.navOnboard,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.person_outline),
-                selectedIcon: const Icon(Icons.person_rounded),
-                label: context.l10n.navProfile,
-              ),
-            ],
-          ),
+        ShineNavItem(
+          icon: Icons.eco_outlined,
+          activeIcon: Icons.eco_rounded,
+          label: context.l10n.navFarms,
         ),
-      ),
+        ShineNavItem(
+          icon: Icons.history_outlined,
+          activeIcon: Icons.history_rounded,
+          label: context.l10n.navVisits,
+        ),
+        ShineNavItem(
+          icon: Icons.add_location_alt_outlined,
+          activeIcon: Icons.add_location_alt_rounded,
+          label: context.l10n.navOnboard,
+        ),
+        ShineNavItem(
+          icon: Icons.person_outline_rounded,
+          activeIcon: Icons.person_rounded,
+          label: context.l10n.navProfile,
+        ),
+      ],
     );
   }
 }
