@@ -1,0 +1,209 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../data/models/pickup.dart';
+import '../../../shared/utils/cramped.dart';
+import '../../../shared/utils/date_text.dart';
+import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/utils/money.dart';
+import '../../../shared/widgets/status_chip.dart';
+import 'pickup_route.dart';
+
+/// `Today`, `Tomorrow`, `Yesterday`, then `14 Jan`.
+String pickupDay(BuildContext context, DateTime day) {
+  final away = DateUtils.dateOnly(day)
+      .difference(DateUtils.dateOnly(DateTime.now()))
+      .inHours;
+  return (away / 24).round() == 1
+      ? context.l10n.tomorrow
+      : dayName(context, day);
+}
+
+/// One pickup on one line: the day as a leaf off the calendar, whose crop, and
+/// the number that matters at this stage, kilos before the money is known and
+/// rupees after.
+class PickupRow extends StatelessWidget {
+  const PickupRow({
+    super.key,
+    required this.pickup,
+    required this.onTap,
+    this.forFarmer = false,
+    this.onFarmPage = false,
+  });
+
+  final Pickup pickup;
+  final VoidCallback onTap;
+
+  /// A farmer knows whose crop it is.
+  final bool forFarmer;
+
+  /// The farm is what the page is about; the row says what became of the load.
+  final bool onFarmPage;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final stacked = isCramped(context);
+    final planned = pickup.stage == PickupStage.planned;
+    final cancelled = pickup.stage == PickupStage.cancelled;
+    final figure = planned
+        ? l10n.aboutKg(kilos(pickup.expectedKg))
+        : cancelled
+            ? ''
+            : pickup.amount == 0
+                ? l10n.priceToCome
+                : rupees(pickup.amount);
+    final weight = planned || cancelled || pickup.kg == 0
+        ? ''
+        : l10n.kgAmount(kilos(pickup.kg));
+    final late = planned &&
+        DateUtils.dateOnly(pickup.day)
+            .isBefore(DateUtils.dateOnly(DateTime.now()));
+
+    return Semantics(
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.lg,
+            vertical: AppSpacing.md,
+          ),
+          child: Row(
+            spacing: AppSpacing.md,
+            children: [
+              CalendarLeaf(pickup.day, late: late, faded: cancelled),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      forFarmer || onFarmPage ? pickup.crop : pickup.farmName,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.titleMedium,
+                    ),
+                    Text(
+                      [
+                        if (!forFarmer && !onFarmPage) pickup.crop,
+                        if (weight.isNotEmpty) weight,
+                        if (forFarmer && (planned || cancelled))
+                          pickup.farmName
+                        else if (forFarmer || onFarmPage)
+                          PickupRoute.nameOf(l10n, pickup.stage),
+                        if (cancelled && pickup.cancelReason != null)
+                          pickup.cancelReason,
+                      ].join(' · '),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodyMedium,
+                    ),
+                    if (stacked && figure.isNotEmpty)
+                      Text(figure, style: text.titleSmall),
+                    if (pickup.isUnsent)
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.xs),
+                        child: ShineTag(
+                          label: l10n.notSentYet,
+                          tone: ShineTone.waiting,
+                          icon: Icons.cloud_upload_rounded,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              if (!stacked && figure.isNotEmpty)
+                Text(figure, style: text.titleSmall),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: AppColors.textMuted,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A day torn off a wall calendar.
+class CalendarLeaf extends StatelessWidget {
+  const CalendarLeaf(
+    this.day, {
+    super.key,
+    this.late = false,
+    this.faded = false,
+  });
+
+  final DateTime day;
+
+  /// Should have happened already.
+  final bool late;
+  final bool faded;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final today = DateUtils.isSameDay(day, DateTime.now());
+    final top = late
+        ? AppColors.chart4
+        : faded
+            ? AppColors.textMuted
+            : today
+                ? AppColors.sun
+                : AppColors.chart1;
+    return Semantics(
+      label: pickupDay(context, day),
+      excludeSemantics: true,
+      child: MediaQuery.withNoTextScaling(
+        child: Container(
+          width: 48,
+          height: 52,
+          clipBehavior: Clip.antiAlias,
+          decoration: ShapeDecoration(
+            color: AppColors.surfaceCard,
+            shape: AppTheme.shape(
+              12,
+              side: const BorderSide(color: AppColors.hairline),
+            ),
+          ),
+          child: Column(
+            children: [
+              ColoredBox(
+                color: top,
+                child: SizedBox(
+                  height: 18,
+                  width: double.infinity,
+                  child: Center(
+                    child: FittedBox(
+                      child: Text(
+                        MaterialLocalizations.of(context)
+                            .formatShortMonthDay(day)
+                            .replaceAll(RegExp(r'[\d ,.]'), ''),
+                        style: text.labelSmall?.copyWith(
+                          height: 1.1,
+                          color: today && !late ? AppColors.ink : Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: Center(
+                  child: Text(
+                    '${day.day}',
+                    style: text.titleLarge?.copyWith(height: 1),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

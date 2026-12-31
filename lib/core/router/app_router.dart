@@ -26,6 +26,11 @@ import '../../features/farmer/money/payment_screen.dart';
 import '../../features/farmer/money/points_screen.dart';
 import '../../features/farmer/shell/farmer_shell.dart';
 import '../../features/farmer/shop/product_screen.dart';
+import '../../features/procurement/pickup_screen.dart';
+import '../../features/procurement/plan_pickup_screen.dart';
+import '../../features/procurement/procurement_screen.dart';
+import '../../features/procurement/rates_screen.dart';
+import '../../features/procurement/weigh/weigh_screen.dart';
 import '../../features/language/language_selection_screen.dart';
 import '../../features/status/status_screen.dart';
 import '../../features/super_admin/shell/admin_shell.dart';
@@ -61,6 +66,11 @@ class AppRoutes {
   static const interactionEdit = '/executive/interactions/:id';
   static const status = '/status';
   static const adminCreateFarm = '/admin/create-farm';
+  static const procurement = '/procurement';
+  static const procurementNew = '/procurement/new';
+  static const procurementRates = '/procurement/rates';
+  static String pickup(String id) => '/procurement/$id';
+  static String weighPickup(String id) => '/procurement/$id/weigh';
   static const farmer = '/farmer';
   static const farmerOrders = '/farmer/orders';
   static const farmerPay = '/farmer/pay';
@@ -70,6 +80,7 @@ class AppRoutes {
   static String farmerOrder(String id) => '/farmer/orders/$id';
   static String farmerPayment(String id) => '/farmer/pay/$id';
   static String farmerProduct(String id) => '/farmer/products/$id';
+  static String farmerPickup(String id) => '/farmer/pickups/$id';
   static String farmerReport(String id) => '/farmer/reports/$id';
 
   /// Where each person starts.
@@ -126,6 +137,7 @@ String? redirectFor(String loc, AsyncValue<AuthSession?> authState) {
         loc.startsWith('/farm') ||
         loc.startsWith('/checkin') ||
         loc.startsWith('/visit') ||
+        loc.startsWith(AppRoutes.procurement) ||
         loc == AppRoutes.languageSetup) {
       return AppRoutes.login;
     }
@@ -315,9 +327,38 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ProductScreen(id: state.pathParameters['id']!),
           ),
           GoRoute(
+            path: 'pickups/:id',
+            builder: (_, state) =>
+                PickupScreen(id: state.pathParameters['id']!),
+          ),
+          GoRoute(
             path: 'reports/:id',
             builder: (_, state) =>
                 ReportScreen(id: state.pathParameters['id']!),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.procurement,
+        builder: (_, __) => const ProcurementScreen(),
+        routes: [
+          GoRoute(
+            path: 'new',
+            builder: (_, state) =>
+                PlanPickupScreen(farmId: state.uri.queryParameters['farm']),
+          ),
+          GoRoute(path: 'rates', builder: (_, __) => const RatesScreen()),
+          GoRoute(
+            path: ':id',
+            builder: (_, state) =>
+                PickupScreen(id: state.pathParameters['id']!),
+            routes: [
+              GoRoute(
+                path: 'weigh',
+                builder: (_, state) =>
+                    WeighScreen(id: state.pathParameters['id']!),
+              ),
+            ],
           ),
         ],
       ),

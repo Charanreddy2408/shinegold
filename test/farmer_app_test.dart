@@ -305,6 +305,9 @@ void main() {
     (UserRole.executive, '/farmer', '/executive'),
     (UserRole.superAdmin, '/farmer/pay', '/admin'),
     (null, '/farmer/orders', '/login'),
+    (UserRole.farmer, '/procurement/p1', '/farmer'),
+    (UserRole.executive, '/farmer/pickups/p1', '/executive'),
+    (null, '/procurement', '/login'),
   ]) {
     test('${role?.name ?? 'nobody'} asking for $asked gets $lands', () async {
       await LocaleNotifier.markLanguagePromptDone();
