@@ -1,39 +1,38 @@
 import 'dart:async';
+import 'dart:math' show Point;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../core/network/dio_client.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/network/dio_client.dart';
-import '../../../shared/models/farm_boundary.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../shared/providers/location_provider.dart';
 import '../../../shared/utils/geo_area.dart';
 import '../../../shared/utils/geocoding_service.dart';
 import '../../../shared/utils/india_map_bounds.dart';
-import '../../../shared/widgets/farm_boundary_map_view.dart';
-import '../../../shared/widgets/state_diagnostics.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/bottom_action.dart';
+import '../../../shared/widgets/map_base.dart';
+import '../../../shared/widgets/shine_buttons.dart';
+import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_toast.dart';
 
-/// Full-screen map — opens at employee GPS, then pins farm boundary polygon.
+/// A full-screen map where every tap marks a corner of the farm's land.
+/// Returns the corners.
 class FarmBoundaryPickerScreen extends ConsumerStatefulWidget {
   const FarmBoundaryPickerScreen({
     super.key,
-    this.initialCenter,
-    this.initialPins = const [],
-    this.initialAddress,
-    this.userLocation,
+    this.corners = const [],
+    this.position,
   });
 
-  final LatLng? initialCenter;
-  final List<LatLng> initialPins;
-  final String? initialAddress;
-
-  /// Employee GPS — map opens here and shows a "you are here" marker.
-  final LatLng? userLocation;
+  final List<LatLng> corners;
+  final LatLng? position;
 
   @override
   ConsumerState<FarmBoundaryPickerScreen> createState() =>
@@ -42,630 +41,275 @@ class FarmBoundaryPickerScreen extends ConsumerStatefulWidget {
 
 class _FarmBoundaryPickerScreenState
     extends ConsumerState<FarmBoundaryPickerScreen> {
-  final _mapController = MapController();
-  final _searchController = TextEditingController();
-  final List<LatLng> _pins = [];
-  final List<GeocodingResult> _searchResults = [];
+  static const _closeZoom = 16.5;
+  static const _searchDelay = Duration(milliseconds: 450);
 
-  GeocodingService get _geocoding =>
-      GeocodingService(dio: ref.read(dioClientProvider).dio);
+  final _map = MapController();
+  final _query = TextEditingController();
+  final _queryFocus = FocusNode();
 
+  /// Drawn on its own, so dragging a corner never rebuilds the whole page.
+  late final _corners = ValueNotifier<List<LatLng>>(widget.corners);
+  final _before = <List<LatLng>>[];
+
+  /// Null while the search box is empty or too short.
+  Future<List<GeocodingResult>>? _places;
   Timer? _searchDebounce;
-  bool _searching = false;
-  bool _showClear = false;
+
   bool _locating = false;
-  bool _mapReady = false;
-  bool _confirming = false;
-  String? _selectedAddress;
-  LatLng? _employeeLocation;
+  bool _notFound = false;
 
-  // Failure state kept visible instead of swallowed — surfaced in the
-  // diagnostics bar above the Confirm button.
-  String? _gpsError;
-  String? _searchError;
-  String? _addressError;
-  bool _addressLookupRan = false;
-
-  late final MapOptions _mapOptions;
-
-  static const _employeeZoom = 16.5;
-
-  bool get _canConfirm => _pins.length >= 3;
-
-  bool get _hasEmployeeLocation => _employeeLocation != null;
-
-  bool get _employeeInIndia =>
-      _employeeLocation != null && IndiaMapBounds.contains(_employeeLocation!);
+  /// Once the person has moved the map, it stays where they put it.
+  bool _moved = false;
 
   @override
   void initState() {
     super.initState();
-    _employeeLocation = widget.userLocation ?? widget.initialCenter;
-    _pins.addAll(widget.initialPins.where(IndiaMapBounds.contains));
-    _selectedAddress = widget.initialAddress;
-    if (widget.initialAddress != null) {
-      _searchController.text = widget.initialAddress!.split(',').first;
-      _showClear = _searchController.text.isNotEmpty;
-    }
-
-    final start = resolveFarmMapCenter(
-      employeeLocation: _employeeLocation,
-      initialCenter: widget.initialCenter,
-      pins: _pins,
-    );
-
-    _mapOptions = MapOptions(
-      initialCenter: start,
-      initialZoom: resolveFarmMapZoom(
-        employeeLocation: _employeeLocation,
-        pins: _pins,
-        employeeZoom: _employeeZoom,
-      ),
-      minZoom: 4.5,
-      maxZoom: 19,
-      cameraConstraint: CameraConstraint.containCenter(
-        bounds: IndiaMapBounds.bounds,
-      ),
-      interactionOptions: const InteractionOptions(
-        flags: InteractiveFlag.pinchZoom |
-            InteractiveFlag.pinchMove |
-            InteractiveFlag.drag |
-            InteractiveFlag.doubleTapZoom |
-            InteractiveFlag.flingAnimation |
-            InteractiveFlag.scrollWheelZoom,
-        enableMultiFingerGestureRace: true,
-        pinchZoomThreshold: 0.25,
-      ),
-      onTap: _onMapTap,
-      onMapReady: () {
-        _mapReady = true;
-        if (_employeeLocation != null) {
-          _moveToEmployee(_employeeLocation!);
-        }
-      },
-    );
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      unawaited(_bootstrapEmployeeLocation(forceRefresh: true));
-    });
-  }
-
-  Future<void> _bootstrapEmployeeLocation({bool forceRefresh = false}) async {
-    if (!mounted) return;
-    setState(() {
-      _locating = true;
-      _gpsError = null;
-    });
-
-    try {
-      if (_employeeLocation == null || forceRefresh) {
-        await ref.read(locationProvider.notifier).requestLocation();
-        await ref.read(locationProvider.notifier).refreshLocation();
-      } else {
-        await ref.read(locationProvider.notifier).refreshLocation();
-      }
-
-      final locationState = ref.read(locationProvider);
-      final pos = locationState.position;
-      if (pos != null) {
-        _employeeLocation = LatLng(pos.latitude, pos.longitude);
-      } else {
-        _gpsError = locationState.error ?? context.l10n.noGpsFixReturned;
-      }
-    } catch (e) {
-      _gpsError = context.l10n.gpsLookupFailed('$e');
-    } finally {
-      if (mounted) setState(() => _locating = false);
-    }
-
-    if (!mounted) return;
-
-    if (_employeeLocation == null) {
-      _showMessage(context.l10n.couldNotGetGpsPinByHand);
-      return;
-    }
-
-    _moveToEmployee(_employeeLocation!);
-    if (_selectedAddress == null || _selectedAddress!.isEmpty) {
-      unawaited(_fillAddressFromLocation(_employeeLocation!));
-    }
-  }
-
-  Future<void> _recenterOnEmployee() async {
-    await _bootstrapEmployeeLocation(forceRefresh: true);
-  }
-
-  void _moveToEmployee(LatLng loc) {
-    if (!IndiaMapBounds.contains(loc)) {
-      _showMessage(context.l10n.yourGpsOutsideIndiaSearch);
-      // Still show the closest view inside India so the map isn't blank.
-      if (_mapReady) {
-        _mapController.move(IndiaMapBounds.center, IndiaMapBounds.pickerZoom);
-      }
-      return;
-    }
-
-    centerFarmMapOn(
-      _mapController,
-      loc,
-      zoom: _employeeZoom,
-      animate: true,
-    );
-  }
-
-  Future<void> _fillAddressFromLocation(LatLng point) async {
-    if (!IndiaMapBounds.contains(point)) return;
-
-    String? address;
-    String? error;
-    try {
-      address = await _geocoding
-          .reverseGeocode(point)
-          .timeout(const Duration(seconds: 8), onTimeout: () => null);
-    } catch (e) {
-      error = context.l10n.couldNotFetchAddress('$e');
-    }
-
-    if (!mounted) return;
-    setState(() {
-      _addressLookupRan = true;
-      _addressError = error;
-      if (address == null || address.isEmpty) return;
-      _selectedAddress = address;
-      if (_searchController.text.isEmpty) {
-        _searchController.text = address.split(',').first;
-        _showClear = true;
-      }
-    });
-  }
-
-  void _onMapTap(TapPosition _, LatLng point) => _addPin(point);
-
-  void _fitIndia() {
-    _mapController.move(IndiaMapBounds.center, IndiaMapBounds.overviewZoom);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _findMe());
   }
 
   @override
   void dispose() {
     _searchDebounce?.cancel();
-    _searchController.dispose();
-    _mapController.dispose();
+    _query.dispose();
+    _queryFocus.dispose();
+    _corners.dispose();
+    _map.dispose();
     super.dispose();
   }
 
-  void _onSearchChanged(String query) {
-    setState(() => _showClear = query.isNotEmpty);
+  /// Goes to where the person is. On opening ([asked] false) it does so only
+  /// when there is nothing better to look at.
+  Future<void> _findMe({bool asked = false}) async {
+    if (_locating) return;
+    setState(() => _locating = true);
+    await ref.read(locationProvider.notifier).requestLocation();
+    if (!mounted) return;
+    final at = _position(ref.read(locationProvider));
+    setState(() {
+      _locating = false;
+      _notFound = at == null;
+    });
+    if (at == null) {
+      if (asked) _say(context.l10n.couldNotFindYou);
+    } else if (!IndiaMapBounds.contains(at)) {
+      if (asked || !_moved) _say(context.l10n.yourGpsOutsideIndiaSearch);
+    } else if (asked || (!_moved && _corners.value.isEmpty)) {
+      _map.move(at, _closeZoom);
+    }
+  }
+
+  LatLng? _position(LocationState state) {
+    final at = state.position;
+    return at == null ? widget.position : LatLng(at.latitude, at.longitude);
+  }
+
+  void _say(String message) => showShineToast(context, message, isError: true);
+
+  // ---- corners
+
+  void _change(List<LatLng> corners) {
+    _before.add(_corners.value);
+    _corners.value = corners;
+  }
+
+  void _onTap(TapPosition _, LatLng at) {
+    // The first tap outside an open search only closes it.
+    if (_queryFocus.hasFocus || _places != null) return _closeSearch();
+    if (!IndiaMapBounds.contains(at)) {
+      return _say(context.l10n.farmBoundaryMustBeInIndia);
+    }
+    unawaited(HapticFeedback.selectionClick());
+    _change([..._corners.value, at]);
+  }
+
+  void _undo() => _corners.value = _before.removeLast();
+
+  void _save() {
+    final corners = _corners.value;
+    if (GeoArea.spanKm(corners) > maxFarmKm) {
+      return _say(context.l10n.boundaryTooLarge(maxFarmKm));
+    }
+    Navigator.of(context).pop(corners);
+  }
+
+  // ---- search
+
+  void _onQuery(String text) {
     _searchDebounce?.cancel();
-    _searchDebounce = Timer(const Duration(milliseconds: 450), () {
-      _runSearch(query);
-    });
-  }
-
-  Future<void> _runSearch(String query) async {
-    if (!mounted) return;
-    if (query.trim().length < 3) {
-      setState(() => _searchResults.clear());
+    if (text.trim().length < 3) {
+      if (_places != null) setState(() => _places = null);
       return;
     }
-
-    setState(() => _searching = true);
-    try {
-      final results = await _geocoding.search(query);
-      if (!mounted) return;
-      setState(() {
-        _searchError = null;
-        _searchResults
-          ..clear()
-          ..addAll(
-            results.where((r) => IndiaMapBounds.contains(r.point)),
+    _searchDebounce = Timer(_searchDelay, () {
+      final places = GeocodingService(dio: ref.read(dioClientProvider).dio)
+          .search(text)
+          .then(
+            (all) => [
+              for (final place in all)
+                if (IndiaMapBounds.contains(place.point)) place,
+            ],
           );
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() => _searchError = context.l10n.searchFailedError('$e'));
-      _showMessage(context.l10n.locationSearchFailed);
-    } finally {
-      if (mounted) setState(() => _searching = false);
-    }
-  }
-
-  void _showMessage(String text) {
-    showShineToast(context, text, isError: true);
-  }
-
-  void _selectSearchResult(GeocodingResult result) {
-    if (!IndiaMapBounds.contains(result.point)) {
-      _showMessage(context.l10n.pickLocationInsideIndia);
-      return;
-    }
-    FocusManager.instance.primaryFocus?.unfocus();
-    _searchController.text = result.displayName.split(',').first;
-    setState(() {
-      _selectedAddress = result.displayName;
-      _showClear = true;
-      _searchResults.clear();
-    });
-    centerFarmMapOn(_mapController, result.point, zoom: 15, animate: true);
-  }
-
-  void _clearSearch() {
-    _searchController.clear();
-    setState(() {
-      _showClear = false;
-      _searchResults.clear();
+      setState(() => _places = places);
     });
   }
 
-  void _addPin(LatLng point) {
-    if (!IndiaMapBounds.contains(point)) {
-      _showMessage(context.l10n.farmBoundaryMustBeInIndia);
-      return;
-    }
-    FocusManager.instance.primaryFocus?.unfocus();
-    setState(() => _pins.add(point));
+  void _closeSearch() {
+    _searchDebounce?.cancel();
+    _queryFocus.unfocus();
+    setState(() => _places = null);
   }
 
-  void _undoLastPin() {
-    if (_pins.isEmpty) return;
-    setState(() => _pins.removeLast());
+  void _goTo(GeocodingResult place) {
+    _query.text = place.displayName.split(',').first;
+    _closeSearch();
+    _moved = true;
+    _map.move(place.point, 15);
   }
 
-  void _clearPins() => setState(_pins.clear);
-
-  /// Live health of every dependency this screen has. Drives the status bar so
-  /// a stuck flow always names its own cause instead of looking unresponsive.
-  List<DiagnosticItem> _diagnostics() {
-    final hasPins = _pins.length >= 3;
-    return [
-      DiagnosticItem(
-        label: context.l10n.boundaryPinsLabel,
-        status: hasPins ? DiagnosticStatus.ok : DiagnosticStatus.failed,
-        detail: hasPins
-            ? '${_pins.length} pins placed'
-            : '${_pins.length} of 3 minimum pins placed',
-        hint: hasPins ? null : context.l10n.tapMapAtEachCorner,
-      ),
-      DiagnosticItem(
-        label: context.l10n.gpsLocationLabel,
-        status: _locating
-            ? DiagnosticStatus.pending
-            : !_hasEmployeeLocation
-                ? DiagnosticStatus.warning
-                : !_employeeInIndia
-                    ? DiagnosticStatus.warning
-                    : DiagnosticStatus.ok,
-        detail: _locating
-            ? context.l10n.gettingFix
-            : !_hasEmployeeLocation
-                ? (_gpsError ?? context.l10n.noGpsFixYet)
-                : _employeeInIndia
-                    ? context.l10n.latLngLabel(
-                        _employeeLocation!.latitude.toStringAsFixed(4),
-                        _employeeLocation!.longitude.toStringAsFixed(4),
-                      )
-                    : context.l10n.fixOutsideIndia(
-                        _employeeLocation!.latitude.toStringAsFixed(4),
-                        _employeeLocation!.longitude.toStringAsFixed(4),
-                      ),
-        hint: _hasEmployeeLocation && _employeeInIndia
-            ? null
-            : context.l10n.gpsOptionalPinManually,
-      ),
-      DiagnosticItem(
-        label: context.l10n.addressLookup,
-        status: _addressError != null
-            ? DiagnosticStatus.warning
-            : (_selectedAddress?.isNotEmpty ?? false)
-                ? DiagnosticStatus.ok
-                : _addressLookupRan
-                    ? DiagnosticStatus.warning
-                    : DiagnosticStatus.pending,
-        detail: _addressError ??
-            (_selectedAddress?.isNotEmpty ?? false
-                ? _selectedAddress
-                : _addressLookupRan
-                    ? context.l10n.noAddressFound
-                    : context.l10n.notLookedUpYet),
-        hint: (_selectedAddress?.isNotEmpty ?? false)
-            ? null
-            : context.l10n.optionalTypeAddressPrevious,
-      ),
-      if (_searchError != null)
-        DiagnosticItem(
-          label: context.l10n.locationSearchLabel,
-          status: DiagnosticStatus.warning,
-          detail: _searchError,
-          hint: context.l10n.searchOptionalPinDirectly,
-        ),
-    ];
-  }
-
-  /// Builds the selection. Confirm must always succeed once 3+ pins exist, so
-  /// every optional step here is allowed to fail without taking the flow down.
-  Future<void> _confirm() async {
-    if (!_canConfirm || _confirming) return;
-    FocusManager.instance.primaryFocus?.unfocus();
-    setState(() => _confirming = true);
-
-    final pins = List<LatLng>.unmodifiable(_pins);
-    final center = GeoArea.centroid(pins);
-
-    String? address = _selectedAddress;
-    if (address == null || address.isEmpty) {
-      // Address is a nicety, the polygon is the payload — never block on it.
-      try {
-        address = await _geocoding
-            .reverseGeocode(center)
-            .timeout(const Duration(seconds: 8), onTimeout: () => null);
-        if (mounted) {
-          _addressLookupRan = true;
-          _addressError = null;
-        }
-      } catch (e) {
-        if (mounted) {
-          _addressLookupRan = true;
-          _addressError = context.l10n.couldNotFetchAddress('$e');
-        }
-        address = null;
-      }
-    }
-
-    Map<String, dynamic> geojson;
-    try {
-      geojson = GeoArea.toGeoJsonPolygon(pins);
-    } catch (_) {
-      // Unreachable with 3+ pins, but a malformed polygon must never strand the
-      // executive on this screen with a dead button — hand-build the ring.
-      geojson = {
-        'type': 'Polygon',
-        'coordinates': [
-          [
-            for (final p in pins) [p.longitude, p.latitude],
-            [pins.first.longitude, pins.first.latitude],
-          ],
-        ],
-      };
-    }
-
-    if (!mounted) return;
-    setState(() => _confirming = false);
-    Navigator.of(context).pop(
-      FarmBoundarySelection(
-        pins: pins,
-        latitude: center.latitude,
-        longitude: center.longitude,
-        address: address,
-        boundaryGeojson: geojson,
-      ),
-    );
+  void _zoom(double by) {
+    final camera = _map.camera;
+    _map.move(camera.center, camera.clampZoom(camera.zoom + by));
   }
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<LocationState>(locationProvider, (prev, next) {
-      final pos = next.position;
-      if (pos == null) return;
-      final updated = LatLng(pos.latitude, pos.longitude);
-      final prevPos = _employeeLocation;
-      final moved = prevPos == null ||
-          (prevPos.latitude - updated.latitude).abs() > 0.00005 ||
-          (prevPos.longitude - updated.longitude).abs() > 0.00005;
-      if (!moved) return;
-      _employeeLocation = updated;
-      if (mounted) {
-        setState(() {});
-        if (_mapReady && IndiaMapBounds.contains(updated)) {
-          _moveToEmployee(updated);
-        }
-      }
-    });
-
-    final locationState = ref.watch(locationProvider);
-
+    final l10n = context.l10n;
+    final me = _position(ref.watch(locationProvider));
     return Scaffold(
-      backgroundColor: AppColors.canvasDeep,
-      appBar: AppBar(
-        title: Text(context.l10n.selectFarmBoundary),
-        backgroundColor: AppColors.surfaceCard,
-        foregroundColor: AppColors.textPrimary,
-        elevation: 0,
-        actions: [
-          IconButton(
-            onPressed: _locating ? null : () => unawaited(_recenterOnEmployee()),
-            icon: const Icon(Icons.my_location_rounded),
-            tooltip: context.l10n.recenterOnMyLocation,
-          ),
-          IconButton(
-            onPressed: _fitIndia,
-            icon: const Icon(Icons.public_rounded),
-            tooltip: context.l10n.showIndia,
-          ),
-        ],
+      // The keyboard slides over the map instead of squashing it.
+      resizeToAvoidBottomInset: false,
+      bottomNavigationBar: ValueListenableBuilder(
+        valueListenable: _corners,
+        builder: (_, corners, __) => _Panel(
+          count: corners.length,
+          help: corners.isEmpty && _notFound
+              ? l10n.couldNotFindYou
+              : corners.isEmpty
+                  ? null
+                  : l10n.dragCornerToMove,
+          onUndo: _before.isEmpty ? null : _undo,
+          onClear: corners.isEmpty ? null : () => _change(const []),
+          onSave: _save,
+        ),
       ),
-      body: Column(
+      body: Stack(
         children: [
-          if (_locating || locationState.loading)
-            const LinearProgressIndicator(minHeight: 2),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              AppSpacing.md,
-              AppSpacing.lg,
-              AppSpacing.sm,
-            ),
-            child: TextField(
-              controller: _searchController,
-              onChanged: _onSearchChanged,
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                hintText: context.l10n.searchVillageDistrict,
-                prefixIcon: const Icon(Icons.search_rounded),
-                suffixIcon: _searching
-                    ? Padding(
-                        padding: EdgeInsets.all(12),
-                        child: SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        ),
-                      )
-                    : _showClear
-                        ? IconButton(
-                            icon: const Icon(Icons.clear_rounded),
-                            onPressed: _clearSearch,
-                          )
-                        : null,
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              0,
-              AppSpacing.lg,
-              AppSpacing.sm,
-            ),
-            child: StateDiagnosticsBar(
-              title: context.l10n.farmBoundaryStatus,
-              okMessage: _canConfirm
-                  ? context.l10n.readyToConfirmPins(_pins.length)
-                  : context.l10n.tapMapToDropBoundary,
-              items: _diagnostics(),
-            ),
-          ),
-          if (_searchResults.isNotEmpty)
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-              constraints: const BoxConstraints(maxHeight: 160),
-              decoration: AppColors.cardDecoration(),
-              child: ListView.separated(
-                shrinkWrap: true,
-                itemCount: _searchResults.length,
-                separatorBuilder: (_, __) => const Divider(height: 1),
-                itemBuilder: (context, index) {
-                  final result = _searchResults[index];
-                  return ListTile(
-                    dense: true,
-                    leading: const Icon(
-                      Icons.location_on_outlined,
-                      color: AppColors.secondary,
-                      size: 20,
+          FlutterMap(
+            mapController: _map,
+            options: _options(me),
+            children: [
+              const MapTiles(),
+              if (me != null)
+                MarkerLayer(
+                  markers: [
+                    Marker(
+                      point: me,
+                      width: 24,
+                      height: 24,
+                      child: _Me(label: l10n.currentLocation),
                     ),
-                    title: Text(
-                      result.displayName,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                  ],
+                ),
+              ValueListenableBuilder(
+                valueListenable: _corners,
+                builder: (_, corners, __) => Stack(
+                  children: [
+                    if (corners.length > 1) _land(corners),
+                    MarkerLayer(
+                      markers: [
+                        for (final (i, corner) in corners.indexed)
+                          Marker(
+                            // The same corner keeps its finger while it moves.
+                            key: ValueKey(i),
+                            point: corner,
+                            width: 48,
+                            height: 48,
+                            child: _Corner(
+                              number: i + 1,
+                              at: corner,
+                              onPicked: () => _before.add(_corners.value),
+                              onMoved: (to) => _corners.value = [
+                                ..._corners.value,
+                              ]..[i] = to,
+                            ),
+                          ),
+                      ],
                     ),
-                    onTap: () => _selectSearchResult(result),
-                  );
-                },
-              ),
-            ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-                child: FarmBoundaryMapView(
-                  mapController: _mapController,
-                  mapOptions: _mapOptions,
-                  employeeLocation: _employeeLocation,
-                  boundaryPins: _pins,
-                  showRecenterFab: true,
-                  onRecenterEmployee: () => unawaited(_recenterOnEmployee()),
+                  ],
                 ),
               ),
+            ],
+          ),
+          const Align(
+            alignment: AlignmentDirectional.bottomStart,
+            child: MapCredit(),
+          ),
+          PositionedDirectional(
+            end: AppSpacing.lg,
+            bottom: AppSpacing.lg,
+            child: Column(
+              spacing: AppSpacing.sm,
+              children: [
+                _MapButton(
+                  icon: Icons.add_rounded,
+                  label: l10n.zoomIn,
+                  onTap: () => _zoom(1),
+                ),
+                _MapButton(
+                  icon: Icons.remove_rounded,
+                  label: l10n.zoomOut,
+                  onTap: () => _zoom(-1),
+                ),
+                _MapButton(
+                  icon: Icons.my_location_rounded,
+                  label: l10n.recenterOnMyLocation,
+                  busy: _locating,
+                  onTap: () => _findMe(asked: true),
+                ),
+              ],
             ),
           ),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              AppSpacing.md,
-              AppSpacing.lg,
-              AppSpacing.lg,
-            ),
-            decoration: const BoxDecoration(
-              color: AppColors.surfaceCard,
-              border: Border(top: BorderSide(color: AppColors.borderSubtle)),
-            ),
-            child: SafeArea(
-              top: false,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    _employeeInIndia
-                        ? context.l10n.bluePinYourGps
-                        : context.l10n.tapMapToDropPinsIndia,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Row(
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 728),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: AppSpacing.sm,
                     children: [
-                      _statChip(
-                        Icons.place_rounded,
-                        context.l10n.pinsCount(_pins.length),
-                      ),
-                      SizedBox(width: AppSpacing.sm),
-                      _statChip(
-                        _pins.length >= 3
-                            ? Icons.check_circle_rounded
-                            : Icons.info_outline_rounded,
-                        _pins.length >= 3
-                            ? context.l10n.boundaryReady
-                            : context.l10n.min3Pins,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: AppSpacing.md),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: _pins.isEmpty ? null : _undoLastPin,
-                          icon: const Icon(Icons.undo_rounded, size: 18),
-                          label: Text(context.l10n.undoPoint),
-                        ),
-                      ),
-                      SizedBox(width: AppSpacing.sm),
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: _pins.isEmpty ? null : _clearPins,
-                          icon: const Icon(Icons.clear_all_rounded, size: 18),
-                          label: Text(context.l10n.clearLabel),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  SizedBox(
-                    height: AppSpacing.buttonHeight,
-                    width: double.infinity,
-                    child: FilledButton(
-                      onPressed: (_canConfirm && !_confirming)
-                          ? () => unawaited(_confirm())
-                          : null,
-                      child: _confirming
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
+                      Row(
+                        spacing: AppSpacing.sm,
+                        children: [
+                          _MapButton(
+                            icon: Icons.arrow_back_rounded,
+                            size: 56,
+                            label: MaterialLocalizations.of(context)
+                                .backButtonTooltip,
+                            onTap: () => Navigator.of(context).maybePop(),
+                          ),
+                          Expanded(
+                            child: Focus(
+                              focusNode: _queryFocus,
+                              child: ShineSearchBar(
+                                controller: _query,
+                                hint: l10n.searchVillageDistrict,
+                                onChanged: _onQuery,
                               ),
-                            )
-                          : Text(
-                              _canConfirm
-                                  ? context.l10n.confirmBoundaryButton
-                                  : context.l10n.addMorePins(
-                                      3 - _pins.length,
-                                      _pins.length == 2 ? '' : 's',
-                                    ),
                             ),
-                    ),
+                          ),
+                        ],
+                      ),
+                      if (_places != null)
+                        Flexible(
+                          child: _Places(places: _places!, onChosen: _goTo),
+                        ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ),
@@ -674,35 +318,290 @@ class _FarmBoundaryPickerScreenState
     );
   }
 
-  Widget _statChip(IconData icon, String label) {
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.sm,
-        ),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceElevated,
-          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 16, color: AppColors.primaryDark),
-            const SizedBox(width: AppSpacing.xs),
-            Flexible(
-              child: Text(
-                label,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12,
-                  color: AppColors.textPrimary,
-                ),
-                overflow: TextOverflow.ellipsis,
-              ),
+  MapOptions _options(LatLng? me) {
+    final start = me != null && IndiaMapBounds.contains(me) ? me : null;
+    return MapOptions(
+      initialCenter: start ?? IndiaMapBounds.center,
+      initialZoom: start == null ? IndiaMapBounds.overviewZoom : _closeZoom,
+      initialCameraFit: widget.corners.isEmpty
+          ? null
+          : CameraFit.coordinates(
+              coordinates: widget.corners,
+              padding: const EdgeInsets.fromLTRB(64, 128, 80, 64),
+              maxZoom: 18,
+            ),
+      minZoom: 4.5,
+      maxZoom: 19,
+      backgroundColor: AppColors.leafSoft,
+      cameraConstraint:
+          CameraConstraint.containCenter(bounds: IndiaMapBounds.bounds),
+      interactionOptions: const InteractionOptions(
+        flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+      ),
+      onPositionChanged: (_, byHand) => _moved = _moved || byHand,
+      onTap: _onTap,
+    );
+  }
+
+  Widget _land(List<LatLng> corners) => corners.length == 2
+      ? PolylineLayer(
+          polylines: [
+            Polyline(points: corners, color: AppColors.leaf, strokeWidth: 3),
+          ],
+        )
+      : PolygonLayer(
+          polygons: [
+            Polygon(
+              points: corners,
+              color: AppColors.leaf.withValues(alpha: 0.22),
+              borderColor: AppColors.leaf,
+              borderStrokeWidth: 3,
             ),
           ],
+        );
+}
+
+/// What to do now, how many corners there are, and the way on.
+class _Panel extends StatelessWidget {
+  const _Panel({
+    required this.count,
+    required this.help,
+    required this.onUndo,
+    required this.onClear,
+    required this.onSave,
+  });
+
+  final int count;
+  final String? help;
+  final VoidCallback? onUndo;
+  final VoidCallback? onClear;
+  final VoidCallback onSave;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    return BottomAction(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
+        children: [
+          Semantics(
+            liveRegion: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  count == 0
+                      ? l10n.tapMapAtEachCorner
+                      : l10n.cornersMarked(count),
+                  style: text.titleMedium,
+                ),
+                if (help != null) Text(help!, style: text.bodyMedium),
+              ],
+            ),
+          ),
+          if (onUndo != null || onClear != null)
+            Row(
+              spacing: AppSpacing.sm,
+              children: [
+                Expanded(
+                  child: ShineSecondaryButton(
+                    label: l10n.undoLabel,
+                    icon: Icons.undo_rounded,
+                    onPressed: onUndo,
+                  ),
+                ),
+                Expanded(
+                  child: ShineSecondaryButton(
+                    label: l10n.clearLabel,
+                    onPressed: onClear,
+                  ),
+                ),
+              ],
+            ),
+          ShinePrimaryButton(
+            label: count < 3
+                ? l10n.markMoreCorners(3 - count)
+                : l10n.confirmBoundaryButton,
+            onPressed: count < 3 ? null : onSave,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One corner. It follows the finger exactly while it is dragged.
+class _Corner extends StatefulWidget {
+  const _Corner({
+    required this.number,
+    required this.at,
+    required this.onPicked,
+    required this.onMoved,
+  });
+
+  final int number;
+  final LatLng at;
+  final VoidCallback onPicked;
+  final ValueChanged<LatLng> onMoved;
+
+  @override
+  State<_Corner> createState() => _CornerState();
+}
+
+class _CornerState extends State<_Corner> {
+  /// Where the corner is on the screen while it is held.
+  Offset? _held;
+
+  @override
+  Widget build(BuildContext context) {
+    final camera = MapCamera.of(context);
+    final size = _held == null ? 20.0 : 32.0;
+    return Semantics(
+      label: context.l10n.cornerNumber(widget.number),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        // A tap on a corner must not add another one under it.
+        onTap: () {},
+        onPanStart: (_) {
+          final at = camera.latLngToScreenPoint(widget.at);
+          widget.onPicked();
+          setState(() => _held = Offset(at.x, at.y));
+        },
+        onPanUpdate: (drag) {
+          final to = _held! + drag.delta;
+          _held = to;
+          widget.onMoved(camera.pointToLatLng(Point(to.dx, to.dy)));
+        },
+        onPanEnd: (_) => setState(() => _held = null),
+        onPanCancel: () => setState(() => _held = null),
+        child: Center(
+          child: SizedBox.square(
+            dimension: size,
+            child: const DecoratedBox(
+              decoration: ShapeDecoration(
+                color: AppColors.leaf,
+                shape: CircleBorder(
+                  side: BorderSide(color: Colors.white, width: 3),
+                ),
+                shadows: AppColors.cardShadow,
+              ),
+            ),
+          ),
         ),
+      ),
+    );
+  }
+}
+
+class _Me extends StatelessWidget {
+  const _Me({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: label,
+        child: const DecoratedBox(
+          decoration: ShapeDecoration(
+            color: AppColors.info,
+            shape: CircleBorder(side: BorderSide(color: Colors.white, width: 4)),
+            shadows: AppColors.cardShadow,
+          ),
+        ),
+      );
+}
+
+class _MapButton extends StatelessWidget {
+  const _MapButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.size = 48,
+    this.busy = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final double size;
+  final bool busy;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+        onPressed: onTap,
+        tooltip: label,
+        style: IconButton.styleFrom(
+          fixedSize: Size.square(size),
+          backgroundColor: AppColors.surfaceCard,
+          foregroundColor: AppColors.leaf,
+          shape: AppTheme.shape(
+            AppSpacing.radiusMd,
+            side: const BorderSide(color: AppColors.field),
+          ),
+        ),
+        icon: busy
+            ? const SizedBox.square(
+                dimension: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Icon(icon),
+      );
+}
+
+/// What the search found, or why it found nothing.
+class _Places extends StatelessWidget {
+  const _Places({required this.places, required this.onChosen});
+
+  final Future<List<GeocodingResult>> places;
+  final ValueChanged<GeocodingResult> onChosen;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Material(
+      color: AppColors.surfaceCard,
+      shape: AppTheme.shape(
+        AppSpacing.radiusLg,
+        side: const BorderSide(color: AppColors.hairline),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: FutureBuilder(
+        future: places,
+        builder: (context, found) {
+          if (found.connectionState != ConnectionState.done) {
+            return const LinearProgressIndicator();
+          }
+          final list = found.data ?? const [];
+          if (list.isEmpty) {
+            return Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  found.hasError ? l10n.locationSearchFailed : l10n.noPlaceFound,
+                ),
+              ),
+            );
+          }
+          return ListView.separated(
+            shrinkWrap: true,
+            padding: EdgeInsets.zero,
+            itemCount: list.length,
+            separatorBuilder: (_, __) => const Divider(),
+            itemBuilder: (_, i) {
+              final [name, ...rest] = list[i].displayName.split(', ');
+              return ListTile(
+                minTileHeight: 56,
+                title: Text(name),
+                subtitle: rest.isEmpty ? null : Text(rest.join(', ')),
+                onTap: () => onChosen(list[i]),
+              );
+            },
+          );
+        },
       ),
     );
   }

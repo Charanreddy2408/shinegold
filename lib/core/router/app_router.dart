@@ -163,15 +163,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             parentNavigatorKey: rootNavigatorKey,
             builder: (_, state) {
               final args = state.extra;
-              if (args is BoundaryPickerArgs) {
-                return FarmBoundaryPickerScreen(
-                  initialCenter: args.initialCenter,
-                  initialPins: args.initialPins,
-                  initialAddress: args.initialAddress,
-                  userLocation: args.userLocation,
-                );
-              }
-              return const FarmBoundaryPickerScreen();
+              return args is BoundaryPickerArgs
+                  ? FarmBoundaryPickerScreen(
+                      corners: args.corners,
+                      position: args.position,
+                    )
+                  : const FarmBoundaryPickerScreen();
             },
           ),
           GoRoute(

@@ -1,909 +1,569 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 
-import '../../../shared/utils/enum_l10n.dart';
-import '../../../core/network/action_key.dart';
 import '../../../core/network/api_exception.dart';
+import '../../../core/network/dio_client.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../data/models/enums.dart';
 import '../../../data/models/farm.dart';
 import '../../../shared/models/farm_boundary.dart';
 import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/executive_tab_provider.dart';
+import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/location_provider.dart';
 import '../../../shared/providers/repository_providers.dart';
+import '../../../shared/services/answers_draft.dart';
 import '../../../shared/utils/geo_area.dart';
-import '../../../shared/utils/india_map_bounds.dart';
-import '../../../shared/utils/photo_picker.dart';
-import '../../../shared/widgets/farm_boundary_map_view.dart';
-import '../../../shared/widgets/shine_buttons.dart';
+import '../../../shared/utils/geocoding_service.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/utils/photo_picker.dart';
+import '../../../shared/widgets/app_background.dart';
+import '../../../shared/widgets/balanced_text.dart';
+import '../../../shared/widgets/farm_mark.dart';
+import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_toast.dart';
+import '../../../shared/widgets/step_form.dart';
+import '../../../shared/widgets/ux_components.dart';
+import 'onboard_form.dart';
+import 'onboard_steps.dart';
 
+/// Brings a new farm and its farmer in, in three short steps.
 class OnboardFarmScreen extends ConsumerStatefulWidget {
   const OnboardFarmScreen({super.key, this.isAdminCreate = false});
 
+  /// An admin opens this as a page of its own. For an executive it is a tab.
   final bool isAdminCreate;
 
   @override
   ConsumerState<OnboardFarmScreen> createState() => _OnboardFarmScreenState();
 }
 
-class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
+class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen>
+    with WidgetsBindingObserver {
+  static const _tab = 3;
+  static const _saveDelay = Duration(milliseconds: 400);
+
+  final _form = OnboardForm();
+  final _keys = {for (final field in FarmField.values) field: GlobalKey()};
+  final _focus = {for (final field in FarmField.values) field: FocusNode()};
+  final _pages = PageController(keepPage: false);
+  late final _draft =
+      AnswersDraft.newFarm(userId: ref.read(currentUserProvider)?.id ?? '');
+  Timer? _saveDebounce;
+
   int _step = 0;
-  bool _loading = false;
-  bool _success = false;
-  String _actionKey = newActionKey();
-  bool _openingBoundary = false;
-  bool _previewMapCentered = false;
-  FarmBoundarySelection? _boundary;
-  final _previewMapController = MapController();
-  late final MapOptions _previewMapOptions;
 
-  final _farmName = TextEditingController();
-  final _location = TextEditingController();
-  final _crop = TextEditingController();
-  final _acres = TextEditingController();
-  final _farmerName = TextEditingController();
-  final _farmerMobile = TextEditingController();
-  final _farmerAge = TextEditingController();
-  final _farmerAadhar = TextEditingController();
-  final _plantCount = TextEditingController();
-  /// Starts empty so a made-up default is never saved as the real date.
-  DateTime? _harvestDate;
-  HarvestType? _harvestType;
-  Gender? _gender;
-  final List<XFile> _farmPhotos = [];
-  static const _maxFarmPhotos = 5;
+  /// The steps whose problems are shown, because "next" was tapped on them.
+  final _checked = <int>{};
 
-  /// Matches the backend limit.
-  static const _maxAcres = 1000;
+  bool _restored = false;
+  bool _typing = false;
+  bool _choosingPhoto = false;
+  bool _findingAddress = false;
 
-  /// Pins further apart than this were dropped on a zoomed-out map.
-  static const _maxBoundaryKm = 5;
+  /// The address the map gave, to know it from one that was typed.
+  String? _mapAddress;
+
+  bool _saving = false;
+  String? _error;
+
+  /// The farm just saved, with the land as it was marked.
+  ({Farm farm, List<LatLng> land})? _added;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _recoverLostPhoto());
-    _previewMapOptions = MapOptions(
-      initialCenter: IndiaMapBounds.center,
-      initialZoom: IndiaMapBounds.pickerZoom,
-      minZoom: 4.5,
-      maxZoom: 19,
-      cameraConstraint: CameraConstraint.containCenter(
-        bounds: IndiaMapBounds.bounds,
-      ),
-      interactionOptions: const InteractionOptions(
-        flags: InteractiveFlag.pinchZoom |
-            InteractiveFlag.pinchMove |
-            InteractiveFlag.drag |
-            InteractiveFlag.doubleTapZoom |
-            InteractiveFlag.scrollWheelZoom,
-        enableMultiFingerGestureRace: true,
-        pinchZoomThreshold: 0.25,
-      ),
-      onMapReady: () {
-        final loc = _employeeLocationFromState(ref.read(locationProvider));
-        if (loc != null && IndiaMapBounds.contains(loc)) {
-          _previewMapCentered = true;
-          _centerPreviewMap(loc);
-        }
-      },
-    );
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await ref.read(locationProvider.notifier).requestLocation();
-      await ref.read(locationProvider.notifier).refreshLocation();
-      if (!mounted) return;
-      final loc = _employeeLocationFromState(ref.read(locationProvider));
-      if (loc != null && IndiaMapBounds.contains(loc)) {
-        _previewMapCentered = true;
-        _centerPreviewMap(loc);
-      }
-    });
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(_restore());
   }
 
   @override
   void dispose() {
-    _previewMapController.dispose();
-    _farmName.dispose();
-    _location.dispose();
-    _crop.dispose();
-    _acres.dispose();
-    _farmerName.dispose();
-    _farmerMobile.dispose();
-    _farmerAge.dispose();
-    _farmerAadhar.dispose();
-    _plantCount.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    if (_saveDebounce?.isActive ?? false) unawaited(_keep());
+    _saveDebounce?.cancel();
+    _form.dispose();
+    for (final node in _focus.values) {
+      node.dispose();
+    }
+    _pages.dispose();
     super.dispose();
   }
 
-  void _resetForm() {
-    _success = false;
-    _actionKey = newActionKey();
-    _step = 0;
-    _boundary = null;
-    _farmName.clear();
-    _location.clear();
-    _crop.clear();
-    _harvestType = null;
-    _harvestDate = null;
-    _acres.clear();
-    _farmerName.clear();
-    _farmerMobile.clear();
-    _farmerAge.clear();
-    _farmerAadhar.clear();
-    _plantCount.clear();
-    _gender = null;
-    _farmPhotos.clear();
-    _previewMapCentered = false;
+  /// The button makes room for the keyboard. On a small phone the field being
+  /// typed in would otherwise have none.
+  @override
+  void didChangeMetrics() {
+    final typing = View.of(context).viewInsets.bottom > 0;
+    if (typing != _typing) setState(() => _typing = typing);
   }
 
-  Future<void> _openBoundaryPicker() async {
-    setState(() => _openingBoundary = true);
-    try {
-      await ref.read(locationProvider.notifier).requestLocation();
-      await ref.read(locationProvider.notifier).refreshLocation();
+  // ---- the draft
 
-      if (!mounted) return;
-
-      final loc = ref.read(locationProvider).position;
-      if (loc == null) {
-        _showError(
-          context.l10n.turnOnLocationToOpenMap,
-        );
-        return;
-      }
-
-      final employeeLocation = LatLng(loc.latitude, loc.longitude);
-      final initialCenter = _boundary != null && _boundary!.pins.isNotEmpty
-          ? GeoArea.centroid(_boundary!.pins)
-          : employeeLocation;
-
-      final result = await context.push<FarmBoundarySelection>(
-        AppRoutes.boundaryPicker,
-        extra: BoundaryPickerArgs(
-          userLocation: employeeLocation,
-          initialCenter: initialCenter,
-          initialPins: _boundary?.pins ?? const [],
-          initialAddress: _boundary?.address,
-        ),
-      );
-
-      if (result == null || !mounted) return;
-
-      // Acreage is never derived from the pins — the executive measures and
-      // types it so the recorded figure is the accurate one.
-      setState(() {
-        _boundary = result;
-        if (result.address != null && result.address!.isNotEmpty) {
-          _location.text = result.address!;
-        }
-      });
-      if (result.pins.isNotEmpty) {
-        centerFarmMapOn(
-          _previewMapController,
-          GeoArea.centroid(result.pins),
-          zoom: 15.5,
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _openingBoundary = false);
+  Future<void> _restore() async {
+    final kept = await _draft.load();
+    if (!mounted || kept.isEmpty || _form.toJson().isNotEmpty) return;
+    await _form.fill(kept);
+    // Low-memory phones may close the app while the camera is open.
+    if (kept['choosing_photo'] == true) {
+      final photo = await PhotoPicker.recoverLostPhoto();
+      if (photo != null) _form.photos.add(photo);
     }
+    if (mounted) setState(() => _restored = true);
   }
 
-  LatLng? _employeeLocationFromState(LocationState locationState) {
-    final pos = locationState.position;
-    if (pos == null) return null;
-    return LatLng(pos.latitude, pos.longitude);
-  }
-
-  void _centerPreviewMap(LatLng employeeLocation) {
-    if (!IndiaMapBounds.contains(employeeLocation)) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      centerFarmMapOn(
-        _previewMapController,
-        employeeLocation,
-        zoom: 16,
-        animate: true,
-      );
+  Future<void> _keep() {
+    _saveDebounce?.cancel();
+    final json = _form.toJson();
+    return _draft.save({
+      ...json,
+      if (_choosingPhoto) 'choosing_photo': true,
     });
   }
 
-  Future<void> _recenterPreviewMap() async {
-    await ref.read(locationProvider.notifier).requestLocation();
-    await ref.read(locationProvider.notifier).refreshLocation();
-    if (!mounted) return;
-    final loc = _employeeLocationFromState(ref.read(locationProvider));
-    if (loc == null) {
-      _showError(context.l10n.couldNotGetGpsEnableLocation);
-      return;
-    }
-    if (!IndiaMapBounds.contains(loc)) {
-      _showError(
-        context.l10n.gpsOutsideIndiaSearchVillage,
-      );
-      return;
-    }
-    _previewMapCentered = true;
-    _centerPreviewMap(loc);
+  void _changed() {
     setState(() {});
+    _saveDebounce?.cancel();
+    _saveDebounce = Timer(_saveDelay, () => unawaited(_keep()));
   }
 
-  bool _validateAcres() {
-    final acres = double.tryParse(_acres.text.trim());
-    if (acres == null || acres <= 0) {
-      _showError(context.l10n.enterTotalAcres);
-      return false;
-    }
-    if (acres > _maxAcres) {
-      _showError(context.l10n.acresTooLarge(_maxAcres));
-      return false;
-    }
-    return true;
+  Future<void> _startAgain() async {
+    final before = _form.toJson();
+    final aadhaar = _form.of(FarmField.aadhaar);
+    await _clear();
+    if (!mounted) return;
+    showShineToast(
+      context,
+      context.l10n.formCleared,
+      onUndo: () async {
+        await _form.fill(before);
+        _form.text[FarmField.aadhaar]!.text = aadhaar;
+        if (mounted) _changed();
+      },
+    );
   }
 
-  bool _validateFarmStep() {
-    if (_farmName.text.trim().isEmpty) {
-      _showError(context.l10n.enterFarmName);
-      return false;
-    }
-    if (_boundary == null || _boundary!.pins.length < 3) {
-      _showError(context.l10n.pinFarmBoundaryMinimum3);
-      return false;
-    }
-    if (GeoArea.spanKm(_boundary!.pins) > _maxBoundaryKm) {
-      _showError(context.l10n.boundaryTooLarge(_maxBoundaryKm));
-      return false;
-    }
-    if (_crop.text.trim().isEmpty) {
-      _showError(context.l10n.enterCropName);
-      return false;
-    }
-    if (_harvestType == null) {
-      _showError(context.l10n.selectHarvestType);
-      return false;
-    }
-    if (_harvestDate == null) {
-      _showError(context.l10n.selectHarvestDate);
-      return false;
-    }
-    if (!_validateAcres()) return false;
-    final plants = int.tryParse(_plantCount.text.trim());
-    if (plants == null || plants < 1) {
-      _showError(context.l10n.enterNumberOfPlants);
-      return false;
-    }
-    return true;
+  Future<void> _clear() async {
+    await _form.fill(const {});
+    if (!mounted) return;
+    setState(() {
+      _restored = false;
+      _mapAddress = null;
+      _error = null;
+      _checked.clear();
+    });
+    _goTo(0, animate: false);
+    await _keep();
   }
 
-  bool _validateFarmerStep() {
-    if (_farmerName.text.trim().isEmpty) {
-      _showError(context.l10n.enterFarmerName);
-      return false;
-    }
-    if (_farmerMobile.text.trim().isEmpty) {
-      _showError(context.l10n.enterFarmerMobile);
-      return false;
-    }
-    final aadhar = _farmerAadhar.text.replaceAll(RegExp(r'\D'), '');
-    if (aadhar.length != 12) {
-      _showError(context.l10n.enterValid12DigitAadhar);
-      return false;
-    }
-    if (_gender == null) {
-      _showError(context.l10n.pleaseSelectGender);
-      return false;
-    }
-    final age = int.tryParse(_farmerAge.text.trim());
-    if (age == null || age <= 0) {
-      _showError(context.l10n.enterValidFarmerAge);
-      return false;
-    }
-    if (_harvestType == null) {
-      _showError(context.l10n.enterHarvestTypeOnFarmDetails);
-      return false;
-    }
-    if (_boundary == null || _boundary!.pins.length < 3) {
-      _showError(context.l10n.farmBoundaryRequiredGoBack);
-      return false;
-    }
-    if (!_validateAcres()) return false;
-    return true;
-  }
+  // ---- steps
 
-  void _showError(String message) {
-    showShineToast(context, message, isError: true);
-  }
+  String? _errorOf(FarmField field) => _checked.contains(field.step)
+      ? _form.problem(field, context.l10n)
+      : null;
 
-  Future<void> _pickFarmPhoto() async {
-    if (_farmPhotos.length >= _maxFarmPhotos) {
-      _showError(context.l10n.maximumPhotosAllowed(_maxFarmPhotos));
-      return;
-    }
-
-    final image = await PhotoPicker.pick(context);
-    if (image != null && mounted) {
-      setState(() => _farmPhotos.add(image));
+  void _goTo(int step, {bool animate = true}) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() => _step = step);
+    if (!_pages.hasClients) return;
+    if (!animate || AppMotion.reduced(context)) {
+      _pages.jumpToPage(step);
+    } else {
+      unawaited(
+        _pages.animateToPage(
+          step,
+          duration: AppMotion.quick,
+          curve: AppMotion.easeOut,
+        ),
+      );
     }
   }
 
-  /// Android kills memory-hungry apps while the camera is open. Reclaim the
-  /// capture on the way back instead of losing it silently.
-  Future<void> _recoverLostPhoto() async {
-    final recovered = await PhotoPicker.recoverLostPhoto();
-    if (recovered == null || !mounted) return;
-    setState(() => _farmPhotos.add(recovered));
-  }
-
-  Future<void> _replaceFarmPhoto(int index) async {
-    final image = await PhotoPicker.pick(context);
-    if (image != null && mounted) {
-      setState(() => _farmPhotos[index] = image);
+  void _next() {
+    // The last step looks at all of them: a kept form may have lost a date.
+    final last = _step == 2;
+    final steps = last ? {0, 1, 2} : {_step};
+    setState(() => _checked.addAll(steps));
+    final missing = FarmField.values
+        .where((f) => steps.contains(f.step) && _errorOf(f) != null)
+        .firstOrNull;
+    if (missing != null) {
+      _show(missing);
+    } else if (last) {
+      unawaited(_save());
+    } else {
+      _goTo(_step + 1);
     }
   }
 
-  void _removeFarmPhoto(int index) {
-    setState(() => _farmPhotos.removeAt(index));
+  void _show(FarmField field) {
+    if (_step != field.step) _goTo(field.step, animate: false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = _keys[field]?.currentContext;
+      if (!mounted || target == null) return;
+      if (_form.text.containsKey(field)) _focus[field]!.requestFocus();
+      scrollToAnswer(target);
+    });
   }
 
-  Future<void> _submit() async {
-    if (!_validateFarmerStep()) return;
+  // ---- the land
 
+  LatLng? get _position {
+    final at = ref.read(locationProvider).position;
+    return at == null ? null : LatLng(at.latitude, at.longitude);
+  }
+
+  Future<void> _openMap() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final corners = await context.push<List<LatLng>>(
+      AppRoutes.boundaryPicker,
+      extra: BoundaryPickerArgs(corners: _form.land, position: _position),
+    );
+    if (corners == null || !mounted) return;
+    _form.land = corners;
+    _changed();
+    unawaited(_lookUpAddress(corners));
+  }
+
+  /// Fills the address in, unless someone typed their own.
+  Future<void> _lookUpAddress(List<LatLng> corners) async {
+    bool free() {
+      final now = _form.of(FarmField.address);
+      return now.isEmpty || now == _mapAddress;
+    }
+
+    if (!free()) return;
+    setState(() => _findingAddress = true);
+    final address = await GeocodingService(dio: ref.read(dioClientProvider).dio)
+        .reverseGeocode(GeoArea.centroid(corners))
+        .timeout(const Duration(seconds: 8), onTimeout: () => null);
+    if (!mounted) return;
+    _findingAddress = false;
+    // Still about this land, and still not typed over.
+    if (address != null && identical(_form.land, corners) && free()) {
+      _mapAddress = address;
+      _form.text[FarmField.address]!.text = address;
+    }
+    _changed();
+  }
+
+  // ---- photos
+
+  Future<void> _addPhoto() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    _choosingPhoto = true;
+    await _keep();
+    if (!mounted) return;
+    final XFile? photo;
+    try {
+      photo = await PhotoPicker.pick(context);
+    } finally {
+      _choosingPhoto = false;
+    }
+    if (!mounted) return;
+    if (photo != null) _form.photos.add(photo);
+    _changed();
+  }
+
+  void _removePhoto(int index) {
+    final photo = _form.photos.removeAt(index);
+    _changed();
+    showShineToast(
+      context,
+      context.l10n.photoRemoved,
+      onUndo: () {
+        if (!mounted || _form.photos.length >= OnboardForm.maxPhotos) return;
+        _form.photos.insert(index.clamp(0, _form.photos.length), photo);
+        _changed();
+      },
+    );
+  }
+
+  // ---- saving
+
+  Future<void> _save() async {
+    if (_saving) return;
+    final l10n = context.l10n;
     final user = ref.read(currentUserProvider);
     if (user == null) {
-      _showError(context.l10n.youMustBeSignedInToOnboard);
+      setState(() => _error = l10n.youMustBeSignedInToOnboard);
       return;
     }
-
-    setState(() => _loading = true);
-    final boundary = _boundary!;
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
     try {
-      List<String>? uploadedPhotoUrls;
-      if (_farmPhotos.isNotEmpty) {
-        uploadedPhotoUrls = await ref.read(uploadServiceProvider).uploadXFiles(
-              files: _farmPhotos,
-              context: 'farm_photo',
-            );
-      }
-
-      final request = OnboardFarmRequest(
-        farmName: _farmName.text.trim(),
-        location: _location.text.trim().isNotEmpty
-            ? _location.text.trim()
-            : (boundary.address ?? 'Farm location'),
-        latitude: boundary.latitude,
-        longitude: boundary.longitude,
-        crop: _crop.text.trim(),
-        harvestDate: _harvestDate!,
-        harvestType: _harvestType!.apiValue,
-        totalAcres: double.parse(_acres.text.trim()),
-        plantCount: int.parse(_plantCount.text.trim()),
-        boundaryGeojson: boundary.boundaryGeojson,
-        farmerName: _farmerName.text.trim(),
-        farmerMobile: _farmerMobile.text.trim(),
-        farmerGender: _gender!,
-        farmerAge: int.parse(_farmerAge.text.trim()),
-        farmerAadhar: _farmerAadhar.text.replaceAll(RegExp(r'\D'), ''),
-      );
-
-      if (widget.isAdminCreate) {
-        await ref.read(farmRepositoryProvider).createFarmAsAdmin(
+      final photos = [
+        for (final photo in _form.photos)
+          _form.uploaded[photo.path] ??= await ref
+              .read(uploadServiceProvider)
+              .uploadXFile(file: photo, context: 'farm_photo'),
+      ];
+      final farms = ref.read(farmRepositoryProvider);
+      final request = _form.toRequest();
+      final farm = widget.isAdminCreate
+          ? await farms.createFarmAsAdmin(
               request,
-              uploadedPhotoUrls: uploadedPhotoUrls,
-              actionKey: _actionKey,
-            );
-        if (mounted) {
-          showShineToast(context, context.l10n.farmCreatedSuccessfully);
-          context.pop();
-        }
-      } else {
-        await ref.read(farmRepositoryProvider).onboardFarm(
+              uploadedPhotoUrls: photos.isEmpty ? null : photos,
+              actionKey: _form.actionKey,
+            )
+          : await farms.onboardFarm(
               request,
               user.id,
               user.name,
-              uploadedPhotoUrls: uploadedPhotoUrls,
-              actionKey: _actionKey,
+              uploadedPhotoUrls: photos.isEmpty ? null : photos,
+              actionKey: _form.actionKey,
             );
-        if (mounted) setState(() => _success = true);
-        bumpAppRefresh(ref);
+      if (!mounted) return;
+      unawaited(HapticFeedback.mediumImpact());
+      bumpAppRefresh(ref);
+      setState(() {
+        _saving = false;
+        _added = (farm: farm, land: _form.land);
+      });
+      await _clear();
+      if (!mounted) return;
+      if (widget.isAdminCreate) {
+        showShineToast(context, l10n.farmCreatedSuccessfully);
+        context.pop();
+      } else {
+        preloadFarm(ref, farm.id);
         unawaited(ref.read(authProvider.notifier).refreshUser());
       }
     } catch (e) {
-      if (mounted) {
-        _showError(formatApiError(e));
-      }
-    } finally {
-      if (mounted) setState(() => _loading = false);
+      if (!mounted) return;
+      setState(() {
+        _saving = false;
+        _error = l10n.farmNotSaved(formatApiError(e));
+      });
+      unawaited(_keep());
     }
+  }
+
+  List<String> _knownCrops() {
+    final counts = <String, int>{};
+    for (final farm in ref.watch(farmsProvider).data ?? const <Farm>[]) {
+      final crop = farm.crop.trim();
+      if (crop.isNotEmpty) counts[crop] = (counts[crop] ?? 0) + 1;
+    }
+    final crops = counts.keys.toList()
+      ..sort((a, b) => counts[b]!.compareTo(counts[a]!));
+    return crops.take(4).toList();
   }
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<LocationState>(locationProvider, (prev, next) {
-      if (_step != 0) return;
-      final loc = _employeeLocationFromState(next);
-      if (loc != null && IndiaMapBounds.contains(loc)) {
-        if (!_previewMapCentered) {
-          _previewMapCentered = true;
-          _centerPreviewMap(loc);
-        }
-      }
+    final l10n = context.l10n;
+    final inFront = widget.isAdminCreate ||
+        ref.watch(executiveTabIndexProvider) == _tab;
+    // Coming back to the tab later starts a new farm.
+    ref.listen(executiveTabIndexProvider, (_, tab) {
+      if (tab != _tab && _added != null) setState(() => _added = null);
     });
-
-    if (_success) {
-      return Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.check_circle,
-                      size: 80, color: AppColors.fieldGreen)
-                  .animate()
-                  .scale(duration: 500.ms, curve: Curves.easeOutBack),
-              SizedBox(height: AppSpacing.xxl),
-              Text(
-                widget.isAdminCreate
-                    ? context.l10n.farmCreated
-                    : context.l10n.farmOnboardedExclaim,
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              SizedBox(height: AppSpacing.md),
-              Text(context.l10n.farmAddedSuccessfully,
-                  style: Theme.of(context).textTheme.bodyMedium),
-              SizedBox(height: AppSpacing.xxxl),
-              if (!widget.isAdminCreate) ...[
-                ShinePrimaryButton(
-                  label: context.l10n.viewDashboard,
-                  onPressed: () {
-                    bumpAppRefresh(ref);
-                    switchExecutiveTab(ref, 0);
-                    setState(_resetForm);
-                  },
-                ),
-                SizedBox(height: AppSpacing.md),
-              ],
-              ShineSecondaryButton(
-                label: context.l10n.onboardAnother,
-                onPressed: () => setState(_resetForm),
-              ),
-            ],
-          ),
-        ),
+    final added = _added;
+    if (added != null && !widget.isAdminCreate) {
+      return _Added(
+        farm: added.farm,
+        land: added.land,
+        onAnother: () => setState(() => _added = null),
       );
     }
 
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.xl),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(context.l10n.onboardFarmTitleCase,
-                      style: Theme.of(context).textTheme.headlineMedium),
-                  SizedBox(height: AppSpacing.md),
-                  LinearProgressIndicator(
-                    value: (_step + 1) / 2,
-                    backgroundColor: AppColors.borderSubtle,
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(4),
+    final names = [l10n.landStep, l10n.cropInput, l10n.farmer];
+    final missing = FarmField.values
+        .where((f) => f.step == _step && _errorOf(f) != null)
+        .length;
+    final crops = _knownCrops();
+    final canGoBack = _step > 0;
+    return PopScope(
+      canPop: !_saving && (!canGoBack || !inFront),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !_saving) _goTo(_step - 1);
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.canvas,
+        bottomNavigationBar: _typing
+            ? null
+            : StepAction(
+                label: [l10n.nextCrop, l10n.nextFarmerDetails, l10n.saveFarm]
+                    [_step],
+                missing: missing,
+                busy: _saving,
+                onPressed: _next,
+              ),
+        body: AppBackground(
+          header: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              PageHeader(
+                leading: canGoBack || widget.isAdminCreate
+                    ? IconButton(
+                        onPressed: _saving
+                            ? null
+                            : canGoBack
+                                ? () => _goTo(_step - 1)
+                                : () => Navigator.of(context).maybePop(),
+                        tooltip: MaterialLocalizations.of(context)
+                            .backButtonTooltip,
+                        icon: const Icon(Icons.arrow_back_rounded),
+                      )
+                    : null,
+                title: l10n.onboardFarm,
+                subtitle: l10n.stepOf(_step + 1, names.length, names[_step]),
+              ),
+              StepProgress(step: _step, count: names.length),
+            ],
+          ),
+          child: Column(
+            children: [
+              if (_error != null)
+                _notice(
+                  FriendlyErrorBanner(
+                    message: _error!,
+                    icon: Icons.error_outline_rounded,
+                    onRetry: _save,
                   ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(AppSpacing.xl),
-                child: _step == 0 ? _farmStep() : _farmerStep(),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: _step == 0
-                  ? ShinePrimaryButton(
-                      label: context.l10n.nextFarmerDetails,
-                      onPressed: () {
-                        if (_validateFarmStep()) setState(() => _step = 1);
-                      },
-                    )
-                  : ShinePrimaryButton(
-                      label: context.l10n.submit,
-                      isLoading: _loading,
-                      onPressed: _loading ? null : _submit,
+                )
+              else if (_restored && _step == 0)
+                _notice(
+                  FriendlyErrorBanner(
+                    message: l10n.keptYourAnswers,
+                    icon: Icons.history_rounded,
+                    isError: false,
+                    actionLabel: l10n.startAgain,
+                    onRetry: _startAgain,
+                  ),
+                ),
+              Expanded(
+                child: IgnorePointer(
+                  ignoring: _saving,
+                  child: PageView.builder(
+                    controller: _pages,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: names.length,
+                    itemBuilder: (_, step) => OnboardStep(
+                      step: step,
+                      form: _form,
+                      keys: _keys,
+                      focus: _focus,
+                      errorOf: _errorOf,
+                      onChanged: _changed,
+                      onOpenMap: _openMap,
+                      onAddPhoto: _addPhoto,
+                      onRemovePhoto: _removePhoto,
+                      addressHelp: _findingAddress
+                          ? l10n.findingAddress
+                          : _mapAddress != null &&
+                                  _form.of(FarmField.address) == _mapAddress
+                              ? l10n.addressFromMap
+                              : null,
+                      knownCrops: crops,
                     ),
-            ),
-          ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _farmStep() {
-    final locationState = ref.watch(locationProvider);
-    final employeeLocation = _employeeLocationFromState(locationState);
-    final hasBoundary = _boundary != null && _boundary!.pins.length >= 3;
-
-    return Column(
-      children: [
-        TextField(
-          controller: _farmName,
-          decoration: InputDecoration(labelText: context.l10n.farmNameInput),
+  Widget _notice(Widget banner) => Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          0,
+          AppSpacing.lg,
+          AppSpacing.md,
         ),
-        const SizedBox(height: AppSpacing.md),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-          child: SizedBox(
-            height: 220,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                FarmBoundaryMapView(
-                  mapController: _previewMapController,
-                  mapOptions: _previewMapOptions,
-                  employeeLocation: employeeLocation,
-                  boundaryPins: _boundary?.pins ?? const [],
-                  showIndiaBadge: false,
-                ),
-                if (locationState.loading)
-                  const ColoredBox(
-                    color: Color(0x66FFFFFF),
-                    child: Center(
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    ),
-                  ),
-                Positioned(
-                  top: 10,
-                  right: 10,
-                  child: Material(
-                    elevation: 3,
-                    borderRadius: BorderRadius.circular(28),
-                    color: AppColors.surfaceCard,
-                    child: InkWell(
-                      onTap: () => unawaited(_recenterPreviewMap()),
-                      borderRadius: BorderRadius.circular(28),
-                      child: Padding(
-                        padding: const EdgeInsets.all(10),
-                        child: Icon(
-                          Icons.my_location_rounded,
-                          color: employeeLocation != null
-                              ? AppColors.info
-                              : AppColors.textMuted,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: 12,
-                  right: 12,
-                  bottom: 12,
-                  child: FilledButton.icon(
-                    onPressed:
-                        _openingBoundary ? null : () => _openBoundaryPicker(),
-                    icon: _openingBoundary
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
-                          )
-                        : Icon(
-                            hasBoundary
-                                ? Icons.edit_location_alt_rounded
-                                : Icons.add_location_alt_rounded,
-                          ),
-                    label: Text(
-                      hasBoundary
-                          ? context.l10n.editFarmBoundary
-                          : context.l10n.markFarmBoundaryOnMap,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        Row(
-          children: [
-            Icon(
-              employeeLocation != null
-                  ? Icons.gps_fixed_rounded
-                  : Icons.gps_off_rounded,
-              size: 16,
-              color: employeeLocation != null
-                  ? AppColors.info
-                  : AppColors.textMuted,
-            ),
-            const SizedBox(width: AppSpacing.xs),
-            Expanded(
-              child: Text(
-                employeeLocation != null
-                    ? hasBoundary
-                        ? context.l10n.boundaryPinsMarkedOnMap(
-                            _boundary!.pins.length,
-                          )
-                        : context.l10n.yourCurrentGpsShown
-                    : context.l10n.waitingForGpsEnableLocation,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.textSecondary,
-                      fontWeight: FontWeight.w600,
-                    ),
-              ),
-            ),
-          ],
-        ),
-        SizedBox(height: AppSpacing.md),
-        TextField(
-          controller: _location,
-          decoration: InputDecoration(
-            labelText: context.l10n.locationAddressOptional,
-            hintText: context.l10n.locationAddressHint,
-          ),
-        ),
-        SizedBox(height: AppSpacing.md),
-        TextField(
-          controller: _crop,
-          decoration: InputDecoration(labelText: context.l10n.cropInput),
-        ),
-        SizedBox(height: AppSpacing.md),
-        DropdownButtonFormField<HarvestType>(
-          value: _harvestType,
-          decoration: InputDecoration(labelText: context.l10n.harvestTypeInput),
-          items: HarvestType.values
-              .map(
-                (type) => DropdownMenuItem(
-                  value: type,
-                  child: Text(type.localized(context.l10n)),
-                ),
-              )
-              .toList(),
-          onChanged: (type) => setState(() => _harvestType = type),
-        ),
-        SizedBox(height: AppSpacing.md),
-        _farmPhotosSection(),
-        SizedBox(height: AppSpacing.md),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(context.l10n.harvestDateInput),
-          subtitle: Text(
-            _harvestDate == null
-                ? context.l10n.selectHarvestDate
-                : DateFormat('dd MMM yyyy').format(_harvestDate!),
-          ),
-          trailing: const Icon(Icons.calendar_today),
-          onTap: () async {
-            final picked = await showDatePicker(
-              context: context,
-              initialDate: _harvestDate ?? DateTime.now(),
-              firstDate: DateTime.now(),
-              lastDate: DateTime.now().add(const Duration(days: 365 * 3)),
-            );
-            if (picked != null) setState(() => _harvestDate = picked);
-          },
-        ),
-        SizedBox(height: AppSpacing.md),
-        TextField(
-          controller: _acres,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: InputDecoration(
-            labelText: context.l10n.totalAcresInput,
-            hintText: context.l10n.enterAcresManually,
-          ),
-        ),
-        SizedBox(height: AppSpacing.md),
-        TextField(
-          controller: _plantCount,
-          keyboardType: TextInputType.number,
-          decoration: InputDecoration(
-            labelText: context.l10n.numberOfPlantsInput,
-            hintText: context.l10n.totalPlantsOnFarm,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _farmPhotosSection({bool compact = false}) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(context.l10n.farmPhotosLabel,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-              ),
-            ),
-            if (_farmPhotos.isNotEmpty)
-              Text(
-                '${_farmPhotos.length}/$_maxFarmPhotos',
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppColors.textMuted,
-                      fontWeight: FontWeight.w700,
-                    ),
-              ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          compact
-              ? context.l10n.tapPhotoToReplace
-              : context.l10n.optionalAddPhotos(_maxFarmPhotos),
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColors.textSecondary,
-              ),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: [
-            for (var i = 0; i < _farmPhotos.length; i++)
-              _FarmPhotoTile(
-                file: _farmPhotos[i],
-                onReplace: () => _replaceFarmPhoto(i),
-                onRemove: () => _removeFarmPhoto(i),
-              ),
-            if (_farmPhotos.length < _maxFarmPhotos)
-              InkWell(
-                onTap: _pickFarmPhoto,
-                borderRadius: BorderRadius.circular(14),
-                child: Ink(
-                  width: 108,
-                  height: 128,
-                  decoration: AppColors.cardDecoration(radius: 14),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(
-                        Icons.add_a_photo_outlined,
-                        color: AppColors.primary,
-                        size: 28,
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        context.l10n.addPhotoLabel,
-                        style: const TextStyle(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _farmerStep() {
-    return Column(
-      children: [
-        if (_farmPhotos.isNotEmpty) ...[
-          _farmPhotosSection(compact: true),
-          SizedBox(height: AppSpacing.lg),
-        ],
-        TextField(
-          controller: _farmerName,
-          decoration: InputDecoration(labelText: context.l10n.farmerName),
-        ),
-        SizedBox(height: AppSpacing.md),
-        TextField(
-          controller: _farmerMobile,
-          keyboardType: TextInputType.phone,
-          decoration: InputDecoration(labelText: context.l10n.mobileNumber),
-        ),
-        SizedBox(height: AppSpacing.md),
-        TextField(
-          controller: _farmerAadhar,
-          keyboardType: TextInputType.number,
-          maxLength: 12,
-          decoration: InputDecoration(
-            labelText: context.l10n.aadharNumberInput,
-            hintText: context.l10n.aadharHint,
-            counterText: '',
-          ),
-        ),
-        SizedBox(height: AppSpacing.md),
-        DropdownButtonFormField<Gender>(
-          value: _gender,
-          decoration: InputDecoration(labelText: context.l10n.gender),
-          items: Gender.values
-              .map((g) => DropdownMenuItem(value: g, child: Text(g.localized(context.l10n))))
-              .toList(),
-          onChanged: (v) => setState(() => _gender = v),
-        ),
-        SizedBox(height: AppSpacing.md),
-        TextField(
-          controller: _farmerAge,
-          keyboardType: TextInputType.number,
-          decoration: InputDecoration(labelText: context.l10n.age),
-        ),
-      ],
-    );
-  }
+        child: banner,
+      );
 }
 
-class _FarmPhotoTile extends StatelessWidget {
-  const _FarmPhotoTile({
-    required this.file,
-    required this.onReplace,
-    required this.onRemove,
+/// The farm is in: its land, its name, and what to do next.
+class _Added extends StatelessWidget {
+  const _Added({
+    required this.farm,
+    required this.land,
+    required this.onAnother,
   });
 
-  final XFile file;
-  final VoidCallback onReplace;
-  final VoidCallback onRemove;
+  final Farm farm;
+  final List<LatLng> land;
+  final VoidCallback onAnother;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        InkWell(
-          onTap: onReplace,
-          borderRadius: BorderRadius.circular(14),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(14),
-            child: FutureBuilder<Uint8List>(
-              future: file.readAsBytes(),
-              builder: (context, snapshot) {
-                if (!snapshot.hasData) {
-                  return Container(
-                    width: 108,
-                    height: 108,
-                    color: AppColors.surfaceElevated,
-                    child: Center(
-                      child: CircularProgressIndicator(strokeWidth: 2),
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final still = AppMotion.reduced(context);
+    return Scaffold(
+      backgroundColor: AppColors.canvas,
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(AppSpacing.xxl),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 400),
+              child: Column(
+                children: [
+                  TweenAnimationBuilder(
+                    tween: Tween(begin: still ? 1.0 : 0.0, end: 1.0),
+                    duration: AppMotion.sheet,
+                    curve: AppMotion.easeOut,
+                    builder: (_, t, child) => Opacity(
+                      opacity: t,
+                      child: Transform.scale(scale: 0.96 + 0.04 * t, child: child),
                     ),
-                  );
-                }
-                return Image.memory(
-                  snapshot.data!,
-                  width: 108,
-                  height: 108,
-                  fit: BoxFit.cover,
-                );
-              },
+                    child: FarmMark(
+                      farmId: farm.id,
+                      name: farm.name,
+                      boundary: [for (final c in land) (c.latitude, c.longitude)],
+                      size: 128,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xxl),
+                  Semantics(
+                    liveRegion: true,
+                    child: BalancedText(
+                      l10n.farmAdded(farm.name),
+                      textAlign: TextAlign.center,
+                      style: text.headlineMedium,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    '${farm.farmer.name} · ${farm.crop}',
+                    textAlign: TextAlign.center,
+                    style: text.bodyMedium,
+                  ),
+                  const SizedBox(height: AppSpacing.xxxl),
+                  ShinePrimaryButton(
+                    label: l10n.viewFarmDetails,
+                    onPressed: () => context.push('/farm/${farm.id}'),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  ShineSecondaryButton(
+                    label: l10n.onboardAnother,
+                    onPressed: onAnother,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
-        SizedBox(height: 6),
-        TextButton.icon(
-          onPressed: onRemove,
-          icon: const Icon(Icons.delete_outline_rounded, size: 16),
-          label: Text(context.l10n.removeLabel),
-          style: TextButton.styleFrom(
-            foregroundColor: AppColors.error,
-            padding: EdgeInsets.zero,
-            minimumSize: Size.zero,
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

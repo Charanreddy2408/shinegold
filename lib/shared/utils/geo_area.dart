@@ -1,5 +1,8 @@
 import 'package:latlong2/latlong.dart';
 
+/// Corners further apart than this were dropped on a zoomed-out map.
+const maxFarmKm = 5;
+
 /// Geometry helpers for farm boundary pins.
 ///
 /// Area is deliberately not computed here: acreage is entered by hand on the
