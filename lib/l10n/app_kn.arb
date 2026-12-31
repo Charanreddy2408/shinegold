@@ -255,7 +255,7 @@
   "selectLanguage": "ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ",
   "languageUpdated": "ಭಾಷೆ ಅಪ್‌ಡೇಟ್ ಆಯಿತು",
   "withinRadiusEmptyClosest": "{radius} ಕಿ.ಮೀ ಒಳಗೆ ಫಾರ್ಮ್‌ಗಳಿಲ್ಲ. ಹತ್ತಿರದ ಫಾರ್ಮ್ {km} ಕಿ.ಮೀ ದೂರದಲ್ಲಿದೆ.",
-  "nearbyFarmsWithinKm": "ಪ್ರಯಾಣದಲ್ಲಿ 5 ಕಿ.ಮೀ ಒಳಗಿನ ಫಾರ್ಮ್‌ಗಳು",
+  "nearbyFarmsWithinKm": "ಪ್ರಯಾಣದಲ್ಲಿ 25 ಕಿ.ಮೀ ಒಳಗಿನ ಫಾರ್ಮ್‌ಗಳು",
   "tapPhotoToUpdate": "ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ಮೇಲಿನ ನಿಮ್ಮ ಫೋಟೋವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ",
   "contactDetails": "ಸಂಪರ್ಕ ವಿವರಗಳು",
   "employeeIdLabel": "ಉದ್ಯೋಗಿ ID",

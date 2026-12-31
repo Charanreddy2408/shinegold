@@ -1633,7 +1633,7 @@ abstract class AppLocalizations {
   /// No description provided for @nearbyFarmsWithinKm.
   ///
   /// In en, this message translates to:
-  /// **'Farms within 5 km while travelling'**
+  /// **'Farms within 25 km while travelling'**
   String get nearbyFarmsWithinKm;
 
   /// No description provided for @tapPhotoToUpdate.

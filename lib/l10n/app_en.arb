@@ -356,7 +356,7 @@
       }
     }
   },
-  "nearbyFarmsWithinKm": "Farms within 5 km while travelling",
+  "nearbyFarmsWithinKm": "Farms within 25 km while travelling",
   "tapPhotoToUpdate": "Tap your photo above to update it",
   "contactDetails": "Contact Details",
   "employeeIdLabel": "Employee ID",

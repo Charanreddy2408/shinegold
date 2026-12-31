@@ -810,7 +810,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get nearbyFarmsWithinKm => 'Farms within 5 km while travelling';
+  String get nearbyFarmsWithinKm => 'Farms within 25 km while travelling';
 
   @override
   String get tapPhotoToUpdate => 'Tap your photo above to update it';

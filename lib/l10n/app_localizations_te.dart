@@ -810,7 +810,7 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get nearbyFarmsWithinKm => 'ప్రయాణంలో 5 కి.మీ లోపల ఫారమ్‌లు';
+  String get nearbyFarmsWithinKm => 'ప్రయాణంలో 25 కి.మీ లోపల ఫారమ్‌లు';
 
   @override
   String get tapPhotoToUpdate => 'అప్‌డేట్ చేయడానికి మీ ఫోటోను ట్యాప్ చేయండి';

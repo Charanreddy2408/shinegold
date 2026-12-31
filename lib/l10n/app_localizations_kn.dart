@@ -810,7 +810,7 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get nearbyFarmsWithinKm => 'ಪ್ರಯಾಣದಲ್ಲಿ 5 ಕಿ.ಮೀ ಒಳಗಿನ ಫಾರ್ಮ್‌ಗಳು';
+  String get nearbyFarmsWithinKm => 'ಪ್ರಯಾಣದಲ್ಲಿ 25 ಕಿ.ಮೀ ಒಳಗಿನ ಫಾರ್ಮ್‌ಗಳು';
 
   @override
   String get tapPhotoToUpdate =>

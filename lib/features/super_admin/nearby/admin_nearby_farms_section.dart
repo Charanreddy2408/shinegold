@@ -16,7 +16,7 @@ import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/ux_components.dart';
 import '../../../shared/utils/l10n_ext.dart';
 
-/// Dashboard section — farms within 5 km, auto-refreshed every 3 minutes.
+/// Dashboard section — farms within 25 km, auto-refreshed every 3 minutes.
 class AdminNearbyFarmsSection extends ConsumerWidget {
   const AdminNearbyFarmsSection({super.key});
 
