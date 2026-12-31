@@ -18,6 +18,7 @@ import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/repository_providers.dart';
 import '../../../shared/services/farm_brief_cache.dart';
+import '../../../shared/widgets/aadhar_number_text.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/farm_map_preview.dart';
 import '../../../shared/widgets/info_metric_tile.dart';
@@ -387,10 +388,9 @@ class _FarmDetailScreenState extends ConsumerState<FarmDetailScreen> {
                             if (farm.farmer.aadharNumber != null &&
                                 farm.farmer.aadharNumber!.isNotEmpty) ...[
                               const SizedBox(height: 2),
-                              Text(
-                                context.l10n.aadharLabel(
-                                  farm.farmer.aadharNumber!,
-                                ),
+                              AadharNumberText(
+                                number: farm.farmer.aadharNumber!,
+                                labelBuilder: context.l10n.aadharLabel,
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodySmall
