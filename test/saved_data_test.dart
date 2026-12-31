@@ -83,6 +83,13 @@ void main() {
   Future<void> settle() =>
       Future<void>.delayed(const Duration(milliseconds: 80));
 
+  /// Waits for something to happen instead of guessing how long it takes.
+  Future<void> until(bool Function() done) async {
+    for (var i = 0; i < 200 && !done(); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+  }
+
   test('second start offline shows the saved farm and says why', () async {
     final first = start();
     await SavedNotifier(first.savedReplies, () => loadName(first)).refresh();
@@ -101,7 +108,11 @@ void main() {
   test('saved data arrives before the server answers', () async {
     final first = start();
     await loadName(first);
-    await settle();
+    await until(
+      () => folder
+          .listSync(recursive: true)
+          .any((f) => f.path.endsWith('.json')),
+    );
 
     server
       ..body = {'name': 'New name'}
@@ -109,7 +120,7 @@ void main() {
     final again = start();
     final notifier = SavedNotifier(again.savedReplies, () => loadName(again));
     final done = notifier.refresh();
-    await settle();
+    await until(() => notifier.state.data != null);
     expect(notifier.state.data, 'Hilltop');
     expect(notifier.state.refreshing, isTrue);
     server.hold!.complete();
