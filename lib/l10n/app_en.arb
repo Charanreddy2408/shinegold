@@ -64,14 +64,14 @@
   "forgotPasswordSubtitle": "Request a password reset from your admin",
   "requestReset": "Request reset",
   "resetRequested": "Reset request submitted",
-  "moreOptions": "More Options",
+  "moreOptions": "More",
   "manageAdminWorkspace": "Manage your admin workspace",
-  "nearbyFarms": "Nearby Farms",
+  "nearbyFarms": "Farms near you",
   "nearbyFarmsSubtitle": "Farms near you while travelling",
   "farmers": "Farmers",
-  "farmersSubtitle": "View all onboarded farmers",
-  "passwordResets": "Password Resets",
-  "passwordResetsSubtitle": "Approve executive forgot-password requests",
+  "farmersSubtitle": "Everyone whose farm is with Shine Gold",
+  "passwordResets": "New passwords",
+  "passwordResetsSubtitle": "Executives who forgot their password",
   "profileSubtitle": "Your admin account details",
   "fieldExecutive": "Field executive",
   "superAdmin": "Super Admin",
@@ -480,7 +480,7 @@
   "combinedFarmAcreage": "Combined farm acreage",
   "farmersOnboardedLabel": "FARMERS ONBOARDED",
   "newFarmersThisSeason": "New farmers this season",
-  "fieldTeam": "Field Team",
+  "fieldTeam": "Field team",
   "xMembers": "{count} members",
   "@xMembers": {
     "placeholders": {
@@ -497,7 +497,7 @@
       }
     }
   },
-  "createFarm": "Create Farm",
+  "createFarm": "Create farm",
   "xFarmsTotal": "{count} farms total",
   "@xFarmsTotal": {
     "placeholders": {
@@ -507,10 +507,10 @@
     }
   },
   "searchFarmsEllipsis": "Search farms...",
-  "addExecutive": "Add Executive",
+  "addExecutive": "Add executive",
   "addressPinLocateInfo": "Address + PIN must Locate successfully so home GPS is stored.",
-  "createExecutive": "Create Executive",
-  "fullName": "Full Name",
+  "createExecutive": "Create executive",
+  "fullName": "Full name",
   "fullNameRequired": "Full name is required",
   "mobileNumber": "Mobile number",
   "tenDigitMobile": "10-digit mobile",
@@ -572,7 +572,7 @@
       }
     }
   },
-  "assignedFarms": "Assigned Farms",
+  "assignedFarms": "Assigned farms",
   "xFarms": "{count} farms",
   "@xFarms": {
     "placeholders": {
@@ -582,7 +582,7 @@
     }
   },
   "noFarmsAssigned": "No farms assigned yet",
-  "visitHistory": "Visit History",
+  "visitHistory": "Visit history",
   "xRecords": "{count} records",
   "@xRecords": {
     "placeholders": {
@@ -964,8 +964,8 @@
     }
   },
   "assignExecutives": "Assign executives",
-  "saveAssignment": "Save Assignment",
-  "approvedCanSetPassword": "Approved — {id} can now set a new password",
+  "saveAssignment": "Save",
+  "approvedCanSetPassword": "Approved. {id} can now set a new password.",
   "@approvedCanSetPassword": {
     "placeholders": {
       "id": {
@@ -1267,6 +1267,179 @@
   "min3Pins": "Min 3 pins",
   "undoLabel": "Undo",
   "clearLabel": "Clear",
+  "filterNoExecutive": "No executive",
+  "farmsUpToDate": "{done} of {total} farms visited on time",
+  "@farmsUpToDate": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "seeFarmsToVisit": "See farms to visit",
+  "farmsWithoutExecutive": "{count, plural, one{1 farm has no executive} other{{count} farms have no executive}}",
+  "@farmsWithoutExecutive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tapToAssign": "Choose who looks after them",
+  "passwordRequestsWaiting": "{count, plural, one{1 person needs a new password} other{{count} people need a new password}}",
+  "@passwordRequestsWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "waitingForApproval": "Waiting for your approval",
+  "needsYou": "Needs you",
+  "inNumbers": "In numbers",
+  "finishedVisits": "Finished visits",
+  "farmsByState": "Farms by state",
+  "farmsByStateLabel": "Map of India. {places}",
+  "@farmsByStateLabel": {
+    "placeholders": {
+      "places": {
+        "type": "String"
+      }
+    }
+  },
+  "placeUnknown": "Place not known",
+  "measuredFromHome": "Measured from your home location",
+  "placeNotKnown": "We do not know where you are",
+  "executivesUpdated": "Executives updated",
+  "executivesNotSaved": "Executives not changed. {reason}",
+  "@executivesNotSaved": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "executiveBlockedNow": "{name} is blocked and cannot use the app",
+  "@executiveBlockedNow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "executiveUnblockedNow": "{name} can use the app again",
+  "@executiveUnblockedNow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockNotSaved": "Nothing changed for {name}. {reason}",
+  "@blockNotSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "blockHint": "They are signed out and cannot sign in again",
+  "unblockHint": "They can sign in again",
+  "executiveCount": "{count, plural, one{1 executive} other{{count} executives}}",
+  "@executiveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "farmerCount": "{count, plural, one{1 farmer} other{{count} farmers}}",
+  "@farmerCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "harvestCount": "{count, plural, one{1 harvest} other{{count} harvests}}",
+  "@harvestCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noHarvestThisMonth": "No harvest this month",
+  "noHarvestThisDay": "No harvest on this day",
+  "nextHarvestOn": "Go to next harvest, {date}",
+  "@nextHarvestOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noHarvestDatesYet": "No harvest dates yet",
+  "harvestDatesHint": "Open a farm and set its harvest date. It then shows here.",
+  "showWholeMonth": "Show whole month",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "askedAt": "Asked: {when}",
+  "@askedAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "approveResetWarning": "After this, anyone who knows the ID {id} can set a new password for {name}. Call {name} first to check that they asked.",
+  "@approveResetWarning": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resetNotApproved": "Not approved. {reason}",
+  "@resetNotApproved": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "earlierRequests": "Earlier",
+  "passwordChangedTag": "Password changed",
+  "noResetsHint": "When an executive forgets their password and asks for a new one, it shows here.",
+  "yearsOld": "{count} years old",
+  "@yearsOld": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkHomeOnMap": "This is the place we found for that address. If it is right, tap the button again.",
+  "homeNotFound": "This address was not found on the map. Choose a place from the list while typing, or add the village and district.",
+  "shareIdAndPassword": "Give them the ID {id} and the password you set.",
+  "@shareIdAndPassword": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "noFarmsYetAdmin": "Create the first farm, or let an executive add one.",
+  "onboardedByThem": "Onboarded",
   "leadCount": "{count, plural, =0{No leads} =1{1 lead} other{{count} leads}}",
   "@leadCount": {
     "placeholders": {

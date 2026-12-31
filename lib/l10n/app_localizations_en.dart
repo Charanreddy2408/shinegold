@@ -207,13 +207,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetRequested => 'Reset request submitted';
 
   @override
-  String get moreOptions => 'More Options';
+  String get moreOptions => 'More';
 
   @override
   String get manageAdminWorkspace => 'Manage your admin workspace';
 
   @override
-  String get nearbyFarms => 'Nearby Farms';
+  String get nearbyFarms => 'Farms near you';
 
   @override
   String get nearbyFarmsSubtitle => 'Farms near you while travelling';
@@ -222,14 +222,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get farmers => 'Farmers';
 
   @override
-  String get farmersSubtitle => 'View all onboarded farmers';
+  String get farmersSubtitle => 'Everyone whose farm is with Shine Gold';
 
   @override
-  String get passwordResets => 'Password Resets';
+  String get passwordResets => 'New passwords';
 
   @override
-  String get passwordResetsSubtitle =>
-      'Approve executive forgot-password requests';
+  String get passwordResetsSubtitle => 'Executives who forgot their password';
 
   @override
   String get profileSubtitle => 'Your admin account details';
@@ -1090,7 +1089,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newFarmersThisSeason => 'New farmers this season';
 
   @override
-  String get fieldTeam => 'Field Team';
+  String get fieldTeam => 'Field team';
 
   @override
   String xMembers(int count) {
@@ -1103,7 +1102,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get createFarm => 'Create Farm';
+  String get createFarm => 'Create farm';
 
   @override
   String xFarmsTotal(int count) {
@@ -1114,17 +1113,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchFarmsEllipsis => 'Search farms...';
 
   @override
-  String get addExecutive => 'Add Executive';
+  String get addExecutive => 'Add executive';
 
   @override
   String get addressPinLocateInfo =>
       'Address + PIN must Locate successfully so home GPS is stored.';
 
   @override
-  String get createExecutive => 'Create Executive';
+  String get createExecutive => 'Create executive';
 
   @override
-  String get fullName => 'Full Name';
+  String get fullName => 'Full name';
 
   @override
   String get fullNameRequired => 'Full name is required';
@@ -1249,7 +1248,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get assignedFarms => 'Assigned Farms';
+  String get assignedFarms => 'Assigned farms';
 
   @override
   String xFarms(int count) {
@@ -1260,7 +1259,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noFarmsAssigned => 'No farms assigned yet';
 
   @override
-  String get visitHistory => 'Visit History';
+  String get visitHistory => 'Visit history';
 
   @override
   String xRecords(int count) {
@@ -1785,11 +1784,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assignExecutives => 'Assign executives';
 
   @override
-  String get saveAssignment => 'Save Assignment';
+  String get saveAssignment => 'Save';
 
   @override
   String approvedCanSetPassword(String id) {
-    return 'Approved — $id can now set a new password';
+    return 'Approved. $id can now set a new password.';
   }
 
   @override
@@ -2264,6 +2263,210 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearLabel => 'Clear';
+
+  @override
+  String get filterNoExecutive => 'No executive';
+
+  @override
+  String farmsUpToDate(int done, int total) {
+    return '$done of $total farms visited on time';
+  }
+
+  @override
+  String get seeFarmsToVisit => 'See farms to visit';
+
+  @override
+  String farmsWithoutExecutive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farms have no executive',
+      one: '1 farm has no executive',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tapToAssign => 'Choose who looks after them';
+
+  @override
+  String passwordRequestsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people need a new password',
+      one: '1 person needs a new password',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get waitingForApproval => 'Waiting for your approval';
+
+  @override
+  String get needsYou => 'Needs you';
+
+  @override
+  String get inNumbers => 'In numbers';
+
+  @override
+  String get finishedVisits => 'Finished visits';
+
+  @override
+  String get farmsByState => 'Farms by state';
+
+  @override
+  String farmsByStateLabel(String places) {
+    return 'Map of India. $places';
+  }
+
+  @override
+  String get placeUnknown => 'Place not known';
+
+  @override
+  String get measuredFromHome => 'Measured from your home location';
+
+  @override
+  String get placeNotKnown => 'We do not know where you are';
+
+  @override
+  String get executivesUpdated => 'Executives updated';
+
+  @override
+  String executivesNotSaved(String reason) {
+    return 'Executives not changed. $reason';
+  }
+
+  @override
+  String executiveBlockedNow(String name) {
+    return '$name is blocked and cannot use the app';
+  }
+
+  @override
+  String executiveUnblockedNow(String name) {
+    return '$name can use the app again';
+  }
+
+  @override
+  String blockNotSaved(String name, String reason) {
+    return 'Nothing changed for $name. $reason';
+  }
+
+  @override
+  String get blockHint => 'They are signed out and cannot sign in again';
+
+  @override
+  String get unblockHint => 'They can sign in again';
+
+  @override
+  String executiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count executives',
+      one: '1 executive',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String farmerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farmers',
+      one: '1 farmer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String harvestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count harvests',
+      one: '1 harvest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noHarvestThisMonth => 'No harvest this month';
+
+  @override
+  String get noHarvestThisDay => 'No harvest on this day';
+
+  @override
+  String nextHarvestOn(String date) {
+    return 'Go to next harvest, $date';
+  }
+
+  @override
+  String get noHarvestDatesYet => 'No harvest dates yet';
+
+  @override
+  String get harvestDatesHint =>
+      'Open a farm and set its harvest date. It then shows here.';
+
+  @override
+  String get showWholeMonth => 'Show whole month';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String askedAt(String when) {
+    return 'Asked: $when';
+  }
+
+  @override
+  String approveResetWarning(String id, String name) {
+    return 'After this, anyone who knows the ID $id can set a new password for $name. Call $name first to check that they asked.';
+  }
+
+  @override
+  String resetNotApproved(String reason) {
+    return 'Not approved. $reason';
+  }
+
+  @override
+  String get earlierRequests => 'Earlier';
+
+  @override
+  String get passwordChangedTag => 'Password changed';
+
+  @override
+  String get noResetsHint =>
+      'When an executive forgets their password and asks for a new one, it shows here.';
+
+  @override
+  String yearsOld(int count) {
+    return '$count years old';
+  }
+
+  @override
+  String get checkHomeOnMap =>
+      'This is the place we found for that address. If it is right, tap the button again.';
+
+  @override
+  String get homeNotFound =>
+      'This address was not found on the map. Choose a place from the list while typing, or add the village and district.';
+
+  @override
+  String shareIdAndPassword(String id) {
+    return 'Give them the ID $id and the password you set.';
+  }
+
+  @override
+  String get noFarmsYetAdmin =>
+      'Create the first farm, or let an executive add one.';
+
+  @override
+  String get onboardedByThem => 'Onboarded';
 
   @override
   String leadCount(int count) {

@@ -487,7 +487,7 @@ abstract class AppLocalizations {
   /// No description provided for @moreOptions.
   ///
   /// In en, this message translates to:
-  /// **'More Options'**
+  /// **'More'**
   String get moreOptions;
 
   /// No description provided for @manageAdminWorkspace.
@@ -499,7 +499,7 @@ abstract class AppLocalizations {
   /// No description provided for @nearbyFarms.
   ///
   /// In en, this message translates to:
-  /// **'Nearby Farms'**
+  /// **'Farms near you'**
   String get nearbyFarms;
 
   /// No description provided for @nearbyFarmsSubtitle.
@@ -517,19 +517,19 @@ abstract class AppLocalizations {
   /// No description provided for @farmersSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'View all onboarded farmers'**
+  /// **'Everyone whose farm is with Shine Gold'**
   String get farmersSubtitle;
 
   /// No description provided for @passwordResets.
   ///
   /// In en, this message translates to:
-  /// **'Password Resets'**
+  /// **'New passwords'**
   String get passwordResets;
 
   /// No description provided for @passwordResetsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Approve executive forgot-password requests'**
+  /// **'Executives who forgot their password'**
   String get passwordResetsSubtitle;
 
   /// No description provided for @profileSubtitle.
@@ -2107,7 +2107,7 @@ abstract class AppLocalizations {
   /// No description provided for @fieldTeam.
   ///
   /// In en, this message translates to:
-  /// **'Field Team'**
+  /// **'Field team'**
   String get fieldTeam;
 
   /// No description provided for @xMembers.
@@ -2125,7 +2125,7 @@ abstract class AppLocalizations {
   /// No description provided for @createFarm.
   ///
   /// In en, this message translates to:
-  /// **'Create Farm'**
+  /// **'Create farm'**
   String get createFarm;
 
   /// No description provided for @xFarmsTotal.
@@ -2143,7 +2143,7 @@ abstract class AppLocalizations {
   /// No description provided for @addExecutive.
   ///
   /// In en, this message translates to:
-  /// **'Add Executive'**
+  /// **'Add executive'**
   String get addExecutive;
 
   /// No description provided for @addressPinLocateInfo.
@@ -2155,13 +2155,13 @@ abstract class AppLocalizations {
   /// No description provided for @createExecutive.
   ///
   /// In en, this message translates to:
-  /// **'Create Executive'**
+  /// **'Create executive'**
   String get createExecutive;
 
   /// No description provided for @fullName.
   ///
   /// In en, this message translates to:
-  /// **'Full Name'**
+  /// **'Full name'**
   String get fullName;
 
   /// No description provided for @fullNameRequired.
@@ -2389,7 +2389,7 @@ abstract class AppLocalizations {
   /// No description provided for @assignedFarms.
   ///
   /// In en, this message translates to:
-  /// **'Assigned Farms'**
+  /// **'Assigned farms'**
   String get assignedFarms;
 
   /// No description provided for @xFarms.
@@ -2407,7 +2407,7 @@ abstract class AppLocalizations {
   /// No description provided for @visitHistory.
   ///
   /// In en, this message translates to:
-  /// **'Visit History'**
+  /// **'Visit history'**
   String get visitHistory;
 
   /// No description provided for @xRecords.
@@ -3295,13 +3295,13 @@ abstract class AppLocalizations {
   /// No description provided for @saveAssignment.
   ///
   /// In en, this message translates to:
-  /// **'Save Assignment'**
+  /// **'Save'**
   String get saveAssignment;
 
   /// No description provided for @approvedCanSetPassword.
   ///
   /// In en, this message translates to:
-  /// **'Approved — {id} can now set a new password'**
+  /// **'Approved. {id} can now set a new password.'**
   String approvedCanSetPassword(String id);
 
   /// No description provided for @whatsappGreeting.
@@ -4113,6 +4113,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get clearLabel;
+
+  /// No description provided for @filterNoExecutive.
+  ///
+  /// In en, this message translates to:
+  /// **'No executive'**
+  String get filterNoExecutive;
+
+  /// No description provided for @farmsUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} farms visited on time'**
+  String farmsUpToDate(int done, int total);
+
+  /// No description provided for @seeFarmsToVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'See farms to visit'**
+  String get seeFarmsToVisit;
+
+  /// No description provided for @farmsWithoutExecutive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 farm has no executive} other{{count} farms have no executive}}'**
+  String farmsWithoutExecutive(int count);
+
+  /// No description provided for @tapToAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who looks after them'**
+  String get tapToAssign;
+
+  /// No description provided for @passwordRequestsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person needs a new password} other{{count} people need a new password}}'**
+  String passwordRequestsWaiting(int count);
+
+  /// No description provided for @waitingForApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your approval'**
+  String get waitingForApproval;
+
+  /// No description provided for @needsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs you'**
+  String get needsYou;
+
+  /// No description provided for @inNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'In numbers'**
+  String get inNumbers;
+
+  /// No description provided for @finishedVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished visits'**
+  String get finishedVisits;
+
+  /// No description provided for @farmsByState.
+  ///
+  /// In en, this message translates to:
+  /// **'Farms by state'**
+  String get farmsByState;
+
+  /// No description provided for @farmsByStateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of India. {places}'**
+  String farmsByStateLabel(String places);
+
+  /// No description provided for @placeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Place not known'**
+  String get placeUnknown;
+
+  /// No description provided for @measuredFromHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured from your home location'**
+  String get measuredFromHome;
+
+  /// No description provided for @placeNotKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not know where you are'**
+  String get placeNotKnown;
+
+  /// No description provided for @executivesUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Executives updated'**
+  String get executivesUpdated;
+
+  /// No description provided for @executivesNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Executives not changed. {reason}'**
+  String executivesNotSaved(String reason);
+
+  /// No description provided for @executiveBlockedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is blocked and cannot use the app'**
+  String executiveBlockedNow(String name);
+
+  /// No description provided for @executiveUnblockedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can use the app again'**
+  String executiveUnblockedNow(String name);
+
+  /// No description provided for @blockNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing changed for {name}. {reason}'**
+  String blockNotSaved(String name, String reason);
+
+  /// No description provided for @blockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They are signed out and cannot sign in again'**
+  String get blockHint;
+
+  /// No description provided for @unblockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They can sign in again'**
+  String get unblockHint;
+
+  /// No description provided for @executiveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 executive} other{{count} executives}}'**
+  String executiveCount(int count);
+
+  /// No description provided for @farmerCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 farmer} other{{count} farmers}}'**
+  String farmerCount(int count);
+
+  /// No description provided for @harvestCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 harvest} other{{count} harvests}}'**
+  String harvestCount(int count);
+
+  /// No description provided for @noHarvestThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No harvest this month'**
+  String get noHarvestThisMonth;
+
+  /// No description provided for @noHarvestThisDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No harvest on this day'**
+  String get noHarvestThisDay;
+
+  /// No description provided for @nextHarvestOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to next harvest, {date}'**
+  String nextHarvestOn(String date);
+
+  /// No description provided for @noHarvestDatesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No harvest dates yet'**
+  String get noHarvestDatesYet;
+
+  /// No description provided for @harvestDatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a farm and set its harvest date. It then shows here.'**
+  String get harvestDatesHint;
+
+  /// No description provided for @showWholeMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Show whole month'**
+  String get showWholeMonth;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// No description provided for @askedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked: {when}'**
+  String askedAt(String when);
+
+  /// No description provided for @approveResetWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'After this, anyone who knows the ID {id} can set a new password for {name}. Call {name} first to check that they asked.'**
+  String approveResetWarning(String id, String name);
+
+  /// No description provided for @resetNotApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved. {reason}'**
+  String resetNotApproved(String reason);
+
+  /// No description provided for @earlierRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get earlierRequests;
+
+  /// No description provided for @passwordChangedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed'**
+  String get passwordChangedTag;
+
+  /// No description provided for @noResetsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When an executive forgets their password and asks for a new one, it shows here.'**
+  String get noResetsHint;
+
+  /// No description provided for @yearsOld.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} years old'**
+  String yearsOld(int count);
+
+  /// No description provided for @checkHomeOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the place we found for that address. If it is right, tap the button again.'**
+  String get checkHomeOnMap;
+
+  /// No description provided for @homeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This address was not found on the map. Choose a place from the list while typing, or add the village and district.'**
+  String get homeNotFound;
+
+  /// No description provided for @shareIdAndPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Give them the ID {id} and the password you set.'**
+  String shareIdAndPassword(String id);
+
+  /// No description provided for @noFarmsYetAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the first farm, or let an executive add one.'**
+  String get noFarmsYetAdmin;
+
+  /// No description provided for @onboardedByThem.
+  ///
+  /// In en, this message translates to:
+  /// **'Onboarded'**
+  String get onboardedByThem;
 
   /// No description provided for @leadCount.
   ///

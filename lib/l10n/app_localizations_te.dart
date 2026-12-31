@@ -211,7 +211,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get manageAdminWorkspace => 'మీ అడ్మిన్ వర్క్‌స్పేస్ నిర్వహించండి';
 
   @override
-  String get nearbyFarms => 'సమీప ఫారమ్‌లు';
+  String get nearbyFarms => 'మీ దగ్గరి ఫారమ్‌లు';
 
   @override
   String get nearbyFarmsSubtitle => 'ప్రయాణంలో మీకు దగ్గరలోని ఫారమ్‌లు';
@@ -220,14 +220,13 @@ class AppLocalizationsTe extends AppLocalizations {
   String get farmers => 'రైతులు';
 
   @override
-  String get farmersSubtitle => 'అన్ని ఆన్‌బోర్డ్ రైతులను చూడండి';
+  String get farmersSubtitle => 'షైన్ గోల్డ్‌లో ఫారమ్ ఉన్న అందరూ';
 
   @override
-  String get passwordResets => 'పాస్‌వర్డ్ రీసెట్‌లు';
+  String get passwordResets => 'కొత్త పాస్‌వర్డ్‌లు';
 
   @override
-  String get passwordResetsSubtitle =>
-      'ఎగ్జిక్యూటివ్ పాస్‌వర్డ్ అభ్యర్థనలను ఆమోదించండి';
+  String get passwordResetsSubtitle => 'పాస్‌వర్డ్ మర్చిపోయిన ఎగ్జిక్యూటివ్‌లు';
 
   @override
   String get profileSubtitle => 'మీ అడ్మిన్ ఖాతా వివరాలు';
@@ -2272,6 +2271,210 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get clearLabel => 'క్లియర్';
+
+  @override
+  String get filterNoExecutive => 'ఎగ్జిక్యూటివ్ లేరు';
+
+  @override
+  String farmsUpToDate(int done, int total) {
+    return '$total ఫారమ్‌లలో $done సమయానికి సందర్శించారు';
+  }
+
+  @override
+  String get seeFarmsToVisit => 'సందర్శించాల్సిన ఫారమ్‌లు చూడండి';
+
+  @override
+  String farmsWithoutExecutive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ఫారమ్‌లకు ఎగ్జిక్యూటివ్ లేరు',
+      one: '1 ఫారమ్‌కు ఎగ్జిక్యూటివ్ లేరు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tapToAssign => 'ఎవరు చూసుకోవాలో ఎంచుకోండి';
+
+  @override
+  String passwordRequestsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count మందికి కొత్త పాస్‌వర్డ్ కావాలి',
+      one: '1 వ్యక్తికి కొత్త పాస్‌వర్డ్ కావాలి',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get waitingForApproval => 'మీ ఆమోదం కోసం వేచి ఉన్నారు';
+
+  @override
+  String get needsYou => 'మీరు చూడాల్సినవి';
+
+  @override
+  String get inNumbers => 'సంఖ్యల్లో';
+
+  @override
+  String get finishedVisits => 'పూర్తయిన సందర్శనలు';
+
+  @override
+  String get farmsByState => 'రాష్ట్రాల వారీగా ఫారమ్‌లు';
+
+  @override
+  String farmsByStateLabel(String places) {
+    return 'భారతదేశ పటం. $places';
+  }
+
+  @override
+  String get placeUnknown => 'ప్రదేశం తెలియదు';
+
+  @override
+  String get measuredFromHome => 'మీ ఇంటి ప్రదేశం నుండి కొలిచారు';
+
+  @override
+  String get placeNotKnown => 'మీరు ఎక్కడ ఉన్నారో తెలియదు';
+
+  @override
+  String get executivesUpdated => 'ఎగ్జిక్యూటివ్‌లు మార్చబడ్డారు';
+
+  @override
+  String executivesNotSaved(String reason) {
+    return 'ఎగ్జిక్యూటివ్‌లు మారలేదు. $reason';
+  }
+
+  @override
+  String executiveBlockedNow(String name) {
+    return '$name బ్లాక్ చేయబడ్డారు, యాప్ వాడలేరు';
+  }
+
+  @override
+  String executiveUnblockedNow(String name) {
+    return '$name మళ్లీ యాప్ వాడవచ్చు';
+  }
+
+  @override
+  String blockNotSaved(String name, String reason) {
+    return '$name విషయంలో ఏమీ మారలేదు. $reason';
+  }
+
+  @override
+  String get blockHint => 'వారు సైన్ అవుట్ అవుతారు, మళ్లీ సైన్ ఇన్ చేయలేరు';
+
+  @override
+  String get unblockHint => 'వారు మళ్లీ సైన్ ఇన్ చేయవచ్చు';
+
+  @override
+  String executiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ఎగ్జిక్యూటివ్‌లు',
+      one: '1 ఎగ్జిక్యూటివ్',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String farmerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count రైతులు',
+      one: '1 రైతు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String harvestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count కోతలు',
+      one: '1 కోత',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noHarvestThisMonth => 'ఈ నెల కోత లేదు';
+
+  @override
+  String get noHarvestThisDay => 'ఈ రోజు కోత లేదు';
+
+  @override
+  String nextHarvestOn(String date) {
+    return 'తదుపరి కోతకు వెళ్లండి, $date';
+  }
+
+  @override
+  String get noHarvestDatesYet => 'ఇంకా కోత తేదీలు లేవు';
+
+  @override
+  String get harvestDatesHint =>
+      'ఒక ఫారమ్ తెరిచి కోత తేదీ పెట్టండి. అది ఇక్కడ కనిపిస్తుంది.';
+
+  @override
+  String get showWholeMonth => 'నెల మొత్తం చూపండి';
+
+  @override
+  String get previousMonth => 'గత నెల';
+
+  @override
+  String get nextMonth => 'తదుపరి నెల';
+
+  @override
+  String askedAt(String when) {
+    return 'అడిగినది: $when';
+  }
+
+  @override
+  String approveResetWarning(String id, String name) {
+    return 'దీని తర్వాత, $id ID తెలిసిన ఎవరైనా $name కోసం కొత్త పాస్‌వర్డ్ పెట్టగలరు. ముందుగా $nameకి కాల్ చేసి, వారే అడిగారో లేదో తెలుసుకోండి.';
+  }
+
+  @override
+  String resetNotApproved(String reason) {
+    return 'ఆమోదించబడలేదు. $reason';
+  }
+
+  @override
+  String get earlierRequests => 'ఇంతకు ముందు';
+
+  @override
+  String get passwordChangedTag => 'పాస్‌వర్డ్ మారింది';
+
+  @override
+  String get noResetsHint =>
+      'ఎగ్జిక్యూటివ్ పాస్‌వర్డ్ మర్చిపోయి కొత్తది అడిగితే, అది ఇక్కడ కనిపిస్తుంది.';
+
+  @override
+  String yearsOld(int count) {
+    return '$count సంవత్సరాలు';
+  }
+
+  @override
+  String get checkHomeOnMap =>
+      'ఆ చిరునామాకు మేము కనుగొన్న ప్రదేశం ఇది. సరైనదైతే, బటన్‌ను మళ్లీ నొక్కండి.';
+
+  @override
+  String get homeNotFound =>
+      'ఈ చిరునామా పటంలో కనబడలేదు. టైప్ చేస్తున్నప్పుడు జాబితా నుండి ఎంచుకోండి, లేదా గ్రామం, జిల్లా చేర్చండి.';
+
+  @override
+  String shareIdAndPassword(String id) {
+    return 'వారికి $id ID, మీరు పెట్టిన పాస్‌వర్డ్ ఇవ్వండి.';
+  }
+
+  @override
+  String get noFarmsYetAdmin =>
+      'మొదటి ఫారమ్‌ను సృష్టించండి, లేదా ఎగ్జిక్యూటివ్‌ను చేర్చనివ్వండి.';
+
+  @override
+  String get onboardedByThem => 'వారు చేర్చినవి';
 
   @override
   String leadCount(int count) {

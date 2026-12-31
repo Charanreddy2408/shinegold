@@ -211,7 +211,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get manageAdminWorkspace => 'ನಿಮ್ಮ ಅಡ್ಮಿನ್ ವರ್ಕ್‌ಸ್ಪೇಸ್ ನಿರ್ವಹಿಸಿ';
 
   @override
-  String get nearbyFarms => 'ಹತ್ತಿರದ ಫಾರ್ಮ್‌ಗಳು';
+  String get nearbyFarms => 'ನಿಮ್ಮ ಹತ್ತಿರದ ಫಾರ್ಮ್‌ಗಳು';
 
   @override
   String get nearbyFarmsSubtitle => 'ಪ್ರಯಾಣದಲ್ಲಿ ನಿಮಗೆ ಹತ್ತಿರದ ಫಾರ್ಮ್‌ಗಳು';
@@ -220,14 +220,13 @@ class AppLocalizationsKn extends AppLocalizations {
   String get farmers => 'ರೈತರು';
 
   @override
-  String get farmersSubtitle => 'ಎಲ್ಲಾ ಆನ್‌ಬೋರ್ಡ್ ರೈತರನ್ನು ನೋಡಿ';
+  String get farmersSubtitle => 'ಶೈನ್ ಗೋಲ್ಡ್‌ನಲ್ಲಿ ಫಾರ್ಮ್ ಇರುವ ಎಲ್ಲರೂ';
 
   @override
-  String get passwordResets => 'ಪಾಸ್‌ವರ್ಡ್ ರೀಸೆಟ್‌ಗಳು';
+  String get passwordResets => 'ಹೊಸ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು';
 
   @override
-  String get passwordResetsSubtitle =>
-      'ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಪಾಸ್‌ವರ್ಡ್ ವಿನಂತಿಗಳನ್ನು ಅನುಮೋದಿಸಿ';
+  String get passwordResetsSubtitle => 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆತ ಎಕ್ಸಿಕ್ಯೂಟಿವ್‌ಗಳು';
 
   @override
   String get profileSubtitle => 'ನಿಮ್ಮ ಅಡ್ಮಿನ್ ಖಾತೆ ವಿವರಗಳು';
@@ -2268,6 +2267,210 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get clearLabel => 'ತೆರವುಗೊಳಿಸಿ';
+
+  @override
+  String get filterNoExecutive => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಇಲ್ಲ';
+
+  @override
+  String farmsUpToDate(int done, int total) {
+    return '$total ಫಾರ್ಮ್‌ಗಳಲ್ಲಿ $done ಸಮಯಕ್ಕೆ ಭೇಟಿಯಾಗಿದೆ';
+  }
+
+  @override
+  String get seeFarmsToVisit => 'ಭೇಟಿ ನೀಡಬೇಕಾದ ಫಾರ್ಮ್‌ಗಳನ್ನು ನೋಡಿ';
+
+  @override
+  String farmsWithoutExecutive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಫಾರ್ಮ್‌ಗಳಿಗೆ ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಇಲ್ಲ',
+      one: '1 ಫಾರ್ಮ್‌ಗೆ ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಇಲ್ಲ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tapToAssign => 'ಯಾರು ನೋಡಿಕೊಳ್ಳಬೇಕೆಂದು ಆಯ್ಕೆಮಾಡಿ';
+
+  @override
+  String passwordRequestsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಜನರಿಗೆ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಬೇಕು',
+      one: '1 ವ್ಯಕ್ತಿಗೆ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಬೇಕು',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get waitingForApproval => 'ನಿಮ್ಮ ಅನುಮೋದನೆಗಾಗಿ ಕಾಯುತ್ತಿದ್ದಾರೆ';
+
+  @override
+  String get needsYou => 'ನೀವು ನೋಡಬೇಕಾದವು';
+
+  @override
+  String get inNumbers => 'ಸಂಖ್ಯೆಗಳಲ್ಲಿ';
+
+  @override
+  String get finishedVisits => 'ಮುಗಿದ ಭೇಟಿಗಳು';
+
+  @override
+  String get farmsByState => 'ರಾಜ್ಯವಾರು ಫಾರ್ಮ್‌ಗಳು';
+
+  @override
+  String farmsByStateLabel(String places) {
+    return 'ಭಾರತದ ನಕ್ಷೆ. $places';
+  }
+
+  @override
+  String get placeUnknown => 'ಸ್ಥಳ ತಿಳಿದಿಲ್ಲ';
+
+  @override
+  String get measuredFromHome => 'ನಿಮ್ಮ ಮನೆಯ ಸ್ಥಳದಿಂದ ಅಳೆಯಲಾಗಿದೆ';
+
+  @override
+  String get placeNotKnown => 'ನೀವು ಎಲ್ಲಿದ್ದೀರಿ ಎಂದು ತಿಳಿದಿಲ್ಲ';
+
+  @override
+  String get executivesUpdated => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಲಾಗಿದೆ';
+
+  @override
+  String executivesNotSaved(String reason) {
+    return 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್‌ಗಳು ಬದಲಾಗಿಲ್ಲ. $reason';
+  }
+
+  @override
+  String executiveBlockedNow(String name) {
+    return '$name ಅವರನ್ನು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ, ಆ್ಯಪ್ ಬಳಸಲಾಗದು';
+  }
+
+  @override
+  String executiveUnblockedNow(String name) {
+    return '$name ಮತ್ತೆ ಆ್ಯಪ್ ಬಳಸಬಹುದು';
+  }
+
+  @override
+  String blockNotSaved(String name, String reason) {
+    return '$name ಅವರಿಗೆ ಏನೂ ಬದಲಾಗಿಲ್ಲ. $reason';
+  }
+
+  @override
+  String get blockHint => 'ಅವರು ಸೈನ್ ಔಟ್ ಆಗುತ್ತಾರೆ, ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಲಾಗದು';
+
+  @override
+  String get unblockHint => 'ಅವರು ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಬಹುದು';
+
+  @override
+  String executiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಎಕ್ಸಿಕ್ಯೂಟಿವ್‌ಗಳು',
+      one: '1 ಎಕ್ಸಿಕ್ಯೂಟಿವ್',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String farmerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ರೈತರು',
+      one: '1 ರೈತ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String harvestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಕೊಯ್ಲುಗಳು',
+      one: '1 ಕೊಯ್ಲು',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noHarvestThisMonth => 'ಈ ತಿಂಗಳು ಕೊಯ್ಲು ಇಲ್ಲ';
+
+  @override
+  String get noHarvestThisDay => 'ಈ ದಿನ ಕೊಯ್ಲು ಇಲ್ಲ';
+
+  @override
+  String nextHarvestOn(String date) {
+    return 'ಮುಂದಿನ ಕೊಯ್ಲಿಗೆ ಹೋಗಿ, $date';
+  }
+
+  @override
+  String get noHarvestDatesYet => 'ಇನ್ನೂ ಕೊಯ್ಲಿನ ದಿನಾಂಕಗಳಿಲ್ಲ';
+
+  @override
+  String get harvestDatesHint =>
+      'ಒಂದು ಫಾರ್ಮ್ ಅನ್ನು ತೆರೆದು ಕೊಯ್ಲಿನ ದಿನಾಂಕ ಹಾಕಿ. ಅದು ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.';
+
+  @override
+  String get showWholeMonth => 'ಇಡೀ ತಿಂಗಳು ತೋರಿಸಿ';
+
+  @override
+  String get previousMonth => 'ಹಿಂದಿನ ತಿಂಗಳು';
+
+  @override
+  String get nextMonth => 'ಮುಂದಿನ ತಿಂಗಳು';
+
+  @override
+  String askedAt(String when) {
+    return 'ಕೇಳಿದ್ದು: $when';
+  }
+
+  @override
+  String approveResetWarning(String id, String name) {
+    return 'ಇದರ ನಂತರ, $id ID ತಿಳಿದ ಯಾರಾದರೂ $name ಅವರಿಗೆ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಹಾಕಬಹುದು. ಮೊದಲು $name ಅವರಿಗೆ ಕರೆ ಮಾಡಿ, ಅವರೇ ಕೇಳಿದ್ದಾರೆಯೇ ಎಂದು ತಿಳಿದುಕೊಳ್ಳಿ.';
+  }
+
+  @override
+  String resetNotApproved(String reason) {
+    return 'ಅನುಮೋದನೆಯಾಗಿಲ್ಲ. $reason';
+  }
+
+  @override
+  String get earlierRequests => 'ಹಿಂದಿನವು';
+
+  @override
+  String get passwordChangedTag => 'ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಗಿದೆ';
+
+  @override
+  String get noResetsHint =>
+      'ಎಕ್ಸಿಕ್ಯೂಟಿವ್‌ಗಳು ಪಾಸ್‌ವರ್ಡ್ ಮರೆತು ಹೊಸದನ್ನು ಕೇಳಿದರೆ, ಅದು ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.';
+
+  @override
+  String yearsOld(int count) {
+    return '$count ವರ್ಷ';
+  }
+
+  @override
+  String get checkHomeOnMap =>
+      'ಆ ವಿಳಾಸಕ್ಕೆ ನಾವು ಕಂಡುಕೊಂಡ ಸ್ಥಳ ಇದು. ಸರಿಯಾಗಿದ್ದರೆ, ಬಟನ್ ಅನ್ನು ಮತ್ತೆ ಒತ್ತಿ.';
+
+  @override
+  String get homeNotFound =>
+      'ಈ ವಿಳಾಸ ನಕ್ಷೆಯಲ್ಲಿ ಸಿಗಲಿಲ್ಲ. ಟೈಪ್ ಮಾಡುವಾಗ ಪಟ್ಟಿಯಿಂದ ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ ಗ್ರಾಮ ಮತ್ತು ಜಿಲ್ಲೆ ಸೇರಿಸಿ.';
+
+  @override
+  String shareIdAndPassword(String id) {
+    return 'ಅವರಿಗೆ $id ID ಮತ್ತು ನೀವು ಹಾಕಿದ ಪಾಸ್‌ವರ್ಡ್ ನೀಡಿ.';
+  }
+
+  @override
+  String get noFarmsYetAdmin =>
+      'ಮೊದಲ ಫಾರ್ಮ್ ಅನ್ನು ರಚಿಸಿ, ಅಥವಾ ಎಕ್ಸಿಕ್ಯೂಟಿವ್‌ಗಳು ಸೇರಿಸಲಿ.';
+
+  @override
+  String get onboardedByThem => 'ಅವರು ಸೇರಿಸಿದವು';
 
   @override
   String leadCount(int count) {
