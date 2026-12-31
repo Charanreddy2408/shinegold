@@ -2,15 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/admin_ui.dart';
 import '../../../shared/widgets/language_picker.dart';
 import '../../../shared/widgets/shine_sheet.dart';
+import '../../account/log_out.dart';
 import '../farmers/farmers_screen.dart';
 import '../nearby/admin_nearby_farms_section.dart';
 import '../password_reset/admin_password_reset_screen.dart';
@@ -72,10 +70,7 @@ Future<void> showAdminMoreSheet(BuildContext context, WidgetRef ref) async {
           title: l10n.logout,
           subtitle: l10n.logoutSubtitle,
           color: AppColors.error,
-          onTap: () => Navigator.pop(sheet, () async {
-            await ref.read(authProvider.notifier).logout();
-            if (context.mounted) context.go(AppRoutes.login);
-          }),
+          onTap: () => Navigator.pop(sheet, () => unawaited(logOut(context))),
         ),
       ],
     ),
