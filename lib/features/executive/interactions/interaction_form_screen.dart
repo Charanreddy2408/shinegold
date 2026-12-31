@@ -15,6 +15,7 @@ import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/utils/interaction_timeline_label.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/shine_toast.dart';
 
 const _cropOptions = <String>[
   'Cotton',
@@ -130,15 +131,11 @@ class _InteractionFormScreenState extends ConsumerState<InteractionFormScreen> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     if (_crop == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.selectACrop)),
-      );
+      showShineToast(context, context.l10n.selectACrop, isError: true);
       return;
     }
     if (_crop == 'Other' && _otherCrop.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.enterTheCropName)),
-      );
+      showShineToast(context, context.l10n.enterTheCropName, isError: true);
       return;
     }
 
@@ -175,22 +172,11 @@ class _InteractionFormScreenState extends ConsumerState<InteractionFormScreen> {
         );
       }
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            _isEdit
-                ? context.l10n.interactionUpdated
-                : context.l10n.interactionSaved,
-          ),
-          backgroundColor: AppColors.secondary,
-        ),
-      );
+      showShineToast(context, _isEdit ? context.l10n.interactionUpdated : context.l10n.interactionSaved);
       context.pop(true);
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(formatApiError(e))),
-      );
+      showShineToast(context, formatApiError(e), isError: true);
     } finally {
       if (mounted) setState(() => _saving = false);
     }

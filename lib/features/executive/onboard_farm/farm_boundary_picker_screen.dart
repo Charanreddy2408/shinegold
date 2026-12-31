@@ -16,6 +16,7 @@ import '../../../shared/utils/india_map_bounds.dart';
 import '../../../shared/widgets/farm_boundary_map_view.dart';
 import '../../../shared/widgets/state_diagnostics.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/shine_toast.dart';
 
 /// Full-screen map — opens at employee GPS, then pins farm boundary polygon.
 class FarmBoundaryPickerScreen extends ConsumerStatefulWidget {
@@ -269,7 +270,7 @@ class _FarmBoundaryPickerScreenState
   }
 
   void _showMessage(String text) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+    showShineToast(context, text, isError: true);
   }
 
   void _selectSearchResult(GeocodingResult result) {

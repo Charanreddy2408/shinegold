@@ -23,6 +23,7 @@ import '../../../shared/services/offline_visit_store.dart';
 import '../../../shared/services/visit_sync_service.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/shine_bottom_nav.dart';
+import '../../../shared/widgets/shine_toast.dart';
 
 class ExecutiveShell extends ConsumerStatefulWidget {
   const ExecutiveShell({super.key});
@@ -76,16 +77,7 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
     if (result.synced <= 0) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            result.synced == 1
-                ? context.l10n.offlineVisitSynced(result.synced)
-                : context.l10n.offlineVisitsSynced(result.synced),
-          ),
-          duration: const Duration(seconds: 3),
-        ),
-      );
+      showShineToast(context, result.synced == 1 ? context.l10n.offlineVisitSynced(result.synced) : context.l10n.offlineVisitsSynced(result.synced));
     });
   }
 
@@ -94,16 +86,7 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
     if (!mounted || !showSnack || count <= 0) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            count == 1
-                ? context.l10n.harvestReminderScheduled(count)
-                : context.l10n.harvestRemindersScheduled(count),
-          ),
-          duration: const Duration(seconds: 3),
-        ),
-      );
+      showShineToast(context, count == 1 ? context.l10n.harvestReminderScheduled(count) : context.l10n.harvestRemindersScheduled(count));
     });
   }
 

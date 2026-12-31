@@ -23,6 +23,7 @@ import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/status_chip.dart';
 import '../../../shared/widgets/ux_components.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/shine_toast.dart';
 
 class MyVisitsScreen extends ConsumerStatefulWidget {
   const MyVisitsScreen({super.key});
@@ -118,28 +119,11 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
       final result = await ref.read(visitSyncCoordinatorProvider).syncNow();
       if (!mounted) return;
       if (result.synced > 0) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              result.synced == 1
-                  ? '1 offline visit synced'
-                  : '${result.synced} offline visits synced',
-            ),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+        showShineToast(context, result.synced == 1 ? context.l10n.offlineVisitSynced(result.synced) : context.l10n.offlineVisitsSynced(result.synced));
       } else if (result.wentOffline) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.stillOfflineSyncRetryLater),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+        showShineToast(context, context.l10n.stillOfflineSyncRetryLater, isError: true);
       } else if (result.remaining == 0 && result.failed == 0) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.nothingWaitingToSync),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+        showShineToast(context, context.l10n.nothingWaitingToSync);
       }
       await _load();
     } finally {

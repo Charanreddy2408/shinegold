@@ -4,8 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import '../../core/theme/app_spacing.dart';
-import '../../shared/utils/l10n_ext.dart';
+import '../../core/theme/app_colors.dart';
+import '../widgets/shine_sheet.dart';
+import '../widgets/shine_toast.dart';
+import 'l10n_ext.dart';
 
 /// Single entry point for taking or choosing a photo.
 ///
@@ -43,21 +45,24 @@ class PhotoPicker {
       );
     } on PlatformException catch (e) {
       if (context.mounted) {
-        _showMessage(
+        final blocked = switch (e.code) {
+          'camera_access_denied' => context.l10n.cameraBlocked,
+          'photo_access_denied' => context.l10n.photosBlocked,
+          _ => null,
+        };
+        showShineToast(
           context,
-          switch (e.code) {
-            'camera_access_denied' =>
-              'Camera access is blocked. Enable it in Settings → Apps → Shine Gold → Permissions.',
-            'photo_access_denied' =>
-              'Photo access is blocked. Enable it in Settings → Apps → Shine Gold → Permissions.',
-            _ => 'Could not open the camera (${e.code}). Try again.',
-          },
+          blocked ?? context.l10n.photoNotAdded,
+          isError: true,
+          action: blocked == null
+              ? null
+              : (context.l10n.settings, openAppSettings),
         );
       }
       return null;
     } catch (e) {
       if (context.mounted) {
-        _showMessage(context, 'Could not add the photo: $e');
+        showShineToast(context, context.l10n.photoNotAdded, isError: true);
       }
       return null;
     }
@@ -83,29 +88,31 @@ class PhotoPicker {
   static Future<ImageSource?> _chooseSource(BuildContext context) async {
     if (kIsWeb) return ImageSource.gallery;
 
-    return showModalBottomSheet<ImageSource>(
+    return showShineSheet<ImageSource>(
       context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppSpacing.radiusXl),
-        ),
-      ),
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.photo_camera_rounded),
-              title: Text(context.l10n.takePhoto),
-              onTap: () => Navigator.pop(ctx, ImageSource.camera),
+      title: context.l10n.addPhotoTitle,
+      builder: (context) => Column(
+        children: [
+          for (final (icon, label, source) in [
+            (
+              Icons.photo_camera_rounded,
+              context.l10n.takePhoto,
+              ImageSource.camera,
             ),
-            ListTile(
-              leading: const Icon(Icons.photo_library_rounded),
-              title: Text(context.l10n.chooseFromGallery),
-              onTap: () => Navigator.pop(ctx, ImageSource.gallery),
+            (
+              Icons.photo_library_rounded,
+              context.l10n.chooseFromGallery,
+              ImageSource.gallery,
             ),
-          ],
-        ),
+          ])
+            ListTile(
+              minTileHeight: 56,
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(icon, color: AppColors.leaf),
+              title: Text(label),
+              onTap: () => Navigator.pop(context, source),
+            ),
+        ],
       ),
     );
   }
@@ -124,36 +131,15 @@ class PhotoPicker {
     if (!context.mounted) return false;
 
     if (status.isPermanentlyDenied) {
-      _showMessage(
+      showShineToast(
         context,
-        'Camera permission is blocked for Shine Gold.',
-        action: SnackBarAction(
-          label: context.l10n.settings,
-          onPressed: openAppSettings,
-        ),
+        context.l10n.cameraBlocked,
+        isError: true,
+        action: (context.l10n.settings, openAppSettings),
       );
     } else {
-      _showMessage(
-        context,
-        'Camera permission is needed to take a photo. '
-        'You can still choose one from the gallery.',
-      );
+      showShineToast(context, context.l10n.cameraNeeded, isError: true);
     }
     return false;
-  }
-
-  static void _showMessage(
-    BuildContext context,
-    String message, {
-    SnackBarAction? action,
-  }) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 5),
-        action: action,
-      ),
-    );
   }
 }

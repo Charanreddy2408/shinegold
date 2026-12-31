@@ -10,25 +10,27 @@ const undoWindow = Duration(seconds: 5);
 /// One short message at the bottom. A new one replaces the old at once, so
 /// messages never queue up behind what the person is doing.
 ///
-/// Pass [onUndo] when the action has already happened and can be reversed.
+/// Pass [onUndo] when the action has already happened and can be reversed, or
+/// [action] for another way forward, such as opening Settings.
 void showShineToast(
   BuildContext context,
   String message, {
   VoidCallback? onUndo,
   bool isError = false,
+  (String, VoidCallback)? action,
 }) {
   final messenger = ScaffoldMessenger.maybeOf(context);
   if (messenger == null) return;
-  final label = context.l10n.undoLabel;
+  final button = onUndo == null ? action : (context.l10n.undoLabel, onUndo);
   messenger
     ..removeCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        duration: onUndo != null || isError
+        duration: button != null || isError
             ? undoWindow
             : const Duration(seconds: 3),
         // With a screen reader on, Undo waits until it is dismissed.
-        persist: onUndo != null && MediaQuery.accessibleNavigationOf(context),
+        persist: button != null && MediaQuery.accessibleNavigationOf(context),
         content: Row(
           children: [
             Icon(
@@ -42,9 +44,9 @@ void showShineToast(
             Expanded(child: Text(message)),
           ],
         ),
-        action: onUndo == null
+        action: button == null
             ? null
-            : SnackBarAction(label: label, onPressed: onUndo),
+            : SnackBarAction(label: button.$1, onPressed: button.$2),
       ),
     );
 }

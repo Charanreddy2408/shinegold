@@ -34,6 +34,7 @@ import '../../../shared/widgets/ux_components.dart';
 import '../../visits/presentation/widgets/dynamic_visit_form.dart';
 import '../../visits/presentation/widgets/visit_form_prefill_card.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/shine_toast.dart';
 
 class CheckinScreen extends ConsumerStatefulWidget {
   const CheckinScreen({super.key, required this.farmId});
@@ -141,14 +142,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
       await ref.read(visitRepositoryProvider).cancelVisit(_visit!.id);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              context.l10n.couldNotCancelVisit(formatApiError(e)),
-            ),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+        showShineToast(context, context.l10n.couldNotCancelVisit(formatApiError(e)), isError: true);
       }
     }
     _cancelling = false;
@@ -203,18 +197,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
 
   void _showValidationFeedback(int missingCount) {
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          missingCount == 1
-              ? '1 required field still needs your answer'
-              : '$missingCount required fields still need your answers',
-        ),
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.primaryDark,
-        duration: const Duration(seconds: 3),
-      ),
-    );
+    showShineToast(context, context.l10n.answersStillNeeded(missingCount), isError: true);
   }
 
   bool _runFormValidation({bool showFeedback = true}) {
@@ -328,12 +311,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
         if (!started) return;
         _goToStep(1);
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(context.l10n.offlineModeSyncLater,
-              ),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
+          showShineToast(context, context.l10n.offlineModeSyncLater);
         }
       }
     } catch (e) {
@@ -449,11 +427,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
       }
       if (!hasPermission) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.microphonePermissionRequired),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+        showShineToast(context, context.l10n.microphonePermissionRequired, isError: true);
         return;
       }
     }
@@ -474,12 +448,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
       _startVoiceTimers();
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Could not start recording: ${formatApiError(e)}'),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      showShineToast(context, context.l10n.recordingNotStarted(formatApiError(e)), isError: true);
     }
   }
 
@@ -501,11 +470,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
         _voiceElapsed = Duration.zero;
       });
       if (autoStopped && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.voiceNoteAutoSaved),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+        showShineToast(context, context.l10n.voiceNoteAutoSaved);
       }
       if (upload && path != null && path.isNotEmpty && _visit != null) {
         await _uploadVoiceNote(
@@ -520,12 +485,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
         _recording = false;
         _voiceElapsed = Duration.zero;
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Could not stop recording: ${formatApiError(e)}'),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      showShineToast(context, context.l10n.recordingNotStopped(formatApiError(e)), isError: true);
     } finally {
       _stoppingVoice = false;
     }
@@ -566,30 +526,17 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
       if (!mounted) return;
       if (isNetworkError(e)) {
         // Keep local path for offline enqueue on submit.
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.voiceSavedLocallyWillUpload),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+        showShineToast(context, context.l10n.voiceSavedLocallyWillUpload);
         return;
       }
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Voice upload failed: ${formatApiError(e)}'),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      showShineToast(context, context.l10n.voiceNotUploaded(formatApiError(e)), isError: true);
     }
   }
 
   Future<void> _pickPhoto() async {
     _clearApiError();
     if (_photos.length >= 5) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.maximum5PhotosAllowed),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      showShineToast(context, context.l10n.maximum5PhotosAllowed, isError: true);
       return;
     }
 
@@ -683,13 +630,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
       setState(() => _submitted = true);
       bumpAppRefresh(ref);
       unawaited(ref.read(authProvider.notifier).refreshUser());
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.visitSubmittedSuccessfully),
-          backgroundColor: AppColors.secondary,
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      showShineToast(context, context.l10n.visitSubmittedSuccessfully);
       context.pop(true);
     } catch (e) {
       if (!mounted) return;
@@ -739,15 +680,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
     // Kick sync in case connectivity already recovered.
     unawaited(ref.read(visitSyncCoordinatorProvider).syncNow());
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(context.l10n.visitSavedOfflineSyncLater,
-        ),
-        backgroundColor: AppColors.info,
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 4),
-      ),
-    );
+    showShineToast(context, context.l10n.visitSavedOfflineSyncLater);
     context.pop(true);
   }
 

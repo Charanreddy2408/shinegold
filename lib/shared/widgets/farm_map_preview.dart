@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../utils/l10n_ext.dart';
+import 'shine_toast.dart';
 
 class FarmMapPreview extends StatelessWidget {
   const FarmMapPreview({
@@ -66,15 +67,7 @@ class FarmMapPreview extends StatelessWidget {
     }
 
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            lastError == null
-                ? context.l10n.couldNotOpenGoogleMaps
-                : context.l10n.couldNotOpenGoogleMapsError('$lastError'),
-          ),
-        ),
-      );
+      showShineToast(context, lastError == null ? context.l10n.couldNotOpenGoogleMaps : context.l10n.couldNotOpenGoogleMapsError('$lastError'), isError: true);
     }
   }
 

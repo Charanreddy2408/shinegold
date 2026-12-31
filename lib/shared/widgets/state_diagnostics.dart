@@ -4,6 +4,9 @@ import 'package:flutter/services.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../shared/utils/l10n_ext.dart';
+import 'shine_buttons.dart';
+import 'shine_sheet.dart';
+import 'shine_toast.dart';
 
 /// Health of one step in a flow.
 enum DiagnosticStatus {
@@ -175,65 +178,29 @@ Future<void> showStateDiagnostics(
   required String title,
   required List<DiagnosticItem> items,
 }) {
-  return showModalBottomSheet<void>(
+  return showShineSheet<void>(
     context: context,
-    backgroundColor: AppColors.surfaceCard,
-    isScrollControlled: true,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(AppSpacing.radiusHeader),
-      ),
+    title: title,
+    builder: (_) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final item in items)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: _DiagnosticTile(item: item),
+          ),
+      ],
     ),
-    builder: (sheetContext) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    title,
-                    style: Theme.of(sheetContext).textTheme.titleMedium,
-                  ),
-                ),
-                IconButton(
-                  tooltip: context.l10n.copyReport,
-                  icon: const Icon(Icons.copy_rounded, size: 20),
-                  onPressed: () {
-                    final report = items.map((i) => i.toPlainText()).join('\n');
-                    Clipboard.setData(ClipboardData(text: '$title\n\n$report'));
-                    ScaffoldMessenger.of(sheetContext).showSnackBar(
-                      SnackBar(content: Text(context.l10n.reportCopied)),
-                    );
-                  },
-                ),
-              ],
-            ),
-            SizedBox(height: AppSpacing.sm),
-            Flexible(
-              child: ListView.separated(
-                shrinkWrap: true,
-                itemCount: items.length,
-                separatorBuilder: (_, __) =>
-                    SizedBox(height: AppSpacing.md),
-                itemBuilder: (_, index) => _DiagnosticTile(item: items[index]),
-              ),
-            ),
-            SizedBox(height: AppSpacing.lg),
-            SizedBox(
-              width: double.infinity,
-              height: AppSpacing.buttonHeight,
-              child: FilledButton(
-                onPressed: () => Navigator.of(sheetContext).pop(),
-                child: Text(context.l10n.close),
-              ),
-            ),
-          ],
-        ),
-      ),
+    footer: (sheetContext) => ShineSecondaryButton(
+      label: context.l10n.copyReport,
+      icon: Icons.copy_rounded,
+      onPressed: () {
+        final report = items.map((i) => i.toPlainText()).join('\n');
+        Clipboard.setData(ClipboardData(text: '$title\n\n$report'));
+        // Closed first, so the message is not hidden behind the sheet.
+        Navigator.pop(sheetContext);
+        showShineToast(context, context.l10n.reportCopied);
+      },
     ),
   );
 }

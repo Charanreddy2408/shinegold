@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../widgets/shine_toast.dart';
+import 'l10n_ext.dart';
+
 /// Opens a WhatsApp chat for [rawPhone], normalizing common Indian formats.
 Future<void> openWhatsAppChat(
   BuildContext context, {
@@ -10,9 +13,7 @@ Future<void> openWhatsAppChat(
   final digits = normalizeWhatsAppPhone(rawPhone);
   if (digits == null) {
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Invalid phone number for WhatsApp')),
-      );
+      showShineToast(context, context.l10n.whatsAppBadNumber, isError: true);
     }
     return;
   }
@@ -37,9 +38,7 @@ Future<void> openWhatsAppChat(
   } catch (_) {}
 
   if (context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Could not open WhatsApp')),
-    );
+    showShineToast(context, context.l10n.whatsAppNotOpened, isError: true);
   }
 }
 

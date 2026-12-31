@@ -4114,6 +4114,84 @@ abstract class AppLocalizations {
   /// **'Clear'**
   String get clearLabel;
 
+  /// No description provided for @photosBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos are off for Shine Gold. Turn them on in Settings.'**
+  String get photosBlocked;
+
+  /// No description provided for @photoNotAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo was not added. Try again.'**
+  String get photoNotAdded;
+
+  /// No description provided for @cameraBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera is off for Shine Gold. Turn it on in Settings.'**
+  String get cameraBlocked;
+
+  /// No description provided for @cameraNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the camera to take a photo, or choose one from the gallery.'**
+  String get cameraNeeded;
+
+  /// No description provided for @addPhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get addPhotoTitle;
+
+  /// No description provided for @answersStillNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 answer still needed} other{{count} answers still needed}}'**
+  String answersStillNeeded(int count);
+
+  /// No description provided for @recordingNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording did not start: {reason}'**
+  String recordingNotStarted(String reason);
+
+  /// No description provided for @recordingNotStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording did not stop: {reason}'**
+  String recordingNotStopped(String reason);
+
+  /// No description provided for @voiceNotUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice note not sent: {reason}'**
+  String voiceNotUploaded(String reason);
+
+  /// No description provided for @farmAddedToYours.
+  ///
+  /// In en, this message translates to:
+  /// **'{farm} is now one of your farms'**
+  String farmAddedToYours(String farm);
+
+  /// No description provided for @phoneAppNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone app did not open. Call {number} yourself.'**
+  String phoneAppNotOpened(String number);
+
+  /// No description provided for @whatsAppNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp did not open. Check that it is installed.'**
+  String get whatsAppNotOpened;
+
+  /// No description provided for @whatsAppBadNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone number does not work with WhatsApp.'**
+  String get whatsAppBadNumber;
+
   /// No description provided for @searchEverything.
   ///
   /// In en, this message translates to:

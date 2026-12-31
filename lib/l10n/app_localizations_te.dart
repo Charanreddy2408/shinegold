@@ -2262,6 +2262,67 @@ class AppLocalizationsTe extends AppLocalizations {
   String get clearLabel => 'క్లియర్';
 
   @override
+  String get photosBlocked =>
+      'షైన్ గోల్డ్‌కు ఫోటోల అనుమతి ఆఫ్‌లో ఉంది. సెట్టింగ్స్‌లో ఆన్ చేయండి.';
+
+  @override
+  String get photoNotAdded => 'ఫోటో జోడించబడలేదు. మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get cameraBlocked =>
+      'షైన్ గోల్డ్‌కు కెమెరా ఆఫ్‌లో ఉంది. సెట్టింగ్స్‌లో ఆన్ చేయండి.';
+
+  @override
+  String get cameraNeeded =>
+      'ఫోటో తీయడానికి కెమెరాను అనుమతించండి, లేదా గ్యాలరీ నుండి ఎంచుకోండి.';
+
+  @override
+  String get addPhotoTitle => 'ఫోటో జోడించండి';
+
+  @override
+  String answersStillNeeded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ఇంకా $count సమాధానాలు కావాలి',
+      one: 'ఇంకా 1 సమాధానం కావాలి',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordingNotStarted(String reason) {
+    return 'రికార్డింగ్ మొదలు కాలేదు: $reason';
+  }
+
+  @override
+  String recordingNotStopped(String reason) {
+    return 'రికార్డింగ్ ఆగలేదు: $reason';
+  }
+
+  @override
+  String voiceNotUploaded(String reason) {
+    return 'వాయిస్ నోట్ పంపబడలేదు: $reason';
+  }
+
+  @override
+  String farmAddedToYours(String farm) {
+    return '$farm ఇప్పుడు మీ ఫారాలలో ఉంది';
+  }
+
+  @override
+  String phoneAppNotOpened(String number) {
+    return 'ఫోన్ యాప్ తెరుచుకోలేదు. $numberకు మీరే కాల్ చేయండి.';
+  }
+
+  @override
+  String get whatsAppNotOpened =>
+      'వాట్సాప్ తెరుచుకోలేదు. అది ఇన్‌స్టాల్ అయి ఉందో చూడండి.';
+
+  @override
+  String get whatsAppBadNumber => 'ఈ ఫోన్ నంబర్ వాట్సాప్‌లో పనిచేయదు.';
+
+  @override
   String get searchEverything => 'అన్నింటిలో వెతకండి';
 
   @override

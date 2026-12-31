@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../shared/utils/l10n_ext.dart';
+import '../widgets/shine_toast.dart';
 
 /// Opens phone dialer / WhatsApp for farmer contact numbers.
 class ContactLauncher {
@@ -57,8 +58,10 @@ class ContactLauncher {
   static Future<void> callOrSnack(BuildContext context, String mobile) async {
     final ok = await call(mobile);
     if (!ok && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not open phone dialer')),
+      showShineToast(
+        context,
+        context.l10n.phoneAppNotOpened(mobile),
+        isError: true,
       );
     }
   }
@@ -70,9 +73,7 @@ class ContactLauncher {
   }) async {
     final ok = await openWhatsApp(mobile, message: message);
     if (!ok && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not open WhatsApp')),
-      );
+      showShineToast(context, context.l10n.whatsAppNotOpened, isError: true);
     }
   }
 }

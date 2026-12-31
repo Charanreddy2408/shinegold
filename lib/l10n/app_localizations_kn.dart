@@ -2256,6 +2256,68 @@ class AppLocalizationsKn extends AppLocalizations {
   String get clearLabel => 'ತೆರವುಗೊಳಿಸಿ';
 
   @override
+  String get photosBlocked =>
+      'ಶೈನ್ ಗೋಲ್ಡ್‌ಗೆ ಫೋಟೋಗಳ ಅನುಮತಿ ಆಫ್ ಆಗಿದೆ. ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಆನ್ ಮಾಡಿ.';
+
+  @override
+  String get photoNotAdded => 'ಫೋಟೋ ಸೇರಿಸಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get cameraBlocked =>
+      'ಶೈನ್ ಗೋಲ್ಡ್‌ಗೆ ಕ್ಯಾಮೆರಾ ಆಫ್ ಆಗಿದೆ. ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಆನ್ ಮಾಡಿ.';
+
+  @override
+  String get cameraNeeded =>
+      'ಫೋಟೋ ತೆಗೆಯಲು ಕ್ಯಾಮೆರಾ ಅನುಮತಿಸಿ, ಅಥವಾ ಗ್ಯಾಲರಿಯಿಂದ ಆರಿಸಿ.';
+
+  @override
+  String get addPhotoTitle => 'ಫೋಟೋ ಸೇರಿಸಿ';
+
+  @override
+  String answersStillNeeded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ಇನ್ನೂ $count ಉತ್ತರಗಳು ಬೇಕು',
+      one: 'ಇನ್ನೂ 1 ಉತ್ತರ ಬೇಕು',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordingNotStarted(String reason) {
+    return 'ರೆಕಾರ್ಡಿಂಗ್ ಆರಂಭವಾಗಲಿಲ್ಲ: $reason';
+  }
+
+  @override
+  String recordingNotStopped(String reason) {
+    return 'ರೆಕಾರ್ಡಿಂಗ್ ನಿಲ್ಲಲಿಲ್ಲ: $reason';
+  }
+
+  @override
+  String voiceNotUploaded(String reason) {
+    return 'ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಕಳುಹಿಸಲಾಗಿಲ್ಲ: $reason';
+  }
+
+  @override
+  String farmAddedToYours(String farm) {
+    return '$farm ಈಗ ನಿಮ್ಮ ಫಾರ್ಮ್‌ಗಳಲ್ಲಿದೆ';
+  }
+
+  @override
+  String phoneAppNotOpened(String number) {
+    return 'ಫೋನ್ ಆ್ಯಪ್ ತೆರೆಯಲಿಲ್ಲ. $number ಗೆ ನೀವೇ ಕರೆ ಮಾಡಿ.';
+  }
+
+  @override
+  String get whatsAppNotOpened =>
+      'ವಾಟ್ಸಾಪ್ ತೆರೆಯಲಿಲ್ಲ. ಅದು ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆಯೇ ನೋಡಿ.';
+
+  @override
+  String get whatsAppBadNumber =>
+      'ಈ ಫೋನ್ ಸಂಖ್ಯೆ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ.';
+
+  @override
   String get searchEverything => 'ಎಲ್ಲದರಲ್ಲೂ ಹುಡುಕಿ';
 
   @override

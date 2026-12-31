@@ -13,6 +13,7 @@ import '../utils/photo_picker.dart';
 import 'user_avatar.dart';
 import '../providers/repository_providers.dart';
 import '../utils/l10n_ext.dart';
+import 'shine_toast.dart';
 
 /// Tappable avatar with camera overlay — uploads and saves profile photo.
 class ProfilePhotoEditor extends ConsumerStatefulWidget {
@@ -58,20 +59,10 @@ class _ProfilePhotoEditorState extends ConsumerState<ProfilePhotoEditor> {
           );
       await ref.read(authProvider.notifier).refreshUser();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.profilePhotoUpdated),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      showShineToast(context, context.l10n.profilePhotoUpdated);
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(formatApiError(e)),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      showShineToast(context, formatApiError(e), isError: true);
     } finally {
       if (mounted) {
         setState(() {

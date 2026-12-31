@@ -16,6 +16,7 @@ import '../../../shared/widgets/ux_components.dart';
 import '../../../shared/utils/media_url.dart';
 import '../../../shared/utils/visit_report_pdf.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/shine_toast.dart';
 
 class VisitReportScreen extends ConsumerStatefulWidget {
   const VisitReportScreen({super.key, required this.visitId});
@@ -108,20 +109,14 @@ class _VisitReportScreenState extends ConsumerState<VisitReportScreen> {
     setState(() => _downloading = true);
     try {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.preparingPdf)),
-        );
+        showShineToast(context, context.l10n.preparingPdf);
       }
       await VisitReportPdf.download(visit: visit, template: _template);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.reportPdfReadyToShare)),
-      );
+      showShineToast(context, context.l10n.reportPdfReadyToShare);
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(formatApiError(e))),
-      );
+      showShineToast(context, formatApiError(e), isError: true);
     } finally {
       if (mounted) setState(() => _downloading = false);
     }

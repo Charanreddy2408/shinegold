@@ -30,6 +30,7 @@ import '../../../shared/utils/photo_picker.dart';
 import '../../../shared/widgets/farm_boundary_map_view.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/shine_toast.dart';
 
 class OnboardFarmScreen extends ConsumerStatefulWidget {
   const OnboardFarmScreen({super.key, this.isAdminCreate = false});
@@ -332,9 +333,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
       };
 
   void _showError(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    showShineToast(context, message, isError: true);
   }
 
   Future<void> _pickFarmPhoto() async {
@@ -415,9 +414,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
               actionKey: _actionKey,
             );
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(context.l10n.farmCreatedSuccessfully)),
-          );
+          showShineToast(context, context.l10n.farmCreatedSuccessfully);
           context.pop();
         }
       } else {

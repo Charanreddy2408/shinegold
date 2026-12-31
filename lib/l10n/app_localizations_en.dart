@@ -2248,6 +2248,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearLabel => 'Clear';
 
   @override
+  String get photosBlocked =>
+      'Photos are off for Shine Gold. Turn them on in Settings.';
+
+  @override
+  String get photoNotAdded => 'The photo was not added. Try again.';
+
+  @override
+  String get cameraBlocked =>
+      'Camera is off for Shine Gold. Turn it on in Settings.';
+
+  @override
+  String get cameraNeeded =>
+      'Allow the camera to take a photo, or choose one from the gallery.';
+
+  @override
+  String get addPhotoTitle => 'Add a photo';
+
+  @override
+  String answersStillNeeded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers still needed',
+      one: '1 answer still needed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordingNotStarted(String reason) {
+    return 'Recording did not start: $reason';
+  }
+
+  @override
+  String recordingNotStopped(String reason) {
+    return 'Recording did not stop: $reason';
+  }
+
+  @override
+  String voiceNotUploaded(String reason) {
+    return 'Voice note not sent: $reason';
+  }
+
+  @override
+  String farmAddedToYours(String farm) {
+    return '$farm is now one of your farms';
+  }
+
+  @override
+  String phoneAppNotOpened(String number) {
+    return 'The phone app did not open. Call $number yourself.';
+  }
+
+  @override
+  String get whatsAppNotOpened =>
+      'WhatsApp did not open. Check that it is installed.';
+
+  @override
+  String get whatsAppBadNumber =>
+      'This phone number does not work with WhatsApp.';
+
+  @override
   String get searchEverything => 'Search everything';
 
   @override

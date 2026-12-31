@@ -10,6 +10,7 @@ import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_logo.dart';
+import '../../shared/widgets/shine_toast.dart';
 
 enum _ForgotStep { enterId, request, waiting, approved }
 
@@ -163,12 +164,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             confirmPassword: _confirm.text,
           );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.passwordUpdatedSignIn),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      showShineToast(context, context.l10n.passwordUpdatedSignIn);
       context.go(AppRoutes.login);
     } catch (e) {
       if (!mounted) return;

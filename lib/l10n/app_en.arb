@@ -1267,6 +1267,61 @@
   "min3Pins": "Min 3 pins",
   "undoLabel": "Undo",
   "clearLabel": "Clear",
+  "photosBlocked": "Photos are off for Shine Gold. Turn them on in Settings.",
+  "photoNotAdded": "The photo was not added. Try again.",
+  "cameraBlocked": "Camera is off for Shine Gold. Turn it on in Settings.",
+  "cameraNeeded": "Allow the camera to take a photo, or choose one from the gallery.",
+  "addPhotoTitle": "Add a photo",
+  "answersStillNeeded": "{count, plural, one{1 answer still needed} other{{count} answers still needed}}",
+  "@answersStillNeeded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordingNotStarted": "Recording did not start: {reason}",
+  "@recordingNotStarted": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "recordingNotStopped": "Recording did not stop: {reason}",
+  "@recordingNotStopped": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceNotUploaded": "Voice note not sent: {reason}",
+  "@voiceNotUploaded": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "farmAddedToYours": "{farm} is now one of your farms",
+  "@farmAddedToYours": {
+    "placeholders": {
+      "farm": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneAppNotOpened": "The phone app did not open. Call {number} yourself.",
+  "@phoneAppNotOpened": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsAppNotOpened": "WhatsApp did not open. Check that it is installed.",
+  "whatsAppBadNumber": "This phone number does not work with WhatsApp.",
   "searchEverything": "Search everything",
   "searchEverythingHint": "Farm, farmer or phone number",
   "actionsLabel": "Actions",

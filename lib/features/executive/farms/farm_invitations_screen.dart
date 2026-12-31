@@ -15,6 +15,7 @@ import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/ux_components.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/shine_toast.dart';
 
 class FarmInvitationsScreen extends ConsumerStatefulWidget {
   const FarmInvitationsScreen({super.key});
@@ -73,18 +74,11 @@ class _FarmInvitationsScreenState extends ConsumerState<FarmInvitationsScreen> {
           .read(farmRepositoryProvider)
           .acceptFarmInvitation(invitation.id);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('${invitation.name} added to your farms'),
-          backgroundColor: AppColors.secondary,
-        ),
-      );
+      showShineToast(context, context.l10n.farmAddedToYours(invitation.name));
       await _load();
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(formatApiError(e))),
-      );
+      showShineToast(context, formatApiError(e), isError: true);
     } finally {
       if (mounted) setState(() => _acceptingId = null);
     }
