@@ -77,7 +77,7 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
     if (result.synced <= 0) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      showShineToast(context, result.synced == 1 ? context.l10n.offlineVisitSynced(result.synced) : context.l10n.offlineVisitsSynced(result.synced));
+      showShineToast(context, context.l10n.visitsSent(result.synced));
     });
   }
 

@@ -17,8 +17,7 @@ import 'location_provider.dart';
 import 'repository_providers.dart';
 import 'saved_data.dart';
 
-typedef SavedProvider<T>
-    = StateNotifierProvider<SavedNotifier<T>, Saved<T>>;
+typedef SavedProvider<T> = StateNotifierProvider<SavedNotifier<T>, Saved<T>>;
 
 SavedNotifier<T> _saved<T>(
   StateNotifierProviderRef<SavedNotifier<T>, Saved<T>> ref,
@@ -73,10 +72,9 @@ final SavedProvider<List<FarmInvitation>> farmInvitationsProvider =
 );
 
 /// One farm in full.
-final farmProvider = StateNotifierProvider.family<SavedNotifier<Farm?>,
-    Saved<Farm?>, String>(
-  (ref, id) =>
-      _saved(ref, (_) async {
+final farmProvider =
+    StateNotifierProvider.family<SavedNotifier<Farm?>, Saved<Farm?>, String>(
+  (ref, id) => _saved(ref, (_) async {
     final farm = await ref.read(farmRepositoryProvider).getFarmById(id);
     // Check-in reads the name and place from here when there is no signal.
     if (farm != null) {
@@ -111,6 +109,23 @@ final SavedProvider<List<Visit>> myVisitsProvider = StateNotifierProvider(
     (userId) => ref
         .read(visitRepositoryProvider)
         .getMyVisits(userId, const VisitFilter()),
+  ),
+);
+
+/// One visit in full, for its report.
+final visitProvider =
+    StateNotifierProvider.family<SavedNotifier<Visit?>, Saved<Visit?>, String>(
+  (ref, id) =>
+      _saved(ref, (_) => ref.read(visitRepositoryProvider).getVisitById(id)),
+);
+
+/// The questions of one visit. The report turns stored answers into words with
+/// them.
+final visitFormProvider = StateNotifierProvider.family<
+    SavedNotifier<VisitFormContext>, Saved<VisitFormContext>, String>(
+  (ref, id) => _saved(
+    ref,
+    (_) => ref.read(visitRepositoryProvider).getVisitFormContext(id),
   ),
 );
 
@@ -153,4 +168,10 @@ class QueuedVisits extends StateNotifier<List<PendingVisit>> {
 /// and for the first few farms of the day.
 void preloadFarm(WidgetRef ref, String id) {
   unawaited(ref.read(farmProvider(id).notifier).ensure());
+}
+
+/// Fetches a visit report when a finger lands on it.
+void preloadVisit(WidgetRef ref, String id) {
+  unawaited(ref.read(visitProvider(id).notifier).ensure());
+  unawaited(ref.read(visitFormProvider(id).notifier).ensure());
 }

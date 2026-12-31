@@ -1,30 +1,33 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
-import '../../../core/animations/staggered_list.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/enums.dart';
+import '../../../data/models/farm.dart';
 import '../../../data/models/pending_visit.dart';
 import '../../../data/models/visit.dart';
-import '../../../shared/providers/app_refresh_provider.dart';
-import '../../../shared/providers/auth_provider.dart';
-import '../../../shared/providers/repository_providers.dart';
+import '../../../shared/providers/executive_tab_provider.dart';
+import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/visit_sync_provider.dart';
-import '../../../shared/services/offline_visit_store.dart';
-import '../../../shared/utils/async_ui.dart';
-import '../../../shared/widgets/animated_loading.dart';
-import '../../../shared/widgets/app_background.dart';
-import '../../../shared/widgets/shine_card.dart';
-import '../../../shared/widgets/shine_empty_state.dart';
-import '../../../shared/widgets/status_chip.dart';
-import '../../../shared/widgets/ux_components.dart';
+import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/app_background.dart';
+import '../../../shared/widgets/choice_row.dart';
+import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/saved_notice.dart';
+import '../../../shared/widgets/shine_buttons.dart';
+import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_toast.dart';
+import '../../visits/presentation/widgets/my_visit_rows.dart';
 
+/// The person's own visits, newest day first, with the ones that still have to
+/// be sent on top.
 class MyVisitsScreen extends ConsumerStatefulWidget {
   const MyVisitsScreen({super.key});
 
@@ -33,414 +36,299 @@ class MyVisitsScreen extends ConsumerStatefulWidget {
 }
 
 class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
-  VisitStatus? _tab;
-  final _searchController = TextEditingController();
-  final _searchDebounce = Debouncer();
-  final _loadGen = LoadGeneration();
-  List<Visit> _visits = [];
-  List<PendingVisit> _pending = [];
-  bool _initialLoading = true;
-  bool _refreshing = false;
-  bool _syncing = false;
-  String? _error;
+  static const _filters = [null, VisitStatus.ongoing, VisitStatus.completed];
+
+  final _search = TextEditingController();
+  final _scroll = ScrollController();
+  VisitStatus? _filter;
 
   @override
   void initState() {
     super.initState();
-    _load(isRefresh: false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(ref.read(myVisitsProvider.notifier).ensure());
+      // Land shapes and photos for the rows.
+      unawaited(ref.read(farmsProvider.notifier).ensure());
+    });
   }
 
   @override
   void dispose() {
-    _searchDebounce.dispose();
-    _searchController.dispose();
+    _search.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
-  Future<void> _load({bool isRefresh = true}) async {
-    final gen = _loadGen.next();
-    if (mounted) {
-      setState(() {
-        if (_visits.isEmpty && _pending.isEmpty) {
-          _initialLoading = true;
-        } else {
-          _refreshing = true;
-        }
-        _error = null;
-      });
-    }
-    try {
-      final user = ref.read(currentUserProvider)!;
-      final pending = await OfflineVisitStore.instance.all();
-      List<Visit> visits = [];
-      try {
-        visits = await ref.read(visitRepositoryProvider).getMyVisits(
-              user.id,
-              VisitFilter(search: _searchController.text, status: _tab),
-            );
-      } catch (e) {
-        // Keep showing pending offline visits even when API is unreachable.
-        if (!isNetworkError(e) || pending.isEmpty) rethrow;
-      }
-      if (!mounted || !_loadGen.isCurrent(gen)) return;
-      setState(() {
-        _visits = visits;
-        _pending = _filterPending(pending);
-        _initialLoading = false;
-        _refreshing = false;
-      });
-    } catch (e) {
-      if (!mounted || !_loadGen.isCurrent(gen)) return;
-      setState(() {
-        _initialLoading = false;
-        _refreshing = false;
-        _error = formatApiError(e);
-      });
+  Future<void> _refresh() async {
+    if (ref.read(queuedVisitsProvider).isNotEmpty) await _send();
+    await ref.read(myVisitsProvider.notifier).refresh();
+  }
+
+  Future<void> _send() async {
+    final result = await ref.read(visitSyncCoordinatorProvider).syncNow();
+    if (!mounted) return;
+    final l10n = context.l10n;
+    if (result.synced > 0) {
+      showShineToast(context, l10n.visitsSent(result.synced));
+    } else if (result.wentOffline) {
+      showShineToast(context, l10n.stillOfflineSyncRetryLater, isError: true);
     }
   }
 
-  List<PendingVisit> _filterPending(List<PendingVisit> pending) {
-    final q = _searchController.text.trim().toLowerCase();
-    var filtered = pending;
-    if (q.isNotEmpty) {
-      filtered = filtered
-          .where((p) => p.farmName.toLowerCase().contains(q))
-          .toList();
-    }
-    // Pending items are always "completed" locally but waiting to sync.
-    if (_tab == VisitStatus.ongoing) return const [];
-    return filtered;
+  /// New results start from the top.
+  void _narrow(VoidCallback change) {
+    setState(change);
+    if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  Future<void> _syncPending() async {
-    if (_syncing) return;
-    setState(() => _syncing = true);
-    try {
-      final result = await ref.read(visitSyncCoordinatorProvider).syncNow();
-      if (!mounted) return;
-      if (result.synced > 0) {
-        showShineToast(context, result.synced == 1 ? context.l10n.offlineVisitSynced(result.synced) : context.l10n.offlineVisitsSynced(result.synced));
-      } else if (result.wentOffline) {
-        showShineToast(context, context.l10n.stillOfflineSyncRetryLater, isError: true);
-      } else if (result.remaining == 0 && result.failed == 0) {
-        showShineToast(context, context.l10n.nothingWaitingToSync);
-      }
-      await _load();
-    } finally {
-      if (mounted) setState(() => _syncing = false);
-    }
+  void _clear() => _narrow(() {
+        _search.clear();
+        _filter = null;
+      });
+
+  bool _named(String farm) =>
+      farm.toLowerCase().contains(_search.text.trim().toLowerCase());
+
+  void _open(Visit visit) {
+    final finished =
+        visit.status == VisitStatus.completed && visit.id.isNotEmpty;
+    unawaited(
+      context.push(
+        finished
+            ? AppRoutes.visitDetail.replaceFirst(':id', visit.id)
+            : AppRoutes.farmDetail.replaceFirst(':id', visit.farmId),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<int>(appRefreshProvider, (previous, next) {
-      if (previous != null && previous != next) _load();
-    });
-
-    final dateFormat = DateFormat('dd MMM yyyy, hh:mm a');
-    final totalCount = _visits.length + _pending.length;
+    final l10n = context.l10n;
+    final saved = ref.watch(myVisitsProvider);
+    final all = saved.data ?? const <Visit>[];
+    final queued = ref.watch(queuedVisitsProvider);
+    final farms = {
+      for (final f in ref.watch(farmsProvider).data ?? const <Farm>[]) f.id: f,
+    };
+    final waiting = [
+      if (_filter != VisitStatus.ongoing)
+        for (final v in queued)
+          if (_named(v.farmName)) v,
+    ];
 
     return AppBackground(
       header: PageHeader(
-        title: context.l10n.myVisits,
-        subtitle: _initialLoading
-            ? context.l10n.loading
-            : _pending.isEmpty
-                ? context.l10n.visitRecordsCount(totalCount)
-                : context.l10n.visitsWaitingToSync(
-                    totalCount,
-                    _pending.length,
-                  ),
-        trailing: _pending.isEmpty
-            ? null
-            : IconButton(
-                tooltip: context.l10n.syncNow,
-                onPressed: _syncing ? null : _syncPending,
-                icon: _syncing
-                    ? SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: AppColors.leaf,
-                        ),
-                      )
-                    : const Icon(Icons.cloud_upload_outlined),
-              ),
+        title: l10n.myVisits,
+        subtitle: saved.isFirstLoad
+            ? l10n.loading
+            : l10n.visitCount(all.length + queued.length),
       ),
+      child: RefreshIndicator(
+        onRefresh: _refresh,
+        child: CustomScrollView(
+          controller: _scroll,
+          physics: const AlwaysScrollableScrollPhysics(),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          slivers: [
+            SliverToBoxAdapter(
+              child: SavedNotice(
+                saved: saved,
+                onRetry: () => ref.read(myVisitsProvider.notifier).refresh(),
+              ),
+            ),
+            if (saved.isFirstLoad || all.isNotEmpty || queued.isNotEmpty)
+              SliverFloatingHeader(child: _controls(all)),
+            if (waiting.isNotEmpty)
+              SliverToBoxAdapter(child: _waiting(waiting, farms)),
+            ..._visits(saved.isFirstLoad, saved.error, all, waiting, farms),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _controls(List<Visit> all) {
+    final l10n = context.l10n;
+    return ColoredBox(
+      color: AppColors.canvas,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SoftRefreshBar(visible: _refreshing),
-          if (_syncing)
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: SlowOperationNotice(
-                active: true,
-                message: context.l10n.syncingOfflineVisits,
-              ),
-            ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-            child: TextField(
-              controller: _searchController,
-              onChanged: (_) => _searchDebounce.run(
-                () => _load(isRefresh: _visits.isNotEmpty || _pending.isNotEmpty),
-              ),
-              decoration: InputDecoration(
-                hintText: context.l10n.searchByFarmName,
-                prefixIcon: Icon(Icons.search_rounded),
-              ),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.sm,
+              AppSpacing.lg,
+              AppSpacing.sm,
+            ),
+            child: ShineSearchBar(
+              controller: _search,
+              hint: l10n.searchByFarmName,
+              onChanged: (_) => _narrow(() {}),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: SegmentedButton<VisitStatus?>(
-              segments: [
-                ButtonSegment(value: null, label: Text(context.l10n.all)),
-                ButtonSegment(
-                  value: VisitStatus.ongoing,
-                  label: Text(context.l10n.ongoing),
-                ),
-                ButtonSegment(
-                  value: VisitStatus.completed,
-                  label: Text(context.l10n.visitCompleted),
-                ),
-              ],
-              selected: {_tab},
-              onSelectionChanged: (s) {
-                setState(() => _tab = s.first);
-                _load(isRefresh: _visits.isNotEmpty || _pending.isNotEmpty);
-              },
-            ),
+          ChoiceRow<VisitStatus?>(
+            values: _filters,
+            selected: _filter,
+            label: (status) {
+              if (status == null) return l10n.all;
+              final name = status == VisitStatus.ongoing
+                  ? l10n.ongoing
+                  : l10n.visitCompleted;
+              final count = all.where((v) => v.status == status).length;
+              return count == 0 ? name : '$name $count';
+            },
+            onSelected: (status) => _narrow(() => _filter = status),
           ),
-          SizedBox(height: 8),
-          Expanded(
-            child: _initialLoading
-                ? const ListLoadingSkeleton(itemCount: 4, itemHeight: 88)
-                : _error != null && _visits.isEmpty && _pending.isEmpty
-                    ? Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: FriendlyErrorBanner(
-                            message: _error!,
-                            onRetry: () => _load(isRefresh: false),
-                          ),
-                        ),
-                      )
-                    : totalCount == 0
-                        ? ShineEmptyState(
-                            icon: Icons.history_rounded,
-                            title: context.l10n.noVisitsYet,
-                            subtitle: context.l10n.yourFarmVisitsAppearHere,
-                          )
-                        : RefreshIndicator(
-                            onRefresh: () async {
-                              await _syncPending();
-                              await _load(isRefresh: true);
-                            },
-                            color: AppColors.primary,
-                            child: ListView.builder(
-                              padding: const EdgeInsets.all(16),
-                              physics: const AlwaysScrollableScrollPhysics(
-                                parent: BouncingScrollPhysics(),
-                              ),
-                              addRepaintBoundaries: true,
-                              itemCount: _pending.length + _visits.length,
-                              itemBuilder: (context, index) {
-                                if (index < _pending.length) {
-                                  final pending = _pending[index];
-                                  return StaggeredListItem(
-                                    index: index,
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(bottom: 10),
-                                      child: _PendingVisitCard(
-                                        pending: pending,
-                                        dateFormat: dateFormat,
-                                        onSync: _syncing ? null : _syncPending,
-                                      ),
-                                    ),
-                                  );
-                                }
-                                final visit =
-                                    _visits[index - _pending.length];
-                                return StaggeredListItem(
-                                  index: index,
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(bottom: 10),
-                                    child: ShineCard(
-                                      onTap: () {
-                                        if (visit.status ==
-                                                VisitStatus.completed &&
-                                            visit.id.isNotEmpty) {
-                                          context.push(
-                                            AppRoutes.visitDetail.replaceFirst(
-                                              ':id',
-                                              visit.id,
-                                            ),
-                                          );
-                                        } else {
-                                          context.push(
-                                            AppRoutes.farmDetail.replaceFirst(
-                                              ':id',
-                                              visit.farmId,
-                                            ),
-                                          );
-                                        }
-                                      },
-                                      accentColor:
-                                          visit.status == VisitStatus.ongoing
-                                              ? AppColors.info
-                                              : AppColors.secondary,
-                                      child: Row(
-                                        children: [
-                                          Expanded(
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Text(
-                                                  visit.farmName,
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .titleMedium,
-                                                ),
-                                                const SizedBox(height: 4),
-                                                Text(
-                                                  dateFormat
-                                                      .format(visit.startedAt),
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .bodyMedium,
-                                                ),
-                                                if (visit
-                                                    .formAnswers.isNotEmpty) ...[
-                                                  const SizedBox(height: 6),
-                                                  Text(
-                                                    visit.formAnswers
-                                                        .take(2)
-                                                        .map(
-                                                          (a) =>
-                                                              '${a.questionLabel}: ${a.displayValue()}',
-                                                        )
-                                                        .join(' · '),
-                                                    maxLines: 2,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .bodySmall
-                                                        ?.copyWith(
-                                                          color: AppColors
-                                                              .textSecondary,
-                                                        ),
-                                                  ),
-                                                ] else if (visit.textNote !=
-                                                        null &&
-                                                    visit.textNote!
-                                                        .isNotEmpty) ...[
-                                                  const SizedBox(height: 6),
-                                                  Text(
-                                                    visit.textNote!,
-                                                    maxLines: 2,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .bodySmall
-                                                        ?.copyWith(
-                                                          color: AppColors
-                                                              .textSecondary,
-                                                          fontStyle:
-                                                              FontStyle.italic,
-                                                        ),
-                                                  ),
-                                                ],
-                                              ],
-                                            ),
-                                          ),
-                                          Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.end,
-                                            children: [
-                                              StatusChip(status: visit.status),
-                                              const SizedBox(height: 6),
-                                              SyncStatusChip(
-                                                status: visit.syncStatus,
-                                              ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+      ),
+    );
+  }
+
+  Widget _waiting(List<PendingVisit> visits, Map<String, Farm> farms) {
+    final l10n = context.l10n;
+    return ValueListenableBuilder<bool>(
+      valueListenable: ref.read(visitSyncCoordinatorProvider).isSyncing,
+      builder: (context, sending, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionHeader(
+            title: l10n.visitsWaitingToSend(visits.length),
+            subtitle: l10n.visitsWaitingHint,
+          ),
+          RowGroup(
+            children: [
+              for (final visit in visits)
+                WaitingVisitRow(visit: visit, farm: farms[visit.farmId]),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.md,
+              AppSpacing.lg,
+              0,
+            ),
+            child: ShinePrimaryButton(
+              label: l10n.sendNow,
+              icon: Icons.cloud_upload_rounded,
+              isLoading: sending,
+              onPressed: () => unawaited(_send()),
+            ),
           ),
         ],
       ),
     );
+  }
+
+  List<Widget> _visits(
+    bool loading,
+    Object? error,
+    List<Visit> all,
+    List<PendingVisit> waiting,
+    Map<String, Farm> farms,
+  ) {
+    final l10n = context.l10n;
+    Widget fill(Widget child) =>
+        SliverFillRemaining(hasScrollBody: false, child: child);
+
+    if (loading) return const [SliverToBoxAdapter(child: MyVisitsSkeleton())];
+    if (all.isEmpty) {
+      if (error != null) {
+        return [
+          fill(
+            ShineEmptyState.error(
+              context: context,
+              message: formatApiError(error),
+              onRetry: _refresh,
+            ),
+          ),
+        ];
+      }
+      if (waiting.isNotEmpty) return const [];
+      return [
+        fill(
+          ShineEmptyState(
+            icon: Icons.history_rounded,
+            title: l10n.noVisitsYet,
+            subtitle: l10n.yourFarmVisitsAppearHere,
+            action: ShinePrimaryButton(
+              label: l10n.farmsToVisit,
+              onPressed: () => switchExecutiveTab(ref, 1),
+            ),
+          ),
+        ),
+      ];
+    }
+
+    final days = _byDay([
+      for (final v in all)
+        if ((_filter == null || v.status == _filter) && _named(v.farmName)) v,
+    ]);
+    if (days.isEmpty) {
+      if (waiting.isNotEmpty) return const [];
+      return [
+        fill(
+          ShineEmptyState(
+            icon: Icons.search_off_rounded,
+            title: l10n.noVisitsFound,
+            subtitle: l10n.tryAdjustingFilters,
+            action: ShineSecondaryButton(
+              label: l10n.clearFilters,
+              onPressed: _clear,
+            ),
+          ),
+        ),
+      ];
+    }
+    return [
+      SliverPadding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+        sliver: SliverList.builder(
+          itemCount: days.length,
+          itemBuilder: (context, i) {
+            final visits = days[i];
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SectionHeader(title: dayName(context, visits.first.startedAt)),
+                RowGroup(
+                  children: [
+                    for (final visit in visits)
+                      MyVisitRow(
+                        key: ValueKey(visit.id),
+                        visit: visit,
+                        farm: farms[visit.farmId],
+                        onTouch: visit.status == VisitStatus.completed
+                            ? () => preloadVisit(ref, visit.id)
+                            : () => preloadFarm(ref, visit.farmId),
+                        onTap: () => _open(visit),
+                      ),
+                  ],
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    ];
   }
 }
 
-class _PendingVisitCard extends StatelessWidget {
-  const _PendingVisitCard({
-    required this.pending,
-    required this.dateFormat,
-    this.onSync,
-  });
-
-  final PendingVisit pending;
-  final DateFormat dateFormat;
-  final VoidCallback? onSync;
-
-  @override
-  Widget build(BuildContext context) {
-    final syncStatus = pending.lastError != null
-        ? SyncStatus.syncFailed
-        : SyncStatus.pendingSync;
-
-    return ShineCard(
-      onTap: onSync,
-      accentColor: AppColors.warning,
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  pending.farmName,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  dateFormat.format(pending.checkinAt),
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  pending.lastError ?? context.l10n.savedOnDeviceTapToSync,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                ),
-              ],
-            ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              StatusChip(status: VisitStatus.completed),
-              const SizedBox(height: 6),
-              SyncStatusChip(status: syncStatus),
-            ],
-          ),
-        ],
-      ),
-    );
+/// Newest day first, and the newest visit first in each day.
+List<List<Visit>> _byDay(List<Visit> visits) {
+  final sorted = [...visits]
+    ..sort((a, b) => b.startedAt.compareTo(a.startedAt));
+  final days = <List<Visit>>[];
+  for (final visit in sorted) {
+    final same = days.isNotEmpty &&
+        DateUtils.isSameDay(
+          days.last.first.startedAt.toLocal(),
+          visit.startedAt.toLocal(),
+        );
+    same ? days.last.add(visit) : days.add([visit]);
   }
+  return days;
 }
