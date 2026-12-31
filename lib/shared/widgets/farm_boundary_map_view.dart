@@ -5,7 +5,6 @@ import 'package:latlong2/latlong.dart';
 import '../../core/theme/app_colors.dart';
 import '../utils/geo_area.dart';
 import '../utils/india_map_bounds.dart';
-import '../../shared/utils/l10n_ext.dart';
 import '../utils/l10n_ext.dart';
 
 /// Map for farm boundary picking — shows employee GPS + optional boundary pins.
