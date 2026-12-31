@@ -22,6 +22,9 @@ import '../../data/models/interaction.dart';
 import '../../shared/models/farm_boundary.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/providers/locale_provider.dart';
+import '../../shared/utils/l10n_ext.dart';
+import '../../shared/widgets/shine_buttons.dart';
+import '../../shared/widgets/shine_empty_state.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -136,6 +139,17 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) => _resolveRedirect(
       state,
       ref.read(authProvider),
+    ),
+    errorBuilder: (context, _) => Scaffold(
+      body: ShineEmptyState(
+        icon: Icons.link_off_rounded,
+        title: context.l10n.pageNotFound,
+        subtitle: context.l10n.pageNotFoundHelp,
+        action: ShineSecondaryButton(
+          label: context.l10n.goHome,
+          onPressed: () => context.go(AppRoutes.welcome),
+        ),
+      ),
     ),
     routes: [
       GoRoute(
