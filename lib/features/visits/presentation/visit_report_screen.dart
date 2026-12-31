@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -190,13 +189,11 @@ class _Times extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
-    final clock =
-        DateFormat.jm(Localizations.localeOf(context).toLanguageTag());
     final spent = durationText(context, visit.durationMinutes);
     final facts = [
-      (l10n.startedLabel, clock.format(visit.startedAt.toLocal())),
+      (l10n.startedLabel, clockTime(visit.startedAt)),
       if (visit.endedAt != null)
-        (l10n.finishedLabel, clock.format(visit.endedAt!.toLocal())),
+        (l10n.finishedLabel, clockTime(visit.endedAt!)),
       if (spent.isNotEmpty) (l10n.timeSpentLabel, spent),
     ];
     final stacked = isCramped(context);

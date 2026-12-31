@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -29,10 +28,6 @@ List<List<Visit>> visitsByDay(List<Visit> visits) {
   }
   return days;
 }
-
-String _clock(BuildContext context, DateTime time) =>
-    DateFormat.jm(Localizations.localeOf(context).toLanguageTag())
-        .format(time.toLocal());
 
 /// One of the person's own visits: which farm, when, and what was left there.
 class MyVisitRow extends StatelessWidget {
@@ -72,7 +67,7 @@ class MyVisitRow extends StatelessWidget {
             children: [
               Text(
                 [
-                  _clock(context, visit.startedAt),
+                  clockTime(visit.startedAt),
                   if (spent.isNotEmpty) spent,
                 ].join(' · '),
                 style: text.bodyMedium,
@@ -133,7 +128,7 @@ class WaitingVisitRow extends StatelessWidget {
         children: [
           Text(
             '${dayName(context, visit.checkinAt)} · '
-            '${_clock(context, visit.checkinAt)}',
+            '${clockTime(visit.checkinAt)}',
             style: text.bodyMedium,
           ),
           if (failed.isNotEmpty)

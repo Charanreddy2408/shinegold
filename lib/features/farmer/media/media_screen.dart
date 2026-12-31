@@ -72,11 +72,23 @@ class _MediaCard extends StatelessWidget {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final sign = Center(
-      child: Icon(
-        item.isVideo ? Icons.smart_display_rounded : Icons.photo_rounded,
-        size: 56,
-        color: AppColors.leaf,
-      ),
+      child: item.isVideo
+          ? const DecoratedBox(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+                boxShadow: AppColors.cardShadow,
+              ),
+              child: SizedBox.square(
+                dimension: 64,
+                child: Icon(
+                  Icons.play_arrow_rounded,
+                  size: 40,
+                  color: AppColors.leaf,
+                ),
+              ),
+            )
+          : const Icon(Icons.photo_rounded, size: 48, color: Colors.white),
     );
     final picture = item.previewUrl ?? (item.isVideo ? null : item.url);
     return ShineCard(
@@ -88,7 +100,12 @@ class _MediaCard extends StatelessWidget {
           AspectRatio(
             aspectRatio: 16 / 9,
             child: picture == null
-                ? ColoredBox(color: AppColors.leafSoft, child: sign)
+                ? DecoratedBox(
+                    decoration: const BoxDecoration(
+                      gradient: ShineImage.outOfFocus,
+                    ),
+                    child: sign,
+                  )
                 : ShineImage(url: picture, radius: 0, placeholder: sign),
           ),
           Padding(

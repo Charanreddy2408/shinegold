@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/visit_form.dart';
+import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/farm_row.dart';
@@ -42,7 +42,6 @@ class ReportStep extends StatelessWidget {
     final l10n = context.l10n;
     final prefill = form.prefill;
     final started = prefill.checkinTime?.toLocal();
-    final locale = Localizations.localeOf(context).toLanguageTag();
     return StepPage(
       children: [
         if (started != null)
@@ -50,9 +49,7 @@ class ReportStep extends StatelessWidget {
             padding: _sides + const EdgeInsets.only(bottom: AppSpacing.lg),
             child: Text(
               [
-                l10n.visitStartedAt(
-                  DateFormat.jm(locale).format(started),
-                ),
+                l10n.visitStartedAt(clockTime(started)),
                 if ((prefill.farmerContactName ?? '').trim().isNotEmpty)
                   prefill.farmerContactName!.trim(),
               ].join(' · '),
@@ -214,7 +211,6 @@ class ReviewStep extends StatelessWidget {
     );
   }
 }
-
 
 /// The form is on its way. Same shape as the first questions.
 class ReportSkeleton extends StatelessWidget {

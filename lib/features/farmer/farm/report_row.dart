@@ -8,6 +8,7 @@ import '../../../data/models/farmer_app.dart';
 import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../widgets/money_row.dart';
+import '../../../core/theme/app_colors.dart';
 
 IconData reportIcon(ReportKind kind) =>
     kind == ReportKind.water ? Icons.water_drop_rounded : Icons.layers_rounded;
@@ -26,6 +27,9 @@ class ReportRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MoneyRow(
         icon: reportIcon(report.kind),
+        color: report.kind == ReportKind.water
+            ? AppColors.chart6
+            : AppColors.chart4,
         title: reportTitle(context.l10n, report.kind),
         line: [
           shortDay(context, report.takenOn),

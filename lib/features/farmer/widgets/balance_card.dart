@@ -61,7 +61,7 @@ class BalanceCard extends StatelessWidget {
 class SunCard extends StatelessWidget {
   const SunCard({
     super.key,
-    required this.title,
+    this.title,
     this.amount,
     this.lines = const [],
     required this.rays,
@@ -71,7 +71,8 @@ class SunCard extends StatelessWidget {
     this.button,
   });
 
-  final String title;
+  /// Left out when the page is already called the same.
+  final String? title;
   final String? amount;
   final List<String> lines;
   final int rays;
@@ -103,15 +104,16 @@ class SunCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        title,
-                        style: amount == null
-                            ? text.headlineMedium
-                            : text.titleMedium,
+                    if (title != null)
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          title!,
+                          style: amount == null
+                              ? text.headlineMedium
+                              : text.titleMedium,
+                        ),
                       ),
-                    ),
                     if (amount != null)
                       // An amount is never cut or broken over two lines.
                       FittedBox(

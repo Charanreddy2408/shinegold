@@ -24,6 +24,10 @@ String dayName(BuildContext context, DateTime date) {
   return shortDay(context, date);
 }
 
+/// A time of day, `3:43 PM`. The same in every language: the short Kannada and
+/// Telugu forms are single letters that nobody reads as morning or evening.
+String clockTime(DateTime time) => DateFormat.jm('en').format(time.toLocal());
+
 /// How far a harvest is from today: `Tomorrow`, `In 12 days`, `3 days ago`.
 String harvestCountdown(BuildContext context, DateTime date, {DateTime? now}) {
   final days = DateUtils.dateOnly(date.toLocal())

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/utils/cramped.dart';
+import '../../../shared/widgets/stat_tile.dart';
 
 /// One dated line of money, as in a passbook: what it was, and how much.
 class MoneyRow extends StatelessWidget {
@@ -13,11 +14,15 @@ class MoneyRow extends StatelessWidget {
     required this.line,
     this.amount,
     this.isIn = false,
+    this.color = AppColors.chart1,
     this.tag,
     this.onTap,
   });
 
   final IconData icon;
+
+  /// Each kind of row keeps its own colour everywhere.
+  final Color color;
   final String title;
   final String line;
   final String? amount;
@@ -52,10 +57,7 @@ class MoneyRow extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  SizedBox(
-                    width: 48,
-                    child: Icon(icon, color: AppColors.leaf, size: 28),
-                  ),
+                  TintIcon(icon: icon, color: color, size: 44),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(

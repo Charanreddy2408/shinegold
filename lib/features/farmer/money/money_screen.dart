@@ -127,8 +127,8 @@ class _Months extends ConsumerWidget {
         add(paid, payment.at, payment.amount);
       }
     }
-    for (final payout
-        in ref.watch(buybackProvider).data?.payouts ?? const <BuybackPayout>[]) {
+    for (final payout in ref.watch(buybackProvider).data?.payouts ??
+        const <BuybackPayout>[]) {
       add(got, payout.paidAt, payout.amount);
     }
     if ([...paid, ...got].every((n) => n == 0)) return const SizedBox.shrink();
@@ -225,6 +225,7 @@ class _Passbook extends ConsumerWidget {
       PaymentMethod.other => null,
     };
     return MoneyRow(
+      color: AppColors.chart5,
       icon: Icons.north_east_rounded,
       title: l10n.youPaid,
       line: [

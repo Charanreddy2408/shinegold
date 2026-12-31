@@ -30,7 +30,7 @@ class ShineImage extends StatelessWidget {
   /// Shown until the photo arrives, and in its place when it cannot.
   final Widget? placeholder;
 
-  static const _outOfFocus = LinearGradient(
+  static const outOfFocus = LinearGradient(
     begin: Alignment(-0.3, -1),
     end: Alignment(0.3, 1),
     colors: [
@@ -51,7 +51,7 @@ class ShineImage extends StatelessWidget {
       child: ClipRSuperellipse(
         borderRadius: BorderRadius.circular(radius),
         child: DecoratedBox(
-          decoration: const BoxDecoration(gradient: _outOfFocus),
+          decoration: const BoxDecoration(gradient: outOfFocus),
           child: SizedBox(
             width: width,
             height: height,
