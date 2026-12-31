@@ -11,6 +11,7 @@ import '../../data/models/password_reset_request.dart';
 import '../../data/models/user.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../services/notification_service.dart';
+import '../utils/drafts.dart';
 import 'locale_provider.dart';
 import 'repository_providers.dart';
 
@@ -170,6 +171,7 @@ class AuthNotifier extends StateNotifier<AsyncValue<AuthSession?>> {
     // Deliberate logout (not a dropped session): re-arm the first-run language
     // screen so the next sign-in starts with the language choice again.
     await LocaleNotifier.resetLanguagePrompt();
+    Drafts.clear();
     await _dio.savedReplies.clear();
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_sessionKey);
