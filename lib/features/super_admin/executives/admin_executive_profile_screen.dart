@@ -138,7 +138,7 @@ class _AdminExecutiveProfileScreenState
       backgroundColor: AppColors.canvasDeep,
       body: AppBackground(
         header: GradientHeader(
-          title: _executive.name.split(' ').first,
+          title: _executive.name,
           subtitle: context.l10n.fieldExecutiveId(_executive.employeeId),
           compact: true,
           leading: IconButton(
