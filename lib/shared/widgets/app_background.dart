@@ -1,70 +1,120 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../utils/l10n_ext.dart';
 import 'balanced_text.dart';
+import 'night_field.dart';
 import 'shine_bottom_nav.dart';
 
-/// The page canvas: an optional [header] that stays put, then the content.
+/// Every page: a [header] on the night field, and under it the content on a
+/// light sheet with round corners.
 ///
-/// A hairline appears under the header once content scrolls beneath it.
-class AppBackground extends StatefulWidget {
+/// With a [hero] the page opens on the field itself, and the sheet slides up
+/// over it as the person scrolls.
+class AppBackground extends StatelessWidget {
   const AppBackground({
     super.key,
     required this.child,
     this.header,
     this.maxWidth = 760,
-  });
+  })  : hero = null,
+        sheet = const [],
+        onRefresh = null;
+
+  const AppBackground.hero({
+    super.key,
+    required Widget this.header,
+    required Widget this.hero,
+    required this.sheet,
+    required Future<void> Function() this.onRefresh,
+    this.maxWidth = 760,
+  }) : child = const SizedBox.shrink();
 
   final Widget child;
   final Widget? header;
+  final Widget? hero;
+  final List<Widget> sheet;
+  final Future<void> Function()? onRefresh;
 
   /// Lines and cards stay readable on a laptop instead of stretching across.
   final double maxWidth;
 
-  @override
-  State<AppBackground> createState() => _AppBackgroundState();
-}
-
-class _AppBackgroundState extends State<AppBackground> {
-  bool _scrolled = false;
-
-  bool _onScroll(ScrollMetrics metrics) {
-    if (metrics.axis != Axis.vertical) return false;
-    final scrolled = metrics.extentBefore > 0;
-    if (scrolled != _scrolled) setState(() => _scrolled = scrolled);
-    return false;
-  }
+  static const _corners = BorderRadius.vertical(
+    top: Radius.circular(AppSpacing.radiusXl),
+  );
 
   Widget _column(Widget child) => Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: widget.maxWidth),
+          constraints: BoxConstraints(maxWidth: maxWidth),
           child: child,
         ),
       );
 
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(
-      color: AppColors.canvas,
+    if (header == null) {
+      return ColoredBox(color: AppColors.canvas, child: _column(child));
+    }
+    return NightField(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (widget.header != null) ...[
-            _column(widget.header!),
-            AnimatedContainer(
-              duration: AppMotion.press,
-              height: 1,
-              color: _scrolled ? AppColors.hairline : AppColors.canvas,
-            ),
-          ],
+          OnNight(child: _column(header!)),
           Expanded(
-            child: NotificationListener<ScrollUpdateNotification>(
-              onNotification: (n) => _onScroll(n.metrics),
-              child: _column(widget.child),
+            child: hero == null
+                ? ClipRRect(
+                    borderRadius: _corners,
+                    child: ColoredBox(
+                      color: AppColors.canvas,
+                      child: _column(child),
+                    ),
+                  )
+                : _slidingSheet(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _slidingSheet() {
+    final content = _column(
+      Padding(
+        padding: const EdgeInsets.only(
+          top: AppSpacing.lg,
+          bottom: AppSpacing.xxxl,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: sheet,
+        ),
+      ),
+    );
+    return RefreshIndicator(
+      onRefresh: onRefresh!,
+      child: CustomScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverToBoxAdapter(child: OnNight(child: _column(hero!))),
+          // At least down to the bottom of the screen, however little is on it.
+          SliverLayoutBuilder(
+            builder: (_, box) => SliverToBoxAdapter(
+              child: Container(
+                constraints: BoxConstraints(
+                  minHeight: math.max(
+                    0,
+                    box.viewportMainAxisExtent - box.precedingScrollExtent,
+                  ),
+                ),
+                decoration: const BoxDecoration(
+                  color: AppColors.canvas,
+                  borderRadius: _corners,
+                ),
+                child: content,
+              ),
             ),
           ),
         ],
@@ -73,7 +123,7 @@ class _AppBackgroundState extends State<AppBackground> {
   }
 }
 
-/// Page title on the canvas, with room for a back button and actions.
+/// Page title on the field, with room for a back button and actions.
 class PageHeader extends StatelessWidget {
   const PageHeader({
     super.key,
