@@ -64,6 +64,9 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
   final List<XFile> _farmPhotos = [];
   static const _maxFarmPhotos = 5;
 
+  /// Matches the backend limit.
+  static const _maxAcres = 1000;
+
   @override
   void initState() {
     super.initState();
@@ -231,6 +234,19 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
     setState(() {});
   }
 
+  bool _validateAcres() {
+    final acres = double.tryParse(_acres.text.trim());
+    if (acres == null || acres <= 0) {
+      _showError(context.l10n.enterTotalAcres);
+      return false;
+    }
+    if (acres > _maxAcres) {
+      _showError(context.l10n.acresTooLarge(_maxAcres));
+      return false;
+    }
+    return true;
+  }
+
   bool _validateFarmStep() {
     if (_farmName.text.trim().isEmpty) {
       _showError(context.l10n.enterFarmName);
@@ -252,11 +268,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
       _showError(context.l10n.selectHarvestDate);
       return false;
     }
-    final acres = double.tryParse(_acres.text.trim());
-    if (acres == null || acres <= 0) {
-      _showError(context.l10n.enterTotalAcres);
-      return false;
-    }
+    if (!_validateAcres()) return false;
     final plants = int.tryParse(_plantCount.text.trim());
     if (plants == null || plants < 1) {
       _showError(context.l10n.enterNumberOfPlants);
@@ -296,11 +308,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
       _showError(context.l10n.farmBoundaryRequiredGoBack);
       return false;
     }
-    final acres = double.tryParse(_acres.text.trim());
-    if (acres == null || acres <= 0) {
-      _showError(context.l10n.enterTotalAcres);
-      return false;
-    }
+    if (!_validateAcres()) return false;
     return true;
   }
 

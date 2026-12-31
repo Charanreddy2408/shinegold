@@ -1981,6 +1981,11 @@ class AppLocalizationsKn extends AppLocalizations {
   String get harvestDateInput => 'ಬೆಳೆ ಕೊಯ್ಲು ದಿನಾಂಕ';
 
   @override
+  String acresTooLarge(int max) {
+    return 'ಒಟ್ಟು ಎಕರೆಗಳು $max ಕ್ಕಿಂತ ಹೆಚ್ಚಿರಬಾರದು. ಸಂಖ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.';
+  }
+
+  @override
   String get selectHarvestDate => 'ಕೊಯ್ಲು ದಿನಾಂಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ';
 
   @override

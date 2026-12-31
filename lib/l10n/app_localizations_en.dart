@@ -1976,6 +1976,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get harvestDateInput => 'Harvest Date';
 
   @override
+  String acresTooLarge(int max) {
+    return 'Total acres cannot be more than $max. Check the number.';
+  }
+
+  @override
   String get selectHarvestDate => 'Select the harvest date';
 
   @override

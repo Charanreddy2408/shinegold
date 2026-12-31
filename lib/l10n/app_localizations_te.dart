@@ -1985,6 +1985,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get harvestDateInput => 'పంట తేదీ';
 
   @override
+  String acresTooLarge(int max) {
+    return 'మొత్తం ఎకరాలు $max కంటే ఎక్కువ ఉండకూడదు. సంఖ్యను సరిచూడండి.';
+  }
+
+  @override
   String get selectHarvestDate => 'కోత తేదీని ఎంచుకోండి';
 
   @override

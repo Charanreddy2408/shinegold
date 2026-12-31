@@ -3652,6 +3652,12 @@ abstract class AppLocalizations {
   /// **'Harvest Date'**
   String get harvestDateInput;
 
+  /// No description provided for @acresTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Total acres cannot be more than {max}. Check the number.'**
+  String acresTooLarge(int max);
+
   /// No description provided for @selectHarvestDate.
   ///
   /// In en, this message translates to:

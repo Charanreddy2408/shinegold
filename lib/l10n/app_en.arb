@@ -1093,6 +1093,14 @@
   "harvestTypeVegetableAndFruit": "Vegetable & Fruit",
   "selectHarvestType": "Select a harvest type",
   "harvestDateInput": "Harvest Date",
+  "acresTooLarge": "Total acres cannot be more than {max}. Check the number.",
+  "@acresTooLarge": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "selectHarvestDate": "Select the harvest date",
   "totalAcresInput": "Total Acres",
   "numberOfPlantsInput": "Number of Plants",

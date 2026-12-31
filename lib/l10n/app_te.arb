@@ -591,6 +591,7 @@
   "harvestTypeVegetableAndFruit": "కూరగాయ & పండు",
   "selectHarvestType": "కోత రకాన్ని ఎంచుకోండి",
   "harvestDateInput": "పంట తేదీ",
+  "acresTooLarge": "మొత్తం ఎకరాలు {max} కంటే ఎక్కువ ఉండకూడదు. సంఖ్యను సరిచూడండి.",
   "selectHarvestDate": "కోత తేదీని ఎంచుకోండి",
   "totalAcresInput": "మొత్తం ఎకరాలు",
   "numberOfPlantsInput": "మొక్కల సంఖ్య",
