@@ -85,8 +85,7 @@ class _ShineShellState extends State<ShineShell> {
   @override
   Widget build(BuildContext context) {
     final ShineShell(:currentIndex, :onTap, :items, :tabs, :busy) = widget;
-    final wide = MediaQuery.sizeOf(context).width >=
-        ShineShell.railBreakpoint;
+    final wide = MediaQuery.sizeOf(context).width >= ShineShell.railBreakpoint;
     final content = Stack(
       children: [
         Positioned.fill(
@@ -121,8 +120,11 @@ class _ShineShellState extends State<ShineShell> {
               children: [
                 DecoratedBox(
                   decoration: const BoxDecoration(
-                    color: AppColors.surfaceCard,
-                    border: Border(right: BorderSide(color: AppColors.hairline)),
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [AppColors.night, AppColors.nightMid],
+                    ),
                   ),
                   child: SafeArea(
                     right: false,
@@ -149,8 +151,12 @@ class _ShineShellState extends State<ShineShell> {
           ? null
           : DecoratedBox(
               decoration: const BoxDecoration(
-                color: AppColors.surfaceCard,
-                border: Border(top: BorderSide(color: AppColors.hairline)),
+                gradient: LinearGradient(
+                  colors: [AppColors.night, AppColors.nightMid],
+                ),
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(AppSpacing.radiusXl),
+                ),
               ),
               child: SafeArea(
                 top: false,
@@ -198,7 +204,7 @@ class _RailSearch extends StatelessWidget {
             children: [
               Icon(
                 Icons.search_rounded,
-                color: AppColors.leaf,
+                color: AppColors.sun,
                 semanticLabel: context.l10n.searchEverything,
               ),
               const SizedBox(height: AppSpacing.xs),
@@ -224,13 +230,15 @@ class _NavButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? AppColors.leaf : AppColors.textMuted;
+    final color = selected ? AppColors.sun : AppColors.onNightSoft;
     return Semantics(
       selected: selected,
       button: true,
       child: Material(
         type: MaterialType.transparency,
         child: InkResponse(
+          splashColor: AppColors.sun.withValues(alpha: 0.16),
+          highlightColor: AppColors.sun.withValues(alpha: 0.08),
           onTap: onTap,
           radius: 40,
           highlightShape: BoxShape.rectangle,
@@ -245,14 +253,16 @@ class _NavButton extends StatelessWidget {
                   width: 56,
                   height: 32,
                   decoration: ShapeDecoration(
-                    color: selected
-                        ? AppColors.leafSoft
-                        : AppColors.leafSoft.withValues(alpha: 0),
+                    gradient: selected
+                        ? AppColors.sunGradient
+                        : const LinearGradient(
+                            colors: [Color(0x00FFC72C), Color(0x00F7AE00)],
+                          ),
                     shape: AppTheme.shape(AppSpacing.radiusLg),
                   ),
                   child: Icon(
                     selected ? item.activeIcon : item.icon,
-                    color: color,
+                    color: selected ? AppColors.ink : color,
                     size: 24,
                   ),
                 ),

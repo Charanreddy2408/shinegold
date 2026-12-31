@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_theme.dart';
 import 'press_scale.dart';
 
-/// The main action. One per screen.
+/// The main action, in gold. One per screen.
 ///
 /// While [isLoading] the label stays put, so the button never changes size or
 /// leaves people guessing what is happening.
@@ -15,7 +16,6 @@ class ShinePrimaryButton extends StatelessWidget {
     required this.onPressed,
     this.isLoading = false,
     this.icon,
-    this.onLeaf = false,
   });
 
   final String label;
@@ -23,26 +23,39 @@ class ShinePrimaryButton extends StatelessWidget {
   final bool isLoading;
   final IconData? icon;
 
-  /// Sun with dark text, for use on the leaf-coloured day card.
-  final bool onLeaf;
+  /// Gold with its own light under it. A button that cannot be pressed stays
+  /// flat and grey.
+  static Widget _gold(
+    BuildContext context,
+    Set<WidgetState> states,
+    Widget? child,
+  ) =>
+      states.contains(WidgetState.disabled)
+          ? child!
+          : DecoratedBox(
+              decoration: ShapeDecoration(
+                gradient: AppColors.sunGradient,
+                shape: AppTheme.shape(AppSpacing.radiusMd),
+              ),
+              child: child,
+            );
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    final off = isLoading || onPressed == null;
+    return Container(
       width: double.infinity,
+      decoration: ShapeDecoration(
+        shape: AppTheme.shape(AppSpacing.radiusMd),
+        shadows: off ? null : AppColors.sunShadow,
+      ),
       child: Semantics(
         liveRegion: isLoading,
         child: PressScale(
           builder: (_, states) => FilledButton(
             statesController: states,
             onPressed: isLoading ? null : onPressed,
-            style: onLeaf
-                ? FilledButton.styleFrom(
-                    backgroundColor: AppColors.sun,
-                    foregroundColor: AppColors.ink,
-                    iconColor: AppColors.ink,
-                  )
-                : null,
+            style: ButtonStyle(backgroundBuilder: _gold),
             child: _ButtonLabel(label: label, icon: icon, isLoading: isLoading),
           ),
         ),
