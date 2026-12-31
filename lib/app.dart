@@ -9,7 +9,6 @@ import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 import 'shared/providers/app_remote_config_provider.dart';
 import 'shared/providers/locale_provider.dart';
-import 'shared/services/notification_service.dart';
 
 class ShineGoldApp extends ConsumerStatefulWidget {
   const ShineGoldApp({super.key});
@@ -22,17 +21,10 @@ class _ShineGoldAppState extends ConsumerState<ShineGoldApp> {
   @override
   void initState() {
     super.initState();
-    // Request after first frame so the Activity is ready for the system dialog.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      unawaited(_requestNotifications());
+      // Also wakes a sleeping server while the person is still signing in.
       unawaited(ref.read(appRemoteConfigProvider.notifier).load());
     });
-  }
-
-  Future<void> _requestNotifications() async {
-    try {
-      await NotificationService.instance.requestPermissionAtStartup();
-    } catch (_) {}
   }
 
   @override

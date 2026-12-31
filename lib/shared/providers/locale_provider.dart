@@ -3,14 +3,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/l10n/app_text.dart';
+import '../services/app_start.dart';
 
 const _kLocaleCode = 'app_locale';
 const _kLanguagePromptDone = 'language_prompt_done';
 
 /// Supported app languages: English, Telugu, Kannada.
 class LocaleNotifier extends StateNotifier<Locale> {
-  LocaleNotifier() : super(const Locale('en')) {
-    _load();
+  LocaleNotifier() : super(_saved() ?? const Locale('en')) {
+    if (AppStart.saved == null) {
+      _load();
+    } else {
+      AppText.use(state);
+    }
+  }
+
+  static Locale? _saved() {
+    final code = AppStart.saved?.getString(_kLocaleCode) ?? '';
+    return code.isEmpty ? null : Locale(code);
   }
 
   Future<void> _load() async {
@@ -35,7 +45,11 @@ class LocaleNotifier extends StateNotifier<Locale> {
   /// synchronous) can gate on it. `null` until the first read.
   static bool? _promptDoneCache;
 
-  static bool? get languagePromptDoneCached => _promptDoneCache;
+  static bool? get languagePromptDoneCached {
+    final saved = AppStart.saved;
+    return _promptDoneCache ??=
+        saved == null ? null : saved.getBool(_kLanguagePromptDone) ?? false;
+  }
 
   static Future<bool> isLanguagePromptDone() async {
     final prefs = await SharedPreferences.getInstance();

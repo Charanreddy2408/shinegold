@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:timezone/data/latest_all.dart' as tzdata;
+import 'package:timezone/data/latest_10y.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../core/l10n/app_text.dart';
@@ -60,8 +60,8 @@ class NotificationService {
     _initialized = true;
   }
 
-  /// Requests notification permission at app start (Android 13+ / iOS).
-  Future<bool> requestPermissionAtStartup() async {
+  /// Asked when there is a harvest to remind of, so it is clear what for.
+  Future<bool> askPermission() async {
     await initialize();
     if (kIsWeb) return false;
 

@@ -31,8 +31,10 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     with SingleTickerProviderStateMixin {
-  static const _signedIn = Duration(milliseconds: 1100);
-  static const _signedOut = Duration(milliseconds: 2100);
+  static const _signedIn = Duration(milliseconds: 650);
+  /// The page itself has shown the sunrise while the app loaded.
+  static const _onWeb = Duration(milliseconds: 350);
+  static const _signedOut = Duration(milliseconds: 1500);
 
   late final _in = AnimationController(vsync: this, duration: _signedOut);
   late final _rise = CurvedAnimation(
@@ -50,7 +52,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
   @override
   void initState() {
     super.initState();
-    _timer = Timer(kIsWeb ? _signedIn : _signedOut, _finish);
+    _timer = Timer(kIsWeb ? _onWeb : _signedOut, _finish);
     // In a browser web/index.html has drawn the logo while the app loaded.
     if (kIsWeb) _in.value = 0.75;
     unawaited(_in.forward().orCancel.catchError((_) {}));

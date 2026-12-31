@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
@@ -10,6 +11,7 @@ import '../../data/models/enums.dart';
 import '../../data/models/password_reset_request.dart';
 import '../../data/models/user.dart';
 import '../../data/repositories/auth_repository.dart';
+import '../services/app_start.dart';
 import '../services/notification_service.dart';
 import '../utils/drafts.dart';
 import 'locale_provider.dart';
@@ -33,26 +35,40 @@ bool _isUnauthorized(Object error) {
 
 class AuthNotifier extends StateNotifier<AsyncValue<AuthSession?>> {
   AuthNotifier(this._repository, this._dio)
-      : super(const AsyncValue.loading()) {
+      : super(_atStart()) {
+    _dio.updateToken(state.valueOrNull?.token);
     _loadSession();
   }
 
   final AuthRepository _repository;
   final DioClient _dio;
 
+  /// Known before the first picture when the phone's settings were read in
+  /// time, so nobody waits on a loading state for something already here.
+  static AsyncValue<AuthSession?> _atStart() {
+    final saved = AppStart.saved;
+    if (saved == null) return const AsyncValue.loading();
+    try {
+      return AsyncValue.data(_sessionIn(saved));
+    } catch (_) {
+      return const AsyncValue.loading();
+    }
+  }
+
+  static AuthSession? _sessionIn(SharedPreferences prefs) {
+    final json = prefs.getString(_sessionKey);
+    if (json == null) return null;
+    final session = AuthSession.fromJson(
+      jsonDecode(json) as Map<String, dynamic>,
+    );
+    return session.token.startsWith('mock-token') ? null : session;
+  }
+
   Future<void> _loadSession() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final json = prefs.getString(_sessionKey);
-      if (json == null) {
-        state = const AsyncValue.data(null);
-        return;
-      }
-
-      final session = AuthSession.fromJson(
-        jsonDecode(json) as Map<String, dynamic>,
-      );
-      if (session.token.startsWith('mock-token')) {
+      final session = _sessionIn(prefs);
+      if (session == null) {
         await prefs.remove(_sessionKey);
         state = const AsyncValue.data(null);
         return;
@@ -168,20 +184,31 @@ class AuthNotifier extends StateNotifier<AsyncValue<AuthSession?>> {
     try {
       final session = await open();
       await _persistSession(session);
-      // Login user payload lacks stats — refresh from /users/me.
+      state = AsyncValue.data(session);
+      // The answer to signing in has no totals. They follow on their own, so
+      // nobody waits for a second reply before getting in.
+      unawaited(_fillUser(session));
+    } catch (e) {
+      // Keep auth unauthenticated; don't set global loading/error — that
+      // redirects away from the login screen via go_router.
+      state = const AsyncValue.data(null);
+      rethrow;
+    }
+  }
+
+  Future<void> _fillUser(AuthSession session) async {
+    try {
       final user = await _repository.getMe();
+      if (!mounted || state.valueOrNull?.token != session.token) return;
       final updated = AuthSession(
         token: session.token,
         refreshToken: session.refreshToken,
         user: user,
       );
       await _persistSession(updated);
-      state = AsyncValue.data(updated);
-    } catch (e) {
-      // Keep auth unauthenticated; don't set global loading/error — that
-      // redirects away from the login screen via go_router.
-      state = const AsyncValue.data(null);
-      rethrow;
+      if (mounted) state = AsyncValue.data(updated);
+    } catch (_) {
+      // The next start asks again.
     }
   }
 

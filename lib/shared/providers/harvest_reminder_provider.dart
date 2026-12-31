@@ -31,6 +31,9 @@ class HarvestReminderSync {
 
     try {
       final reminders = await _fetchReminders();
+      if (reminders.isNotEmpty) {
+        await NotificationService.instance.askPermission();
+      }
       await NotificationService.instance.syncHarvestReminders(reminders);
       return reminders.length;
     } catch (e) {
