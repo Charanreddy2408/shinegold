@@ -329,9 +329,15 @@ class _IconTile extends StatelessWidget {
   final IconData icon;
 
   @override
-  Widget build(BuildContext context) => SizedBox.square(
-        dimension: 40,
-        child: Icon(icon, color: AppColors.leaf),
+  Widget build(BuildContext context) => DecoratedBox(
+        decoration: ShapeDecoration(
+          color: AppColors.leafSoft,
+          shape: AppTheme.shape(12),
+        ),
+        child: SizedBox.square(
+          dimension: 40,
+          child: Icon(icon, size: 22, color: AppColors.leaf),
+        ),
       );
 }
 

@@ -170,7 +170,7 @@ class _FarmerRow extends StatelessWidget {
       minTileHeight: 72,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.lg,
-        vertical: AppSpacing.sm,
+        vertical: 0,
       ),
       horizontalTitleGap: AppSpacing.md,
       leading: UserAvatar(name: name, photoUrl: farmer.photoUrl),

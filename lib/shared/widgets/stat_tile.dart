@@ -174,7 +174,8 @@ class StatGrid extends StatelessWidget {
         child: LayoutBuilder(
           builder: (context, box) {
             final across = box.maxWidth > 620
-                ? 3
+                // Two readings share the width; they do not leave a gap.
+                ? children.length.clamp(1, 3)
                 : isCramped(context) && box.maxWidth < 300
                     ? 1
                     : 2;

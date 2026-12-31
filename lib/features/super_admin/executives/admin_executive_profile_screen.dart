@@ -32,6 +32,7 @@ import '../../../shared/widgets/shine_toast.dart';
 import '../../../shared/widgets/status_chip.dart';
 import '../../../shared/widgets/user_avatar.dart';
 import '../../visits/presentation/widgets/my_visit_rows.dart';
+import '../../../shared/widgets/stat_tile.dart';
 
 /// One executive as the admin sees them: how to reach them, their farms and
 /// everything they did.
@@ -197,88 +198,100 @@ class _AdminExecutiveProfileScreenState
   Widget _identity(Executive person) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        AppSpacing.sm,
-        AppSpacing.lg,
-        0,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.lg,
-        children: [
-          Row(
+    return Column(
+      spacing: AppSpacing.lg,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.sm,
+            AppSpacing.lg,
+            0,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.lg,
             children: [
-              UserAvatar(
-                name: person.name,
-                photoUrl: person.profilePhotoUrl,
-                radius: 36,
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: AppSpacing.xs,
-                  children: [
-                    if (person.mobile.isNotEmpty)
-                      Text(person.mobile, style: text.titleMedium),
-                    Text(
-                      '${l10n.finishedVisits}: ${person.totalVisits}',
-                      style: text.bodyMedium,
-                    ),
-                    if (person.onboardedFarmsCount > 0)
-                      Text(
-                        '${l10n.onboardedByThem}: ${l10n.farmsAndAcres(
-                          person.onboardedFarmsCount,
-                          formatAcres(person.onboardedAcresTotal),
-                        )}',
-                        style: text.bodyMedium,
-                      ),
-                    if (person.status == ExecutiveStatus.blocked)
-                      ShineTag(
-                        label: l10n.blockedLabel,
-                        tone: ShineTone.problem,
-                        icon: Icons.block_rounded,
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          if (person.mobile.isNotEmpty)
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: AppSpacing.sm,
+              Row(
+                spacing: AppSpacing.lg,
                 children: [
-                  Expanded(
-                    child: QuickAction(
-                      icon: Icons.call_rounded,
-                      label: l10n.call,
-                      onTap: () => unawaited(
-                        ContactLauncher.callOrSnack(context, person.mobile),
-                      ),
-                    ),
+                  UserAvatar(
+                    name: person.name,
+                    photoUrl: person.profilePhotoUrl,
+                    radius: 36,
                   ),
                   Expanded(
-                    child: QuickAction(
-                      icon: Icons.chat_rounded,
-                      label: l10n.whatsapp,
-                      onTap: () => unawaited(
-                        ContactLauncher.whatsappOrSnack(
-                          context,
-                          person.mobile,
-                          message: l10n.whatsappGreeting(person.name),
-                        ),
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: AppSpacing.xs,
+                      children: [
+                        if (person.mobile.isNotEmpty)
+                          Text(person.mobile, style: text.titleMedium),
+                        if (person.status == ExecutiveStatus.blocked)
+                          ShineTag(
+                            label: l10n.blockedLabel,
+                            tone: ShineTone.problem,
+                            icon: Icons.block_rounded,
+                          ),
+                      ],
                     ),
                   ),
                 ],
               ),
+              if (person.mobile.isNotEmpty)
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: AppSpacing.sm,
+                    children: [
+                      Expanded(
+                        child: QuickAction(
+                          icon: Icons.call_rounded,
+                          label: l10n.call,
+                          onTap: () => unawaited(
+                            ContactLauncher.callOrSnack(context, person.mobile),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: QuickAction(
+                          icon: Icons.chat_rounded,
+                          label: l10n.whatsapp,
+                          onTap: () => unawaited(
+                            ContactLauncher.whatsappOrSnack(
+                              context,
+                              person.mobile,
+                              message: l10n.whatsappGreeting(person.name),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+        StatGrid(
+          children: [
+            StatTile(
+              icon: Icons.directions_walk_rounded,
+              label: l10n.finishedVisits,
+              value: person.totalVisits.toDouble(),
+              color: AppColors.chart1,
             ),
-        ],
-      ),
+            StatTile(
+              icon: Icons.add_location_alt_rounded,
+              label: person.onboardedFarmsCount == 0
+                  ? l10n.onboarded
+                  : '${l10n.onboarded}\n'
+                      '${l10n.acresLabel(formatAcres(person.onboardedAcresTotal))}',
+              value: person.onboardedFarmsCount.toDouble(),
+              color: AppColors.chart3,
+            ),
+          ],
+        ),
+      ],
     );
   }
 

@@ -1,14 +1,12 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/enums.dart';
 import '../../../data/models/executive.dart';
-import '../../../shared/utils/contact_launcher.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/status_chip.dart';
 import '../../../shared/widgets/user_avatar.dart';
+import '../../../shared/widgets/call_button.dart';
 
 /// One executive on one line inside a `RowGroup`.
 class TeamRow extends StatelessWidget {
@@ -30,7 +28,7 @@ class TeamRow extends StatelessWidget {
           padding: const EdgeInsetsDirectional.fromSTEB(
             AppSpacing.lg,
             AppSpacing.md,
-            AppSpacing.sm,
+            AppSpacing.md,
             AppSpacing.md,
           ),
           child: Row(
@@ -68,13 +66,7 @@ class TeamRow extends StatelessWidget {
                 ),
               ),
               if (executive.mobile.isNotEmpty)
-                IconButton(
-                  tooltip: l10n.callPerson(executive.name),
-                  icon: const Icon(Icons.call_rounded),
-                  onPressed: () => unawaited(
-                    ContactLauncher.callOrSnack(context, executive.mobile),
-                  ),
-                ),
+                CallButton(name: executive.name, phone: executive.mobile),
             ],
           ),
         ),

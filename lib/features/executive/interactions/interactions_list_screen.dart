@@ -25,6 +25,8 @@ import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import 'lead_words.dart';
+import '../../../shared/widgets/call_button.dart';
+import '../../../shared/widgets/user_avatar.dart';
 
 /// Farmers who may join: the ones who are ready on top, with a call one tap
 /// away.
@@ -272,31 +274,41 @@ class _LeadRow extends StatelessWidget {
                   AppSpacing.sm,
                   AppSpacing.md,
                 ),
-                child: Column(
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: AppSpacing.md,
                   children: [
-                    Text(
-                      lead.farmerName,
-                      style: text.titleMedium,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    for (final line in [
-                      lead.landLocation,
-                      leadLand(l10n, lead),
-                    ])
-                      Text(
-                        line,
-                        style: text.bodyMedium,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                    UserAvatar(name: lead.farmerName),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            lead.farmerName,
+                            style: text.titleMedium,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          for (final line in [
+                            lead.landLocation,
+                            leadLand(l10n, lead),
+                          ])
+                            Text(
+                              line,
+                              style: text.bodyMedium,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          Text(
+                            l10n.planningTimelineLabel(
+                              interactionTimelineLabel(
+                                  context, lead.plannedTimeline),
+                              shortDay(context, lead.createdAt),
+                            ),
+                            style: text.bodySmall,
+                          ),
+                        ],
                       ),
-                    Text(
-                      l10n.planningTimelineLabel(
-                        interactionTimelineLabel(context, lead.plannedTimeline),
-                        shortDay(context, lead.createdAt),
-                      ),
-                      style: text.bodySmall,
                     ),
                   ],
                 ),
@@ -307,13 +319,7 @@ class _LeadRow extends StatelessWidget {
         if (lead.phoneNumber.trim().isNotEmpty)
           Padding(
             padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
-            child: IconButton(
-              tooltip: l10n.callPerson(lead.farmerName),
-              color: AppColors.leaf,
-              icon: const Icon(Icons.call_rounded),
-              onPressed: () =>
-                  ContactLauncher.callOrSnack(context, lead.phoneNumber),
-            ),
+            child: CallButton(name: lead.farmerName, phone: lead.phoneNumber),
           ),
       ],
     );
