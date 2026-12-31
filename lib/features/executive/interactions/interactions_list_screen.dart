@@ -1,25 +1,33 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
-import '../../../shared/utils/enum_l10n.dart';
-import '../../../core/animations/staggered_list.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/enums.dart';
 import '../../../data/models/interaction.dart';
-import '../../../shared/providers/repository_providers.dart';
-import '../../../shared/widgets/animated_loading.dart';
-import '../../../shared/widgets/app_background.dart';
-import '../../../shared/widgets/shine_buttons.dart';
-import '../../../shared/widgets/shine_empty_state.dart';
-import '../../../shared/widgets/ux_components.dart';
+import '../../../shared/providers/farm_data.dart';
+import '../../../shared/utils/contact_launcher.dart';
+import '../../../shared/utils/date_text.dart';
+import '../../../shared/utils/enum_l10n.dart';
 import '../../../shared/utils/interaction_timeline_label.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/animated_loading.dart';
+import '../../../shared/widgets/app_background.dart';
+import '../../../shared/widgets/bottom_action.dart';
+import '../../../shared/widgets/choice_row.dart';
+import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/saved_notice.dart';
+import '../../../shared/widgets/shine_buttons.dart';
+import '../../../shared/widgets/shine_empty_state.dart';
+import 'lead_words.dart';
 
+/// Farmers who may join: the ones who are ready on top, with a call one tap
+/// away.
 class InteractionsListScreen extends ConsumerStatefulWidget {
   const InteractionsListScreen({super.key});
 
@@ -30,325 +38,329 @@ class InteractionsListScreen extends ConsumerStatefulWidget {
 
 class _InteractionsListScreenState
     extends ConsumerState<InteractionsListScreen> {
-  List<FarmerInteraction> _items = [];
-  bool _loading = true;
-  String? _error;
-  InteractionStatus? _statusFilter;
-  final _searchController = TextEditingController();
+  final _search = TextEditingController();
+  final _scroll = ScrollController();
+  InteractionStatus? _filter;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(ref.read(leadsProvider.notifier).ensure());
+    });
   }
 
   @override
   void dispose() {
-    _searchController.dispose();
+    _search.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    try {
-      final items = await ref.read(interactionRepositoryProvider).listMine(
-            search: _searchController.text.trim().isEmpty
-                ? null
-                : _searchController.text.trim(),
-            status: _statusFilter,
-          );
-      if (!mounted) return;
-      setState(() {
-        _items = items;
-        _loading = false;
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _loading = false;
-        _error = formatApiError(e);
-      });
-    }
+  Future<void> _refresh() => ref.read(leadsProvider.notifier).refresh();
+
+  void _add() => unawaited(context.push(AppRoutes.interactionNew));
+
+  void _open(FarmerInteraction lead) => unawaited(
+        context.push(
+          AppRoutes.interactionEdit.replaceFirst(':id', lead.id),
+          extra: lead,
+        ),
+      );
+
+  /// New results start from the top.
+  void _narrow(VoidCallback change) {
+    setState(change);
+    if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  Future<void> _openForm({FarmerInteraction? existing}) async {
-    final changed = await context.push<bool>(
-      existing == null
-          ? AppRoutes.interactionNew
-          : AppRoutes.interactionEdit.replaceFirst(':id', existing.id),
-      extra: existing,
-    );
-    if (changed == true && mounted) await _load();
-  }
-
-  Color _statusColor(InteractionStatus status) {
-    switch (status) {
-      case InteractionStatus.readyToOnboard:
-        return AppColors.secondary;
-      case InteractionStatus.takingTime:
-        return AppColors.warning;
-      case InteractionStatus.uncertain:
-        return AppColors.textMuted;
-    }
+  bool _found(FarmerInteraction lead) {
+    final words = _search.text.trim().toLowerCase();
+    if (words.isEmpty) return true;
+    final digits = ContactLauncher.digitsOnly(words);
+    return lead.farmerName.toLowerCase().contains(words) ||
+        lead.landLocation.toLowerCase().contains(words) ||
+        (digits.length >= 3 &&
+            ContactLauncher.digitsOnly(lead.phoneNumber).contains(digits));
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final saved = ref.watch(leadsProvider);
+    final all = saved.data ?? const <FarmerInteraction>[];
     return Scaffold(
-      backgroundColor: AppColors.canvasDeep,
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _openForm(),
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.add_rounded),
-        label: Text(context.l10n.recordButton),
-      ),
       body: AppBackground(
         header: PageHeader(
-          title: context.l10n.interactions,
-          subtitle: _loading
-              ? context.l10n.loading
-              : context.l10n.prospectConversationsCount(
-                  _items.length,
-                  _items.length == 1 ? '' : 's',
-                ),
-          leading: IconButton(
-            onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(Icons.arrow_back_rounded),
+          title: l10n.interactions,
+          subtitle:
+              saved.isFirstLoad ? l10n.loading : l10n.leadCount(all.length),
+          leading: const BackButton(),
+        ),
+        child: RefreshIndicator(
+          onRefresh: _refresh,
+          child: CustomScrollView(
+            controller: _scroll,
+            physics: const AlwaysScrollableScrollPhysics(),
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            slivers: [
+              SliverToBoxAdapter(
+                child: SavedNotice(saved: saved, onRetry: _refresh),
+              ),
+              if (saved.isFirstLoad || all.isNotEmpty)
+                SliverFloatingHeader(child: _controls(all)),
+              if (saved.isFirstLoad)
+                const SliverToBoxAdapter(child: _LeadsSkeleton())
+              else
+                ..._leads(all, saved.error),
+            ],
           ),
         ),
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-              child: TextField(
-                controller: _searchController,
-                decoration: InputDecoration(
-                  hintText: context.l10n.searchNamePhoneLocation,
-                  prefixIcon: const Icon(Icons.search_rounded),
-                  suffixIcon: IconButton(
-                    onPressed: _load,
-                    icon: const Icon(Icons.refresh_rounded),
+      ),
+      // An empty list has its own button in the middle of the page.
+      bottomNavigationBar: all.isEmpty
+          ? null
+          : BottomAction(
+              child: ShinePrimaryButton(
+                label: l10n.recordInteractionButton,
+                icon: Icons.add_rounded,
+                onPressed: _add,
+              ),
+            ),
+    );
+  }
+
+  Widget _controls(List<FarmerInteraction> all) {
+    final l10n = context.l10n;
+    return ColoredBox(
+      color: AppColors.canvas,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.sm,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.sm,
+              AppSpacing.lg,
+              0,
+            ),
+            child: ShineSearchBar(
+              controller: _search,
+              hint: l10n.searchNamePhoneLocation,
+              onChanged: (_) => _narrow(() {}),
+            ),
+          ),
+          ChoiceRow<InteractionStatus?>(
+            values: const [null, ...InteractionStatus.values],
+            selected: _filter,
+            label: (status) {
+              if (status == null) return l10n.all;
+              final count = all.where((l) => l.status == status).length;
+              final name = status.localized(l10n);
+              return count == 0 ? name : '$name $count';
+            },
+            onSelected: (status) => _narrow(() => _filter = status),
+          ),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _leads(List<FarmerInteraction> all, Object? error) {
+    final l10n = context.l10n;
+    Widget fill(Widget child) =>
+        SliverFillRemaining(hasScrollBody: false, child: child);
+
+    if (all.isEmpty) {
+      return [
+        fill(
+          error != null
+              ? ShineEmptyState.error(
+                  context: context,
+                  message: formatApiError(error),
+                  onRetry: _refresh,
+                )
+              : ShineEmptyState(
+                  icon: Icons.person_add_alt_1_rounded,
+                  title: l10n.noInteractions,
+                  subtitle: l10n.logConversationsWithFarmers,
+                  action: ShinePrimaryButton(
+                    label: l10n.recordInteractionButton,
+                    icon: Icons.add_rounded,
+                    onPressed: _add,
                   ),
                 ),
-                textInputAction: TextInputAction.search,
-                onSubmitted: (_) => _load(),
-              ),
+        ),
+      ];
+    }
+
+    final groups = [
+      for (final status in InteractionStatus.values)
+        if (_filter == null || _filter == status)
+          (
+            status,
+            [
+              for (final lead in all)
+                if (lead.status == status && _found(lead)) lead,
+            ]..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+          ),
+    ].where((group) => group.$2.isNotEmpty);
+    if (groups.isEmpty) {
+      return [
+        fill(
+          ShineEmptyState(
+            icon: Icons.search_off_rounded,
+            title: l10n.noLeadsFound,
+            subtitle: l10n.tryAdjustingFilters,
+            action: ShineSecondaryButton(
+              label: l10n.clearFilters,
+              onPressed: () => _narrow(() {
+                _search.clear();
+                _filter = null;
+              }),
             ),
-            SizedBox(
-              height: 52,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-                children: [
-                  _FilterChip(
-                    label: context.l10n.all,
-                    selected: _statusFilter == null,
-                    onTap: () {
-                      setState(() => _statusFilter = null);
-                      _load();
-                    },
-                  ),
-                  ...InteractionStatus.values.map(
-                    (s) => _FilterChip(
-                      label: s.localized(context.l10n),
-                      selected: _statusFilter == s,
-                      color: _statusColor(s),
-                      onTap: () {
-                        setState(() => _statusFilter = s);
-                        _load();
-                      },
+          ),
+        ),
+      ];
+    }
+    return [
+      for (final (status, leads) in groups) ...[
+        SliverToBoxAdapter(
+          child: SectionHeader(title: status.localized(l10n)),
+        ),
+        SliverToBoxAdapter(
+          child: RowGroup(
+            indent: AppSpacing.lg,
+            children: [
+              for (final lead in leads)
+                _LeadRow(
+                  key: ValueKey(lead.id),
+                  lead: lead,
+                  onTap: () => _open(lead),
+                ),
+            ],
+          ),
+        ),
+      ],
+      const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.xxl)),
+    ];
+  }
+}
+
+class _LeadRow extends StatelessWidget {
+  const _LeadRow({super.key, required this.lead, required this.onTap});
+
+  final FarmerInteraction lead;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    return Row(
+      children: [
+        Expanded(
+          child: Semantics(
+            button: true,
+            child: InkWell(
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                  AppSpacing.md,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      lead.farmerName,
+                      style: text.titleMedium,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
+                    for (final line in [
+                      lead.landLocation,
+                      leadLand(l10n, lead),
+                    ])
+                      Text(
+                        line,
+                        style: text.bodyMedium,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    Text(
+                      l10n.planningTimelineLabel(
+                        interactionTimelineLabel(context, lead.plannedTimeline),
+                        shortDay(context, lead.createdAt),
+                      ),
+                      style: text.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (lead.phoneNumber.trim().isNotEmpty)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
+            child: IconButton(
+              tooltip: l10n.callPerson(lead.farmerName),
+              color: AppColors.leaf,
+              icon: const Icon(Icons.call_rounded),
+              onPressed: () =>
+                  ContactLauncher.callOrSnack(context, lead.phoneNumber),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _LeadsSkeleton extends StatelessWidget {
+  const _LeadsSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return ShineShimmer(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.xxl,
+              AppSpacing.lg,
+              AppSpacing.md,
+            ),
+            child: SkeletonLine(style: text.titleLarge, width: 160),
+          ),
+          RowGroup(
+            indent: AppSpacing.lg,
+            children: [
+              for (var i = 0; i < 4; i++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.lg,
+                    vertical: AppSpacing.md,
                   ),
-                ],
-              ),
-            ),
-            if (_error != null)
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: FriendlyErrorBanner(message: _error!, onRetry: _load),
-              ),
-            Expanded(
-              child: _loading
-                  ? const ListLoadingSkeleton()
-                  : _items.isEmpty
-                      ? ShineEmptyState(
-                          icon: Icons.forum_outlined,
-                          title: context.l10n.noInteractions,
-                          subtitle: context.l10n.logConversationsWithFarmers,
-                          action: ShinePrimaryButton(
-                            label: context.l10n.recordInteractionButton,
-                            icon: Icons.add_rounded,
-                            onPressed: () => _openForm(),
-                          ),
-                        )
-                      : RefreshIndicator(
-                          onRefresh: _load,
-                          color: AppColors.primary,
-                          child: ListView.builder(
-                            physics: const AlwaysScrollableScrollPhysics(
-                              parent: BouncingScrollPhysics(),
-                            ),
-                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
-                            itemCount: _items.length,
-                            itemBuilder: (context, index) {
-                              final item = _items[index];
-                              return StaggeredListItem(
-                                index: index,
-                                child: _InteractionCard(
-                                  item: item,
-                                  statusColor: _statusColor(item.status),
-                                  onTap: () => _openForm(existing: item),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _FilterChip extends StatelessWidget {
-  const _FilterChip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-    this.color,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) {
-    final accent = color ?? AppColors.primary;
-    return Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: ChoiceChip(
-        label: Text(label),
-        selected: selected,
-        onSelected: (_) => onTap(),
-        selectedColor: accent.withValues(alpha: 0.18),
-        labelStyle: TextStyle(
-          color: selected ? accent : AppColors.textSecondary,
-          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-          fontSize: 13,
-        ),
-        side: BorderSide(
-          color: selected ? accent.withValues(alpha: 0.4) : AppColors.borderSubtle,
-        ),
-        backgroundColor: Colors.white,
-      ),
-    );
-  }
-}
-
-class _InteractionCard extends StatelessWidget {
-  const _InteractionCard({
-    required this.item,
-    required this.statusColor,
-    required this.onTap,
-  });
-
-  final FarmerInteraction item;
-  final Color statusColor;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final dateStr = DateFormat('dd MMM yyyy').format(item.createdAt.toLocal());
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(AppColors.cardRadius),
-          child: Ink(
-            decoration: AppColors.cardDecoration(),
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CircleAvatar(
-                        backgroundColor: statusColor.withValues(alpha: 0.12),
-                        child: Icon(
-                          Icons.person_outline_rounded,
-                          color: statusColor,
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              item.farmerName,
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                            Text(
-                              item.phoneNumber,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(color: AppColors.textMuted),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: statusColor.withValues(alpha: 0.12),
-                          borderRadius:
-                              BorderRadius.circular(AppSpacing.radiusXl),
-                        ),
-                        child: Text(
-                          item.status.localized(context.l10n),
-                          style: TextStyle(
-                            color: statusColor,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 11,
-                          ),
-                        ),
-                      ),
+                      SkeletonLine(style: text.titleMedium, width: 144),
+                      SkeletonLine(style: text.bodyMedium, width: 176),
+                      SkeletonLine(style: text.bodyMedium, width: 112),
+                      SkeletonLine(style: text.bodySmall, width: 168),
                     ],
                   ),
-                  const SizedBox(height: AppSpacing.md),
-                  Text(
-                    '${item.landLocation} · ${item.acres} ac · ${item.currentCrop}',
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    context.l10n.planningTimelineLabel(
-                      interactionTimelineLabel(context, item.plannedTimeline),
-                      dateStr,
-                    ),
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.textMuted,
-                        ),
-                  ),
-                ],
-              ),
-            ),
+                ),
+            ],
           ),
-        ),
+        ],
       ),
     );
   }

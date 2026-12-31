@@ -4,7 +4,63 @@ import '../contracts.dart';
 
 /// In-memory mock used only when [AppConfig.useMockData] is true.
 class MockInteractionDataSource implements InteractionDataSource {
-  final List<FarmerInteraction> _items = [];
+  static FarmerInteraction _lead(
+    int n,
+    String name,
+    String place,
+    double acres,
+    String crop,
+    InteractionTimeline timeline,
+    InteractionStatus status, {
+    String? notes,
+  }) {
+    final at = DateTime.now().subtract(Duration(days: n * 3));
+    return FarmerInteraction(
+      id: 'lead-$n',
+      executiveId: 'exec-1',
+      farmerName: name,
+      phoneNumber: '+91 90000 1000$n',
+      landLocation: place,
+      acres: acres,
+      currentCrop: crop,
+      plannedTimeline: timeline,
+      status: status,
+      notes: notes,
+      createdAt: at,
+      updatedAt: at,
+    );
+  }
+
+  final List<FarmerInteraction> _items = [
+    _lead(
+      0,
+      'Lakshmi Devi',
+      'Kondapur, Sangareddy',
+      4,
+      'Cotton',
+      InteractionTimeline.twoWeeks,
+      InteractionStatus.readyToOnboard,
+      notes: 'Wants to see a neighbouring farm first.',
+    ),
+    _lead(
+      1,
+      'Venkata Subrahmanya Narasimha Raju',
+      'Chinna Shankarampet, Medak',
+      12.5,
+      'Dragon fruit',
+      InteractionTimeline.twoMonths,
+      InteractionStatus.takingTime,
+    ),
+    _lead(
+      2,
+      'Manjunath Gowda',
+      'Hosakote',
+      2.25,
+      'Millets',
+      InteractionTimeline.fourPlusMonths,
+      InteractionStatus.uncertain,
+    ),
+  ];
 
   @override
   Future<List<FarmerInteraction>> listMine({
