@@ -43,9 +43,12 @@ first, and turns round from wherever it is. Used in the navigation, `SkyTabs`,
 
 ## Movement (`AppMotion`)
 
-- Press 120, change 200, pill 280, sheet 300, leave 150. Ease out, always.
-- Only the way in is a show: sunrise, 2.1 s signed out and 1.1 s signed in, a
-  tap skips it. Wind blows about 9 s, then everything stands still and costs
+- Press 120, change 200, pill 280, sheet 300, leave 150, refusal 320, landing
+  420, first drawing of a graph 700. Ease out, always.
+- An icon that changes its meaning swaps in place (`IconSwap`). A form that is
+  refused shakes once (`Nudge`), and the words say why.
+- Only the way in is a show: sunrise, 1.5 s signed out and 0.65 s signed in, a
+  tap skips it. It covers loading and never adds to it. Wind blows about 9 s, then everything stands still and costs
   nothing. A touch brings a new gust.
 - What is finished is kept as a picture (`Freeze`), so only what moves is drawn.
 - Reduced motion: the finished picture, no movement.
@@ -56,6 +59,32 @@ first, and turns round from wherever it is. Used in the navigation, `SkyTabs`,
   `SunLoader` inside a button, never a spinner.
 - The change shows at once and goes back if the server says no.
 - Undo in a toast instead of "Are you sure?".
+- Every empty or broken page is a window on the field (`WeatherArt`,
+  `ShineEmptyState`): sun for nothing yet, cloud for no signal, storm for no
+  answer, spade for closed for work, signpost for a lost link. The way out is
+  always a button under it.
+- A strip at the top says the signal or the server is gone, and opens the
+  status page. Work goes on and is sent later.
+- Never "0 farms" when the list could not be loaded (`Saved.caption`).
+- A refused weighing is kept with its reason. Nothing typed is ever lost.
+
+## Drawn, not borrowed
+
+A picture is used where it says something faster than words, and it always
+shows the real number:
+
+- `TruckLoad`: one crate on the truck for each crate weighed; outlines are what
+  was planned.
+- `WeighDial`: the scale at the farm. `PickupSlip`: the paper slip with its torn
+  edge and the farmer's signature. The day of a pickup is a calendar leaf.
+- `PlantMark`: how a farm is doing, from flowering to wilted. The word stands
+  next to it.
+- `DayRing`: the logo's ring, one ray for each farm or part paid.
+- `ProductArt`: the sack, bottle or pouch a product comes in, in its own colour,
+  until there is a photo.
+
+New pictures use the same flat shapes, the same greens and gold, and light from
+the top left. No stock illustrations, no emoji.
 
 ## Build
 
