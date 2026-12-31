@@ -42,7 +42,7 @@ class _ShineGoldAppState extends ConsumerState<ShineGoldApp> {
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.app,
+      theme: AppTheme.forLocale(locale),
       locale: locale,
       supportedLocales: supportedAppLocales,
       localizationsDelegates: const [
