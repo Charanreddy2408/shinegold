@@ -12,6 +12,7 @@ import '../utils/l10n_ext.dart';
 import '../utils/media_url.dart';
 import '../utils/voice_audio_cache.dart';
 import 'shine_card.dart';
+import 'sun_loader.dart';
 
 bool _audioContextReady = false;
 
@@ -264,10 +265,7 @@ class _VoiceNotePlayerState extends State<VoiceNotePlayer> {
             tooltip: _playing ? l10n.pauseVoiceNote : l10n.playVoiceNote,
             onPressed: _loading ? null : _togglePlayback,
             icon: _loading
-                ? const SizedBox.square(
-                    dimension: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
+                ? const SunLoader()
                 : Icon(
                     _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
                   ),

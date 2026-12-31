@@ -22,6 +22,7 @@ import '../../../shared/widgets/place_results.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_toast.dart';
+import '../../../shared/widgets/sun_loader.dart';
 
 /// A full-screen map where every tap marks a corner of the farm's land.
 /// Returns the corners.
@@ -544,10 +545,7 @@ class _MapButton extends StatelessWidget {
           ),
         ),
         icon: busy
-            ? const SizedBox.square(
-                dimension: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
+            ? const SunLoader()
             : Icon(icon),
       );
 }

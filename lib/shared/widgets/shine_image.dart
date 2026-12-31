@@ -6,8 +6,8 @@ import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../utils/media_url.dart';
 
-/// A photo from the server: decoded at the size it is shown, resting on a soft
-/// leaf tint until it fades in.
+/// A photo from the server: decoded at the size it is shown. Until it fades in
+/// there is a field out of focus in its place.
 class ShineImage extends StatelessWidget {
   const ShineImage({
     super.key,
@@ -30,6 +30,18 @@ class ShineImage extends StatelessWidget {
   /// Shown until the photo arrives, and in its place when it cannot.
   final Widget? placeholder;
 
+  static const _outOfFocus = LinearGradient(
+    begin: Alignment(-0.3, -1),
+    end: Alignment(0.3, 1),
+    colors: [
+      Color(0xFFCBE8F1),
+      Color(0xFFEAF6E2),
+      Color(0xFFC9E8B4),
+      Color(0xFF9FD48C),
+    ],
+    stops: [0, 0.4, 0.6, 1],
+  );
+
   @override
   Widget build(BuildContext context) {
     final still = AppMotion.reduced(context);
@@ -38,8 +50,8 @@ class ShineImage extends StatelessWidget {
       label: semanticLabel,
       child: ClipRSuperellipse(
         borderRadius: BorderRadius.circular(radius),
-        child: ColoredBox(
-          color: AppColors.leafSoft,
+        child: DecoratedBox(
+          decoration: const BoxDecoration(gradient: _outOfFocus),
           child: SizedBox(
             width: width,
             height: height,

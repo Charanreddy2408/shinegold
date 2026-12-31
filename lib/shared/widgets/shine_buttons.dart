@@ -4,6 +4,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import 'press_scale.dart';
+import 'sun_loader.dart';
 
 /// The main action, in gold. One per screen.
 ///
@@ -111,10 +112,7 @@ class _ButtonLabel extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (isLoading) ...[
-          const SizedBox.square(
-            dimension: 20,
-            child: CircularProgressIndicator(strokeWidth: 2.5),
-          ),
+          const SunLoader(),
           const SizedBox(width: AppSpacing.sm),
         ] else if (icon != null) ...[
           Icon(icon, size: 20),
