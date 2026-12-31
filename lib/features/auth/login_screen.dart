@@ -10,13 +10,11 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/providers/locale_provider.dart';
-import '../../shared/utils/cramped.dart';
 import '../../shared/utils/l10n_ext.dart';
-import '../../shared/widgets/app_background.dart';
-import '../../shared/widgets/balanced_text.dart';
+import '../../shared/widgets/glide.dart';
 import '../../shared/widgets/language_picker.dart';
-import '../../shared/widgets/night_tabs.dart';
-import '../../shared/widgets/shine_logo.dart';
+import '../../shared/widgets/sky_tabs.dart';
+import 'entry_scene.dart';
 import 'farmer_sign_in.dart';
 import 'staff_sign_in.dart';
 
@@ -63,109 +61,45 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final media = MediaQuery.of(context);
-    // With the keyboard open, or on a small phone, the form needs the room
-    // more than the logo does.
-    final typing = media.viewInsets.bottom > 0;
-    final roomy = !typing && media.size.height >= 760 && !isCramped(context);
-    return Scaffold(
-      body: AppBackground(
-        maxWidth: 440,
-        header: _Top(
-          big: roomy,
-          languages: typing
-              ? null
-              : NightTabs<Locale>(
-                  values: supportedAppLocales,
-                  selected: ref.watch(localeProvider),
-                  label: LanguageList.nameOf,
-                  localeOf: (locale) => locale,
-                  quiet: true,
-                  onSelected: _setLanguage,
-                ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg,
-                AppSpacing.lg,
-                AppSpacing.lg,
-                0,
-              ),
-              child: _WhoSwitch(
-                isFarmer: _isFarmer,
-                onChanged: (farmer) => setState(() => _isFarmer = farmer),
-              ),
+    return EntryScene(
+      title: context.l10n.signInToShineGold,
+      below: SkyTabs<Locale>(
+        values: supportedAppLocales,
+        selected: ref.watch(localeProvider),
+        label: LanguageList.nameOf,
+        localeOf: (locale) => locale,
+        quiet: true,
+        onSelected: _setLanguage,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.lg,
+              AppSpacing.lg,
+              0,
             ),
-            Expanded(
-              child: switch (_isFarmer) {
-                true => FarmerSignIn(onSignedIn: _enter),
-                false => StaffSignIn(onSignedIn: _enter),
-                null => const SizedBox.shrink(),
-              },
+            child: _WhoSwitch(
+              isFarmer: _isFarmer,
+              onChanged: (farmer) => setState(() => _isFarmer = farmer),
             ),
-          ],
-        ),
+          ),
+          Expanded(
+            child: switch (_isFarmer) {
+              true => FarmerSignIn(onSignedIn: _enter),
+              false => StaffSignIn(onSignedIn: _enter),
+              null => const SizedBox.shrink(),
+            },
+          ),
+        ],
       ),
     );
   }
 }
 
-/// The logo, what this page is for, and the languages where nobody can miss
-/// them.
-class _Top extends StatelessWidget {
-  const _Top({required this.big, required this.languages});
-
-  final bool big;
-  final Widget? languages;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    final logo = Hero(tag: ShineLogo, child: ShineLogo(size: big ? 112 : 56));
-    final title = Semantics(
-      header: true,
-      child: BalancedText(
-        context.l10n.signInToShineGold,
-        maxLines: 2,
-        style: big ? text.displaySmall : text.headlineSmall,
-      ),
-    );
-    return SafeArea(
-      bottom: false,
-      child: Padding(
-        padding: EdgeInsets.only(
-          top: big ? AppSpacing.xl : AppSpacing.md,
-          bottom: AppSpacing.sm,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: big ? AppSpacing.md : AppSpacing.xs,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-              child: big
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: AppSpacing.lg,
-                      children: [logo, title],
-                    )
-                  : Row(
-                      spacing: AppSpacing.md,
-                      children: [logo, Expanded(child: title)],
-                    ),
-            ),
-            if (languages != null) languages!,
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Farmer or staff: one track, with the chosen half raised.
+/// Farmer or staff: one track, with the gold pill on the chosen half.
 class _WhoSwitch extends StatelessWidget {
   const _WhoSwitch({required this.isFarmer, required this.onChanged});
 
@@ -183,40 +117,59 @@ class _WhoSwitch extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.all(4),
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final farmer in const [true, false])
-                Expanded(
-                  child: Semantics(
-                    button: true,
-                    selected: isFarmer == farmer,
-                    inMutuallyExclusiveGroup: true,
-                    child: Material(
-                      color: isFarmer == farmer
-                          ? AppColors.leaf
-                          : Colors.transparent,
-                      shape: AppTheme.shape(AppSpacing.radiusMd),
-                      clipBehavior: Clip.antiAlias,
-                      child: InkWell(
-                        onTap: () => onChanged(farmer),
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(minHeight: 48),
-                          child: Center(
+        child: Glide(
+          count: 2,
+          index: switch (isFarmer) { null => -1, true => 0, false => 1 },
+          builder: (context, keys) => IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (i, farmer) in const [true, false].indexed)
+                  Expanded(
+                    key: keys[i],
+                    child: Semantics(
+                      button: true,
+                      selected: isFarmer == farmer,
+                      inMutuallyExclusiveGroup: true,
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: InkWell(
+                          customBorder: AppTheme.shape(AppSpacing.radiusMd),
+                          onTap: () => onChanged(farmer),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 48),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: AppSpacing.sm,
                                 vertical: AppSpacing.xs,
                               ),
-                              child: Text(
-                                farmer ? l10n.farmer : l10n.shineGoldStaff,
-                                textAlign: TextAlign.center,
-                                style: text.labelLarge?.copyWith(
-                                  color: isFarmer == farmer
-                                      ? Colors.white
-                                      : AppColors.textPrimary,
-                                ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                spacing: AppSpacing.sm,
+                                children: [
+                                  Icon(
+                                    farmer
+                                        ? Icons.agriculture_rounded
+                                        : Icons.badge_rounded,
+                                    size: 20,
+                                    color: isFarmer == farmer
+                                        ? AppColors.ink
+                                        : AppColors.textMuted,
+                                  ),
+                                  Flexible(
+                                    child: Text(
+                                      farmer
+                                          ? l10n.farmer
+                                          : l10n.shineGoldStaff,
+                                      textAlign: TextAlign.center,
+                                      style: text.labelLarge?.copyWith(
+                                        color: isFarmer == farmer
+                                            ? AppColors.ink
+                                            : AppColors.textSecondary,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
@@ -224,8 +177,8 @@ class _WhoSwitch extends StatelessWidget {
                       ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

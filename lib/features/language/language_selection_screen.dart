@@ -7,12 +7,10 @@ import '../../core/theme/app_spacing.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/providers/locale_provider.dart';
 import '../../shared/utils/l10n_ext.dart';
-import '../../shared/widgets/app_background.dart';
-import '../../shared/widgets/balanced_text.dart';
 import '../../shared/widgets/bottom_action.dart';
 import '../../shared/widgets/language_picker.dart';
 import '../../shared/widgets/shine_buttons.dart';
-import '../../shared/widgets/shine_logo.dart';
+import '../auth/entry_scene.dart';
 
 /// First-run language screen, shown once after a sign-in until the user
 /// confirms. Deliberate logout re-arms it; a cold start with a live session
@@ -35,44 +33,23 @@ class LanguageSelectionScreen extends ConsumerWidget {
     return PopScope(
       // Nothing to go back to: the choice has to be made to move on.
       canPop: false,
-      child: Scaffold(
-        body: AppBackground(
-          maxWidth: 440,
-          header: PageHeader(
-            titleWidget: Row(
-              spacing: AppSpacing.md,
-              children: [
-                const ShineLogo(size: 64),
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Builder(
-                      builder: (context) => BalancedText(
-                        l10n.chooseLanguage,
-                        style: Theme.of(context).textTheme.headlineMedium,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.lg,
-              children: [
-                Text(l10n.changeLanguageLaterHint, style: text.bodyLarge),
-                const LanguageList(),
-              ],
-            ),
-          ),
-        ),
-        bottomNavigationBar: BottomAction(
+      child: EntryScene(
+        title: l10n.chooseLanguage,
+        bottom: BottomAction(
           child: ShinePrimaryButton(
             label: l10n.continueLabel,
             onPressed: () => _continue(context, ref),
+          ),
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.lg,
+            children: [
+              Text(l10n.changeLanguageLaterHint, style: text.bodyLarge),
+              const LanguageList(),
+            ],
           ),
         ),
       ),

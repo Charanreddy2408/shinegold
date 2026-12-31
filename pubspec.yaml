@@ -64,7 +64,6 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
-    - assets/images/logo.png
     - assets/maps/india_states.json
     - assets/fonts/OFL.txt
   # Anek (SIL Open Font License): one family drawn for English, Telugu and

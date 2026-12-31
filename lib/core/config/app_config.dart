@@ -52,11 +52,6 @@ class AppConfig {
     return url.endsWith('/') ? url.substring(0, url.length - 1) : url;
   }
 
-  static const String logoAsset = 'assets/images/logo.png';
-
-  /// @deprecated Use [logoAsset] for local branding.
-  static const String logoUrl = logoAsset;
-
   static const Duration mockNetworkDelay = Duration.zero;
 
   /// Pre-fills login when no saved employee ID exists (debug / local dev only).
