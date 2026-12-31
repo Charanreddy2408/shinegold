@@ -33,13 +33,15 @@ final SavedProvider<List<Pickup>> pickupsProvider = StateNotifierProvider(
     final waiting = await WeighOutbox(userId).all();
     return [
       for (final pickup in pickups)
-        if (waiting[pickup.id] case (final weighing, _)?
+        if (waiting[pickup.id] case final mine?
             when pickup.stage == PickupStage.planned)
-          pickup.copyWith(
-            stage: PickupStage.weighed,
-            weighing: weighing,
-            isUnsent: true,
-          )
+          mine.refusal == null
+              ? pickup.copyWith(
+                  stage: PickupStage.weighed,
+                  weighing: mine.weighing,
+                  isUnsent: true,
+                )
+              : pickup.copyWith(refused: (mine.weighing, mine.refusal!))
         else
           pickup,
     ]..sort((a, b) => b.day.compareTo(a.day));
@@ -109,7 +111,7 @@ class Procurement {
   /// missing signal loses it. True when the server has it already.
   Future<bool> weigh(String id, Weighing weighing) async {
     final key = newActionKey();
-    await _outbox.add(id, weighing, key);
+    await _outbox.add(id, WaitingWeighing(weighing, key));
     var sent = true;
     try {
       await _change(
@@ -130,7 +132,7 @@ class Procurement {
         },
       );
     } catch (_) {
-      // The server read it and said no: it is not a weighing.
+      // The server read it and said no. The form is still open, and says why.
       await _outbox.remove(id);
       rethrow;
     }
@@ -144,16 +146,19 @@ class Procurement {
     try {
       final waiting = await _outbox.all();
       if (waiting.isEmpty) return;
-      for (final MapEntry(key: id, value: (weighing, key)) in waiting.entries) {
+      for (final MapEntry(key: id, value: it) in waiting.entries) {
+        if (it.refusal != null) continue;
         try {
-          await _source.weigh(id, weighing, actionKey: key);
+          await _source.weigh(id, it.weighing, actionKey: it.key);
           await _outbox.remove(id);
         } catch (e) {
           if (isNetworkError(e) || _isServerDown(e)) break;
-          // Already weighed or cancelled meanwhile: the server's word stands.
-          if (errorStatus(e) == 409 || errorStatus(e) == 404) {
-            await _outbox.remove(id);
-          }
+          // Signed in again, or a moment later: not a word about the weighing.
+          if (const {401, 408, 429}.contains(errorStatus(e))) break;
+          await _outbox.add(
+            id,
+            WaitingWeighing(it.weighing, it.key, refusal: formatApiError(e)),
+          );
         }
       }
       await _ref.read(pickupsProvider.notifier).refresh();

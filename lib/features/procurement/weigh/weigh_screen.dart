@@ -83,9 +83,16 @@ class _WeighScreenState extends ConsumerState<WeighScreen>
 
   Future<void> _restore() async {
     final kept = await _draft.load();
-    if (!mounted || kept.isEmpty || _answers.crates.isNotEmpty) return;
+    if (!mounted || _answers.crates.isNotEmpty) return;
+    final refused = ref
+        .read(pickupsProvider)
+        .data
+        ?.where((pickup) => pickup.id == widget.id)
+        .firstOrNull
+        ?.refused;
+    if (kept.isEmpty && refused == null) return;
     setState(() {
-      _answers.fill(kept);
+      kept.isEmpty ? _answers.take(refused!.$1) : _answers.fill(kept);
       _restored = true;
     });
   }

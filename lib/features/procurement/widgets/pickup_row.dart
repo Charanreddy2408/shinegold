@@ -103,13 +103,19 @@ class PickupRow extends StatelessWidget {
                     ),
                     if (stacked && figure.isNotEmpty)
                       Text(figure, style: text.titleSmall),
-                    if (pickup.isUnsent)
+                    if (pickup.isUnsent || pickup.refused != null)
                       Padding(
                         padding: const EdgeInsets.only(top: AppSpacing.xs),
                         child: ShineTag(
-                          label: l10n.notSentYet,
-                          tone: ShineTone.waiting,
-                          icon: Icons.cloud_upload_rounded,
+                          label: pickup.isUnsent
+                              ? l10n.notSentYet
+                              : l10n.weighingRefusedTag,
+                          tone: pickup.isUnsent
+                              ? ShineTone.waiting
+                              : ShineTone.problem,
+                          icon: pickup.isUnsent
+                              ? Icons.cloud_upload_rounded
+                              : Icons.error_rounded,
                         ),
                       ),
                   ],

@@ -172,6 +172,7 @@ class Pickup {
     this.reference,
     this.cancelReason,
     this.isUnsent = false,
+    this.refused,
   });
 
   factory Pickup.fromJson(Map<String, dynamic> json) {
@@ -232,6 +233,9 @@ class Pickup {
   /// Weighed on this phone, and still to be sent.
   final bool isUnsent;
 
+  /// Weighed on this phone, but the server said no, and why.
+  final (Weighing, String)? refused;
+
   /// What it weighs as far as anybody knows yet.
   double get kg => weighing?.netKg ?? expectedKg;
   int get amount => serverAmount ?? weighing?.amount ?? 0;
@@ -247,6 +251,7 @@ class Pickup {
     String? reference,
     String? cancelReason,
     bool? isUnsent,
+    (Weighing, String)? refused,
   }) =>
       Pickup(
         id: id,
@@ -270,6 +275,7 @@ class Pickup {
         reference: reference ?? this.reference,
         cancelReason: cancelReason ?? this.cancelReason,
         isUnsent: isUnsent ?? this.isUnsent,
+        refused: refused,
       );
 }
 

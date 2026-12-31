@@ -5,6 +5,7 @@ import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/farm.dart';
 import '../../../shared/providers/repository_providers.dart';
+import '../../../shared/utils/farmer_login.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_sheet.dart';
@@ -71,9 +72,15 @@ class _FarmerLoginSheetState extends ConsumerState<_FarmerLoginSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final farmer = widget.farm.farmer;
     return ShineSheetBody(
       title: l10n.farmerAppLogin,
-      subtitle: l10n.farmerAppLoginHelp(widget.farm.farmer.mobile.trim()),
+      subtitle: l10n.farmerAppLoginHelp(
+        [
+          farmer.mobile.trim(),
+          if (farmer.code != null) showFarmerId(farmer.code!),
+        ].join(' / '),
+      ),
       footer: ShinePrimaryButton(
         label: l10n.savePassword,
         isLoading: _busy,

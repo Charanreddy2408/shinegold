@@ -1910,5 +1910,14 @@
   "tomorrow": "Tomorrow",
   "weCollect": "We collect your crop",
   "weighingSlips": "Weighing slips",
-  "youGet": "You get"
+  "youGet": "You get",
+  "weighingRefused": "The server did not take this weighing: {reason} The crates are kept. Check them and send again.",
+  "@weighingRefused": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "weighingRefusedTag": "Not accepted"
 }

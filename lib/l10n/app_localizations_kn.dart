@@ -3259,4 +3259,12 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get youGet => 'ನಿಮಗೆ ಸಿಗುವುದು';
+
+  @override
+  String weighingRefused(String reason) {
+    return 'ಸರ್ವರ್ ಈ ತೂಕವನ್ನು ಸ್ವೀಕರಿಸಲಿಲ್ಲ: $reason ಕ್ರೇಟ್‌ಗಳು ಹಾಗೆಯೇ ಇವೆ. ನೋಡಿ ಮತ್ತೆ ಕಳುಹಿಸಿ.';
+  }
+
+  @override
+  String get weighingRefusedTag => 'ಸ್ವೀಕರಿಸಿಲ್ಲ';
 }

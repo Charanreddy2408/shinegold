@@ -3263,4 +3263,12 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get youGet => 'మీకు వచ్చేది';
+
+  @override
+  String weighingRefused(String reason) {
+    return 'సర్వర్ ఈ తూకాన్ని తీసుకోలేదు: $reason క్రేట్లు అలాగే ఉన్నాయి. చూసి మళ్లీ పంపండి.';
+  }
+
+  @override
+  String get weighingRefusedTag => 'తీసుకోలేదు';
 }

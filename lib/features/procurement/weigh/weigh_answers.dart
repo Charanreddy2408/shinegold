@@ -77,6 +77,17 @@ class WeighAnswers {
           if (reason != null) 'reason': reason!.name,
         };
 
+  /// The crates and answers of [weighing], to be looked at again.
+  void take(Weighing weighing) {
+    fill({
+      'crates': [for (final crate in weighing.crates) crate.toJson()],
+      'tare': weighing.crates.lastOrNull?.tare,
+      'grade': weighing.grade.letter,
+      'cut': weighing.cut,
+      'reason': weighing.cutReason?.name,
+    });
+  }
+
   void fill(Map<String, dynamic> json) {
     crates
       ..clear()

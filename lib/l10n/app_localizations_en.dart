@@ -3254,4 +3254,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get youGet => 'You get';
+
+  @override
+  String weighingRefused(String reason) {
+    return 'The server did not take this weighing: $reason The crates are kept. Check them and send again.';
+  }
+
+  @override
+  String get weighingRefusedTag => 'Not accepted';
 }

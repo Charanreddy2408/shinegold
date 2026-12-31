@@ -13,6 +13,7 @@ class Farmer {
     this.aadharNumber,
     this.photoUrl,
     this.farmsCount = 0,
+    this.code,
   });
 
   final String id;
@@ -23,6 +24,9 @@ class Farmer {
   final String? aadharNumber;
   final String? photoUrl;
   final int farmsCount;
+
+  /// The farmer ID to sign in with, such as `SG104233`. Null without a login.
+  final String? code;
 
   String get displayName =>
       name.trim().isNotEmpty ? name.trim() : AppText.now.farmerNoName;
@@ -38,6 +42,7 @@ class Farmer {
             json['aadhaar_number'] as String?,
         photoUrl: json['photo_url'] as String?,
         farmsCount: json['farms_count'] as int? ?? 0,
+        code: json['farmer_code'] as String?,
       );
 
   static Gender? _parseGender(dynamic raw) {

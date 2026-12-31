@@ -28,6 +28,7 @@ import '../../shared/widgets/shine_buttons.dart';
 import '../../shared/widgets/shine_card.dart';
 import '../../shared/widgets/shine_empty_state.dart';
 import '../../shared/widgets/sky_field.dart';
+import '../../shared/widgets/ux_components.dart';
 import '../../shared/widgets/weather_art.dart';
 import 'pickup_sheets.dart';
 import 'widgets/pickup_route.dart';
@@ -105,6 +106,19 @@ class _PickupScreenState extends ConsumerState<PickupScreen> {
             ? const [_Skeleton()]
             : [
                 SavedNotice(saved: saved, onRetry: _refresh),
+                if (pickup.refused case (_, final reason)?)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.lg,
+                      0,
+                      AppSpacing.lg,
+                      AppSpacing.lg,
+                    ),
+                    child: FriendlyErrorBanner(
+                      message: l10n.weighingRefused(reason),
+                      icon: Icons.error_outline_rounded,
+                    ),
+                  ),
                 ..._content(pickup, isFarmer: role == UserRole.farmer),
               ],
       ),

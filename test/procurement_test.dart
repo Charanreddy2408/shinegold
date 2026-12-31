@@ -246,6 +246,19 @@ void main() {
       expect(source.keys, hasLength(2));
     });
 
+    test('a late refusal keeps the weighing and says why', () async {
+      source.fails = _noSignal;
+      final procurement = app.read(procurementProvider);
+      await procurement.weigh('pickup-1048', _weighing());
+      source.fails = ApiException('The rate has changed.', statusCode: 409);
+      await procurement.sendWaiting();
+      expect(pickup().stage, PickupStage.planned);
+      expect(pickup().refused!.$1.crates, hasLength(2));
+      expect(pickup().refused!.$2, 'The rate has changed.');
+      await procurement.sendWaiting();
+      expect(source.keys, hasLength(2), reason: 'not asked over and over');
+    });
+
     test('a refusal puts the pickup back and keeps nothing', () async {
       source.fails = ApiException('Already weighed', statusCode: 409);
       await expectLater(
@@ -255,6 +268,20 @@ void main() {
       expect(pickup().stage, PickupStage.planned);
       expect(await WeighOutbox('u1').all(), isEmpty);
     });
+  });
+
+  testWidgets('a refused weighing is kept and can be sent again',
+      (tester) async {
+    final source = _Source();
+    await WeighOutbox('u1').add(
+      'pickup-1048',
+      WaitingWeighing(_weighing(), 'k', refusal: 'The rate has changed.'),
+    );
+    await _pump(tester, source, '/procurement/pickup-1048');
+    expect(find.textContaining('The rate has changed.'), findsOneWidget);
+    await tester.tap(find.text('Start weighing'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 crates'), findsOneWidget);
   });
 
   testWidgets('crates, grade, signature, slip', (tester) async {

@@ -5447,6 +5447,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You get'**
   String get youGet;
+
+  /// No description provided for @weighingRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not take this weighing: {reason} The crates are kept. Check them and send again.'**
+  String weighingRefused(String reason);
+
+  /// No description provided for @weighingRefusedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted'**
+  String get weighingRefusedTag;
 }
 
 class _AppLocalizationsDelegate
