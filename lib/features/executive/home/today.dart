@@ -2,6 +2,7 @@ import '../../../data/models/enums.dart';
 import '../../../data/models/farm.dart';
 import '../../../data/models/pending_visit.dart';
 import '../../../data/models/visit.dart';
+import '../../../shared/utils/farm_filters.dart';
 
 /// What an executive has done today and what still needs a visit, counted from
 /// their own farms and visits.
@@ -40,15 +41,9 @@ class Today {
         if (farm.needsVisit && !finished.contains(farm.id)) farm,
     ]..sort(_byTurn);
 
-    final limit = now.add(const Duration(days: 14));
-    final startOfDay = DateTime(now.year, now.month, now.day);
     final harvestSoon = [
       for (final farm in farms)
-        if (farm.hasHarvestDate &&
-            farm.status != FarmVisitStatus.harvested &&
-            !farm.harvestDate.isBefore(startOfDay) &&
-            farm.harvestDate.isBefore(limit))
-          farm,
+        if (harvestIsSoon(farm, now)) farm,
     ]..sort((a, b) => a.harvestDate.compareTo(b.harvestDate));
 
     return Today(

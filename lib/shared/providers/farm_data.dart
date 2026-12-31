@@ -6,10 +6,10 @@ import '../../data/models/executive.dart';
 import '../../data/models/farm.dart';
 import '../../data/models/pending_visit.dart';
 import '../../data/models/visit.dart';
+import '../../data/models/visit_form.dart';
 import '../services/offline_visit_store.dart';
 import '../utils/location_coords.dart';
 import 'app_refresh_provider.dart';
-import 'app_remote_config_provider.dart';
 import 'auth_provider.dart';
 import 'location_provider.dart';
 import 'repository_providers.dart';
@@ -37,8 +37,8 @@ SavedNotifier<T> _saved<T>(
 
 /// Every farm this person can see. Lists and search filter it on the phone, so
 /// they work with no signal.
-final SavedProvider<List<Farm>> farmsProvider = StateNotifierProvider(
-  (ref) => _saved(ref, (_) {
+final SavedProvider<List<Farm>> farmsProvider = StateNotifierProvider((ref) {
+  final notifier = _saved(ref, (_) {
     final coords = resolveLocationCoords(
       devicePosition: ref.read(locationProvider).position,
       user: ref.read(currentUserProvider),
@@ -47,8 +47,25 @@ final SavedProvider<List<Farm>> farmsProvider = StateNotifierProvider(
           const FarmFilter(),
           userLat: coords.latitude,
           userLng: coords.longitude,
-          recentVisitWindowDays:
-              ref.read(appRemoteConfigProvider).farmVisitCooldownDays,
+        );
+  });
+  // The first position is what puts the nearest farms on top.
+  ref.listen(locationProvider.select((l) => l.position != null), (had, has) {
+    if (has && had != true && notifier.hasStarted) {
+      unawaited(notifier.refresh());
+    }
+  });
+  return notifier;
+});
+
+/// Farms nearby that no one looks after yet.
+final SavedProvider<List<FarmInvitation>> farmInvitationsProvider =
+    StateNotifierProvider(
+  (ref) => _saved(ref, (_) {
+    final position = ref.read(locationProvider).position;
+    return ref.read(farmRepositoryProvider).getFarmInvitations(
+          lat: position?.latitude,
+          lng: position?.longitude,
         );
   }),
 );

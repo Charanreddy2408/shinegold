@@ -20,7 +20,6 @@ class ApiFarmDataSource implements FarmDataSource {
     FarmFilter filter, {
     double? userLat,
     double? userLng,
-    int? recentVisitWindowDays,
   }) async {
     final hasLocation = userLat != null && userLng != null;
     final sort = hasLocation ? sortOrderToApi(filter.sortOrder) : null;
@@ -36,7 +35,7 @@ class ApiFarmDataSource implements FarmDataSource {
       'page_size': maxApiPageSize,
     });
 
-    // Quick filters and totals below work on the full list, not one page.
+    // Totals and the phone's own filters need the full list, not one page.
     var farms = await fetchAllPages(
       (page) async {
         final response = await _client.dio.get(
@@ -47,43 +46,6 @@ class ApiFarmDataSource implements FarmDataSource {
       },
       idOf: (farm) => farm.id,
     );
-
-    if (filter.quickFilter == QuickFarmFilter.pending) {
-      farms = farms
-          .where((f) => f.status == FarmVisitStatus.pending)
-          .toList();
-    } else if (filter.quickFilter == QuickFarmFilter.harvestSoon) {
-      final now = DateTime.now();
-      final today = DateTime(now.year, now.month, now.day);
-      final cutoff = today.add(const Duration(days: 14));
-      farms = farms
-          .where(
-            (f) =>
-                f.hasHarvestDate &&
-                !f.harvestDate.isBefore(today) &&
-                f.harvestDate.isBefore(cutoff),
-          )
-          .toList();
-    } else if (filter.quickFilter == QuickFarmFilter.recentlyVisited) {
-      final windowDays = recentVisitWindowDays ??
-          farms.firstOrNull?.visitCooldownDays ??
-          30;
-      final cutoff = DateTime.now().subtract(Duration(days: windowDays));
-      farms = farms
-          .where(
-            (f) =>
-                f.lastVisited != null && f.lastVisited!.isAfter(cutoff),
-          )
-          .toList();
-    } else if (filter.quickFilter == QuickFarmFilter.completed) {
-      farms = farms
-          .where(
-            (f) =>
-                f.status == FarmVisitStatus.visited ||
-                f.status == FarmVisitStatus.harvested,
-          )
-          .toList();
-    }
 
     if (filter.sortOrder == SortOrder.nameAsc) {
       farms.sort((a, b) => a.name.compareTo(b.name));

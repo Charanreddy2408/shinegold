@@ -46,8 +46,7 @@ enum SyncStatus { synced, pendingSync, syncFailed }
 
 enum QuickFarmFilter {
   all,
-  nearby,
-  pending,
+  toVisit,
   harvestSoon,
   recentlyVisited,
   completed,

@@ -13,13 +13,11 @@ class FarmRepository {
     FarmFilter filter, {
     double? userLat,
     double? userLng,
-    int? recentVisitWindowDays,
   }) =>
       _dataSource.getFarms(
         filter,
         userLat: userLat,
         userLng: userLng,
-        recentVisitWindowDays: recentVisitWindowDays,
       );
 
   Future<List<Farm>> getNearbyFarms({

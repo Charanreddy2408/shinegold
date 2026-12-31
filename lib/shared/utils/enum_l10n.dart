@@ -23,8 +23,7 @@ extension SyncStatusL10n on SyncStatus {
 extension QuickFarmFilterL10n on QuickFarmFilter {
   String localized(AppLocalizations l10n) => switch (this) {
         QuickFarmFilter.all => l10n.all,
-        QuickFarmFilter.nearby => l10n.filterNearby,
-        QuickFarmFilter.pending => l10n.pending,
+        QuickFarmFilter.toVisit => l10n.filterToVisit,
         QuickFarmFilter.harvestSoon => l10n.harvestSoon,
         QuickFarmFilter.recentlyVisited => l10n.filterRecentlyVisited,
         QuickFarmFilter.completed => l10n.completed,

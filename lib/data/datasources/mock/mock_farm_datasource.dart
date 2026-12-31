@@ -19,7 +19,6 @@ class MockFarmDataSource implements FarmDataSource {
     FarmFilter filter, {
     double? userLat,
     double? userLng,
-    int? recentVisitWindowDays,
   }) async {
     await Future<void>.delayed(AppConfig.mockNetworkDelay);
 
@@ -36,50 +35,6 @@ class MockFarmDataSource implements FarmDataSource {
                 f.farmer.mobile.replaceAll(' ', '').contains(q.replaceAll(' ', '')),
           )
           .toList();
-    }
-
-    if (filter.quickFilter != null) {
-      switch (filter.quickFilter!) {
-        case QuickFarmFilter.nearby:
-          break;
-        case QuickFarmFilter.pending:
-          result = result
-              .where((f) => f.status == FarmVisitStatus.pending)
-              .toList();
-        case QuickFarmFilter.harvestSoon:
-          final now = DateTime.now();
-          final today = DateTime(now.year, now.month, now.day);
-          final cutoff = today.add(const Duration(days: 14));
-          result = result
-              .where(
-                (f) =>
-                    f.hasHarvestDate &&
-                    !f.harvestDate.isBefore(today) &&
-                    f.harvestDate.isBefore(cutoff),
-              )
-              .toList();
-        case QuickFarmFilter.recentlyVisited:
-          final windowDays = recentVisitWindowDays ?? 30;
-          result = result
-              .where(
-                (f) =>
-                    f.lastVisited != null &&
-                    f.lastVisited!.isAfter(
-                      DateTime.now().subtract(Duration(days: windowDays)),
-                    ),
-              )
-              .toList();
-        case QuickFarmFilter.completed:
-          result = result
-              .where(
-                (f) =>
-                    f.status == FarmVisitStatus.visited ||
-                    f.status == FarmVisitStatus.harvested,
-              )
-              .toList();
-        case QuickFarmFilter.all:
-          break;
-      }
     }
 
     if (filter.assignedExecutiveId != null) {

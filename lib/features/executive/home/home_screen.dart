@@ -14,7 +14,6 @@ import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/executive_tab_provider.dart';
 import '../../../shared/providers/farm_data.dart';
-import '../../../shared/providers/location_provider.dart';
 import '../../../shared/utils/acres_format.dart';
 import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/l10n_ext.dart';
@@ -75,12 +74,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // The first position turns "to visit" into "nearest first".
-    ref.listen(locationProvider.select((l) => l.position != null), (had, has) {
-      if (has && had != true) {
-        unawaited(ref.read(farmsProvider.notifier).refresh());
-      }
-    });
     // The next few farms are ready before they are tapped.
     ref.listen(farmsProvider.select((s) => s.data), (_, farms) {
       if (farms == null) return;
@@ -168,7 +161,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     : l10n.lastVisitDate(shortDay(context, farm.lastVisited!)),
                 trailing: farm.distanceKm == null
                     ? ''
-                    : '${farm.distanceKm!.toStringAsFixed(1)} km',
+                    : l10n.kmShort(farm.distanceKm!.toStringAsFixed(1)),
                 onTouch: () => preloadFarm(ref, farm.id),
                 onTap: () => _openFarm(farm.id),
               ),
@@ -233,7 +226,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               farm: byId[farm.farmId],
               line: farm.crop,
               trailing:
-                  farm.totalAcres > 0 ? formatAcresShort(farm.totalAcres) : '',
+                  farm.totalAcres > 0
+                      ? l10n.acresLabel(formatAcres(farm.totalAcres))
+                      : '',
               hero: false,
               onTouch: () => preloadFarm(ref, farm.farmId),
               onTap: () => _openFarm(farm.farmId),

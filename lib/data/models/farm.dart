@@ -471,7 +471,6 @@ class FarmFilter {
     this.sortOrder = SortOrder.nearbyToFarthest,
     this.assignedExecutiveId,
     this.status,
-    this.quickFilter,
     this.page = 1,
     this.pageSize = 50,
   });
@@ -480,7 +479,6 @@ class FarmFilter {
   final SortOrder sortOrder;
   final String? assignedExecutiveId;
   final FarmVisitStatus? status;
-  final QuickFarmFilter? quickFilter;
   final int page;
   final int pageSize;
 
@@ -489,9 +487,7 @@ class FarmFilter {
     SortOrder? sortOrder,
     String? assignedExecutiveId,
     FarmVisitStatus? status,
-    QuickFarmFilter? quickFilter,
     bool clearStatus = false,
-    bool clearQuickFilter = false,
     int? page,
     int? pageSize,
   }) =>
@@ -500,8 +496,6 @@ class FarmFilter {
         sortOrder: sortOrder ?? this.sortOrder,
         assignedExecutiveId: assignedExecutiveId ?? this.assignedExecutiveId,
         status: clearStatus ? null : (status ?? this.status),
-        quickFilter:
-            clearQuickFilter ? null : (quickFilter ?? this.quickFilter),
         page: page ?? this.page,
         pageSize: pageSize ?? this.pageSize,
       );
