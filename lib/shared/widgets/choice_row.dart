@@ -32,7 +32,7 @@ class ChoiceRow<T> extends StatelessWidget {
           spacing: AppSpacing.sm,
           children: [
             for (final value in values)
-              _Choice(
+              ShineChoice(
                 label: label(value),
                 selected: value == selected,
                 onTap: () => onSelected(value),
@@ -44,8 +44,10 @@ class ChoiceRow<T> extends StatelessWidget {
   }
 }
 
-class _Choice extends StatelessWidget {
-  const _Choice({
+/// One answer out of a few: filled when it is the chosen one.
+class ShineChoice extends StatelessWidget {
+  const ShineChoice({
+    super.key,
     required this.label,
     required this.selected,
     required this.onTap,
@@ -66,7 +68,7 @@ class _Choice extends StatelessWidget {
         shape: AppTheme.shape(
           AppSpacing.radiusMd,
           side: BorderSide(
-            color: selected ? AppColors.leaf : AppColors.hairline,
+            color: selected ? AppColors.leaf : AppColors.field,
           ),
         ),
         clipBehavior: Clip.antiAlias,
