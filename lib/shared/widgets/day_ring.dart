@@ -6,7 +6,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 
 /// The logo's crescent and rays as today's progress: one ray for each farm due
-/// today, lit when its visit is finished. Sits on [AppColors.leaf].
+/// today, lit when its visit is finished. Sits on the night field.
 class DayRing extends StatelessWidget {
   const DayRing({
     super.key,
@@ -106,9 +106,11 @@ class _DayRingPainter extends CustomPainter {
       Offset at(double radius, double a) =>
           center + Offset(math.cos(a), math.sin(a)) * radius;
       final ray = Path()
-        ..moveTo(at(outer * 0.81, angle - half).dx, at(outer * 0.81, angle - half).dy)
+        ..moveTo(at(outer * 0.81, angle - half).dx,
+            at(outer * 0.81, angle - half).dy)
         ..lineTo(at(outer, angle).dx, at(outer, angle).dy)
-        ..lineTo(at(outer * 0.81, angle + half).dx, at(outer * 0.81, angle + half).dy)
+        ..lineTo(at(outer * 0.81, angle + half).dx,
+            at(outer * 0.81, angle + half).dy)
         ..close();
       if (fill > 0) {
         canvas.drawPath(

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../utils/land_shape.dart';
 import 'shine_image.dart';
@@ -30,14 +29,19 @@ class FarmMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = AppColors.identity(farmId);
     final mark = SizedBox.square(
       dimension: size,
       child: photoUrl != null && boundary.length < 3
           ? ShineImage(url: photoUrl!, width: size, height: size)
           : DecoratedBox(
               decoration: ShapeDecoration(
-                color: AppColors.leafSoft,
-                shape: AppTheme.shape(AppSpacing.radiusMd),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color.lerp(color, Colors.white, 0.22)!, color],
+                ),
+                shape: AppTheme.shape(size * 0.28),
               ),
               child: boundary.length >= 3
                   ? CustomPaint(painter: LandShapePainter(boundary))
@@ -49,7 +53,7 @@ class FarmMark extends StatelessWidget {
                         style: Theme.of(context)
                             .textTheme
                             .titleLarge
-                            ?.copyWith(color: AppColors.leaf),
+                            ?.copyWith(color: Colors.white),
                       ),
                     ),
             ),
@@ -71,14 +75,14 @@ class LandShapePainter extends CustomPainter {
     if (boundary.length < 3) return;
     final path = landPath(boundary, size, size.shortestSide * 0.18);
     canvas
-      ..drawPath(path, Paint()..color = AppColors.leaf.withValues(alpha: 0.22))
+      ..drawPath(path, Paint()..color = Colors.white.withValues(alpha: 0.28))
       ..drawPath(
         path,
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2
           ..strokeJoin = StrokeJoin.round
-          ..color = AppColors.leaf,
+          ..color = Colors.white,
       );
   }
 

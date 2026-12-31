@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import 'stat_tile.dart';
 
 /// One way on to another page, on one line inside a `RowGroup`.
 class LinkRow extends StatelessWidget {
@@ -11,7 +12,7 @@ class LinkRow extends StatelessWidget {
     required this.title,
     required this.onTap,
     this.line,
-    this.color = AppColors.leaf,
+    this.color = AppColors.chart1,
   });
 
   final IconData icon;
@@ -27,7 +28,7 @@ class LinkRow extends StatelessWidget {
           horizontal: AppSpacing.lg,
           vertical: AppSpacing.sm,
         ),
-        leading: SizedBox.square(dimension: 48, child: Icon(icon, color: color)),
+        leading: TintIcon(icon: icon, color: color, size: 48),
         horizontalTitleGap: AppSpacing.md,
         title: Text(title, style: Theme.of(context).textTheme.titleMedium),
         subtitle: line == null ? null : Text(line!),

@@ -35,13 +35,13 @@ class UserAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final letters = CircleAvatar(
       radius: radius,
-      backgroundColor: backgroundColor ?? AppColors.leafSoft,
+      backgroundColor: backgroundColor ?? AppColors.identity(name),
       child: Text(
         initials(name),
         textScaler: TextScaler.noScaling,
         style: textStyle ??
             Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: AppColors.leaf,
+                  color: Colors.white,
                   fontSize: radius * 0.75,
                 ),
       ),
