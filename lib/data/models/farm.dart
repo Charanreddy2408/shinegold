@@ -1,5 +1,6 @@
-import 'enums.dart';
+import '../../core/l10n/app_text.dart';
 import '../../shared/utils/land_shape.dart';
+import 'enums.dart';
 import 'visit_form.dart';
 
 class Farmer {
@@ -24,7 +25,7 @@ class Farmer {
   final int farmsCount;
 
   String get displayName =>
-      name.trim().isNotEmpty ? name.trim() : 'Unnamed farmer';
+      name.trim().isNotEmpty ? name.trim() : AppText.now.farmerNoName;
 
   factory Farmer.fromJson(Map<String, dynamic> json) => Farmer(
         id: json['id']?.toString() ?? '',
@@ -232,28 +233,6 @@ class Farm {
     }
     if (remaining.isNegative) return null;
     return remaining.inDays;
-  }
-
-  factory Farm.fromUpcomingHarvest(Map<String, dynamic> json) {
-    final harvestDate = _parseApiDate(json['harvest_date']);
-    final harvestLabel = harvestDate != null
-        ? 'Harvest: ${harvestDate.toIso8601String().split('T').first}'
-        : '';
-    return Farm(
-      id: json['farm_id']?.toString() ?? json['id']?.toString() ?? '',
-      name: json['farm_name'] as String? ?? json['name'] as String? ?? '',
-      location: harvestLabel,
-      latitude: 0,
-      longitude: 0,
-      crop: json['crop'] as String? ?? '',
-      harvestDate: harvestDate ?? unsetHarvestDate,
-      harvestType: json['harvest_type'] as String? ?? '',
-      totalAcres: 0,
-      assignedExecutiveId: '',
-      assignedExecutiveName: '',
-      farmer: const Farmer(id: '', name: '—', mobile: ''),
-      status: FarmVisitStatus.pending,
-    );
   }
 
   factory Farm.fromSummaryJson(Map<String, dynamic> json) => Farm(

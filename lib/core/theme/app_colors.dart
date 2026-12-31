@@ -41,42 +41,8 @@ class AppColors {
   static const info = Color(0xFF0F5C86);
   static const infoSoft = Color(0xFFE3F1F8);
 
-  // Older names, kept while screens move to the ones above.
-  static const primary = leaf;
-  static const primaryBright = leaf;
-  static const primarySoft = leafSoft;
-  static const primaryDark = leafDeep;
-  static const secondary = leaf;
-  static const secondarySoft = leaf;
-  static const secondaryMuted = leafSoft;
-  static const fieldGreen = leaf;
-  static const canvasDeep = canvas;
-  static const surfaceWarm = surfaceCard;
-  static const surfaceElevated = surfaceSunken;
-  static const borderSubtle = hairline;
-  static const shadowLight = Color(0x1414251B);
-  static const shadowGold = Color(0x1414251B);
-
-  static const gradientBrand = LinearGradient(colors: [leaf, leaf]);
-  static const gradientHeader = LinearGradient(colors: [leaf, leaf]);
-  static const gradientCanvas = LinearGradient(colors: [canvas, canvas]);
-
-  static const double cardRadius = 16;
-
   /// The one resting shadow: enough to lift white off the canvas.
   static const List<BoxShadow> cardShadow = [
     BoxShadow(color: Color(0x0D14251B), blurRadius: 6, offset: Offset(0, 2)),
   ];
-
-  static BoxDecoration cardDecoration({
-    Color? color,
-    Color? borderColor,
-    double? radius,
-  }) =>
-      BoxDecoration(
-        color: color ?? surfaceCard,
-        borderRadius: BorderRadius.circular(radius ?? cardRadius),
-        border: Border.all(color: borderColor ?? hairline),
-        boxShadow: cardShadow,
-      );
 }

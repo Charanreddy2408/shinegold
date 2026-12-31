@@ -89,50 +89,6 @@ class FriendlyErrorBanner extends StatelessWidget {
   }
 }
 
-class CollapsibleSection extends StatelessWidget {
-  const CollapsibleSection({
-    super.key,
-    required this.title,
-    required this.icon,
-    required this.child,
-    this.initiallyExpanded = true,
-  });
-
-  final String title;
-  final IconData icon;
-  final Widget child;
-  final bool initiallyExpanded;
-
-  @override
-  Widget build(BuildContext context) {
-    return Theme(
-      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-      child: ExpansionTile(
-        initiallyExpanded: initiallyExpanded,
-        tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        collapsedBackgroundColor: AppColors.surfaceCard,
-        backgroundColor: AppColors.surfaceCard,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.borderSubtle),
-        ),
-        collapsedShape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.borderSubtle),
-        ),
-        leading: Icon(icon, color: AppColors.primary, size: 22),
-        title: Text(title, style: Theme.of(context).textTheme.titleMedium),
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            child: child,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// How the farm looks today. Four large targets with an icon and a word.
 class ConditionSelector extends StatelessWidget {
   const ConditionSelector({

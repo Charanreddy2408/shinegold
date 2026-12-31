@@ -55,19 +55,3 @@ enum QuickFarmFilter {
   unassigned,
 }
 
-extension FarmHealthStatusUi on FarmHealthStatus {
-  String get label {
-    switch (this) {
-      case FarmHealthStatus.healthy:
-        return 'Healthy';
-      case FarmHealthStatus.needsWater:
-        return 'Needs Water';
-      case FarmHealthStatus.needsAttention:
-        return 'Needs Attention';
-      case FarmHealthStatus.critical:
-        return 'Critical';
-      case FarmHealthStatus.urgentVisit:
-        return 'Urgent Visit';
-    }
-  }
-}

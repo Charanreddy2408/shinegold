@@ -138,7 +138,7 @@ class MockVisitDataSource implements VisitDataSource {
         date: visit.endedAt!,
         durationMinutes: visit.durationMinutes ?? 0,
         visitedBy: visit.executiveName,
-        report: visit.textNote ?? condition?.label,
+        report: visit.textNote ?? condition?.name,
         photoUrls: photos,
         voiceNoteUrl: voiceNotePath,
       ),

@@ -152,12 +152,6 @@ class MockDashboardDataSource implements DashboardDataSource {
           .where((f) => f.harvestDate
               .isBefore(DateTime.now().add(const Duration(days: 14))))
           .length,
-      priorityFarms: farms
-          .where((f) =>
-              f.status == FarmVisitStatus.pending ||
-              f.status == FarmVisitStatus.ongoing)
-          .take(3)
-          .toList(),
     );
   }
 }

@@ -132,36 +132,6 @@ class _BonePainter extends CustomPainter {
       old.pulse != pulse || old.radius != radius;
 }
 
-/// Generic list shimmer (farms, executives, visits, harvests).
-class ListLoadingSkeleton extends StatelessWidget {
-  const ListLoadingSkeleton({
-    super.key,
-    this.itemCount = 6,
-    this.itemHeight = 96,
-    this.showAvatar = true,
-  });
-
-  final int itemCount;
-  final double itemHeight;
-  final bool showAvatar;
-
-  @override
-  Widget build(BuildContext context) {
-    return ShineShimmer(
-      child: ListView.separated(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        physics: const NeverScrollableScrollPhysics(),
-        itemCount: itemCount,
-        separatorBuilder: (_, __) => const SizedBox(height: 10),
-        itemBuilder: (_, __) => _CardSkeleton(
-          height: itemHeight,
-          showAvatar: showAvatar,
-        ),
-      ),
-    );
-  }
-}
-
 /// Thin line shown while refreshing. Its height is always reserved, so the
 /// content below never moves.
 class SoftRefreshBar extends StatelessWidget {
@@ -264,42 +234,3 @@ class _SlowOperationNoticeState extends State<SlowOperationNotice> {
   }
 }
 
-class _CardSkeleton extends StatelessWidget {
-  const _CardSkeleton({
-    this.height = 96,
-    this.showAvatar = true,
-  });
-
-  final double height;
-  final bool showAvatar;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: height,
-      padding: const EdgeInsets.all(14),
-      decoration: AppColors.cardDecoration(),
-      child: Row(
-        children: [
-          if (showAvatar) ...[
-            const SkeletonBone(height: 48, width: 48, radius: AppSpacing.radiusMd),
-            const SizedBox(width: 12),
-          ],
-          const Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SkeletonBone(height: 14, width: 160, radius: AppSpacing.radiusSm),
-                SizedBox(height: 8),
-                SkeletonBone(height: 12, width: 220, radius: AppSpacing.radiusSm),
-                SizedBox(height: 8),
-                SkeletonBone(height: 10, width: 100, radius: AppSpacing.radiusSm),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}

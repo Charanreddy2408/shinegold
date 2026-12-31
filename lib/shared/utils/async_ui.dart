@@ -21,12 +21,3 @@ class Debouncer {
     _timer = null;
   }
 }
-
-/// Prevents stale async responses from overwriting newer results.
-class LoadGeneration {
-  int _generation = 0;
-
-  int next() => ++_generation;
-
-  bool isCurrent(int generation) => generation == _generation;
-}

@@ -142,7 +142,6 @@ class ExecutiveDashboard {
     this.onboardedFarmsCount = 0,
     this.onboardedAcresTotal = 0,
     this.onboardedFarms = const [],
-    this.priorityFarms = const [],
   });
 
   final String greetingName;
@@ -154,7 +153,6 @@ class ExecutiveDashboard {
   final int onboardedFarmsCount;
   final double onboardedAcresTotal;
   final List<OnboardedFarmSummary> onboardedFarms;
-  final List<Farm> priorityFarms;
 
   factory ExecutiveDashboard.fromJson(Map<String, dynamic> json) {
     final pending = json['pending_farms_count'] as int? ??
@@ -165,15 +163,6 @@ class ExecutiveDashboard {
         0;
     final upcoming = json['upcoming_harvests'];
     final harvestSoon = upcoming is List ? upcoming.length : 0;
-
-    final priorityFarms = upcoming is List
-        ? upcoming
-            .map((e) {
-              final item = e as Map<String, dynamic>;
-              return Farm.fromUpcomingHarvest(item);
-            })
-            .toList()
-        : const <Farm>[];
 
     final onboardedRaw = json['onboarded_farms'];
     final onboardedFarms = <OnboardedFarmSummary>[];
@@ -224,7 +213,6 @@ class ExecutiveDashboard {
       onboardedFarmsCount: onboardedCount,
       onboardedAcresTotal: onboardedAcres,
       onboardedFarms: onboardedFarms,
-      priorityFarms: priorityFarms,
     );
   }
 }
