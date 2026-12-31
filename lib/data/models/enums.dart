@@ -14,6 +14,19 @@ enum DashboardFilter { all, visits, onboarded }
 
 enum Gender { male, female, other }
 
+/// What the farm is harvested as. [apiValue] is stored as is, so it stays in
+/// English whatever language the form was filled in.
+enum HarvestType {
+  babyFruit('Baby fruit'),
+  vegetable('Vegetable'),
+  fruit('Fruit'),
+  vegetableAndFruit('Vegetable & Fruit');
+
+  const HarvestType(this.apiValue);
+
+  final String apiValue;
+}
+
 enum InteractionStatus { readyToOnboard, takingTime, uncertain }
 
 /// How soon a prospect plans to hand the land over. Fixed buckets — the

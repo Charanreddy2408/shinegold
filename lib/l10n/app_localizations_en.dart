@@ -1958,6 +1958,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get harvestTypeInput => 'Harvest Type';
 
   @override
+  String get harvestTypeBabyFruit => 'Baby fruit';
+
+  @override
+  String get harvestTypeVegetable => 'Vegetable';
+
+  @override
+  String get harvestTypeFruit => 'Fruit';
+
+  @override
+  String get harvestTypeVegetableAndFruit => 'Vegetable & Fruit';
+
+  @override
+  String get selectHarvestType => 'Select a harvest type';
+
+  @override
   String get harvestDateInput => 'Harvest Date';
 
   @override

@@ -3616,6 +3616,36 @@ abstract class AppLocalizations {
   /// **'Harvest Type'**
   String get harvestTypeInput;
 
+  /// No description provided for @harvestTypeBabyFruit.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby fruit'**
+  String get harvestTypeBabyFruit;
+
+  /// No description provided for @harvestTypeVegetable.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetable'**
+  String get harvestTypeVegetable;
+
+  /// No description provided for @harvestTypeFruit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruit'**
+  String get harvestTypeFruit;
+
+  /// No description provided for @harvestTypeVegetableAndFruit.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetable & Fruit'**
+  String get harvestTypeVegetableAndFruit;
+
+  /// No description provided for @selectHarvestType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a harvest type'**
+  String get selectHarvestType;
+
   /// No description provided for @harvestDateInput.
   ///
   /// In en, this message translates to:

@@ -1967,6 +1967,21 @@ class AppLocalizationsTe extends AppLocalizations {
   String get harvestTypeInput => 'పంట రకం';
 
   @override
+  String get harvestTypeBabyFruit => 'లేత కాయ';
+
+  @override
+  String get harvestTypeVegetable => 'కూరగాయ';
+
+  @override
+  String get harvestTypeFruit => 'పండు';
+
+  @override
+  String get harvestTypeVegetableAndFruit => 'కూరగాయ & పండు';
+
+  @override
+  String get selectHarvestType => 'కోత రకాన్ని ఎంచుకోండి';
+
+  @override
   String get harvestDateInput => 'పంట తేదీ';
 
   @override

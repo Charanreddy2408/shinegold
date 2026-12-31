@@ -50,7 +50,6 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
   final _farmName = TextEditingController();
   final _location = TextEditingController();
   final _crop = TextEditingController();
-  final _harvestType = TextEditingController();
   final _acres = TextEditingController();
   final _farmerName = TextEditingController();
   final _farmerMobile = TextEditingController();
@@ -58,6 +57,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
   final _farmerAadhar = TextEditingController();
   final _plantCount = TextEditingController();
   DateTime _harvestDate = DateTime.now().add(const Duration(days: 90));
+  HarvestType? _harvestType;
   Gender? _gender;
   final List<XFile> _farmPhotos = [];
   static const _maxFarmPhotos = 5;
@@ -109,7 +109,6 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
     _farmName.dispose();
     _location.dispose();
     _crop.dispose();
-    _harvestType.dispose();
     _acres.dispose();
     _farmerName.dispose();
     _farmerMobile.dispose();
@@ -126,7 +125,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
     _farmName.clear();
     _location.clear();
     _crop.clear();
-    _harvestType.clear();
+    _harvestType = null;
     _acres.clear();
     _farmerName.clear();
     _farmerMobile.clear();
@@ -242,6 +241,10 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
       _showError(context.l10n.enterCropName);
       return false;
     }
+    if (_harvestType == null) {
+      _showError(context.l10n.selectHarvestType);
+      return false;
+    }
     final acres = double.tryParse(_acres.text.trim());
     if (acres == null || acres <= 0) {
       _showError(context.l10n.enterTotalAcres);
@@ -278,7 +281,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
       _showError(context.l10n.enterValidFarmerAge);
       return false;
     }
-    if (_harvestType.text.trim().isEmpty) {
+    if (_harvestType == null) {
       _showError(context.l10n.enterHarvestTypeOnFarmDetails);
       return false;
     }
@@ -293,6 +296,14 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
     }
     return true;
   }
+
+  String _harvestTypeLabel(HarvestType type) => switch (type) {
+        HarvestType.babyFruit => context.l10n.harvestTypeBabyFruit,
+        HarvestType.vegetable => context.l10n.harvestTypeVegetable,
+        HarvestType.fruit => context.l10n.harvestTypeFruit,
+        HarvestType.vegetableAndFruit =>
+          context.l10n.harvestTypeVegetableAndFruit,
+      };
 
   void _showError(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -360,7 +371,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
         longitude: boundary.longitude,
         crop: _crop.text.trim(),
         harvestDate: _harvestDate,
-        harvestType: _harvestType.text.trim(),
+        harvestType: _harvestType!.apiValue,
         totalAcres: double.parse(_acres.text.trim()),
         plantCount: int.parse(_plantCount.text.trim()),
         boundaryGeojson: boundary.boundaryGeojson,
@@ -636,9 +647,18 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
           decoration: InputDecoration(labelText: context.l10n.cropInput),
         ),
         SizedBox(height: AppSpacing.md),
-        TextField(
-          controller: _harvestType,
+        DropdownButtonFormField<HarvestType>(
+          value: _harvestType,
           decoration: InputDecoration(labelText: context.l10n.harvestTypeInput),
+          items: HarvestType.values
+              .map(
+                (type) => DropdownMenuItem(
+                  value: type,
+                  child: Text(_harvestTypeLabel(type)),
+                ),
+              )
+              .toList(),
+          onChanged: (type) => setState(() => _harvestType = type),
         ),
         SizedBox(height: AppSpacing.md),
         _farmPhotosSection(),

@@ -1963,6 +1963,21 @@ class AppLocalizationsKn extends AppLocalizations {
   String get harvestTypeInput => 'ಬೆಳೆ ಕೊಯ್ಲು ಪ್ರಕಾರ';
 
   @override
+  String get harvestTypeBabyFruit => 'ಬೇಬಿ ಫ್ರೂಟ್';
+
+  @override
+  String get harvestTypeVegetable => 'ತರಕಾರಿ';
+
+  @override
+  String get harvestTypeFruit => 'ಹಣ್ಣು';
+
+  @override
+  String get harvestTypeVegetableAndFruit => 'ತರಕಾರಿ ಮತ್ತು ಹಣ್ಣು';
+
+  @override
+  String get selectHarvestType => 'ಕೊಯ್ಲು ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ';
+
+  @override
   String get harvestDateInput => 'ಬೆಳೆ ಕೊಯ್ಲು ದಿನಾಂಕ';
 
   @override
