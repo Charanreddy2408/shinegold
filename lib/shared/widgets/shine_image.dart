@@ -17,6 +17,7 @@ class ShineImage extends StatelessWidget {
     this.radius = AppSpacing.radiusMd,
     this.fit = BoxFit.cover,
     this.semanticLabel,
+    this.placeholder,
   });
 
   final String url;
@@ -25,6 +26,9 @@ class ShineImage extends StatelessWidget {
   final double radius;
   final BoxFit fit;
   final String? semanticLabel;
+
+  /// Shown until the photo arrives, and in its place when it cannot.
+  final Widget? placeholder;
 
   @override
   Widget build(BuildContext context) {
@@ -51,13 +55,16 @@ class ShineImage extends StatelessWidget {
                   memCacheWidth: (shown * ratio).round(),
                   fadeInDuration: still ? Duration.zero : AppMotion.quick,
                   fadeOutDuration: Duration.zero,
-                  placeholder: (_, __) => const SizedBox.expand(),
-                  errorWidget: (_, __, ___) => const Center(
-                    child: Icon(
-                      Icons.image_not_supported_outlined,
-                      color: AppColors.textMuted,
-                    ),
-                  ),
+                  placeholder: (_, __) =>
+                      placeholder ?? const SizedBox.expand(),
+                  errorWidget: (_, __, ___) =>
+                      placeholder ??
+                      const Center(
+                        child: Icon(
+                          Icons.image_not_supported_outlined,
+                          color: AppColors.textMuted,
+                        ),
+                      ),
                 );
               },
             ),
