@@ -1,37 +1,77 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:shimmer/shimmer.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../utils/l10n_ext.dart';
 
-/// Brand shimmer wrapper used by all skeleton loaders.
-class ShineShimmer extends StatelessWidget {
+/// Loading state: grey shapes the size of the real content, breathing slowly.
+///
+/// Only the shapes repaint, so it stays cheap on a slow phone. With reduced
+/// motion they hold still.
+class ShineShimmer extends StatefulWidget {
   const ShineShimmer({super.key, required this.child});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    return Shimmer.fromColors(
-      baseColor: const Color(0xFFE8E4DA),
-      highlightColor: const Color(0xFFFBF8F1),
-      period: const Duration(milliseconds: 1200),
-      direction: ShimmerDirection.ltr,
-      child: child,
-    );
-  }
+  State<ShineShimmer> createState() => _ShineShimmerState();
 }
 
-/// Single rounded bone used inside shimmer layouts.
+class _ShineShimmerState extends State<ShineShimmer>
+    with SingleTickerProviderStateMixin {
+  late final _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AppMotion.reduced(context)) {
+      _pulse.stop();
+    } else if (!_pulse.isAnimating) {
+      _pulse.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: context.l10n.loading,
+        child: ExcludeSemantics(
+          child: _Pulse(animation: _pulse, child: widget.child),
+        ),
+      );
+}
+
+class _Pulse extends InheritedWidget {
+  const _Pulse({required this.animation, required super.child});
+
+  final Animation<double> animation;
+
+  static Animation<double> of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_Pulse>()?.animation ??
+      kAlwaysDismissedAnimation;
+
+  @override
+  bool updateShouldNotify(_Pulse old) => animation != old.animation;
+}
+
+/// One grey shape inside a [ShineShimmer].
 class SkeletonBone extends StatelessWidget {
   const SkeletonBone({
     super.key,
     this.height = 16,
     this.width,
-    this.radius = 10,
+    this.radius = AppSpacing.radiusSm,
   });
 
   final double height;
@@ -39,16 +79,35 @@ class SkeletonBone extends StatelessWidget {
   final double radius;
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: height,
-      width: width,
-      decoration: BoxDecoration(
-        color: AppColors.surfaceElevated,
-        borderRadius: BorderRadius.circular(radius),
-      ),
+  Widget build(BuildContext context) => SizedBox(
+        height: height,
+        width: width,
+        child: CustomPaint(painter: _BonePainter(_Pulse.of(context), radius)),
+      );
+}
+
+class _BonePainter extends CustomPainter {
+  _BonePainter(this.pulse, this.radius) : super(repaint: pulse);
+
+  final Animation<double> pulse;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius)),
+      Paint()
+        ..color = Color.lerp(
+          AppColors.hairline,
+          AppColors.surfaceSunken,
+          Curves.easeInOut.transform(pulse.value),
+        )!,
     );
   }
+
+  @override
+  bool shouldRepaint(_BonePainter old) =>
+      old.pulse != pulse || old.radius != radius;
 }
 
 /// Dashboard / home overview shimmer.
@@ -62,29 +121,29 @@ class DashboardLoadingSkeleton extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         physics: const NeverScrollableScrollPhysics(),
         children: const [
-          SkeletonBone(height: 96, radius: 20),
+          SkeletonBone(height: 96, radius: AppSpacing.radiusLg),
           SizedBox(height: 14),
           Row(
             children: [
-              Expanded(child: SkeletonBone(height: 78, radius: 16)),
+              Expanded(child: SkeletonBone(height: 78, radius: AppSpacing.radiusLg)),
               SizedBox(width: 10),
-              Expanded(child: SkeletonBone(height: 78, radius: 16)),
+              Expanded(child: SkeletonBone(height: 78, radius: AppSpacing.radiusLg)),
             ],
           ),
           SizedBox(height: 10),
           Row(
             children: [
-              Expanded(child: SkeletonBone(height: 78, radius: 16)),
+              Expanded(child: SkeletonBone(height: 78, radius: AppSpacing.radiusLg)),
               SizedBox(width: 10),
-              Expanded(child: SkeletonBone(height: 78, radius: 16)),
+              Expanded(child: SkeletonBone(height: 78, radius: AppSpacing.radiusLg)),
             ],
           ),
           SizedBox(height: 16),
-          SkeletonBone(height: 18, width: 140, radius: 8),
+          SkeletonBone(height: 18, width: 140, radius: AppSpacing.radiusSm),
           SizedBox(height: 10),
-          SkeletonBone(height: 200, radius: 18),
+          SkeletonBone(height: 200, radius: AppSpacing.radiusLg),
           SizedBox(height: 16),
-          SkeletonBone(height: 18, width: 120, radius: 8),
+          SkeletonBone(height: 18, width: 120, radius: AppSpacing.radiusSm),
           SizedBox(height: 10),
           _CardSkeleton(),
           SizedBox(height: 10),
@@ -136,25 +195,25 @@ class DetailLoadingSkeleton extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         physics: const NeverScrollableScrollPhysics(),
         children: const [
-          SkeletonBone(height: 180, radius: 18),
+          SkeletonBone(height: 180, radius: AppSpacing.radiusLg),
           SizedBox(height: 14),
           Row(
             children: [
-              Expanded(child: SkeletonBone(height: 64, radius: 14)),
+              Expanded(child: SkeletonBone(height: 64, radius: AppSpacing.radiusMd)),
               SizedBox(width: 10),
-              Expanded(child: SkeletonBone(height: 64, radius: 14)),
+              Expanded(child: SkeletonBone(height: 64, radius: AppSpacing.radiusMd)),
             ],
           ),
           SizedBox(height: 14),
-          SkeletonBone(height: 22, width: 160, radius: 8),
+          SkeletonBone(height: 22, width: 160, radius: AppSpacing.radiusSm),
           SizedBox(height: 10),
-          SkeletonBone(height: 88, radius: 16),
+          SkeletonBone(height: 88, radius: AppSpacing.radiusLg),
           SizedBox(height: 10),
-          SkeletonBone(height: 88, radius: 16),
+          SkeletonBone(height: 88, radius: AppSpacing.radiusLg),
           SizedBox(height: 10),
-          SkeletonBone(height: 88, radius: 16),
+          SkeletonBone(height: 88, radius: AppSpacing.radiusLg),
           SizedBox(height: 14),
-          SkeletonBone(height: 48, radius: 14),
+          SkeletonBone(height: 48, radius: AppSpacing.radiusMd),
         ],
       ),
     );
@@ -176,44 +235,35 @@ class ProfileLoadingSkeleton extends StatelessWidget {
             child: SkeletonBone(height: 88, width: 88, radius: 44),
           ),
           SizedBox(height: 16),
-          Center(child: SkeletonBone(height: 18, width: 160, radius: 8)),
+          Center(child: SkeletonBone(height: 18, width: 160, radius: AppSpacing.radiusSm)),
           SizedBox(height: 8),
-          Center(child: SkeletonBone(height: 14, width: 100, radius: 8)),
+          Center(child: SkeletonBone(height: 14, width: 100, radius: AppSpacing.radiusSm)),
           SizedBox(height: 20),
-          SkeletonBone(height: 72, radius: 16),
+          SkeletonBone(height: 72, radius: AppSpacing.radiusLg),
           SizedBox(height: 10),
-          SkeletonBone(height: 72, radius: 16),
+          SkeletonBone(height: 72, radius: AppSpacing.radiusLg),
           SizedBox(height: 10),
-          SkeletonBone(height: 72, radius: 16),
+          SkeletonBone(height: 72, radius: AppSpacing.radiusLg),
           SizedBox(height: 10),
-          SkeletonBone(height: 120, radius: 16),
+          SkeletonBone(height: 120, radius: AppSpacing.radiusLg),
         ],
       ),
     );
   }
 }
 
-/// Small inline progress used when refreshing without hiding content.
+/// Thin line shown while refreshing. Its height is always reserved, so the
+/// content below never moves.
 class SoftRefreshBar extends StatelessWidget {
   const SoftRefreshBar({super.key, required this.visible});
 
   final bool visible;
 
   @override
-  Widget build(BuildContext context) {
-    if (!visible) return const SizedBox.shrink();
-    return ShineShimmer(
-      child: Container(
+  Widget build(BuildContext context) => SizedBox(
         height: 3,
-        width: double.infinity,
-        margin: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-        decoration: BoxDecoration(
-          color: AppColors.primarySoft,
-          borderRadius: BorderRadius.circular(99),
-        ),
-      ),
-    );
-  }
+        child: visible ? const LinearProgressIndicator(minHeight: 3) : null,
+      );
 }
 
 class PulseLoader extends StatelessWidget {
@@ -293,7 +343,7 @@ class _SlowOperationNoticeState extends State<SlowOperationNotice> {
   @override
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 220),
+      duration: AppMotion.quick,
       child: _slow
           ? Padding(
               key: const ValueKey('slow'),
@@ -334,15 +384,11 @@ class _CardSkeleton extends StatelessWidget {
     return Container(
       height: height,
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceCard,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderSubtle.withValues(alpha: 0.5)),
-      ),
+      decoration: AppColors.cardDecoration(),
       child: Row(
         children: [
           if (showAvatar) ...[
-            const SkeletonBone(height: 48, width: 48, radius: 14),
+            const SkeletonBone(height: 48, width: 48, radius: AppSpacing.radiusMd),
             const SizedBox(width: 12),
           ],
           const Expanded(
@@ -350,11 +396,11 @@ class _CardSkeleton extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                SkeletonBone(height: 14, width: 160, radius: 7),
+                SkeletonBone(height: 14, width: 160, radius: AppSpacing.radiusSm),
                 SizedBox(height: 8),
-                SkeletonBone(height: 12, width: 220, radius: 6),
+                SkeletonBone(height: 12, width: 220, radius: AppSpacing.radiusSm),
                 SizedBox(height: 8),
-                SkeletonBone(height: 10, width: 100, radius: 6),
+                SkeletonBone(height: 10, width: 100, radius: AppSpacing.radiusSm),
               ],
             ),
           ),
