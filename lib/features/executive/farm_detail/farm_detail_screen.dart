@@ -196,7 +196,10 @@ class _FarmDetailScreenState extends ConsumerState<FarmDetailScreen> {
                 onRefresh: _refresh,
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.only(bottom: AppSpacing.xxxl),
+                  padding: const EdgeInsets.only(
+                    top: AppSpacing.sm,
+                    bottom: AppSpacing.xxxl,
+                  ),
                   children: _content(
                     farm,
                     whole: saved.data != null,

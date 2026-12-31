@@ -62,6 +62,7 @@ class AppColors {
 
   // Surfaces
   static const canvas = Color(0xFFF3F6EF);
+  static const canvasClear = Color(0x00F3F6EF);
   static const surfaceCard = Color(0xFFFFFFFF);
   static const surfaceSunken = Color(0xFFEDF2E9);
 

@@ -226,7 +226,7 @@ class ReportSkeleton extends StatelessWidget {
     return ShineShimmer(
       child: ListView(
         physics: const NeverScrollableScrollPhysics(),
-        padding: _sides,
+        padding: _sides + const EdgeInsets.only(top: AppSpacing.sm),
         children: [
           SkeletonLine(style: text.bodyMedium, width: 200),
           const SizedBox(height: AppSpacing.lg),

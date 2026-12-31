@@ -13,26 +13,48 @@ class BottomAction extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-        decoration: const BoxDecoration(
-          color: AppColors.surfaceCard,
-          border: Border(top: BorderSide(color: AppColors.hairline)),
-        ),
-        child: SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.lg,
-              vertical: AppSpacing.md,
-            ),
-            child: Center(
-              heightFactor: 1,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 728),
-                child: child,
+  Widget build(BuildContext context) => Stack(
+        clipBehavior: Clip.none,
+        children: [
+          // The page fades out behind the button instead of ending at a line.
+          const Positioned(
+            top: -AppSpacing.xl,
+            left: 0,
+            right: 0,
+            height: AppSpacing.xl,
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [AppColors.canvasClear, AppColors.canvas],
+                  ),
+                ),
               ),
             ),
           ),
-        ),
+          ColoredBox(
+            color: AppColors.canvas,
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  AppSpacing.xs,
+                  AppSpacing.lg,
+                  AppSpacing.lg,
+                ),
+                child: Center(
+                  heightFactor: 1,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 728),
+                    child: child,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       );
 }

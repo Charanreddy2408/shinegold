@@ -118,7 +118,7 @@ class _PayScreenState extends ConsumerState<PayScreen> {
         Padding(
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.lg,
-            AppSpacing.sm,
+            0,
             AppSpacing.lg,
             0,
           ),

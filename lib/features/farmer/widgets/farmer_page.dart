@@ -135,6 +135,7 @@ class _FarmerPageState<T> extends ConsumerState<FarmerPage<T>> {
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
+            const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sm)),
             SliverToBoxAdapter(
               child: SavedNotice(saved: saved, onRetry: _refresh),
             ),
@@ -167,36 +168,33 @@ class RowsSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.sm),
-      child: RowGroup(
-        children: [
-          for (var i = 0; i < count; i++)
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Row(
-                spacing: AppSpacing.md,
-                children: [
-                  const SkeletonBone(
-                    width: 48,
-                    height: 48,
-                    radius: AppSpacing.radiusMd,
+    return RowGroup(
+      children: [
+        for (var i = 0; i < count; i++)
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Row(
+              spacing: AppSpacing.md,
+              children: [
+                const SkeletonBone(
+                  width: 48,
+                  height: 48,
+                  radius: AppSpacing.radiusMd,
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SkeletonLine(style: text.titleMedium, width: 140),
+                      SkeletonLine(style: text.bodyMedium, width: 88),
+                    ],
                   ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SkeletonLine(style: text.titleMedium, width: 140),
-                        SkeletonLine(style: text.bodyMedium, width: 88),
-                      ],
-                    ),
-                  ),
-                  SkeletonLine(style: text.titleMedium, width: 56),
-                ],
-              ),
+                ),
+                SkeletonLine(style: text.titleMedium, width: 56),
+              ],
             ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }

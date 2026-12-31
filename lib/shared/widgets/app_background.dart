@@ -75,10 +75,21 @@ class AppBackground extends StatelessWidget {
                     borderRadius: _corners,
                     child: ColoredBox(
                       color: AppColors.canvas,
-                      // Clear of the round corners.
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.sm),
-                        child: _column(child),
+                      child: Stack(
+                        children: [
+                          // Clear of the round corners.
+                          Padding(
+                            padding: const EdgeInsets.only(top: AppSpacing.sm),
+                            child: _column(child),
+                          ),
+                          const Positioned(
+                            top: AppSpacing.sm,
+                            left: 0,
+                            right: 0,
+                            height: AppSpacing.sm,
+                            child: IgnorePointer(child: _TopFade()),
+                          ),
+                        ],
                       ),
                     ),
                   )
@@ -136,6 +147,22 @@ class AppBackground extends StatelessWidget {
       ),
     );
   }
+}
+
+/// What scrolls off the page goes softly, not at a line.
+class _TopFade extends StatelessWidget {
+  const _TopFade();
+
+  @override
+  Widget build(BuildContext context) => const DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [AppColors.canvas, AppColors.canvasClear],
+          ),
+        ),
+      );
 }
 
 /// Page title on the sky, with room for a back button and actions.
