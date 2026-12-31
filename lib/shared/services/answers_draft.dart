@@ -14,6 +14,10 @@ class AnswersDraft {
       : _key = 'new_farm_$userId',
         maxAge = const Duration(days: 7);
 
+  AnswersDraft.lead({required String userId, required String leadId})
+      : _key = 'lead_${userId}_$leadId',
+        maxAge = const Duration(days: 7);
+
   final String _key;
 
   /// Older answers are about something else.
