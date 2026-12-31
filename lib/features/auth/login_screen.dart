@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -11,9 +14,14 @@ import '../../data/models/enums.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/providers/locale_provider.dart';
 import '../../shared/utils/l10n_ext.dart';
-import '../../shared/widgets/app_background.dart';
+import '../../shared/widgets/animated_loading.dart';
+import '../../shared/widgets/balanced_text.dart';
+import '../../shared/widgets/choice_row.dart';
+import '../../shared/widgets/language_picker.dart';
 import '../../shared/widgets/shine_buttons.dart';
 import '../../shared/widgets/shine_logo.dart';
+import '../../shared/widgets/ux_components.dart';
+import '../account/new_password_fields.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -23,235 +31,209 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-  final _employeeIdController = TextEditingController();
-  final _passwordController = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
-  bool _obscure = true;
-  bool _loading = false;
-  String? _errorMessage;
+  final _form = GlobalKey<FormState>();
+  final _id = TextEditingController();
+  final _password = TextEditingController();
+  final _passwordFocus = FocusNode();
+  bool _busy = false;
+  String? _error;
 
   @override
   void initState() {
     super.initState();
-    _loadSavedEmployeeId();
+    unawaited(_fillLastId());
   }
 
-  Future<void> _loadSavedEmployeeId() async {
-    final saved = await AuthNotifier.loadLastEmployeeId();
-    final employeeId = saved ?? AppConfig.defaultEmployeeId;
-    if (!mounted || employeeId.isEmpty) return;
-    _employeeIdController.text = employeeId;
+  Future<void> _fillLastId() async {
+    final id =
+        await AuthNotifier.loadLastEmployeeId() ?? AppConfig.defaultEmployeeId;
+    if (mounted && _id.text.isEmpty) _id.text = id;
   }
 
   @override
   void dispose() {
-    _employeeIdController.dispose();
-    _passwordController.dispose();
+    _id.dispose();
+    _password.dispose();
+    _passwordFocus.dispose();
     super.dispose();
   }
 
   void _clearError() {
-    if (_errorMessage != null) setState(() => _errorMessage = null);
+    if (_error != null) setState(() => _error = null);
   }
 
-  Future<void> _login() async {
-    if (!_formKey.currentState!.validate()) return;
-
+  Future<void> _signIn() async {
+    if (_busy || !_form.currentState!.validate()) return;
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
-      _loading = true;
-      _errorMessage = null;
+      _busy = true;
+      _error = null;
     });
     try {
-      await ref.read(authProvider.notifier).login(
-            _employeeIdController.text.trim(),
-            _passwordController.text,
-          );
+      await ref
+          .read(authProvider.notifier)
+          .login(_id.text.trim(), _password.text);
+      // Offers to save the password, now that it is known to be right.
+      TextInput.finishAutofillContext();
+      final languageChosen = await LocaleNotifier.isLanguagePromptDone();
       if (!mounted) return;
-
-      // First sign-in after install or a deliberate logout lands on the
-      // language screen; everyone else goes straight to their home.
-      final languagePromptDone = await LocaleNotifier.isLanguagePromptDone();
-      if (!mounted) return;
-
-      if (!languagePromptDone) {
-        context.go(AppRoutes.languageSetup);
-        return;
-      }
-
-      final role = ref.read(userRoleProvider);
       context.go(
-        role == UserRole.superAdmin ? AppRoutes.admin : AppRoutes.executive,
+        !languageChosen
+            ? AppRoutes.languageSetup
+            : ref.read(userRoleProvider) == UserRole.superAdmin
+                ? AppRoutes.admin
+                : AppRoutes.executive,
       );
     } catch (e) {
       if (!mounted) return;
       final message = userFacingErrorMessage(e);
       setState(() {
-        _errorMessage = message.contains('Invalid employee ID')
+        _error = message.contains('Invalid employee ID')
             ? context.l10n.invalidCredentials
             : message;
       });
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Future<void> _setLanguage(Locale locale) async {
+    await ref.read(localeProvider.notifier).setLocale(locale);
+    // Chosen here, so there is no need to ask again after signing in.
+    await LocaleNotifier.markLanguagePromptDone();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
     return Scaffold(
-      body: AppBackground(
-        header: PageHeader(
-          title: context.l10n.welcomeBack,
-          subtitle: context.l10n.signInToShineGold,
-        ),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Form(
-            key: _formKey,
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 440),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SizedBox(height: AppSpacing.sm),
-                Center(
-                  child: ShineLogo(size: 88),
-                ),
-                SizedBox(height: AppSpacing.xxl),
-                Container(
-                  padding: const EdgeInsets.all(AppSpacing.xl),
-                  decoration: AppColors.cardDecoration(
-                    radius: AppSpacing.radiusXl,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        context.l10n.signIn,
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      SizedBox(height: AppSpacing.xs),
-                      Text(
-                        context.l10n.useEmployeeCredentials,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                      SizedBox(height: AppSpacing.xl),
-                      TextFormField(
-                        controller: _employeeIdController,
-                        onChanged: (_) => _clearError(),
-                        decoration: InputDecoration(
-                          labelText: context.l10n.employeeId,
-                          hintText: context.l10n.employeeIdHint,
-                          prefixIcon: const Icon(Icons.badge_outlined),
-                        ),
-                        textInputAction: TextInputAction.next,
-                        validator: (v) => v == null || v.trim().isEmpty
-                            ? context.l10n.enterEmployeeId
-                            : null,
-                      ),
-                      SizedBox(height: AppSpacing.lg),
-                      TextFormField(
-                        controller: _passwordController,
-                        onChanged: (_) => _clearError(),
-                        obscureText: _obscure,
-                        decoration: InputDecoration(
-                          labelText: context.l10n.password,
-                          prefixIcon: const Icon(Icons.lock_outline),
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              _obscure
-                                  ? Icons.visibility_off_outlined
-                                  : Icons.visibility_outlined,
-                            ),
-                            onPressed: () =>
-                                setState(() => _obscure = !_obscure),
-                          ),
-                        ),
-                        onFieldSubmitted: (_) => _login(),
-                        validator: (v) =>
-                            v == null || v.isEmpty ? context.l10n.enterPassword : null,
-                      ),
-                      if (_errorMessage != null) ...[
-                        const SizedBox(height: AppSpacing.lg),
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(AppSpacing.md),
-                          decoration: BoxDecoration(
-                            color: AppColors.errorSoft,
-                            borderRadius:
-                                BorderRadius.circular(AppSpacing.radiusMd),
-                            border: Border.all(
-                              color: AppColors.error.withValues(alpha: 0.35),
-                            ),
-                          ),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Icon(
-                                Icons.error_outline_rounded,
-                                color: AppColors.error,
-                                size: 20,
-                              ),
-                              SizedBox(width: AppSpacing.sm),
-                              Expanded(
-                                child: Text(
-                                  _errorMessage!,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(
-                                        color: AppColors.error,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                      SizedBox(height: AppSpacing.xl),
-                      ShinePrimaryButton(
-                        label: context.l10n.signIn,
-                        isLoading: _loading,
-                        onPressed: _loading ? null : _login,
-                      ),
-                      SizedBox(height: AppSpacing.md),
-                      Align(
-                        alignment: Alignment.center,
-                        child: TextButton(
-                          onPressed: _loading
-                              ? null
-                              : () => context.push(AppRoutes.forgotPassword),
-                          child: Text(
-                            context.l10n.forgotPassword,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                  color: AppColors.primaryDark,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: AppSpacing.lg),
-                if (AppConfig.showDemoCredentials)
-                  Container(
+                Expanded(
+                  child: SingleChildScrollView(
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
                     padding: const EdgeInsets.all(AppSpacing.lg),
-                    decoration: BoxDecoration(
-                      color: AppColors.primarySoft.withValues(alpha: 0.6),
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                    ),
-                    child: Text(
-                      context.l10n.demoCredentials,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: AppColors.primaryDark,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 13,
-                          ),
+                    child: Form(
+                      key: _form,
+                      child: AutofillGroup(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: AppSpacing.lg,
+                          children: [
+                            const Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Hero(tag: ShineLogo, child: ShineLogo(size: 104)),
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Semantics(
+                                  header: true,
+                                  child: BalancedText(
+                                    l10n.signInToShineGold,
+                                    style: text.displaySmall,
+                                  ),
+                                ),
+                                const SizedBox(height: AppSpacing.xs),
+                                Text(
+                                  l10n.useEmployeeCredentials,
+                                  style: text.bodyMedium,
+                                ),
+                              ],
+                            ),
+                            TextFormField(
+                              controller: _id,
+                              onChanged: (_) => _clearError(),
+                              autocorrect: false,
+                              enableSuggestions: false,
+                              textCapitalization: TextCapitalization.characters,
+                              autofillHints: const [AutofillHints.username],
+                              textInputAction: TextInputAction.next,
+                              decoration: InputDecoration(
+                                labelText: l10n.employeeId,
+                                hintText: l10n.employeeIdHint,
+                              ),
+                              onFieldSubmitted: (_) =>
+                                  _passwordFocus.requestFocus(),
+                              validator: (id) => (id ?? '').trim().isEmpty
+                                  ? l10n.enterEmployeeId
+                                  : null,
+                            ),
+                            PasswordField(
+                              controller: _password,
+                              focusNode: _passwordFocus,
+                              label: l10n.password,
+                              hint: AutofillHints.password,
+                              onChanged: (_) => _clearError(),
+                              onSubmitted: _signIn,
+                              validator: (password) => (password ?? '').isEmpty
+                                  ? l10n.enterPassword
+                                  : null,
+                            ),
+                            if (_error != null)
+                              FriendlyErrorBanner(
+                                message: _error!,
+                                icon: Icons.error_outline_rounded,
+                              ),
+                            Column(
+                              children: [
+                                ShinePrimaryButton(
+                                  label: l10n.signIn,
+                                  isLoading: _busy,
+                                  onPressed: _signIn,
+                                ),
+                                SlowOperationNotice(
+                                  active: _busy,
+                                  message: l10n.stillConnecting,
+                                ),
+                              ],
+                            ),
+                            Center(
+                              child: TextButton(
+                                onPressed: _busy
+                                    ? null
+                                    : () =>
+                                        context.push(AppRoutes.forgotPassword),
+                                child: Text(l10n.forgotPassword),
+                              ),
+                            ),
+                            if (AppConfig.showDemoCredentials)
+                              Text(
+                                l10n.demoCredentials,
+                                textAlign: TextAlign.center,
+                                style: text.bodySmall,
+                              ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
+                ),
+                // Always in sight, for whoever cannot read the screen above.
+                DecoratedBox(
+                  decoration: const BoxDecoration(
+                    border: Border(top: BorderSide(color: AppColors.hairline)),
+                  ),
+                  child: Padding(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: ChoiceRow<Locale>(
+                        values: supportedAppLocales,
+                        selected: ref.watch(localeProvider),
+                        label: LanguageList.nameOf,
+                        onSelected: _setLanguage,
+                      ),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
