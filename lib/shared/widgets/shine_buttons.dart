@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import 'press_scale.dart';
 
@@ -14,12 +15,16 @@ class ShinePrimaryButton extends StatelessWidget {
     required this.onPressed,
     this.isLoading = false,
     this.icon,
+    this.onLeaf = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final bool isLoading;
   final IconData? icon;
+
+  /// Sun with dark text, for use on the leaf-coloured day card.
+  final bool onLeaf;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +36,13 @@ class ShinePrimaryButton extends StatelessWidget {
           builder: (_, states) => FilledButton(
             statesController: states,
             onPressed: isLoading ? null : onPressed,
+            style: onLeaf
+                ? FilledButton.styleFrom(
+                    backgroundColor: AppColors.sun,
+                    foregroundColor: AppColors.ink,
+                    iconColor: AppColors.ink,
+                  )
+                : null,
             child: _ButtonLabel(label: label, icon: icon, isLoading: isLoading),
           ),
         ),
