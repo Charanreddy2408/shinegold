@@ -30,10 +30,21 @@ class DioClient {
 
     if (kDebugMode) {
       _dio.interceptors.add(
-        LogInterceptor(
-          requestBody: true,
-          responseBody: true,
-          logPrint: (o) => debugPrint('[API] $o'),
+        // One line a request. Whole answers made the app crawl, and put
+        // passwords into the log.
+        InterceptorsWrapper(
+          onRequest: (options, handler) {
+            options.extra['_sentAt'] = DateTime.now();
+            handler.next(options);
+          },
+          onResponse: (response, handler) {
+            _logLine(response.requestOptions, response.statusCode);
+            handler.next(response);
+          },
+          onError: (error, handler) {
+            _logLine(error.requestOptions, error.response?.statusCode);
+            handler.next(error);
+          },
         ),
       );
     }
@@ -121,6 +132,14 @@ class DioClient {
       _dio.options.headers['Authorization'] = 'Bearer $token';
     }
   }
+}
+
+void _logLine(RequestOptions options, int? status) {
+  final sent = options.extra['_sentAt'];
+  final took = sent is DateTime
+      ? '${DateTime.now().difference(sent).inMilliseconds} ms'
+      : '';
+  debugPrint('[API] ${options.method} ${options.path} ${status ?? '-'} $took');
 }
 
 /// Endpoints callable without a session; their 401s mean "bad credentials",
