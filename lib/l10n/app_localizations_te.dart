@@ -2237,16 +2237,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get photoRemoved => 'ఫోటో తీసివేయబడింది';
 
   @override
-  String get leaveVisitTitle => 'ఈ సందర్శన వదిలేయాలా?';
-
-  @override
-  String get leaveVisitBody => 'మీ సమాధానాలు, ఫోటోలు, వాయిస్ నోట్ తొలగిపోతాయి.';
-
-  @override
-  String get keepGoing => 'కొనసాగించండి';
-
-  @override
-  String get leaveAndDelete => 'వదిలేసి తొలగించండి';
+  String get visitDeleted => 'సందర్శన తొలగించబడింది';
 
   @override
   String get directions => 'దారి';

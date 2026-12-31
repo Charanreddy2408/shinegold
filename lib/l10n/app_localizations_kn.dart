@@ -2234,17 +2234,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get photoRemoved => 'ಫೋಟೋ ತೆಗೆಯಲಾಗಿದೆ';
 
   @override
-  String get leaveVisitTitle => 'ಈ ಭೇಟಿಯನ್ನು ಬಿಡಬೇಕೇ?';
-
-  @override
-  String get leaveVisitBody =>
-      'ನಿಮ್ಮ ಉತ್ತರಗಳು, ಫೋಟೋಗಳು, ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಅಳಿಸಿಹೋಗುತ್ತವೆ.';
-
-  @override
-  String get keepGoing => 'ಮುಂದುವರಿಸಿ';
-
-  @override
-  String get leaveAndDelete => 'ಬಿಟ್ಟು ಅಳಿಸಿ';
+  String get visitDeleted => 'ಭೇಟಿ ಅಳಿಸಲಾಗಿದೆ';
 
   @override
   String get directions => 'ದಾರಿ';

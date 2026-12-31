@@ -3845,29 +3845,11 @@ abstract class AppLocalizations {
   /// **'Photo removed'**
   String get photoRemoved;
 
-  /// No description provided for @leaveVisitTitle.
+  /// No description provided for @visitDeleted.
   ///
   /// In en, this message translates to:
-  /// **'Leave this visit?'**
-  String get leaveVisitTitle;
-
-  /// No description provided for @leaveVisitBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your answers, photos and voice note will be deleted.'**
-  String get leaveVisitBody;
-
-  /// No description provided for @keepGoing.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep going'**
-  String get keepGoing;
-
-  /// No description provided for @leaveAndDelete.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave and delete'**
-  String get leaveAndDelete;
+  /// **'Visit deleted'**
+  String get visitDeleted;
 
   /// No description provided for @directions.
   ///

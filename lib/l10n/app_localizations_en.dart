@@ -2229,17 +2229,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photoRemoved => 'Photo removed';
 
   @override
-  String get leaveVisitTitle => 'Leave this visit?';
-
-  @override
-  String get leaveVisitBody =>
-      'Your answers, photos and voice note will be deleted.';
-
-  @override
-  String get keepGoing => 'Keep going';
-
-  @override
-  String get leaveAndDelete => 'Leave and delete';
+  String get visitDeleted => 'Visit deleted';
 
   @override
   String get directions => 'Directions';

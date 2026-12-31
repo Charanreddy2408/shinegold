@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shine_gold/core/theme/app_theme.dart';
+import 'package:shine_gold/shared/widgets/shine_toast.dart';
 import 'package:shine_gold/data/datasources/mock/mock_farm_datasource.dart';
 import 'package:shine_gold/data/datasources/mock/mock_seed_data.dart';
 import 'package:shine_gold/data/datasources/mock/mock_visit_datasource.dart';
@@ -204,13 +205,13 @@ Future<_Visits> _open(
         path: '/',
         builder: (context, _) => Scaffold(
           body: TextButton(
-            onPressed: () => context.push('/visit'),
+            onPressed: () => context.push('/checkin/f'),
             child: const Text('open'),
           ),
         ),
       ),
       GoRoute(
-        path: '/visit',
+        path: '/checkin/:farmId',
         builder: (_, __) => const CheckinScreen(farmId: 'f'),
       ),
     ],
@@ -273,7 +274,7 @@ void main() {
     expect(card.dx, lessThan(60), reason: 'the page moved sideways');
   });
 
-  testWidgets('back goes one step, then asks before deleting', (tester) async {
+  testWidgets('back goes one step, then leaves with an Undo', (tester) async {
     final visits = await _open(tester, saved: _done);
     await tester.tap(find.text('Next: photos'));
     await tester.pumpAndSettle();
@@ -285,16 +286,25 @@ void main() {
 
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Keep going'));
-    await tester.pumpAndSettle();
-    expect(visits.cancelled, isEmpty);
-
-    await tester.tap(find.byTooltip('Back'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Leave and delete'));
-    await tester.pumpAndSettle();
     expect(find.text('open'), findsOneWidget);
     expect(visits.cancelled, ['v1']);
+
+    // Undo starts it again with every answer in place.
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Step 1 of 3'), findsOneWidget);
+    await tester.tap(find.text('Next: photos'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Step 2 of 3'), findsOneWidget);
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+
+    // Once the offer has passed nothing is left of it.
+    await tester.pump(undoWindow);
+    await tester.pumpAndSettle();
+    expect(find.text('Undo'), findsNothing);
     expect(
       await AnswersDraft.visit(userId: 'e1', farmId: 'f').load(),
       isEmpty,

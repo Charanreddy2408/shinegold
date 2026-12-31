@@ -1213,10 +1213,7 @@
   "startingVisit": "Starting the visit…",
   "earlierAnswersBack": "Your earlier answers are back.",
   "photoRemoved": "Photo removed",
-  "leaveVisitTitle": "Leave this visit?",
-  "leaveVisitBody": "Your answers, photos and voice note will be deleted.",
-  "keepGoing": "Keep going",
-  "leaveAndDelete": "Leave and delete",
+  "visitDeleted": "Visit deleted",
   "directions": "Directions",
   "harvestInDays": "{count, plural, =0{Today} =1{Tomorrow} other{In {count} days}}",
   "@harvestInDays": {

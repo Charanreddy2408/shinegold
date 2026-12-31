@@ -13,7 +13,6 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/network/action_key.dart';
 import '../../../core/network/api_exception.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/enums.dart';
@@ -57,6 +56,9 @@ class CheckinScreen extends ConsumerStatefulWidget {
 
 class _CheckinScreenState extends ConsumerState<CheckinScreen> {
   /// Keep in sync with backend Settings.MAX_VOICE_NOTE_SECONDS.
+  /// The one just left, for as long as Undo is on offer.
+  static _LeftVisit? _left;
+
   static const _maxVoice = Duration(seconds: 150);
 
   /// One start, whether it goes out now or is synced later.
@@ -94,7 +96,6 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
 
   bool _starting = false;
   bool _sending = false;
-  bool _asking = false;
   bool _offlineMode = false;
   String? _error;
 
@@ -106,6 +107,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
     super.initState();
     _visitSync;
     _visits;
+    _bringBack();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(_startVisit());
@@ -139,40 +141,53 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
       _answers.isNotEmpty || _photos.isNotEmpty || _voice != null || _recording;
 
   Future<void> _back() async {
-    if (_sending || _asking) return;
+    if (_sending) return;
     if (_step > 0) {
       if (_recording) await _stopVoiceRecording(upload: true);
       if (mounted) _goToStep(_step - 1);
       return;
     }
-    if (_hasWork) {
-      _asking = true;
-      final leave = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(context.l10n.leaveVisitTitle),
-          content: Text(context.l10n.leaveVisitBody),
-          actions: [
-            TextButton(
-              style: TextButton.styleFrom(foregroundColor: AppColors.error),
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(context.l10n.leaveAndDelete),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(context.l10n.keepGoing),
-            ),
-          ],
-        ),
-      );
-      _asking = false;
-      if (leave != true || !mounted) return;
-    }
     _done = true;
     _saveDebounce?.cancel();
-    unawaited(_draft?.clear());
+    _hasWork ? _leaveWithUndo() : unawaited(_draft?.clear());
     if (!_offlineMode && _visit != null) _cancelOnServer(_visit!.id);
     context.pop();
+  }
+
+  /// The visit closes at once, and Undo opens it again with everything in it.
+  void _leaveWithUndo() {
+    final left = _left = _LeftVisit(
+      farmId: widget.farmId,
+      answers: _answers,
+      photos: _photos,
+      voicePath: _voicePath,
+      voice: _voice,
+    );
+    final draft = _draft;
+    final router = GoRouter.of(context);
+    unawaited(draft?.save(_answers));
+    showShineToast(
+      context,
+      context.l10n.visitDeleted,
+      onUndo: () => router.push('/checkin/${left.farmId}'),
+      onGone: () {
+        // Opened again by hand in the meantime: then it is still needed.
+        if (!identical(_left, left)) return;
+        _left = null;
+        unawaited(draft?.clear());
+      },
+    );
+  }
+
+  /// Everything as it was before the visit was left by mistake.
+  void _bringBack() {
+    final left = _left;
+    _left = null;
+    if (left == null || left.farmId != widget.farmId) return;
+    _answers = left.answers;
+    _photos.addAll(left.photos);
+    _voicePath = left.voicePath;
+    _voice = left.voice;
   }
 
   /// Nobody waits for this. If it cannot go out now, the next visit that
@@ -358,7 +373,8 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
       for (final q in _form!.template.inputQuestions) q.questionKey,
     };
     final earlier = await _draft?.load() ?? const {};
-    if (!mounted || _answers.isNotEmpty) return;
+    if (!mounted) return;
+    if (_answers.isNotEmpty) return _scheduleSave();
     final known = {
       for (final e in earlier.entries)
         if (keys.contains(e.key)) e.key: e.value,
@@ -855,4 +871,20 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
         ),
         child: banner,
       );
+}
+
+class _LeftVisit {
+  const _LeftVisit({
+    required this.farmId,
+    required this.answers,
+    required this.photos,
+    required this.voicePath,
+    required this.voice,
+  });
+
+  final String farmId;
+  final FormAnswersMap answers;
+  final List<XFile> photos;
+  final String? voicePath;
+  final Duration? voice;
 }
