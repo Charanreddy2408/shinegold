@@ -92,7 +92,8 @@ class ShineSheetBody extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.xs),
+                      // Level with the cross.
+                      padding: const EdgeInsets.only(top: AppSpacing.sm),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

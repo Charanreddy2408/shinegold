@@ -196,13 +196,14 @@ class _GrowthHeroState extends ConsumerState<GrowthHero> {
           ? l10n.thisMonth
           : DateFormat.MMMM(_locale).format(start),
     };
+    final added = _reading.of(points[i].added);
     return Semantics(
       liveRegion: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Text(
-            '+${_reading.write(_reading.of(points[i].added))}',
+            '${added > 0 ? '+' : ''}${_reading.write(added)}',
             style: text.headlineMedium?.copyWith(color: AppColors.leaf),
           ),
           Text(when, textAlign: TextAlign.end, style: text.bodyMedium),

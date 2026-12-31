@@ -97,7 +97,6 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
                   child: ProductPhoto(
                     product: product,
                     radius: AppSpacing.radiusLg,
-                    iconSize: 88,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),

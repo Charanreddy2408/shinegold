@@ -255,7 +255,7 @@ Header `Idempotency-Key: <uuid>`, required. The body is the `weighing` object ab
 - A refused weighing stays on the executive's phone with your `detail` on the pickup's page, and can be checked, signed and sent again under a new key.
 - `0` means the phone had no rate. Accept it, leave `amount_paise` `null`, and set the amount once the admin sets a rate for the crop.
 
-**One set of accounts.** In the same transaction create the `buyback_sales` row that already exists (`sold_on` from `weighed_at` in Indian time, `quantity_kg` = `paid_kg`, rate and amount as above) and keep its id on the pickup. The farmer's "Sold to Shine Gold" page then shows the sale without any more work. With no rate, create the sale when the amount is set.
+**One set of accounts.** In the same transaction create the `buyback_sales` row that already exists (`sold_on` from `weighed_at` in Indian time, `quantity_kg` = `paid_kg`, rate and amount as above) and keep its id on the pickup. Add `pickup_id` (`null` for older sales) to the sales in `GET /farmer/buyback`: a tap on the sale opens its weighing slip. With no rate, create the sale when the amount is set.
 
 ### 2.4 `POST /procurement/{id}/receive`
 

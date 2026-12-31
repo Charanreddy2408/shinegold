@@ -21,7 +21,7 @@ class PickupSection extends ConsumerStatefulWidget {
     super.key,
     this.farmId,
     this.openOnly = false,
-    this.slipsOnly = false,
+    this.slipsExcept,
     this.most = 3,
     this.title,
   });
@@ -32,8 +32,9 @@ class PickupSection extends ConsumerStatefulWidget {
   /// Only those with something still to happen.
   final bool openOnly;
 
-  /// Only those that have been weighed.
-  final bool slipsOnly;
+  /// Only those that have been weighed, less these, which the page shows in
+  /// another way.
+  final Set<String?>? slipsExcept;
   final int most;
   final String? title;
 
@@ -60,7 +61,8 @@ class _PickupSectionState extends ConsumerState<PickupSection> {
     final pickups = [
       for (final p in ref.watch(pickupsProvider).data ?? const <Pickup>[])
         if ((farmId == null || p.farmId == farmId) &&
-            (!widget.slipsOnly || p.weighing != null) &&
+            (widget.slipsExcept == null ||
+                p.weighing != null && !widget.slipsExcept!.contains(p.id)) &&
             (!widget.openOnly ||
                 p.stage == PickupStage.planned ||
                 (isFarmer &&

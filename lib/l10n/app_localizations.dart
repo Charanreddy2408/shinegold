@@ -2830,12 +2830,6 @@ abstract class AppLocalizations {
   /// **'{paid} paid out of {total}'**
   String paidOutOf(String paid, String total);
 
-  /// No description provided for @shineGoldWillPayYou.
-  ///
-  /// In en, this message translates to:
-  /// **'Shine Gold will pay you'**
-  String get shineGoldWillPayYou;
-
   /// No description provided for @forKgSold.
   ///
   /// In en, this message translates to:
@@ -5459,6 +5453,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not accepted'**
   String get weighingRefusedTag;
+
+  /// No description provided for @shineGoldWillPayYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming to you'**
+  String get shineGoldWillPayYou;
 }
 
 class _AppLocalizationsDelegate

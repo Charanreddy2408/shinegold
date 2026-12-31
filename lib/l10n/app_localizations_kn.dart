@@ -1592,9 +1592,6 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get shineGoldWillPayYou => 'ಶೈನ್ ಗೋಲ್ಡ್ ನಿಮಗೆ ಪಾವತಿಸುತ್ತದೆ';
-
-  @override
   String forKgSold(String kg) {
     return 'ನೀವು ಮಾರಿದ $kg ಕೆಜಿಗೆ';
   }
@@ -3267,4 +3264,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get weighingRefusedTag => 'ಸ್ವೀಕರಿಸಿಲ್ಲ';
+
+  @override
+  String get shineGoldWillPayYou => 'ನಿಮಗೆ ಬರಬೇಕಾದದ್ದು';
 }

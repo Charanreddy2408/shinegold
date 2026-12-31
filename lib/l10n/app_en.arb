@@ -806,7 +806,6 @@
       }
     }
   },
-  "shineGoldWillPayYou": "Shine Gold will pay you",
   "forKgSold": "For {kg} kg you sold",
   "@forKgSold": {
     "placeholders": {
@@ -1919,5 +1918,6 @@
       }
     }
   },
-  "weighingRefusedTag": "Not accepted"
+  "weighingRefusedTag": "Not accepted",
+  "shineGoldWillPayYou": "Coming to you"
 }

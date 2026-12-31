@@ -32,6 +32,7 @@ import 'package:shine_gold/features/farmer/profile/farmer_profile_screen.dart';
 import 'package:shine_gold/features/farmer/shop/product_screen.dart';
 import 'package:shine_gold/features/farmer/shop/shop_screen.dart';
 import 'package:shine_gold/features/farmer/widgets/balance_card.dart';
+import 'package:shine_gold/features/farmer/shop/product_art.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
 import 'package:shine_gold/shared/providers/farmer_data.dart';
@@ -364,6 +365,19 @@ void main() {
     await tester.tap(find.byType(ShinePrimaryButton));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.textContaining('సరిగ్గా లేదు'), findsOneWidget);
+  });
+
+  test('the pack a product comes in is read from its size', () {
+    for (final (pack, drawn) in [
+      ('50 kg bag', ProductPack.sack),
+      ('1 litre', ProductPack.bottle),
+      ('500 ml', ProductPack.bottle),
+      ('1 kg', ProductPack.pouch),
+      ('250 g', ProductPack.pouch),
+      ('', ProductPack.pouch),
+    ]) {
+      expect(ProductPack.of(pack), drawn, reason: pack);
+    }
   });
 
   testWidgets('only an amount that is owed can be paid', (tester) async {

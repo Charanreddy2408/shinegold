@@ -152,7 +152,7 @@ class _ProductCard extends StatelessWidget {
               children: [
                 SizedBox.square(
                   dimension: 88,
-                  child: ProductPhoto(product: product, iconSize: 36),
+                  child: ProductPhoto(product: product),
                 ),
                 Expanded(child: words),
               ],

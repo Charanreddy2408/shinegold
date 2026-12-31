@@ -1,5 +1,9 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
 
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/farmer_app.dart';
 import '../../../shared/providers/farmer_data.dart';
@@ -43,7 +47,11 @@ class BuybackScreen extends StatelessWidget {
           ],
           result: (l10n.stillToCome, rupees(buyback.toCome)),
         ),
-        PickupSection(slipsOnly: true, title: l10n.weighingSlips),
+        // Weighed, but not in the accounts yet.
+        PickupSection(
+          slipsExcept: {for (final sale in buyback.sales) sale.pickupId},
+          title: l10n.weighingSlips,
+        ),
         if (buyback.sales.isNotEmpty) ...[
           SectionHeader(title: l10n.whatYouSold),
           RowGroup(
@@ -55,6 +63,12 @@ class BuybackScreen extends StatelessWidget {
                   title: shortDay(context, sale.soldOn),
                   line: l10n.kgAt(kilos(sale.kg), rupees(sale.rate)),
                   amount: rupees(sale.amount),
+                  onTap: sale.pickupId == null
+                      ? null
+                      : () => unawaited(
+                            context
+                                .push(AppRoutes.farmerPickup(sale.pickupId!)),
+                          ),
                   tag: sale.paid
                       ? null
                       : ShineTag(

@@ -184,18 +184,29 @@ class MockFarmerSeed {
 
   static final buyback = {
     'rate_per_kg_paise': 4000,
-    'sold_kg': 612.5,
-    'earned_paise': 2450000,
-    'paid_paise': 1610000,
+    'sold_kg': 1136.9,
+    'earned_paise': 4547600,
+    'paid_paise': 3352400,
     'sales': [
+      {
+        'id': 'b3',
+        'sold_on': _ago(4),
+        'crop': 'Jackfruit',
+        'quantity_kg': 298.8,
+        'rate_per_kg_paise': 4000,
+        'amount_paise': 1195200,
+        'is_paid': false,
+        'pickup_id': 'pickup-1044',
+      },
       {
         'id': 'b2',
         'sold_on': _ago(9),
         'crop': 'Jackfruit',
-        'quantity_kg': 210,
+        'quantity_kg': 435.6,
         'rate_per_kg_paise': 4000,
-        'amount_paise': 840000,
-        'is_paid': false,
+        'amount_paise': 1742400,
+        'is_paid': true,
+        'pickup_id': 'pickup-1043',
       },
       {
         'id': 'b1',
@@ -209,10 +220,16 @@ class MockFarmerSeed {
     ],
     'payouts': [
       {
+        'id': 'po2',
+        'amount_paise': 1742400,
+        'paid_at': _ago(7),
+        'reference': 'NEFT 88213004',
+      },
+      {
         'id': 'po1',
         'amount_paise': 1610000,
         'paid_at': _ago(55),
-        'reference': 'NEFT 88213004',
+        'reference': 'NEFT 87109226',
       },
     ],
   };

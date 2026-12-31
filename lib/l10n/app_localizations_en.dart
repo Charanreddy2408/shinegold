@@ -1589,9 +1589,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shineGoldWillPayYou => 'Shine Gold will pay you';
-
-  @override
   String forKgSold(String kg) {
     return 'For $kg kg you sold';
   }
@@ -3262,4 +3259,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weighingRefusedTag => 'Not accepted';
+
+  @override
+  String get shineGoldWillPayYou => 'Coming to you';
 }

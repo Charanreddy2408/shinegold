@@ -454,7 +454,6 @@
   "moneyBeingChecked": "మీరు పంపిన {amount}ను ఆఫీస్ పరిశీలిస్తోంది",
   "payNow": "ఇప్పుడే చెల్లించండి",
   "paidOutOf": "{total}లో {paid} చెల్లించారు",
-  "shineGoldWillPayYou": "షైన్ గోల్డ్ మీకు చెల్లిస్తుంది",
   "forKgSold": "మీరు అమ్మిన {kg} కిలోలకు",
   "yourExecutive": "మీ షైన్ గోల్డ్ ఎగ్జిక్యూటివ్",
   "shineGoldOffice": "షైన్ గోల్డ్ ఆఫీస్",
@@ -892,5 +891,6 @@
   "weighingSlips": "తూకం స్లిప్‌లు",
   "youGet": "మీకు వచ్చేది",
   "weighingRefused": "సర్వర్ ఈ తూకాన్ని తీసుకోలేదు: {reason} క్రేట్లు అలాగే ఉన్నాయి. చూసి మళ్లీ పంపండి.",
-  "weighingRefusedTag": "తీసుకోలేదు"
+  "weighingRefusedTag": "తీసుకోలేదు",
+  "shineGoldWillPayYou": "మీకు రావాల్సింది"
 }

@@ -419,7 +419,8 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen>
                         icon: const Icon(Icons.arrow_back_rounded),
                       )
                     : null,
-                title: l10n.onboardFarm,
+                title:
+                    widget.isAdminCreate ? l10n.createFarm : l10n.onboardFarm,
                 subtitle: l10n.stepOf(_step + 1, names.length, names[_step]),
               ),
               StepProgress(step: _step, count: names.length),

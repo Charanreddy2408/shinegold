@@ -455,7 +455,6 @@
   "moneyBeingChecked": "ನೀವು ಕಳುಹಿಸಿದ {amount} ಅನ್ನು ಕಚೇರಿ ಪರಿಶೀಲಿಸುತ್ತಿದೆ",
   "payNow": "ಈಗ ಪಾವತಿಸಿ",
   "paidOutOf": "{total} ರಲ್ಲಿ {paid} ಪಾವತಿಸಲಾಗಿದೆ",
-  "shineGoldWillPayYou": "ಶೈನ್ ಗೋಲ್ಡ್ ನಿಮಗೆ ಪಾವತಿಸುತ್ತದೆ",
   "forKgSold": "ನೀವು ಮಾರಿದ {kg} ಕೆಜಿಗೆ",
   "yourExecutive": "ನಿಮ್ಮ ಶೈನ್ ಗೋಲ್ಡ್ ಎಕ್ಸಿಕ್ಯೂಟಿವ್",
   "shineGoldOffice": "ಶೈನ್ ಗೋಲ್ಡ್ ಕಚೇರಿ",
@@ -892,5 +891,6 @@
   "weighingSlips": "ತೂಕದ ಚೀಟಿಗಳು",
   "youGet": "ನಿಮಗೆ ಸಿಗುವುದು",
   "weighingRefused": "ಸರ್ವರ್ ಈ ತೂಕವನ್ನು ಸ್ವೀಕರಿಸಲಿಲ್ಲ: {reason} ಕ್ರೇಟ್‌ಗಳು ಹಾಗೆಯೇ ಇವೆ. ನೋಡಿ ಮತ್ತೆ ಕಳುಹಿಸಿ.",
-  "weighingRefusedTag": "ಸ್ವೀಕರಿಸಿಲ್ಲ"
+  "weighingRefusedTag": "ಸ್ವೀಕರಿಸಿಲ್ಲ",
+  "shineGoldWillPayYou": "ನಿಮಗೆ ಬರಬೇಕಾದದ್ದು"
 }

@@ -295,6 +295,7 @@ class BuybackSale {
     required this.rate,
     required this.amount,
     required this.paid,
+    this.pickupId,
   });
 
   factory BuybackSale.fromJson(Map<String, dynamic> json) => BuybackSale(
@@ -305,6 +306,7 @@ class BuybackSale {
         rate: _int(json['rate_per_kg_paise']),
         amount: _int(json['amount_paise']),
         paid: json['is_paid'] as bool? ?? false,
+        pickupId: json['pickup_id'] as String?,
       );
 
   final String id;
@@ -314,6 +316,9 @@ class BuybackSale {
   final int rate;
   final int amount;
   final bool paid;
+
+  /// The pickup it was weighed on, with its slip. Older sales have none.
+  final String? pickupId;
 }
 
 /// Money Shine Gold sent to the farmer.
