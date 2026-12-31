@@ -105,7 +105,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get no => 'No';
 
   @override
-  String get logout => 'Logout';
+  String get logout => 'Log out';
 
   @override
   String get logoutSubtitle => 'Sign out of Shine Gold';
@@ -165,7 +165,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signIn => 'Sign in';
 
   @override
-  String get useEmployeeCredentials => 'Use your employee credentials';
+  String get useEmployeeCredentials =>
+      'Use the employee ID your office gave you.';
 
   @override
   String get employeeId => 'Employee ID';
@@ -174,20 +175,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get employeeIdHint => 'EXEC001';
 
   @override
-  String get enterEmployeeId => 'Enter employee ID';
+  String get enterEmployeeId => 'Enter your employee ID';
 
   @override
   String get password => 'Password';
 
   @override
-  String get enterPassword => 'Enter password';
+  String get enterPassword => 'Enter your password';
 
   @override
   String get forgotPassword => 'Forgot password?';
 
   @override
   String get invalidCredentials =>
-      'Invalid employee ID or password. Please check your credentials and try again.';
+      'This employee ID and password do not match. Check both and try again.';
 
   @override
   String get demoCredentials => 'Demo: EXEC001 or ADMIN001 · ChangeMe123!';
@@ -234,16 +235,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileSubtitle => 'Your admin account details';
 
   @override
-  String get fieldExecutive => 'Field Executive';
+  String get fieldExecutive => 'Field executive';
 
   @override
   String get superAdmin => 'Super Admin';
 
   @override
-  String get farmsVisited => 'Farms Visited';
+  String get farmsVisited => 'Farms visited';
 
   @override
-  String get onboarded => 'Onboarded';
+  String get onboarded => 'Farms onboarded';
 
   @override
   String get sendTestNotification => 'Send test notification';
@@ -255,10 +256,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get testNotificationSent => 'Test notification sent';
 
   @override
-  String get homeLocationUpdated => 'Home location updated';
+  String get homeLocationUpdated => 'Home location saved';
 
   @override
-  String get passwordUpdated => 'Password updated successfully';
+  String get passwordUpdated => 'Password changed';
 
   @override
   String get mobile => 'Mobile';
@@ -273,22 +274,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setHomeLocation => 'Set home location';
 
   @override
-  String get usedForNearbyFarms => 'Used to show nearby farms';
+  String get usedForNearbyFarms => 'Used to find farms near you';
 
   @override
-  String get notSetNearbyFarms => 'Not set — nearby farms need a GPS pin';
+  String get notSetNearbyFarms => 'Not set. Needed to find farms near you.';
 
   @override
-  String get newPassword => 'New Password';
+  String get newPassword => 'New password';
 
   @override
-  String get confirmNewPassword => 'Confirm New Password';
+  String get confirmNewPassword => 'New password again';
 
   @override
-  String get updatePassword => 'Update password';
+  String get updatePassword => 'Save password';
 
   @override
-  String get refreshStatus => 'Refresh status';
+  String get refreshStatus => 'Check again';
 
   @override
   String get refreshing => 'Refreshing…';
@@ -315,7 +316,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get locating => 'Locating…';
 
   @override
-  String get fetchCurrentLocation => 'Fetch current location';
+  String get fetchCurrentLocation => 'Use where I am now';
 
   @override
   String get fetching => 'Fetching…';
@@ -867,10 +868,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changePassword => 'Change password';
 
   @override
-  String get passwordsDoNotMatch => 'Passwords do not match';
+  String get passwordsDoNotMatch => 'The two passwords are not the same';
 
   @override
-  String get passwordTooShort => 'Password must be at least 6 characters';
+  String get passwordTooShort => 'Use at least 6 characters';
 
   @override
   String get selectLanguage => 'Select language';
@@ -890,14 +891,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tapPhotoToUpdate => 'Tap your photo above to update it';
 
   @override
-  String get contactDetails => 'Contact Details';
+  String get contactDetails => 'Your details';
 
   @override
   String get employeeIdLabel => 'Employee ID';
 
   @override
-  String get adminApprovesPassword =>
-      'Admin approves — then you choose the new password';
+  String get adminApprovesPassword => 'The admin approves it';
 
   @override
   String get resetApprovedSetPassword =>
@@ -905,7 +905,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get waitingAdminApproval =>
-      'Waiting for super admin approval. Tap refresh after they approve.';
+      'Your request is sent. You can close the app and come back here once the admin has approved it.';
 
   @override
   String get requestResetSteps =>
@@ -918,7 +918,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestAlreadyPending => 'Request already pending';
 
   @override
-  String get requestPasswordReset => 'Request password reset';
+  String get requestPasswordReset => 'Ask for a new password';
 
   @override
   String get enterNewPassword => 'Enter a new password';
@@ -948,7 +948,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get couldNotGetLocation =>
-      'Could not get current location. Enable GPS and try again.';
+      'Could not find where you are. Turn on location, or search for the place.';
 
   @override
   String get currentLocationReady => 'Current location ready — tap Save';
@@ -967,21 +967,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'We\'ll use your phone GPS and fill the address automatically.';
 
   @override
-  String get syncHarvestReminders => 'Sync harvest reminders';
+  String get syncHarvestReminders => 'Harvest reminders';
 
   @override
   String get syncing => 'Syncing…';
 
   @override
   String get couldNotSyncReminders =>
-      'Could not sync harvest reminders. Check network and try again.';
+      'Could not get the reminders. Check your signal and try again.';
 
   @override
   String get noUpcomingHarvests => 'No upcoming harvests in the next 90 days.';
 
   @override
   String harvestRemindersScheduledTest(int count) {
-    return '$count harvest reminders scheduled. Test notification sent.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Test sent. $count reminders are set.',
+      one: 'Test sent. 1 reminder is set.',
+      zero: 'Test sent. No harvests in the next 90 days.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -993,18 +1000,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Field intelligence for a greener harvest';
 
   @override
-  String get checkingSession => 'Checking your session…';
+  String get checkingSession => 'Opening your account…';
 
   @override
   String get tapToContinue => 'Tap anywhere to continue';
 
   @override
-  String get stillConnecting =>
-      'Still connecting — first load can take a moment…';
+  String get stillConnecting => 'The signal is weak. This can take a minute.';
 
   @override
   String get forgotYourPassword =>
-      'Forgot your password? Enter your employee ID — we will show the right next step.';
+      'Whose password is it? Your admin has to approve the change.';
 
   @override
   String get requestAdminApproval =>
@@ -1028,7 +1034,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminNotApprovedYet =>
-      'Super admin has not approved yet. Tap refresh after they approve.';
+      'Not approved yet. Call your admin if it is urgent.';
 
   @override
   String get statusApproved => 'Status: Approved';
@@ -1038,14 +1044,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'You can set a new password now. No login or temporary password needed.';
 
   @override
-  String get requestPasswordResetButton => 'Request password reset';
+  String get requestPasswordResetButton => 'Ask the admin';
 
   @override
   String get refreshStatusButton => 'Refresh status';
 
   @override
   String get passwordUpdatedSignIn =>
-      'Password updated. Sign in with your new password.';
+      'Password changed. Sign in with the new one.';
 
   @override
   String get enterYourEmployeeId => 'Enter your employee ID.';
@@ -1124,7 +1130,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullNameRequired => 'Full name is required';
 
   @override
-  String get mobileNumber => 'Mobile Number';
+  String get mobileNumber => 'Mobile number';
 
   @override
   String get tenDigitMobile => '10-digit mobile';
@@ -1503,7 +1509,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String superAdminId(String id) {
-    return 'Super Admin · $id';
+    return 'Super admin · $id';
   }
 
   @override
@@ -1516,7 +1522,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateContactNumber => 'Update your contact number';
 
   @override
-  String get saveMobileNumber => 'Save Mobile Number';
+  String get saveMobileNumber => 'Save number';
 
   @override
   String get enterMobileNumber => 'Enter your mobile number';
@@ -1534,10 +1540,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateAdminAddress => 'Update your administrator address';
 
   @override
-  String get saveAddress => 'Save Address';
+  String get saveAddress => 'Save address';
 
   @override
-  String get officeAddress => 'Office Address';
+  String get officeAddress => 'Office address';
 
   @override
   String get enterYourAddress => 'Enter your address';
@@ -1546,8 +1552,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get officeAddressUpdated => 'Office address updated';
 
   @override
-  String get chooseNewPassword =>
-      'Choose a new password for your admin account';
+  String get chooseNewPassword => 'Choose your new password';
 
   @override
   String get passwordMustBe6CharsLong =>
@@ -2259,6 +2264,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearLabel => 'Clear';
+
+  @override
+  String get pageNotFound => 'This page does not exist';
+
+  @override
+  String get pageNotFoundHelp => 'The link may be old or typed wrong.';
+
+  @override
+  String get goHome => 'Go to home';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get appSettings => 'App';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get testRemindersHelp => 'Send a test to this phone';
+
+  @override
+  String get choosePlaceFromList =>
+      'Search for the place and choose it from the list';
+
+  @override
+  String get logoutQuestion => 'Log out of this phone?';
+
+  @override
+  String get logoutNeedsSignal =>
+      'To sign in again you need signal and your password.';
+
+  @override
+  String visitsOnlyOnPhone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count visits are only on this phone and not sent yet. Get signal and let them send before you log out.',
+      one:
+          '1 visit is only on this phone and not sent yet. Get signal and let it send before you log out.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get landStep => 'Land';

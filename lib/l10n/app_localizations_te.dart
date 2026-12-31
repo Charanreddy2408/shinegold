@@ -104,7 +104,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get no => 'కాదు';
 
   @override
-  String get logout => 'లాగ్ అవుట్';
+  String get logout => 'లాగౌట్ చేయండి';
 
   @override
   String get logoutSubtitle => 'షైన్ గోల్డ్ నుండి సైన్ అవుట్';
@@ -164,7 +164,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get signIn => 'సైన్ ఇన్';
 
   @override
-  String get useEmployeeCredentials => 'మీ ఉద్యోగి వివరాలను ఉపయోగించండి';
+  String get useEmployeeCredentials => 'మీ ఆఫీసు ఇచ్చిన ఉద్యోగి ID వాడండి.';
 
   @override
   String get employeeId => 'ఉద్యోగి ID';
@@ -173,20 +173,20 @@ class AppLocalizationsTe extends AppLocalizations {
   String get employeeIdHint => 'EXEC001';
 
   @override
-  String get enterEmployeeId => 'ఉద్యోగి ID నమోదు చేయండి';
+  String get enterEmployeeId => 'మీ ఉద్యోగి ID నమోదు చేయండి';
 
   @override
   String get password => 'పాస్‌వర్డ్';
 
   @override
-  String get enterPassword => 'పాస్‌వర్డ్ నమోదు చేయండి';
+  String get enterPassword => 'మీ పాస్‌వర్డ్ నమోదు చేయండి';
 
   @override
   String get forgotPassword => 'పాస్‌వర్డ్ మర్చిపోయారా?';
 
   @override
   String get invalidCredentials =>
-      'చెల్లని ఉద్యోగి ID లేదా పాస్‌వర్డ్. మళ్లీ ప్రయత్నించండి.';
+      'ఈ ఉద్యోగి ID, పాస్‌వర్డ్ సరిపోలడం లేదు. రెండూ చూసి మళ్లీ ప్రయత్నించండి.';
 
   @override
   String get demoCredentials => 'డెమో: EXEC001 లేదా ADMIN001 · ChangeMe123!';
@@ -242,7 +242,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get farmsVisited => 'సందర్శించిన ఫారమ్‌లు';
 
   @override
-  String get onboarded => 'ఆన్‌బోర్డ్ చేసినవి';
+  String get onboarded => 'ఆన్‌బోర్డ్ చేసిన ఫారమ్‌లు';
 
   @override
   String get sendTestNotification => 'టెస్ట్ నోటిఫికేషన్ పంపండి';
@@ -254,10 +254,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get testNotificationSent => 'టెస్ట్ నోటిఫికేషన్ పంపబడింది';
 
   @override
-  String get homeLocationUpdated => 'హోమ్ లొకేషన్ అప్‌డేట్ అయింది';
+  String get homeLocationUpdated => 'ఇంటి లొకేషన్ సేవ్ అయింది';
 
   @override
-  String get passwordUpdated => 'పాస్‌వర్డ్ విజయవంతంగా అప్‌డేట్ అయింది';
+  String get passwordUpdated => 'పాస్‌వర్డ్ మారింది';
 
   @override
   String get mobile => 'మొబైల్';
@@ -272,22 +272,23 @@ class AppLocalizationsTe extends AppLocalizations {
   String get setHomeLocation => 'హోమ్ లొకేషన్ సెట్ చేయండి';
 
   @override
-  String get usedForNearbyFarms => 'సమీప ఫారమ్‌లు చూపడానికి ఉపయోగం';
+  String get usedForNearbyFarms => 'మీ దగ్గరి ఫారమ్‌లు చూపడానికి వాడతాము';
 
   @override
-  String get notSetNearbyFarms => 'సెట్ కాలేదు — సమీప ఫారమ్‌లకు GPS పిన్ అవసరం';
+  String get notSetNearbyFarms =>
+      'సెట్ చేయలేదు. మీ దగ్గరి ఫారమ్‌లు చూపడానికి కావాలి.';
 
   @override
   String get newPassword => 'కొత్త పాస్‌వర్డ్';
 
   @override
-  String get confirmNewPassword => 'కొత్త పాస్‌వర్డ్ నిర్ధారించండి';
+  String get confirmNewPassword => 'కొత్త పాస్‌వర్డ్ మళ్లీ';
 
   @override
-  String get updatePassword => 'పాస్‌వర్డ్ అప్‌డేట్';
+  String get updatePassword => 'పాస్‌వర్డ్ సేవ్ చేయండి';
 
   @override
-  String get refreshStatus => 'స్థితి రిఫ్రెష్';
+  String get refreshStatus => 'మళ్లీ చూడండి';
 
   @override
   String get refreshing => 'రిఫ్రెష్ అవుతోంది…';
@@ -314,7 +315,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get locating => 'కనుగొంటోంది…';
 
   @override
-  String get fetchCurrentLocation => 'ప్రస్తుత లొకేషన్ తీసుకోండి';
+  String get fetchCurrentLocation => 'నేను ఉన్న చోటును వాడండి';
 
   @override
   String get fetching => 'తీసుకుంటోంది…';
@@ -867,10 +868,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get changePassword => 'పాస్‌వర్డ్ మార్చండి';
 
   @override
-  String get passwordsDoNotMatch => 'పాస్‌వర్డ్‌లు సరిపోలడం లేదు';
+  String get passwordsDoNotMatch => 'రెండు పాస్‌వర్డ్‌లు ఒకేలా లేవు';
 
   @override
-  String get passwordTooShort => 'పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి';
+  String get passwordTooShort => 'కనీసం 6 అక్షరాలు వాడండి';
 
   @override
   String get selectLanguage => 'భాష ఎంచుకోండి';
@@ -890,14 +891,13 @@ class AppLocalizationsTe extends AppLocalizations {
   String get tapPhotoToUpdate => 'అప్‌డేట్ చేయడానికి మీ ఫోటోను ట్యాప్ చేయండి';
 
   @override
-  String get contactDetails => 'సంప్రదింపు వివరాలు';
+  String get contactDetails => 'మీ వివరాలు';
 
   @override
   String get employeeIdLabel => 'ఉద్యోగి ID';
 
   @override
-  String get adminApprovesPassword =>
-      'అడ్మిన్ ఆమోదించాలి — తర్వాత మీరు కొత్త పాస్‌వర్డ్ ఎంచుకోండి';
+  String get adminApprovesPassword => 'అడ్మిన్ ఆమోదిస్తారు';
 
   @override
   String get resetApprovedSetPassword =>
@@ -905,7 +905,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get waitingAdminApproval =>
-      'సూపర్ అడ్మిన్ ఆమోదం కోసం వేచి ఉంది. వారు ఆమోదించిన తర్వాత రిఫ్రెష్ ట్యాప్ చేయండి.';
+      'మీ అభ్యర్థన పంపబడింది. యాప్ మూసివేయవచ్చు, అడ్మిన్ ఆమోదించాక ఇక్కడికి తిరిగి రండి.';
 
   @override
   String get requestResetSteps =>
@@ -918,7 +918,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get requestAlreadyPending => 'అభ్యర్థన ఇప్పటికే పెండింగ్‌లో ఉంది';
 
   @override
-  String get requestPasswordReset => 'పాస్‌వర్డ్ రీసెట్ అభ్యర్థించండి';
+  String get requestPasswordReset => 'కొత్త పాస్‌వర్డ్ అడగండి';
 
   @override
   String get enterNewPassword => 'కొత్త పాస్‌వర్డ్ నమోదు చేయండి';
@@ -949,7 +949,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get couldNotGetLocation =>
-      'ప్రస్తుత లొకేషన్ పొందలేకపోయింది. GPS ఎనేబుల్ చేసి మళ్లీ ప్రయత్నించండి.';
+      'మీరు ఎక్కడ ఉన్నారో తెలియలేదు. లొకేషన్ ఆన్ చేయండి, లేదా స్థలాన్ని వెతకండి.';
 
   @override
   String get currentLocationReady =>
@@ -969,21 +969,28 @@ class AppLocalizationsTe extends AppLocalizations {
       'మేము మీ ఫోన్ GPS ను ఉపయోగిస్తాము మరియు చిరునామాను స్వయంచాలకంగా నింపుతాము.';
 
   @override
-  String get syncHarvestReminders => 'పంట రిమైండర్‌లను సింక్ చేయండి';
+  String get syncHarvestReminders => 'కోత రిమైండర్‌లు';
 
   @override
   String get syncing => 'సింక్ అవుతోంది…';
 
   @override
   String get couldNotSyncReminders =>
-      'పంట రిమైండర్‌లను సింక్ చేయలేకపోయింది. నెట్‌వర్క్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.';
+      'రిమైండర్‌లు రాలేదు. సిగ్నల్ చూసి మళ్లీ ప్రయత్నించండి.';
 
   @override
   String get noUpcomingHarvests => 'రాబోయే 90 రోజుల్లో పంటలు లేవు.';
 
   @override
   String harvestRemindersScheduledTest(int count) {
-    return '$count పంట రిమైండర్లు షెడ్యూల్ అయ్యాయి. టెస్ట్ నోటిఫికేషన్ పంపబడింది.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'పరీక్ష పంపాము. $count రిమైండర్‌లు సెట్ అయ్యాయి.',
+      one: 'పరీక్ష పంపాము. 1 రిమైండర్ సెట్ అయింది.',
+      zero: 'పరీక్ష పంపాము. రాబోయే 90 రోజుల్లో కోతలు లేవు.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -994,18 +1001,17 @@ class AppLocalizationsTe extends AppLocalizations {
   String get welcomeFieldIntelligence => 'పచ్చని పంట కోసం ఫీల్డ్ ఇంటెలిజెన్స్';
 
   @override
-  String get checkingSession => 'మీ సెషన్ తనిఖీ చేస్తోంది…';
+  String get checkingSession => 'మీ ఖాతా తెరుస్తున్నాము…';
 
   @override
   String get tapToContinue => 'కొనసాగించడానికి ఎక్కడైనా ట్యాప్ చేయండి';
 
   @override
-  String get stillConnecting =>
-      'ఇంకా కనెక్ట్ అవుతోంది — మొదటి లోడ్‌కు కొంత సమయం పట్టవచ్చు…';
+  String get stillConnecting => 'సిగ్నల్ బలహీనంగా ఉంది. ఒక నిమిషం పట్టవచ్చు.';
 
   @override
   String get forgotYourPassword =>
-      'మీ పాస్‌వర్డ్ మర్చిపోయారా? మీ ఉద్యోగి ID నమోదు చేయండి — మేము సరైన తదుపరి దశను చూపిస్తాము.';
+      'ఇది ఎవరి పాస్‌వర్డ్? మార్పును మీ అడ్మిన్ ఆమోదించాలి.';
 
   @override
   String get requestAdminApproval =>
@@ -1029,7 +1035,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get adminNotApprovedYet =>
-      'సూపర్ అడ్మిన్ ఇంకా ఆమోదించలేదు. వారు ఆమోదించిన తర్వాత రిఫ్రెష్ ట్యాప్ చేయండి.';
+      'ఇంకా ఆమోదించలేదు. అత్యవసరమైతే మీ అడ్మిన్‌కు కాల్ చేయండి.';
 
   @override
   String get statusApproved => 'స్థితి: ఆమోదించబడింది';
@@ -1039,14 +1045,14 @@ class AppLocalizationsTe extends AppLocalizations {
       'మీరు ఇప్పుడు కొత్త పాస్‌వర్డ్ సెట్ చేయవచ్చు. లాగిన్ లేదా తాత్కాలిక పాస్‌వర్డ్ అవసరం లేదు.';
 
   @override
-  String get requestPasswordResetButton => 'పాస్‌వర్డ్ రీసెట్ అభ్యర్థించండి';
+  String get requestPasswordResetButton => 'అడ్మిన్‌ను అడగండి';
 
   @override
   String get refreshStatusButton => 'స్థితి రిఫ్రెష్';
 
   @override
   String get passwordUpdatedSignIn =>
-      'పాస్‌వర్డ్ అప్‌డేట్ అయింది. మీ కొత్త పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి.';
+      'పాస్‌వర్డ్ మారింది. కొత్తదానితో సైన్ ఇన్ చేయండి.';
 
   @override
   String get enterYourEmployeeId => 'మీ ఉద్యోగి ID నమోదు చేయండి.';
@@ -1523,7 +1529,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get updateContactNumber => 'మీ సంప్రదింపు నంబర్ అప్‌డేట్';
 
   @override
-  String get saveMobileNumber => 'మొబైల్ నంబర్ సేవ్';
+  String get saveMobileNumber => 'నంబర్ సేవ్ చేయండి';
 
   @override
   String get enterMobileNumber => 'మీ మొబైల్ నంబర్ నమోదు చేయండి';
@@ -1553,8 +1559,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get officeAddressUpdated => 'ఆఫీస్ చిరునామా అప్‌డేట్ అయింది';
 
   @override
-  String get chooseNewPassword =>
-      'మీ అడ్మిన్ ఖాతా కోసం కొత్త పాస్‌వర్డ్ ఎంచుకోండి';
+  String get chooseNewPassword => 'మీ కొత్త పాస్‌వర్డ్ ఎంచుకోండి';
 
   @override
   String get passwordMustBe6CharsLong => 'పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి';
@@ -2267,6 +2272,51 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get clearLabel => 'క్లియర్';
+
+  @override
+  String get pageNotFound => 'ఈ పేజీ లేదు';
+
+  @override
+  String get pageNotFoundHelp =>
+      'లింక్ పాతది కావచ్చు లేదా తప్పుగా టైప్ చేసి ఉండవచ్చు.';
+
+  @override
+  String get goHome => 'హోమ్‌కు వెళ్లండి';
+
+  @override
+  String get languageLabel => 'భాష';
+
+  @override
+  String get appSettings => 'యాప్';
+
+  @override
+  String get changePhoto => 'ఫోటో మార్చండి';
+
+  @override
+  String get testRemindersHelp => 'ఈ ఫోన్‌కు ఒక పరీక్ష పంపండి';
+
+  @override
+  String get choosePlaceFromList => 'స్థలాన్ని వెతికి జాబితా నుండి ఎంచుకోండి';
+
+  @override
+  String get logoutQuestion => 'ఈ ఫోన్ నుండి లాగౌట్ చేయాలా?';
+
+  @override
+  String get logoutNeedsSignal =>
+      'మళ్లీ సైన్ ఇన్ చేయడానికి సిగ్నల్, మీ పాస్‌వర్డ్ కావాలి.';
+
+  @override
+  String visitsOnlyOnPhone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count సందర్శనలు ఈ ఫోన్‌లోనే ఉన్నాయి, ఇంకా పంపలేదు. లాగౌట్ చేసే ముందు సిగ్నల్ ఉన్న చోట వాటిని పంపనివ్వండి.',
+      one:
+          '1 సందర్శన ఈ ఫోన్‌లోనే ఉంది, ఇంకా పంపలేదు. లాగౌట్ చేసే ముందు సిగ్నల్ ఉన్న చోట దాన్ని పంపనివ్వండి.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get landStep => 'భూమి';

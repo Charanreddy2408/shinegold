@@ -289,7 +289,7 @@ abstract class AppLocalizations {
   /// No description provided for @logout.
   ///
   /// In en, this message translates to:
-  /// **'Logout'**
+  /// **'Log out'**
   String get logout;
 
   /// No description provided for @logoutSubtitle.
@@ -409,7 +409,7 @@ abstract class AppLocalizations {
   /// No description provided for @useEmployeeCredentials.
   ///
   /// In en, this message translates to:
-  /// **'Use your employee credentials'**
+  /// **'Use the employee ID your office gave you.'**
   String get useEmployeeCredentials;
 
   /// No description provided for @employeeId.
@@ -427,7 +427,7 @@ abstract class AppLocalizations {
   /// No description provided for @enterEmployeeId.
   ///
   /// In en, this message translates to:
-  /// **'Enter employee ID'**
+  /// **'Enter your employee ID'**
   String get enterEmployeeId;
 
   /// No description provided for @password.
@@ -439,7 +439,7 @@ abstract class AppLocalizations {
   /// No description provided for @enterPassword.
   ///
   /// In en, this message translates to:
-  /// **'Enter password'**
+  /// **'Enter your password'**
   String get enterPassword;
 
   /// No description provided for @forgotPassword.
@@ -451,7 +451,7 @@ abstract class AppLocalizations {
   /// No description provided for @invalidCredentials.
   ///
   /// In en, this message translates to:
-  /// **'Invalid employee ID or password. Please check your credentials and try again.'**
+  /// **'This employee ID and password do not match. Check both and try again.'**
   String get invalidCredentials;
 
   /// No description provided for @demoCredentials.
@@ -541,7 +541,7 @@ abstract class AppLocalizations {
   /// No description provided for @fieldExecutive.
   ///
   /// In en, this message translates to:
-  /// **'Field Executive'**
+  /// **'Field executive'**
   String get fieldExecutive;
 
   /// No description provided for @superAdmin.
@@ -553,13 +553,13 @@ abstract class AppLocalizations {
   /// No description provided for @farmsVisited.
   ///
   /// In en, this message translates to:
-  /// **'Farms Visited'**
+  /// **'Farms visited'**
   String get farmsVisited;
 
   /// No description provided for @onboarded.
   ///
   /// In en, this message translates to:
-  /// **'Onboarded'**
+  /// **'Farms onboarded'**
   String get onboarded;
 
   /// No description provided for @sendTestNotification.
@@ -583,13 +583,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeLocationUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Home location updated'**
+  /// **'Home location saved'**
   String get homeLocationUpdated;
 
   /// No description provided for @passwordUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Password updated successfully'**
+  /// **'Password changed'**
   String get passwordUpdated;
 
   /// No description provided for @mobile.
@@ -619,37 +619,37 @@ abstract class AppLocalizations {
   /// No description provided for @usedForNearbyFarms.
   ///
   /// In en, this message translates to:
-  /// **'Used to show nearby farms'**
+  /// **'Used to find farms near you'**
   String get usedForNearbyFarms;
 
   /// No description provided for @notSetNearbyFarms.
   ///
   /// In en, this message translates to:
-  /// **'Not set — nearby farms need a GPS pin'**
+  /// **'Not set. Needed to find farms near you.'**
   String get notSetNearbyFarms;
 
   /// No description provided for @newPassword.
   ///
   /// In en, this message translates to:
-  /// **'New Password'**
+  /// **'New password'**
   String get newPassword;
 
   /// No description provided for @confirmNewPassword.
   ///
   /// In en, this message translates to:
-  /// **'Confirm New Password'**
+  /// **'New password again'**
   String get confirmNewPassword;
 
   /// No description provided for @updatePassword.
   ///
   /// In en, this message translates to:
-  /// **'Update password'**
+  /// **'Save password'**
   String get updatePassword;
 
   /// No description provided for @refreshStatus.
   ///
   /// In en, this message translates to:
-  /// **'Refresh status'**
+  /// **'Check again'**
   String get refreshStatus;
 
   /// No description provided for @refreshing.
@@ -703,7 +703,7 @@ abstract class AppLocalizations {
   /// No description provided for @fetchCurrentLocation.
   ///
   /// In en, this message translates to:
-  /// **'Fetch current location'**
+  /// **'Use where I am now'**
   String get fetchCurrentLocation;
 
   /// No description provided for @fetching.
@@ -1723,13 +1723,13 @@ abstract class AppLocalizations {
   /// No description provided for @passwordsDoNotMatch.
   ///
   /// In en, this message translates to:
-  /// **'Passwords do not match'**
+  /// **'The two passwords are not the same'**
   String get passwordsDoNotMatch;
 
   /// No description provided for @passwordTooShort.
   ///
   /// In en, this message translates to:
-  /// **'Password must be at least 6 characters'**
+  /// **'Use at least 6 characters'**
   String get passwordTooShort;
 
   /// No description provided for @selectLanguage.
@@ -1765,7 +1765,7 @@ abstract class AppLocalizations {
   /// No description provided for @contactDetails.
   ///
   /// In en, this message translates to:
-  /// **'Contact Details'**
+  /// **'Your details'**
   String get contactDetails;
 
   /// No description provided for @employeeIdLabel.
@@ -1777,7 +1777,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminApprovesPassword.
   ///
   /// In en, this message translates to:
-  /// **'Admin approves — then you choose the new password'**
+  /// **'The admin approves it'**
   String get adminApprovesPassword;
 
   /// No description provided for @resetApprovedSetPassword.
@@ -1789,7 +1789,7 @@ abstract class AppLocalizations {
   /// No description provided for @waitingAdminApproval.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for super admin approval. Tap refresh after they approve.'**
+  /// **'Your request is sent. You can close the app and come back here once the admin has approved it.'**
   String get waitingAdminApproval;
 
   /// No description provided for @requestResetSteps.
@@ -1813,7 +1813,7 @@ abstract class AppLocalizations {
   /// No description provided for @requestPasswordReset.
   ///
   /// In en, this message translates to:
-  /// **'Request password reset'**
+  /// **'Ask for a new password'**
   String get requestPasswordReset;
 
   /// No description provided for @enterNewPassword.
@@ -1867,7 +1867,7 @@ abstract class AppLocalizations {
   /// No description provided for @couldNotGetLocation.
   ///
   /// In en, this message translates to:
-  /// **'Could not get current location. Enable GPS and try again.'**
+  /// **'Could not find where you are. Turn on location, or search for the place.'**
   String get couldNotGetLocation;
 
   /// No description provided for @currentLocationReady.
@@ -1897,7 +1897,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncHarvestReminders.
   ///
   /// In en, this message translates to:
-  /// **'Sync harvest reminders'**
+  /// **'Harvest reminders'**
   String get syncHarvestReminders;
 
   /// No description provided for @syncing.
@@ -1909,7 +1909,7 @@ abstract class AppLocalizations {
   /// No description provided for @couldNotSyncReminders.
   ///
   /// In en, this message translates to:
-  /// **'Could not sync harvest reminders. Check network and try again.'**
+  /// **'Could not get the reminders. Check your signal and try again.'**
   String get couldNotSyncReminders;
 
   /// No description provided for @noUpcomingHarvests.
@@ -1921,7 +1921,7 @@ abstract class AppLocalizations {
   /// No description provided for @harvestRemindersScheduledTest.
   ///
   /// In en, this message translates to:
-  /// **'{count} harvest reminders scheduled. Test notification sent.'**
+  /// **'{count, plural, =0{Test sent. No harvests in the next 90 days.} =1{Test sent. 1 reminder is set.} other{Test sent. {count} reminders are set.}}'**
   String harvestRemindersScheduledTest(int count);
 
   /// No description provided for @oneHarvestReminderTest.
@@ -1939,7 +1939,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkingSession.
   ///
   /// In en, this message translates to:
-  /// **'Checking your session…'**
+  /// **'Opening your account…'**
   String get checkingSession;
 
   /// No description provided for @tapToContinue.
@@ -1951,13 +1951,13 @@ abstract class AppLocalizations {
   /// No description provided for @stillConnecting.
   ///
   /// In en, this message translates to:
-  /// **'Still connecting — first load can take a moment…'**
+  /// **'The signal is weak. This can take a minute.'**
   String get stillConnecting;
 
   /// No description provided for @forgotYourPassword.
   ///
   /// In en, this message translates to:
-  /// **'Forgot your password? Enter your employee ID — we will show the right next step.'**
+  /// **'Whose password is it? Your admin has to approve the change.'**
   String get forgotYourPassword;
 
   /// No description provided for @requestAdminApproval.
@@ -1999,7 +1999,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminNotApprovedYet.
   ///
   /// In en, this message translates to:
-  /// **'Super admin has not approved yet. Tap refresh after they approve.'**
+  /// **'Not approved yet. Call your admin if it is urgent.'**
   String get adminNotApprovedYet;
 
   /// No description provided for @statusApproved.
@@ -2017,7 +2017,7 @@ abstract class AppLocalizations {
   /// No description provided for @requestPasswordResetButton.
   ///
   /// In en, this message translates to:
-  /// **'Request password reset'**
+  /// **'Ask the admin'**
   String get requestPasswordResetButton;
 
   /// No description provided for @refreshStatusButton.
@@ -2029,7 +2029,7 @@ abstract class AppLocalizations {
   /// No description provided for @passwordUpdatedSignIn.
   ///
   /// In en, this message translates to:
-  /// **'Password updated. Sign in with your new password.'**
+  /// **'Password changed. Sign in with the new one.'**
   String get passwordUpdatedSignIn;
 
   /// No description provided for @enterYourEmployeeId.
@@ -2173,7 +2173,7 @@ abstract class AppLocalizations {
   /// No description provided for @mobileNumber.
   ///
   /// In en, this message translates to:
-  /// **'Mobile Number'**
+  /// **'Mobile number'**
   String get mobileNumber;
 
   /// No description provided for @tenDigitMobile.
@@ -2815,7 +2815,7 @@ abstract class AppLocalizations {
   /// No description provided for @superAdminId.
   ///
   /// In en, this message translates to:
-  /// **'Super Admin · {id}'**
+  /// **'Super admin · {id}'**
   String superAdminId(String id);
 
   /// No description provided for @tapPhotoToUpdateIt.
@@ -2839,7 +2839,7 @@ abstract class AppLocalizations {
   /// No description provided for @saveMobileNumber.
   ///
   /// In en, this message translates to:
-  /// **'Save Mobile Number'**
+  /// **'Save number'**
   String get saveMobileNumber;
 
   /// No description provided for @enterMobileNumber.
@@ -2875,13 +2875,13 @@ abstract class AppLocalizations {
   /// No description provided for @saveAddress.
   ///
   /// In en, this message translates to:
-  /// **'Save Address'**
+  /// **'Save address'**
   String get saveAddress;
 
   /// No description provided for @officeAddress.
   ///
   /// In en, this message translates to:
-  /// **'Office Address'**
+  /// **'Office address'**
   String get officeAddress;
 
   /// No description provided for @enterYourAddress.
@@ -2899,7 +2899,7 @@ abstract class AppLocalizations {
   /// No description provided for @chooseNewPassword.
   ///
   /// In en, this message translates to:
-  /// **'Choose a new password for your admin account'**
+  /// **'Choose your new password'**
   String get chooseNewPassword;
 
   /// No description provided for @passwordMustBe6CharsLong.
@@ -4113,6 +4113,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get clearLabel;
+
+  /// No description provided for @pageNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This page does not exist'**
+  String get pageNotFound;
+
+  /// No description provided for @pageNotFoundHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The link may be old or typed wrong.'**
+  String get pageNotFoundHelp;
+
+  /// No description provided for @goHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to home'**
+  String get goHome;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageLabel;
+
+  /// No description provided for @appSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get appSettings;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changePhoto;
+
+  /// No description provided for @testRemindersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test to this phone'**
+  String get testRemindersHelp;
+
+  /// No description provided for @choosePlaceFromList.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for the place and choose it from the list'**
+  String get choosePlaceFromList;
+
+  /// No description provided for @logoutQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out of this phone?'**
+  String get logoutQuestion;
+
+  /// No description provided for @logoutNeedsSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'To sign in again you need signal and your password.'**
+  String get logoutNeedsSignal;
+
+  /// No description provided for @visitsOnlyOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 visit is only on this phone and not sent yet. Get signal and let it send before you log out.} other{{count} visits are only on this phone and not sent yet. Get signal and let them send before you log out.}}'**
+  String visitsOnlyOnPhone(int count);
 
   /// No description provided for @landStep.
   ///
