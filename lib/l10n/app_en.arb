@@ -263,11 +263,11 @@
   "tooFarFromFarm": "You seem far from this farm",
   "confirmCheckIn": "Confirm check-in",
   "checkedIn": "Checked in",
-  "interactions": "Interactions",
+  "interactions": "Leads",
   "addInteraction": "Add interaction",
-  "noInteractions": "No interactions yet",
+  "noInteractions": "No leads yet",
   "interactionNotes": "Notes",
-  "saveInteraction": "Save interaction",
+  "saveInteraction": "Save lead",
   "farmInvitations": "Farm invitations",
   "noInvitations": "No invitations",
   "accept": "Accept",
@@ -361,7 +361,7 @@
   "filterNearby": "Nearby",
   "filterRecentlyVisited": "Recently visited",
   "interactionReady": "Ready to onboard",
-  "interactionTakingTime": "Taking time",
+  "interactionTakingTime": "Needs time",
   "interactionUncertain": "Not sure yet",
   "harvestUpcoming": "Upcoming",
   "acresLabel": "{value} acres",
@@ -853,7 +853,7 @@
       }
     }
   },
-  "recordConversations": "Record conversations with farmers you want to onboard",
+  "recordConversations": "Farmers who may join, and when to call them",
   "farmsYouOnboarded": "Farms you onboarded",
   "noFarmsOnboardedYet": "No farms onboarded yet",
   "farmsFromOnboardTab": "Farms you add from the Onboard tab will show here",
@@ -1267,6 +1267,33 @@
   "min3Pins": "Min 3 pins",
   "undoLabel": "Undo",
   "clearLabel": "Clear",
+  "leadCount": "{count, plural, =0{No leads} =1{1 lead} other{{count} leads}}",
+  "@leadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noLeadsFound": "No leads found",
+  "callPerson": "Call {name}",
+  "@callPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "enterLandPlace": "Enter the village or area",
+  "chooseOne": "Choose one",
+  "leadNotSaved": "Lead not saved. {reason} Your answers are kept.",
+  "@leadNotSaved": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "pageNotFound": "This page does not exist",
   "pageNotFoundHelp": "The link may be old or typed wrong.",
   "goHome": "Go to home",
@@ -1666,16 +1693,16 @@
   "couldNotGetGpsEnableLocation": "Could not get GPS. Enable location and try again.",
   "gpsOutsideIndiaSearchVillage": "Your GPS is outside India. Open the boundary map and search the farm village.",
   "yourGpsOutsideIndiaSearch": "Your location is outside India. Search for the village instead.",
-  "recordInteractionButton": "Record interaction",
-  "editInteractionTitle": "Edit interaction",
-  "captureProspectFarmerDetails": "Capture prospect farmer details from your conversation",
+  "recordInteractionButton": "Add a lead",
+  "editInteractionTitle": "Edit lead",
+  "captureProspectFarmerDetails": "A farmer who may join",
   "phoneNumberInput": "Phone number",
-  "landLocationInput": "Land location",
-  "landLocationHint": "Village / mandal / area",
+  "landLocationInput": "Where is the land?",
+  "landLocationHint": "Village, mandal",
   "acresInput": "Acres",
   "currentCropInput": "Current crop",
-  "specifyCrop": "Specify crop",
-  "planningToTake": "Planning to take",
+  "specifyCrop": "Which crop?",
+  "planningToTake": "When do they want to start?",
   "monthSingular": "{count} month",
   "@monthSingular": {
     "placeholders": {
@@ -1700,7 +1727,7 @@
       }
     }
   },
-  "onboardingStatusLabel": "Onboarding status",
+  "onboardingStatusLabel": "How ready are they?",
   "farmerReadyForOnboarding": "Farmer is ready for onboarding soon",
   "needsMoreTime": "Needs more time before deciding",
   "stillEvaluating": "Still evaluating or undecided",
@@ -1708,8 +1735,8 @@
   "saveChanges": "Save changes",
   "saveInteractionButton": "Save interaction",
   "enterTheCropName": "Enter the crop name",
-  "interactionUpdated": "Interaction updated",
-  "interactionSaved": "Interaction saved",
+  "interactionUpdated": "Lead saved",
+  "interactionSaved": "Lead saved",
   "enterValidPhoneNumber": "Enter a valid phone number",
   "enterAcres": "Enter acres",
   "selectACrop": "Select a crop",
@@ -1725,9 +1752,9 @@
       }
     }
   },
-  "searchNamePhoneLocation": "Search name, phone, location",
+  "searchNamePhoneLocation": "Name, phone or village",
   "noInteractionsYetTitle": "No interactions yet",
-  "logConversationsWithFarmers": "Log conversations with farmers you are trying to bring into the plan",
+  "logConversationsWithFarmers": "Met a farmer who may join? Add them here so you remember to call.",
   "recordButton": "Record",
   "visitReportTitle": "Visit Report",
   "pdfLabel": "PDF",
@@ -2043,7 +2070,7 @@
   "timelineFourWeeks": "4 weeks",
   "timelineTwoMonths": "2 months",
   "timelineFourPlusMonths": "4+ months",
-  "planningTimelineLabel": "Planning in {timeline} · {date}",
+  "planningTimelineLabel": "Start in {timeline} · Added {date}",
   "@planningTimelineLabel": {
     "placeholders": {
       "timeline": {

@@ -598,19 +598,19 @@ class AppLocalizationsKn extends AppLocalizations {
   String get checkedIn => 'ಚೆಕ್ ಇನ್ ಆಗಿದೆ';
 
   @override
-  String get interactions => 'ಸಂವಹನಗಳು';
+  String get interactions => 'ಲೀಡ್‌ಗಳು';
 
   @override
   String get addInteraction => 'ಸಂವಹನ ಸೇರಿಸಿ';
 
   @override
-  String get noInteractions => 'ಇನ್ನೂ ಸಂವಹನಗಳಿಲ್ಲ';
+  String get noInteractions => 'ಇನ್ನೂ ಲೀಡ್‌ಗಳಿಲ್ಲ';
 
   @override
   String get interactionNotes => 'ಟಿಪ್ಪಣಿಗಳು';
 
   @override
-  String get saveInteraction => 'ಸಂವಹನ ಉಳಿಸಿ';
+  String get saveInteraction => 'ಲೀಡ್ ಉಳಿಸಿ';
 
   @override
   String get farmInvitations => 'ಫಾರ್ಮ್ ಆಮಂತ್ರಣಗಳು';
@@ -822,7 +822,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get interactionReady => 'ನೋಂದಣಿಗೆ ಸಿದ್ಧ';
 
   @override
-  String get interactionTakingTime => 'ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದ್ದಾರೆ';
+  String get interactionTakingTime => 'ಸಮಯ ಬೇಕು';
 
   @override
   String get interactionUncertain => 'ಇನ್ನೂ ನಿರ್ಧರಿಸಿಲ್ಲ';
@@ -1592,8 +1592,7 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get recordConversations =>
-      'ನೀವು ಆನ್‌ಬೋರ್ಡ್ ಮಾಡಲು ಬಯಸುವ ರೈತರೊಂದಿಗೆ ಸಂವಾದಗಳನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ';
+  String get recordConversations => 'ಸೇರಬಹುದಾದ ರೈತರು, ಅವರಿಗೆ ಯಾವಾಗ ಕರೆ ಮಾಡಬೇಕು';
 
   @override
   String get farmsYouOnboarded => 'ನೀವು ಆನ್‌ಬೋರ್ಡ್ ಮಾಡಿದ ಫಾರ್ಮ್‌ಗಳು';
@@ -2271,6 +2270,37 @@ class AppLocalizationsKn extends AppLocalizations {
   String get clearLabel => 'ತೆರವುಗೊಳಿಸಿ';
 
   @override
+  String leadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಲೀಡ್‌ಗಳು',
+      one: '1 ಲೀಡ್',
+      zero: 'ಲೀಡ್‌ಗಳಿಲ್ಲ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noLeadsFound => 'ಲೀಡ್‌ಗಳು ಸಿಗಲಿಲ್ಲ';
+
+  @override
+  String callPerson(String name) {
+    return '$name ಅವರಿಗೆ ಕರೆ ಮಾಡಿ';
+  }
+
+  @override
+  String get enterLandPlace => 'ಹಳ್ಳಿ ಅಥವಾ ಪ್ರದೇಶ ನಮೂದಿಸಿ';
+
+  @override
+  String get chooseOne => 'ಒಂದನ್ನು ಆರಿಸಿ';
+
+  @override
+  String leadNotSaved(String reason) {
+    return 'ಲೀಡ್ ಉಳಿಯಲಿಲ್ಲ. $reason ನಿಮ್ಮ ಉತ್ತರಗಳು ಸುರಕ್ಷಿತವಾಗಿವೆ.';
+  }
+
+  @override
   String get pageNotFound => 'ಈ ಪುಟ ಇಲ್ಲ';
 
   @override
@@ -2777,23 +2807,22 @@ class AppLocalizationsKn extends AppLocalizations {
       'ನಿಮ್ಮ ಸ್ಥಳ ಭಾರತದ ಹೊರಗಿದೆ. ಬದಲಿಗೆ ಗ್ರಾಮವನ್ನು ಹುಡುಕಿ.';
 
   @override
-  String get recordInteractionButton => 'ಸಂವಹನ ರೆಕಾರ್ಡ್ ಮಾಡಿ';
+  String get recordInteractionButton => 'ಲೀಡ್ ಸೇರಿಸಿ';
 
   @override
-  String get editInteractionTitle => 'ಸಂವಹನ ಸಂಪಾದಿಸಿ';
+  String get editInteractionTitle => 'ಲೀಡ್ ಬದಲಿಸಿ';
 
   @override
-  String get captureProspectFarmerDetails =>
-      'ನಿಮ್ಮ ಸಂವಾದದಿಂದ ಭಾವಿ ರೈತರ ವಿವರಗಳನ್ನು ಸೆರೆಹಿಡಿಯಿರಿ';
+  String get captureProspectFarmerDetails => 'ಸೇರಬಹುದಾದ ರೈತ';
 
   @override
   String get phoneNumberInput => 'ಫೋನ್ ಸಂಖ್ಯೆ';
 
   @override
-  String get landLocationInput => 'ಭೂಮಿ ಸ್ಥಳ';
+  String get landLocationInput => 'ಜಮೀನು ಎಲ್ಲಿದೆ?';
 
   @override
-  String get landLocationHint => 'ಗ್ರಾಮ / ಮಂಡಲ / ಪ್ರದೇಶ';
+  String get landLocationHint => 'ಹಳ್ಳಿ, ತಾಲ್ಲೂಕು';
 
   @override
   String get acresInput => 'ಎಕರೆಗಳು';
@@ -2802,10 +2831,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get currentCropInput => 'ಪ್ರಸ್ತುತ ಬೆಳೆ';
 
   @override
-  String get specifyCrop => 'ಬೆಳೆ ನಿರ್ದಿಷ್ಟಪಡಿಸಿ';
+  String get specifyCrop => 'ಯಾವ ಬೆಳೆ?';
 
   @override
-  String get planningToTake => 'ತೆಗೆದುಕೊಳ್ಳಲು ಯೋಜಿಸುತ್ತಿದ್ದಾರೆ';
+  String get planningToTake => 'ಅವರು ಯಾವಾಗ ಶುರು ಮಾಡಲು ಬಯಸುತ್ತಾರೆ?';
 
   @override
   String monthSingular(int count) {
@@ -2823,7 +2852,7 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get onboardingStatusLabel => 'ಆನ್‌ಬೋರ್ಡಿಂಗ್ ಸ್ಥಿತಿ';
+  String get onboardingStatusLabel => 'ಅವರು ಎಷ್ಟು ಸಿದ್ಧರಿದ್ದಾರೆ?';
 
   @override
   String get farmerReadyForOnboarding =>
@@ -2848,10 +2877,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get enterTheCropName => 'ಬೆಳೆ ಹೆಸರು ನಮೂದಿಸಿ';
 
   @override
-  String get interactionUpdated => 'ಸಂವಹನ ಅಪ್‌ಡೇಟ್ ಆಯಿತು';
+  String get interactionUpdated => 'ಲೀಡ್ ಉಳಿಸಲಾಗಿದೆ';
 
   @override
-  String get interactionSaved => 'ಸಂವಹನ ಉಳಿಸಲಾಗಿದೆ';
+  String get interactionSaved => 'ಲೀಡ್ ಉಳಿಸಲಾಗಿದೆ';
 
   @override
   String get enterValidPhoneNumber => 'ಮಾನ್ಯ ಫೋನ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ';
@@ -2871,14 +2900,14 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get searchNamePhoneLocation => 'ಹೆಸರು, ಫೋನ್, ಸ್ಥಳ ಹುಡುಕಿ';
+  String get searchNamePhoneLocation => 'ಹೆಸರು, ಫೋನ್ ಅಥವಾ ಹಳ್ಳಿ';
 
   @override
   String get noInteractionsYetTitle => 'ಇನ್ನೂ ಸಂವಹನಗಳಿಲ್ಲ';
 
   @override
   String get logConversationsWithFarmers =>
-      'ಯೋಜನೆಗೆ ತರಲು ಪ್ರಯತ್ನಿಸುತ್ತಿರುವ ರೈತರೊಂದಿಗೆ ಸಂವಾದಗಳನ್ನು ದಾಖಲಿಸಿ';
+      'ಸೇರಬಹುದಾದ ರೈತರನ್ನು ಭೇಟಿಯಾದಿರಾ? ಕರೆ ಮಾಡಲು ನೆನಪಿರುವಂತೆ ಇಲ್ಲಿ ಸೇರಿಸಿ.';
 
   @override
   String get recordButton => 'ರೆಕಾರ್ಡ್';
@@ -3354,7 +3383,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String planningTimelineLabel(String timeline, String date) {
-    return 'ಯોಜನೆ: $timeline · $date';
+    return 'ಶುರು: $timeline · ಸೇರಿಸಿದ್ದು: $date';
   }
 
   @override

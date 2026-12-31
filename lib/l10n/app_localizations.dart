@@ -1219,7 +1219,7 @@ abstract class AppLocalizations {
   /// No description provided for @interactions.
   ///
   /// In en, this message translates to:
-  /// **'Interactions'**
+  /// **'Leads'**
   String get interactions;
 
   /// No description provided for @addInteraction.
@@ -1231,7 +1231,7 @@ abstract class AppLocalizations {
   /// No description provided for @noInteractions.
   ///
   /// In en, this message translates to:
-  /// **'No interactions yet'**
+  /// **'No leads yet'**
   String get noInteractions;
 
   /// No description provided for @interactionNotes.
@@ -1243,7 +1243,7 @@ abstract class AppLocalizations {
   /// No description provided for @saveInteraction.
   ///
   /// In en, this message translates to:
-  /// **'Save interaction'**
+  /// **'Save lead'**
   String get saveInteraction;
 
   /// No description provided for @farmInvitations.
@@ -1639,7 +1639,7 @@ abstract class AppLocalizations {
   /// No description provided for @interactionTakingTime.
   ///
   /// In en, this message translates to:
-  /// **'Taking time'**
+  /// **'Needs time'**
   String get interactionTakingTime;
 
   /// No description provided for @interactionUncertain.
@@ -2965,7 +2965,7 @@ abstract class AppLocalizations {
   /// No description provided for @recordConversations.
   ///
   /// In en, this message translates to:
-  /// **'Record conversations with farmers you want to onboard'**
+  /// **'Farmers who may join, and when to call them'**
   String get recordConversations;
 
   /// No description provided for @farmsYouOnboarded.
@@ -4114,6 +4114,42 @@ abstract class AppLocalizations {
   /// **'Clear'**
   String get clearLabel;
 
+  /// No description provided for @leadCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No leads} =1{1 lead} other{{count} leads}}'**
+  String leadCount(int count);
+
+  /// No description provided for @noLeadsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No leads found'**
+  String get noLeadsFound;
+
+  /// No description provided for @callPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String callPerson(String name);
+
+  /// No description provided for @enterLandPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the village or area'**
+  String get enterLandPlace;
+
+  /// No description provided for @chooseOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one'**
+  String get chooseOne;
+
+  /// No description provided for @leadNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead not saved. {reason} Your answers are kept.'**
+  String leadNotSaved(String reason);
+
   /// No description provided for @pageNotFound.
   ///
   /// In en, this message translates to:
@@ -4765,19 +4801,19 @@ abstract class AppLocalizations {
   /// No description provided for @recordInteractionButton.
   ///
   /// In en, this message translates to:
-  /// **'Record interaction'**
+  /// **'Add a lead'**
   String get recordInteractionButton;
 
   /// No description provided for @editInteractionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Edit interaction'**
+  /// **'Edit lead'**
   String get editInteractionTitle;
 
   /// No description provided for @captureProspectFarmerDetails.
   ///
   /// In en, this message translates to:
-  /// **'Capture prospect farmer details from your conversation'**
+  /// **'A farmer who may join'**
   String get captureProspectFarmerDetails;
 
   /// No description provided for @phoneNumberInput.
@@ -4789,13 +4825,13 @@ abstract class AppLocalizations {
   /// No description provided for @landLocationInput.
   ///
   /// In en, this message translates to:
-  /// **'Land location'**
+  /// **'Where is the land?'**
   String get landLocationInput;
 
   /// No description provided for @landLocationHint.
   ///
   /// In en, this message translates to:
-  /// **'Village / mandal / area'**
+  /// **'Village, mandal'**
   String get landLocationHint;
 
   /// No description provided for @acresInput.
@@ -4813,13 +4849,13 @@ abstract class AppLocalizations {
   /// No description provided for @specifyCrop.
   ///
   /// In en, this message translates to:
-  /// **'Specify crop'**
+  /// **'Which crop?'**
   String get specifyCrop;
 
   /// No description provided for @planningToTake.
   ///
   /// In en, this message translates to:
-  /// **'Planning to take'**
+  /// **'When do they want to start?'**
   String get planningToTake;
 
   /// No description provided for @monthSingular.
@@ -4843,7 +4879,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingStatusLabel.
   ///
   /// In en, this message translates to:
-  /// **'Onboarding status'**
+  /// **'How ready are they?'**
   String get onboardingStatusLabel;
 
   /// No description provided for @farmerReadyForOnboarding.
@@ -4891,13 +4927,13 @@ abstract class AppLocalizations {
   /// No description provided for @interactionUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Interaction updated'**
+  /// **'Lead saved'**
   String get interactionUpdated;
 
   /// No description provided for @interactionSaved.
   ///
   /// In en, this message translates to:
-  /// **'Interaction saved'**
+  /// **'Lead saved'**
   String get interactionSaved;
 
   /// No description provided for @enterValidPhoneNumber.
@@ -4933,7 +4969,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchNamePhoneLocation.
   ///
   /// In en, this message translates to:
-  /// **'Search name, phone, location'**
+  /// **'Name, phone or village'**
   String get searchNamePhoneLocation;
 
   /// No description provided for @noInteractionsYetTitle.
@@ -4945,7 +4981,7 @@ abstract class AppLocalizations {
   /// No description provided for @logConversationsWithFarmers.
   ///
   /// In en, this message translates to:
-  /// **'Log conversations with farmers you are trying to bring into the plan'**
+  /// **'Met a farmer who may join? Add them here so you remember to call.'**
   String get logConversationsWithFarmers;
 
   /// No description provided for @recordButton.
@@ -5761,7 +5797,7 @@ abstract class AppLocalizations {
   /// No description provided for @planningTimelineLabel.
   ///
   /// In en, this message translates to:
-  /// **'Planning in {timeline} · {date}'**
+  /// **'Start in {timeline} · Added {date}'**
   String planningTimelineLabel(String timeline, String date);
 
   /// No description provided for @boundaryPinsMarkedOnMap.

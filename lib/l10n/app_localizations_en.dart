@@ -598,19 +598,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkedIn => 'Checked in';
 
   @override
-  String get interactions => 'Interactions';
+  String get interactions => 'Leads';
 
   @override
   String get addInteraction => 'Add interaction';
 
   @override
-  String get noInteractions => 'No interactions yet';
+  String get noInteractions => 'No leads yet';
 
   @override
   String get interactionNotes => 'Notes';
 
   @override
-  String get saveInteraction => 'Save interaction';
+  String get saveInteraction => 'Save lead';
 
   @override
   String get farmInvitations => 'Farm invitations';
@@ -822,7 +822,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get interactionReady => 'Ready to onboard';
 
   @override
-  String get interactionTakingTime => 'Taking time';
+  String get interactionTakingTime => 'Needs time';
 
   @override
   String get interactionUncertain => 'Not sure yet';
@@ -1589,7 +1589,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recordConversations =>
-      'Record conversations with farmers you want to onboard';
+      'Farmers who may join, and when to call them';
 
   @override
   String get farmsYouOnboarded => 'Farms you onboarded';
@@ -2266,6 +2266,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearLabel => 'Clear';
 
   @override
+  String leadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count leads',
+      one: '1 lead',
+      zero: 'No leads',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noLeadsFound => 'No leads found';
+
+  @override
+  String callPerson(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get enterLandPlace => 'Enter the village or area';
+
+  @override
+  String get chooseOne => 'Choose one';
+
+  @override
+  String leadNotSaved(String reason) {
+    return 'Lead not saved. $reason Your answers are kept.';
+  }
+
+  @override
   String get pageNotFound => 'This page does not exist';
 
   @override
@@ -2773,23 +2804,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your location is outside India. Search for the village instead.';
 
   @override
-  String get recordInteractionButton => 'Record interaction';
+  String get recordInteractionButton => 'Add a lead';
 
   @override
-  String get editInteractionTitle => 'Edit interaction';
+  String get editInteractionTitle => 'Edit lead';
 
   @override
-  String get captureProspectFarmerDetails =>
-      'Capture prospect farmer details from your conversation';
+  String get captureProspectFarmerDetails => 'A farmer who may join';
 
   @override
   String get phoneNumberInput => 'Phone number';
 
   @override
-  String get landLocationInput => 'Land location';
+  String get landLocationInput => 'Where is the land?';
 
   @override
-  String get landLocationHint => 'Village / mandal / area';
+  String get landLocationHint => 'Village, mandal';
 
   @override
   String get acresInput => 'Acres';
@@ -2798,10 +2828,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currentCropInput => 'Current crop';
 
   @override
-  String get specifyCrop => 'Specify crop';
+  String get specifyCrop => 'Which crop?';
 
   @override
-  String get planningToTake => 'Planning to take';
+  String get planningToTake => 'When do they want to start?';
 
   @override
   String monthSingular(int count) {
@@ -2819,7 +2849,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get onboardingStatusLabel => 'Onboarding status';
+  String get onboardingStatusLabel => 'How ready are they?';
 
   @override
   String get farmerReadyForOnboarding => 'Farmer is ready for onboarding soon';
@@ -2843,10 +2873,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterTheCropName => 'Enter the crop name';
 
   @override
-  String get interactionUpdated => 'Interaction updated';
+  String get interactionUpdated => 'Lead saved';
 
   @override
-  String get interactionSaved => 'Interaction saved';
+  String get interactionSaved => 'Lead saved';
 
   @override
   String get enterValidPhoneNumber => 'Enter a valid phone number';
@@ -2866,14 +2896,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get searchNamePhoneLocation => 'Search name, phone, location';
+  String get searchNamePhoneLocation => 'Name, phone or village';
 
   @override
   String get noInteractionsYetTitle => 'No interactions yet';
 
   @override
   String get logConversationsWithFarmers =>
-      'Log conversations with farmers you are trying to bring into the plan';
+      'Met a farmer who may join? Add them here so you remember to call.';
 
   @override
   String get recordButton => 'Record';
@@ -3346,7 +3376,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String planningTimelineLabel(String timeline, String date) {
-    return 'Planning in $timeline · $date';
+    return 'Start in $timeline · Added $date';
   }
 
   @override
