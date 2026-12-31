@@ -1,19 +1,33 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
-import '../../../core/animations/staggered_list.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../data/models/executive.dart';
 import '../../../data/models/password_reset_request.dart';
+import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/repository_providers.dart';
-import '../../../shared/widgets/animated_loading.dart';
-import '../../../shared/widgets/app_background.dart';
-import '../../../shared/widgets/shine_buttons.dart';
-import '../../../shared/widgets/shine_empty_state.dart';
+import '../../../shared/utils/contact_launcher.dart';
+import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/app_background.dart';
+import '../../../shared/widgets/quick_action.dart';
+import '../../../shared/widgets/saved_notice.dart';
+import '../../../shared/widgets/shine_buttons.dart';
+import '../../../shared/widgets/shine_card.dart';
+import '../../../shared/widgets/shine_empty_state.dart';
+import '../../../shared/widgets/shine_sheet.dart';
 import '../../../shared/widgets/shine_toast.dart';
+import '../../../shared/widgets/sliver_row_group.dart';
+import '../../../shared/widgets/status_chip.dart';
+import '../../../shared/widgets/user_avatar.dart';
+import '../executives/executives_screen.dart';
 
+/// Executives who forgot their password: the ones waiting first, then the
+/// ones already dealt with.
 class AdminPasswordResetScreen extends ConsumerStatefulWidget {
   const AdminPasswordResetScreen({super.key});
 
@@ -24,309 +38,241 @@ class AdminPasswordResetScreen extends ConsumerStatefulWidget {
 
 class _AdminPasswordResetScreenState
     extends ConsumerState<AdminPasswordResetScreen> {
-  List<PasswordResetRequestItem> _requests = [];
-  bool _loading = true;
-  bool _pendingOnly = true;
-  String? _error;
-
   @override
   void initState() {
     super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(ref.read(passwordResetsProvider.notifier).ensure());
+      unawaited(ref.read(teamProvider.notifier).ensure());
     });
-    try {
-      final result = await ref.read(authRepositoryProvider).listPasswordResetRequests(
-            status: _pendingOnly ? 'pending' : null,
-            pageSize: 50,
-          );
-      if (mounted) {
-        setState(() {
-          _requests = result.items;
-          _loading = false;
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _loading = false;
-          _error = formatApiError(e);
-        });
-      }
-    }
   }
 
+  Future<void> _refresh() =>
+      ref.read(passwordResetsProvider.notifier).refresh();
+
+  /// Asks first: once approved, the employee ID is all it takes to set a new
+  /// password, and that cannot be taken back.
   Future<void> _approve(PasswordResetRequestItem request) async {
-    final confirmed = await showDialog<bool>(
+    final l10n = context.l10n;
+    final person = (ref.read(teamProvider).data ?? const <Executive>[])
+        .where((e) => e.id == request.userId)
+        .firstOrNull;
+    final name = request.userName;
+    final sure = await showShineSheet<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(context.l10n.approvePasswordResetQuestion),
-        content: Text(
-          context.l10n.allowUserSetPassword(
-            request.userName,
-            request.employeeId,
+      title: l10n.approvePasswordResetQuestion,
+      builder: (sheet) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.lg,
+        children: [
+          Text(
+            l10n.approveResetWarning(request.employeeId, name),
+            style: Theme.of(sheet).textTheme.bodyLarge,
           ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(context.l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(context.l10n.approve),
-          ),
+          if (person != null && person.mobile.isNotEmpty)
+            QuickAction(
+              icon: Icons.call_rounded,
+              label: l10n.callPerson(name),
+              onTap: () => unawaited(
+                ContactLauncher.callOrSnack(sheet, person.mobile),
+              ),
+            ),
         ],
       ),
+      footer: (sheet) => ShinePrimaryButton(
+        label: l10n.approve,
+        onPressed: () => Navigator.pop(sheet, true),
+      ),
     );
-    if (confirmed != true || !mounted) return;
-
+    if (sure != true || !mounted) return;
     try {
-      await ref.read(authRepositoryProvider).approvePasswordReset(
-            requestId: request.id,
+      await ref.read(passwordResetsProvider.notifier).change(
+            apply: (all) => [
+              for (final r in all) r.id == request.id ? r.approvedNow() : r,
+            ],
+            send: () async {
+              await ref
+                  .read(authRepositoryProvider)
+                  .approvePasswordReset(requestId: request.id);
+              if (!mounted) return;
+              showShineToast(
+                context,
+                l10n.approvedCanSetPassword(request.employeeId),
+              );
+            },
           );
-      if (!mounted) return;
-      showShineToast(context, context.l10n.approvedCanSetPassword(request.employeeId));
-      await _load();
     } catch (e) {
       if (!mounted) return;
-      showShineToast(context, formatApiError(e), isError: true);
-    }
-  }
-
-  String _statusLabel(BuildContext context, String status) {
-    switch (status) {
-      case 'approved':
-        return context.l10n.approved;
-      case 'rejected':
-        return context.l10n.rejected;
-      default:
-        return context.l10n.pending;
-    }
-  }
-
-  Color _statusColor(String status) {
-    switch (status) {
-      case 'approved':
-        return AppColors.success;
-      case 'rejected':
-        return AppColors.error;
-      default:
-        return AppColors.warning;
+      showShineToast(
+        context,
+        l10n.resetNotApproved(formatApiError(e)),
+        isError: true,
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final dateFormat = DateFormat('dd MMM yyyy, hh:mm a');
+    final l10n = context.l10n;
+    final saved = ref.watch(passwordResetsProvider);
+    final all = [...?saved.data]
+      ..sort((a, b) => b.requestedAt.compareTo(a.requestedAt));
+    final waiting = all.where((r) => r.isPending).toList();
+    final earlier = all.where((r) => !r.isPending).toList();
 
     return Scaffold(
-      backgroundColor: AppColors.canvasDeep,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: Text(context.l10n.passwordResets),
-        actions: [
-          IconButton(
-            tooltip: context.l10n.refresh,
-            onPressed: _loading ? null : _load,
-            icon: const Icon(Icons.refresh_rounded),
-          ),
-        ],
-      ),
+      backgroundColor: AppColors.canvas,
       body: AppBackground(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(context.l10n.reviewPasswordResetRequests,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppColors.textMuted,
-                          ),
+        header: PageHeader(
+          leading: const BackButton(),
+          title: l10n.passwordResets,
+          subtitle: l10n.passwordResetsSubtitle,
+        ),
+        child: RefreshIndicator(
+          onRefresh: _refresh,
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverToBoxAdapter(
+                child: SavedNotice(saved: saved, onRetry: _refresh),
+              ),
+              if (saved.isFirstLoad)
+                const SliverToBoxAdapter(child: PeopleSkeleton())
+              else if (saved.data == null)
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: ShineEmptyState.error(
+                    context: context,
+                    message: formatApiError(saved.error!),
+                    onRetry: _refresh,
+                  ),
+                )
+              else if (waiting.isEmpty)
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: AppSpacing.xxl,
+                  ),
+                  sliver: SliverToBoxAdapter(
+                    child: ShineEmptyState(
+                      icon: Icons.lock_open_rounded,
+                      title: l10n.noPendingRequests,
+                      subtitle: l10n.noResetsHint,
                     ),
                   ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: SegmentedButton<bool>(
-                segments: [
-                  ButtonSegment(
-                    value: true,
-                    label: Text(context.l10n.pendingApprovals),
-                    icon: Icon(Icons.pending_actions_rounded, size: 18),
+                )
+              else
+                SliverList.builder(
+                  itemCount: waiting.length,
+                  itemBuilder: (context, i) => _Waiting(
+                    request: waiting[i],
+                    onApprove: () => unawaited(_approve(waiting[i])),
                   ),
-                  ButtonSegment(
-                    value: false,
-                    label: Text(context.l10n.all),
-                    icon: Icon(Icons.history_rounded, size: 18),
-                  ),
-                ],
-                selected: {_pendingOnly},
-                onSelectionChanged: (value) {
-                  setState(() => _pendingOnly = value.first);
-                  _load();
-                },
+                ),
+              if (earlier.isNotEmpty) ...[
+                SliverToBoxAdapter(
+                  child: SectionHeader(title: l10n.earlierRequests),
+                ),
+                SliverRowGroup(
+                  itemCount: earlier.length,
+                  itemBuilder: (context, i) => _Person(request: earlier[i]),
+                ),
+              ],
+              const SliverToBoxAdapter(
+                child: SizedBox(height: AppSpacing.xxxl),
               ),
-            ),
-            SizedBox(height: 12),
-            Expanded(
-              child: _loading
-                  ? const ListLoadingSkeleton(itemCount: 5, itemHeight: 120)
-                  : _error != null
-                      ? ShineEmptyState(
-                          icon: Icons.error_outline_rounded,
-                          title: context.l10n.couldNotLoadRequests,
-                          subtitle: _error!,
-                          action: ShineSecondaryButton(
-                            label: context.l10n.retry,
-                            onPressed: _load,
-                          ),
-                        )
-                      : _requests.isEmpty
-                          ? ShineEmptyState(
-                              icon: Icons.verified_user_outlined,
-                              title: _pendingOnly
-                                  ? context.l10n.noPendingRequests
-                                  : context.l10n.noResetRequestsYet,
-                              subtitle: _pendingOnly
-                                  ? context.l10n.requestsAppearHere
-                                  : context.l10n.approvedPendingShow,
-                            )
-                          : RefreshIndicator(
-                              onRefresh: _load,
-                              child: ListView.separated(
-                                padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                                itemCount: _requests.length,
-                                separatorBuilder: (_, __) =>
-                                    const SizedBox(height: 10),
-                                itemBuilder: (context, index) {
-                                  final request = _requests[index];
-                                  return StaggeredListItem(
-                                    index: index,
-                                    child: Container(
-                                      padding: const EdgeInsets.all(16),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.surfaceCard,
-                                        borderRadius: BorderRadius.circular(18),
-                                        border: Border.all(
-                                          color: AppColors.borderSubtle,
-                                        ),
-                                      ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Row(
-                                            children: [
-                                              Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      request.userName,
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .titleMedium
-                                                          ?.copyWith(
-                                                            fontWeight:
-                                                                FontWeight.w800,
-                                                          ),
-                                                    ),
-                                                    const SizedBox(height: 4),
-                                                    Text(
-                                                      request.employeeId,
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .bodySmall
-                                                          ?.copyWith(
-                                                            color: AppColors
-                                                                .textMuted,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                          ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                              Container(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                  horizontal: 10,
-                                                  vertical: 6,
-                                                ),
-                                                decoration: BoxDecoration(
-                                                  color: _statusColor(
-                                                    request.status,
-                                                  ).withValues(alpha: 0.12),
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                    20,
-                                                  ),
-                                                ),
-                                                child: Text(
-                                                  _statusLabel(
-                                                    context,
-                                                    request.status,
-                                                  ),
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .labelSmall
-                                                      ?.copyWith(
-                                                        color: _statusColor(
-                                                          request.status,
-                                                        ),
-                                                        fontWeight:
-                                                            FontWeight.w700,
-                                                      ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          const SizedBox(height: 10),
-                                          Text(
-                                            context.l10n.requestedDate(
-                                              dateFormat.format(
-                                                request.requestedAt.toLocal(),
-                                              ),
-                                            ),
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall
-                                                ?.copyWith(
-                                                  color:
-                                                      AppColors.textSecondary,
-                                                ),
-                                          ),
-                                          if (request.isPending) ...[
-                                            SizedBox(height: 14),
-                                            ShinePrimaryButton(
-                                              label: context.l10n.approve,
-                                              icon: Icons.check_circle_outline,
-                                              onPressed: () =>
-                                                  _approve(request),
-                                            ),
-                                          ],
-                                        ],
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-            ),
-          ],
+            ],
+          ),
         ),
+      ),
+    );
+  }
+}
+
+class _Waiting extends StatelessWidget {
+  const _Waiting({required this.request, required this.onApprove});
+
+  final PasswordResetRequestItem request;
+  final VoidCallback onApprove;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          AppSpacing.sm,
+          AppSpacing.lg,
+          AppSpacing.sm,
+        ),
+        child: ShineCard(
+          padding: EdgeInsets.zero,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _Person(request: request),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  0,
+                  AppSpacing.lg,
+                  AppSpacing.lg,
+                ),
+                child: ShinePrimaryButton(
+                  label: context.l10n.approve,
+                  onPressed: onApprove,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+}
+
+class _Person extends StatelessWidget {
+  const _Person({required this.request});
+
+  final PasswordResetRequestItem request;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final tag = request.isApproved
+        ? (l10n.approved, ShineTone.now, Icons.lock_open_rounded)
+        : request.isCompleted
+            ? (
+                l10n.passwordChangedTag,
+                ShineTone.done,
+                Icons.check_circle_rounded,
+              )
+            : request.isRejected
+                ? (l10n.rejected, ShineTone.problem, Icons.block_rounded)
+                : null;
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.md,
+        children: [
+          UserAvatar(name: request.userName),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(request.userName, style: text.titleMedium),
+                Text(
+                  '${request.employeeId} · '
+                  '${l10n.askedAt(dayName(context, request.requestedAt))}',
+                  style: text.bodyMedium,
+                ),
+                if (tag case (final label, final tone, final icon))
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.xs),
+                    child: ShineTag(label: label, tone: tone, icon: icon),
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
