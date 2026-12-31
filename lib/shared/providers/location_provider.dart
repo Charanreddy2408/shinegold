@@ -60,6 +60,13 @@ class LocationNotifier extends StateNotifier<LocationState> {
     }
   }
 
+  /// Browsers have no last-known position and the plugin throws there, which
+  /// used to abort the whole request before asking for a live fix.
+  Future<Position?> _lastKnownPosition() async {
+    if (kIsWeb) return null;
+    return Geolocator.getLastKnownPosition();
+  }
+
   Future<void> _requestLocationInternal() async {
     state = state.copyWith(loading: true, clearError: true);
 
@@ -67,7 +74,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
     // after the user grants browser location access. Still try GPS.
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled && !kIsWeb) {
-      final lastKnown = await Geolocator.getLastKnownPosition();
+      final lastKnown = await _lastKnownPosition();
       if (lastKnown != null) {
         state = LocationState(
           position: lastKnown,
@@ -111,7 +118,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
     }
 
     try {
-      final lastKnown = await Geolocator.getLastKnownPosition();
+      final lastKnown = await _lastKnownPosition();
       if (lastKnown != null) {
         state = LocationState(
           position: lastKnown,
@@ -140,7 +147,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
             ),
           );
         } catch (_) {
-          position = lastKnown ?? await Geolocator.getLastKnownPosition();
+          position = lastKnown ?? await _lastKnownPosition();
         }
       }
 
@@ -199,7 +206,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
         loading: false,
       );
     } catch (_) {
-      final lastKnown = await Geolocator.getLastKnownPosition();
+      final lastKnown = await _lastKnownPosition();
       if (lastKnown != null) {
         state = LocationState(
           position: lastKnown,
