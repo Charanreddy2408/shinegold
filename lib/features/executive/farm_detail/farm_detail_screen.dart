@@ -1,40 +1,46 @@
 import 'dart:async';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
-import '../../../shared/utils/enum_l10n.dart';
-import '../../../core/animations/fade_slide_in.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/enums.dart';
-import '../../../features/super_admin/farms/admin_farm_assign_sheet.dart';
 import '../../../data/models/farm.dart';
-import '../../../data/models/harvest_date_change.dart';
 import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
+import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/repository_providers.dart';
-import '../../../shared/services/farm_brief_cache.dart';
+import '../../../shared/utils/contact_launcher.dart';
+import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/utils/media_url.dart';
+import '../../../shared/utils/open_maps.dart';
 import '../../../shared/widgets/aadhar_number_text.dart';
 import '../../../shared/widgets/animated_loading.dart';
+import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_map_preview.dart';
-import '../../../shared/widgets/info_metric_tile.dart';
+import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/quick_action.dart';
+import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
-import '../../../shared/widgets/status_chip.dart';
-import '../../../shared/widgets/ux_components.dart';
-import '../../../shared/utils/contact_launcher.dart';
-import '../../../shared/utils/media_url.dart';
-import '../../../shared/widgets/visit_log_tile.dart';
-import '../../../shared/utils/acres_format.dart';
-import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/shine_empty_state.dart';
+import '../../../shared/widgets/shine_image.dart';
 import '../../../shared/widgets/shine_toast.dart';
+import '../../../shared/widgets/user_avatar.dart';
+import '../../../shared/widgets/ux_components.dart' show showPhotoGallery;
+import '../../super_admin/farms/admin_farm_assign_sheet.dart';
+import 'farm_identity.dart';
+import 'harvest_card.dart';
 import 'harvest_date_sheet.dart';
+import 'visit_log_row.dart';
 
+/// Everything about one farm: which one it is, how to reach it, and what it
+/// needs next.
 class FarmDetailScreen extends ConsumerStatefulWidget {
   const FarmDetailScreen({super.key, required this.farmId});
 
@@ -45,635 +51,494 @@ class FarmDetailScreen extends ConsumerStatefulWidget {
 }
 
 class _FarmDetailScreenState extends ConsumerState<FarmDetailScreen> {
-  Farm? _farm;
-  List<HarvestDateChange> _harvestHistory = [];
-  bool _loading = true;
-  bool _updatingHarvest = false;
-  String? _error;
+  static const _visitsShown = 5;
+
+  bool _allVisits = false;
+
+  String get _id => widget.farmId;
 
   @override
   void initState() {
     super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(ref.read(farmProvider(_id).notifier).ensure());
+      unawaited(ref.read(harvestHistoryProvider(_id).notifier).ensure());
     });
-    try {
-      final farm =
-          await ref.read(farmRepositoryProvider).getFarmById(widget.farmId);
-      if (farm != null) {
-        unawaited(
-          FarmBriefCache.instance.save(
-            id: farm.id,
-            name: farm.name,
-            latitude: farm.latitude,
-            longitude: farm.longitude,
-          ),
-        );
-      }
-
-      List<HarvestDateChange> history = [];
-      try {
-        history = await ref
-            .read(farmRepositoryProvider)
-            .getHarvestDateHistory(widget.farmId);
-      } catch (_) {
-        // History is optional for first paint.
-      }
-
-      if (mounted) {
-        setState(() {
-          _farm = farm;
-          _harvestHistory = history;
-          _loading = false;
-          if (farm == null) {
-            _error = context.l10n.farmNotFound;
-          }
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _loading = false;
-          _error = formatApiError(e);
-        });
-      }
-    }
   }
 
-  Future<void> _editHarvestDate() async {
-    final farm = _farm;
-    if (farm == null || _updatingHarvest) return;
+  Future<void> _refresh() => Future.wait([
+        ref.read(farmProvider(_id).notifier).refresh(),
+        ref.read(harvestHistoryProvider(_id).notifier).refresh(),
+      ]);
 
+  Future<void> _editHarvest(Farm farm) async {
     final change = await showHarvestDateSheet(context, farm);
     if (change == null || !mounted) return;
+    final before = farm.hasHarvestDate ? farm.harvestDate : null;
+    await _saveHarvest(
+      change,
+      undo: before == null ? null : (date: before, reason: null),
+    );
+  }
 
-    setState(() => _updatingHarvest = true);
+  /// Shows the new date at once. A refusal brings the old one back.
+  Future<void> _saveHarvest(HarvestChange change, {HarvestChange? undo}) async {
+    final l10n = context.l10n;
     try {
-      await ref.read(farmRepositoryProvider).updateHarvestDate(
-            farm.id,
-            harvestDate: change.date,
-            reason: change.reason,
+      await ref.read(farmProvider(_id).notifier).change(
+            apply: (farm) => farm?.copyWith(harvestDate: change.date),
+            send: () async {
+              await ref.read(farmRepositoryProvider).updateHarvestDate(
+                    _id,
+                    harvestDate: change.date,
+                    reason: change.reason,
+                  );
+              if (!mounted) return;
+              showShineToast(
+                context,
+                l10n.harvestDateUpdated,
+                onUndo: undo == null
+                    ? null
+                    : () => unawaited(_saveHarvest(undo)),
+              );
+            },
           );
-      bumpAppRefresh(ref);
-      await _load();
-      if (!mounted) return;
-      showShineToast(context, context.l10n.harvestDateUpdated);
+      if (mounted) bumpAppRefresh(ref);
     } catch (e) {
       if (!mounted) return;
-      showShineToast(context, formatApiError(e), isError: true);
-    } finally {
-      if (mounted) setState(() => _updatingHarvest = false);
+      showShineToast(
+        context,
+        l10n.harvestDateNotSaved(formatApiError(e)),
+        isError: true,
+      );
     }
+  }
+
+  Future<void> _assign(Farm farm) async {
+    final saved = await showAdminFarmAssignSheet(context, ref, farm);
+    if (saved == true && mounted) unawaited(_refresh());
+  }
+
+  Future<void> _startVisit() async {
+    unawaited(HapticFeedback.lightImpact());
+    final done = await context.push<bool>(
+      AppRoutes.checkin.replaceFirst(':farmId', _id),
+    );
+    if (done == true && mounted) unawaited(_refresh());
   }
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<int>(appRefreshProvider, (previous, next) {
-      if (previous != null && previous != next) _load();
-    });
-
-    if (_loading) {
-      return Scaffold(
-        backgroundColor: AppColors.canvasDeep,
-        body: const DetailLoadingSkeleton(),
-      );
-    }
-
-    if (_error != null || _farm == null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: Padding(
-          padding: const EdgeInsets.all(20),
-          child: FriendlyErrorBanner(message: _error!, onRetry: _load),
-        ),
-      );
-    }
-
-    final farm = _farm!;
-    final dateFormat = DateFormat('dd MMM yyyy');
-    final farmerPhoto = farm.farmer.photoUrl != null &&
-            farm.farmer.photoUrl!.trim().isNotEmpty
-        ? resolveMediaUrl(farm.farmer.photoUrl!)
-        : null;
-    final isExecutive =
-        ref.watch(currentUserProvider)?.role == UserRole.executive;
-    final isAdmin =
-        ref.watch(currentUserProvider)?.role == UserRole.superAdmin;
-    final canStartVisit = (isExecutive || isAdmin) && !farm.isInVisitCooldown;
+    final l10n = context.l10n;
+    final saved = ref.watch(farmProvider(_id));
+    final notFound = saved.at != null && saved.data == null;
+    // The list already knows most of it, so there is something to read while
+    // the rest arrives.
+    final farm = saved.data ??
+        (notFound
+            ? null
+            : ref.watch(farmsProvider.select(
+                (s) => s.data?.where((f) => f.id == _id).firstOrNull,
+              )));
+    final role = ref.watch(currentUserProvider.select((u) => u?.role));
+    final works = role == UserRole.executive || role == UserRole.superAdmin;
 
     return Scaffold(
-      backgroundColor: AppColors.canvasDeep,
-      appBar: AppBar(
-        title: Text(
-          farm.name,
-          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
+      backgroundColor: AppColors.canvas,
+      body: AppBackground(
+        header: PageHeader(
+          leading: const BackButton(),
+          title: farm?.name ?? l10n.farmDetails,
+          subtitle: farm?.location,
         ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: AppColors.gradientHeader,
-          ),
-        ),
-        backgroundColor: Colors.transparent,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        actions: [
-          if (isAdmin)
-            IconButton(
-              tooltip: context.l10n.assignExecutives,
-              onPressed: () async {
-                final updated = await showAdminFarmAssignSheet(
-                  context,
-                  ref,
-                  farm,
-                );
-                if (updated == true) _load();
-              },
-              icon: const Icon(Icons.group_add_outlined),
-            ),
-        ],
-      ),
-      body: ListView(
-        physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-        children: [
-          FadeSlideIn(
-            child: ShineCard(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CircleAvatar(
-                        radius: 28,
-                        backgroundColor: AppColors.primarySoft,
-                        backgroundImage: farmerPhoto != null
-                            ? CachedNetworkImageProvider(farmerPhoto)
-                            : null,
-                        child: farmerPhoto == null
-                            ? Text(
-                                farm.farmer.name.isNotEmpty
-                                    ? farm.farmer.name[0].toUpperCase()
-                                    : '?',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.primaryDark,
-                                ),
-                              )
-                            : null,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              farm.farmer.name,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
-                                  ?.copyWith(fontWeight: FontWeight.w700),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            const SizedBox(height: 4),
-                            InkWell(
-                              onTap: farm.farmer.mobile.trim().isEmpty
-                                  ? null
-                                  : () => ContactLauncher.callOrSnack(
-                                        context,
-                                        farm.farmer.mobile,
-                                      ),
-                              child: Row(
-                                children: [
-                                  const Icon(
-                                    Icons.phone_rounded,
-                                    size: 16,
-                                    color: AppColors.secondary,
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Flexible(
-                                    child: Text(
-                                      farm.farmer.mobile.isEmpty
-                                          ? context.l10n.noMobileNumber
-                                          : farm.farmer.mobile,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(
-                                            color: AppColors.secondary,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            if (farm.farmer.aadharNumber != null &&
-                                farm.farmer.aadharNumber!.isNotEmpty) ...[
-                              const SizedBox(height: 2),
-                              AadharNumberText(
-                                number: farm.farmer.aadharNumber!,
-                                labelBuilder: context.l10n.aadharLabel,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
-                                    ?.copyWith(color: AppColors.textMuted),
-                              ),
-                            ],
-                            const SizedBox(height: 8),
-                            StatusChip(status: farm.status),
-                            if (farm.isInVisitCooldown &&
-                                farm.nextVisitAvailabilityLabel != null) ...[
-                              const SizedBox(height: 8),
-                              Container(
-                                width: double.infinity,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 10,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.warning.withValues(alpha: 0.12),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                    color: AppColors.warning.withValues(alpha: 0.35),
-                                  ),
-                                ),
-                                child: Row(
-                                  children: [
-                                    const Icon(
-                                      Icons.schedule_rounded,
-                                      size: 18,
-                                      color: AppColors.warning,
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Expanded(
-                                      child: Text(
-                                        farm.nextVisitAvailabilityLabel!,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall
-                                            ?.copyWith(
-                                              color: AppColors.warning,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ],
+        child: farm != null
+            ? RefreshIndicator(
+                onRefresh: _refresh,
+                child: ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.only(bottom: AppSpacing.xxxl),
+                  children: _content(
+                    farm,
+                    whole: saved.data != null,
+                    works: works,
+                    isAdmin: role == UserRole.superAdmin,
                   ),
-                  if (farm.farmer.mobile.trim().isNotEmpty) ...[
-                    SizedBox(height: 12),
-                    FarmerContactActions(
-                      mobile: farm.farmer.mobile,
-                      farmerName: farm.farmer.name,
-                    ),
-                  ],
-                ],
+                ),
+              )
+            : notFound
+                ? ShineEmptyState(
+                    icon: Icons.search_off_rounded,
+                    title: l10n.farmNotFound,
+                  )
+                : saved.error != null
+                    ? ShineEmptyState.error(
+                        context: context,
+                        message: formatApiError(saved.error!),
+                        onRetry: _refresh,
+                      )
+                    : const _DetailSkeleton(),
+      ),
+      bottomNavigationBar: farm != null && works && !farm.isInVisitCooldown
+          ? _BottomAction(
+              child: ShinePrimaryButton(
+                label: farm.status == FarmVisitStatus.ongoing
+                    ? l10n.continueVisit
+                    : l10n.startVisitButton,
+                icon: Icons.play_arrow_rounded,
+                onPressed: _startVisit,
               ),
+            )
+          : null,
+    );
+  }
+
+  List<Widget> _content(
+    Farm farm, {
+    required bool whole,
+    required bool works,
+    required bool isAdmin,
+  }) {
+    final l10n = context.l10n;
+    final saved = ref.watch(farmProvider(_id));
+    final hasPlace = farm.latitude != 0 || farm.longitude != 0;
+    final visits = farm.visitLogs;
+    final team = [
+      for (final e in farm.assignedExecutives)
+        if (e.name.trim().isNotEmpty) e.name,
+    ];
+    if (team.isEmpty && farm.assignedExecutiveName.trim().isNotEmpty) {
+      team.add(farm.assignedExecutiveName);
+    }
+
+    return [
+      SavedNotice(saved: saved, onRetry: _refresh),
+      FarmIdentity(farm: farm),
+      const SizedBox(height: AppSpacing.xl),
+      _Padded(
+        child: _FarmerCard(
+          farmer: farm.farmer,
+          onDirections: hasPlace
+              ? () => openDirections(context, farm.latitude, farm.longitude)
+              : null,
+        ),
+      ),
+      SectionHeader(title: l10n.harvest),
+      _Padded(
+        child: HarvestCard(
+          farm: farm,
+          history: ref.watch(harvestHistoryProvider(_id)).data ?? const [],
+          onEdit: works && whole ? () => _editHarvest(farm) : null,
+          canEdit: works,
+        ),
+      ),
+      SectionHeader(title: l10n.navVisits),
+      if (!whole)
+        const _Padded(child: _VisitsSkeleton())
+      else if (visits.isEmpty)
+        _Padded(child: Text(l10n.noVisitsRecordedYet))
+      else ...[
+        RowGroup(
+          indent: AppSpacing.lg,
+          children: [
+            for (final log in _allVisits ? visits : visits.take(_visitsShown))
+              VisitLogRow(
+                log: log,
+                onTap: log.id.isEmpty
+                    ? null
+                    : () => context.push(
+                          AppRoutes.visitDetail.replaceFirst(':id', log.id),
+                        ),
+              ),
+          ],
+        ),
+        if (!_allVisits && visits.length > _visitsShown)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              onPressed: () => setState(() => _allVisits = true),
+              child: Text(l10n.showAllCount(visits.length)),
             ),
           ),
-          SizedBox(height: 20),
-          Text(context.l10n.farmSummary,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+      ],
+      if (farm.photoUrls.isNotEmpty) ...[
+        SectionHeader(title: l10n.photosLabel),
+        _PhotoStrip(urls: farm.photoUrls),
+      ],
+      if (hasPlace) ...[
+        SectionHeader(title: l10n.mapLabel),
+        _Padded(
+          child: FarmMapPreview(
+            // A map keeps its first position, so new land needs a new one.
+            key: ValueKey(farm.boundary.length),
+            latitude: farm.latitude,
+            longitude: farm.longitude,
+            boundary: farm.boundary,
           ),
-          SizedBox(height: 10),
-          // Wrap, not GridView(childAspectRatio:) — the fixed 2.1 ratio pinned
-          // tile height, so a full address or several assigned executive names
-          // wrapped to a second line and overflowed the tile.
-          _MetricGrid(
+        ),
+      ],
+      // An executive alone on a farm already knows who looks after it.
+      if (isAdmin || team.length > 1) ...[
+        SectionHeader(
+          title: l10n.executivesLabel,
+          trailing: isAdmin
+              ? TextButton(
+                  onPressed: () => _assign(farm),
+                  child: Text(team.isEmpty ? l10n.assignExecutives : l10n.change),
+                )
+              : null,
+        ),
+        if (team.isEmpty)
+          _Padded(child: Text(l10n.unassigned))
+        else
+          RowGroup(
+            indent: 72,
             children: [
-              InfoMetricTile(
-                icon: Icons.grass_rounded,
-                label: context.l10n.cropInput,
-                value: farm.crop,
-                color: AppColors.secondary,
-              ),
-              InfoMetricTile(
-                icon: Icons.square_foot_rounded,
-                label: context.l10n.acres,
-                value: formatAcresShort(farm.totalAcres),
-                color: AppColors.primary,
-              ),
-              InfoMetricTile(
-                icon: Icons.spa_rounded,
-                label: context.l10n.plants,
-                value: farm.plantCount != null ? '${farm.plantCount}' : '—',
-                color: AppColors.secondary,
-              ),
-              InfoMetricTile(
-                icon: Icons.location_on_rounded,
-                label: context.l10n.location,
-                value: farm.location,
-                color: AppColors.info,
-              ),
-              InfoMetricTile(
-                icon: Icons.person_rounded,
-                label: farm.assignedExecutives.length > 1
-                    ? context.l10n.executivesLabel
-                    : context.l10n.executiveLabel,
-                value: farm.assignedExecutives.length > 1
-                    ? farm.assignedExecutives.map((e) => e.name).join(', ')
-                    : farm.assignedExecutiveName,
-                color: AppColors.warning,
+              for (final name in team)
+                ListTile(
+                  minTileHeight: 56,
+                  leading: UserAvatar(name: name, radius: 20),
+                  title: Text(name),
+                ),
+            ],
+          ),
+      ],
+    ];
+  }
+}
+
+class _Padded extends StatelessWidget {
+  const _Padded({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+        child: child,
+      );
+}
+
+/// Who farms it, and the three ways to reach them.
+class _FarmerCard extends StatelessWidget {
+  const _FarmerCard({required this.farmer, required this.onDirections});
+
+  final Farmer farmer;
+  final VoidCallback? onDirections;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final name = farmer.name.trim();
+    final mobile = farmer.mobile.trim();
+    return ShineCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              UserAvatar(name: name, photoUrl: farmer.photoUrl),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name.isEmpty ? l10n.farmer : name,
+                      style: text.titleMedium,
+                    ),
+                    Text(
+                      mobile.isEmpty ? l10n.noMobileNumber : mobile,
+                      style: text.bodyMedium,
+                    ),
+                    if ((farmer.aadharNumber ?? '').isNotEmpty)
+                      AadharNumberText(
+                        number: farmer.aadharNumber!,
+                        labelBuilder: l10n.aadharLabel,
+                        style: text.bodyMedium,
+                      ),
+                  ],
+                ),
               ),
             ],
           ),
-          SizedBox(height: 20),
-          Text(context.l10n.harvestInformation,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
+          if (mobile.isNotEmpty || onDirections != null)
+            const SizedBox(height: AppSpacing.lg),
+          FarmerContactActions(
+            mobile: mobile,
+            farmerName: name,
+            extra: [
+              if (onDirections != null)
+                QuickAction(
+                  icon: Icons.directions_rounded,
+                  label: l10n.directions,
+                  onTap: onDirections!,
                 ),
-          ),
-          const SizedBox(height: 10),
-          ShineCard(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: AppColors.primarySoft.withValues(alpha: 0.7),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Icon(
-                        Icons.event_available_rounded,
-                        color: AppColors.primaryDark,
-                        size: 22,
-                      ),
-                    ),
-                    SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(context.l10n.setHarvestDate,
-                            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                                  color: AppColors.textMuted,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: 0.4,
-                                ),
-                          ),
-                          SizedBox(height: 2),
-                          Text(
-                            farm.hasHarvestDate
-                                ? dateFormat.format(farm.harvestDate)
-                                : context.l10n.notSet,
-                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.primaryDark,
-                                ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: InfoMetricTile(
-                        icon: Icons.spa_outlined,
-                        label: context.l10n.type,
-                        value: farm.harvestType.isNotEmpty
-                            ? farm.harvestType
-                            : '—',
-                        color: AppColors.secondary,
-                      ),
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: InfoMetricTile(
-                        icon: Icons.grass_rounded,
-                        label: context.l10n.cropInput,
-                        value: farm.crop.isNotEmpty ? farm.crop : '—',
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10),
-                InfoMetricTile(
-                  icon: Icons.fact_check_rounded,
-                  label: context.l10n.harvestStatusLabel,
-                  value: farm.harvestStatus.localized(context.l10n),
-                  color: AppColors.secondary,
-                  fullWidth: true,
-                ),
-              ],
-            ),
-          ),
-          if (isExecutive || isAdmin) ...[
-            SizedBox(height: 10),
-            ShineSecondaryButton(
-              label: _updatingHarvest
-                  ? context.l10n.updating
-                  : context.l10n.updateHarvestDate,
-              onPressed: _updatingHarvest ? null : _editHarvestDate,
-            ),
-          ],
-          if (_harvestHistory.isNotEmpty) ...[
-            SizedBox(height: 20),
-            Text(context.l10n.harvestDateHistory,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-            ),
-            const SizedBox(height: 10),
-            ..._harvestHistory.take(10).map(
-                  (change) => Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: ShineCard(
-                      padding: const EdgeInsets.all(12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            '${dateFormat.format(change.oldDate)} → ${dateFormat.format(change.newDate)}',
-                            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            'By ${change.changedByName} · ${DateFormat('dd MMM yyyy, hh:mm a').format(change.changedAt.toLocal())}',
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  color: AppColors.textSecondary,
-                                ),
-                          ),
-                          if (change.reason != null &&
-                              change.reason!.trim().isNotEmpty) ...[
-                            SizedBox(height: 4),
-                            Text(
-                              change.reason!,
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-          ],
-          SizedBox(height: 16),
-          CollapsibleSection(
-            title: context.l10n.mapLabel,
-            icon: Icons.map_outlined,
-            initiallyExpanded: true,
-            child: FarmMapPreview(
-              latitude: farm.latitude,
-              longitude: farm.longitude,
-              height: 180,
-            ),
-          ),
-          if (farm.photoUrls.isNotEmpty) ...[
-            SizedBox(height: 20),
-            Text(context.l10n.farmPhotosLabel,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-            ),
-            const SizedBox(height: 10),
-            SizedBox(
-              height: 108,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: farm.photoUrls.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 10),
-                itemBuilder: (context, i) {
-                  final url = resolveMediaUrl(farm.photoUrls[i]);
-                  return GestureDetector(
-                    onTap: () => showPhotoGallery(
-                      context,
-                      urls: farm.photoUrls.map(resolveMediaUrl).toList(),
-                      initialIndex: i,
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(14),
-                      child: CachedNetworkImage(
-                        imageUrl: url,
-                        width: 108,
-                        height: 108,
-                        fit: BoxFit.cover,
-                        placeholder: (_, __) => Container(
-                          width: 108,
-                          height: 108,
-                          color: AppColors.surfaceElevated,
-                        ),
-                        errorWidget: (_, __, ___) => Container(
-                          width: 108,
-                          height: 108,
-                          color: AppColors.surfaceElevated,
-                          child: const Icon(Icons.broken_image_outlined),
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
-          SizedBox(height: 12),
-          CollapsibleSection(
-            title: context.l10n.visitHistory,
-            icon: Icons.history,
-            initiallyExpanded: farm.visitLogs.isNotEmpty,
-            child: farm.visitLogs.isEmpty
-                ? Text(context.l10n.noVisitsRecordedYet,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  )
-                : Column(
-                    children: farm.visitLogs
-                        .map(
-                          (l) => VisitLogTile(
-                            log: l,
-                            onViewReport: l.id.isNotEmpty
-                                ? () => context.push(
-                                      AppRoutes.visitDetail.replaceFirst(
-                                        ':id',
-                                        l.id,
-                                      ),
-                                    )
-                                : null,
-                          ),
-                        )
-                        .toList(),
-                  ),
-          ),
-          SizedBox(
-            height: canStartVisit ? 80 : 24,
+            ],
           ),
         ],
       ),
-      bottomNavigationBar: canStartVisit
-              ? SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: ShinePrimaryButton(
-                      label: farm.status == FarmVisitStatus.ongoing
-                          ? context.l10n.continueVisit
-                          : context.l10n.startVisitButton,
-                      icon: Icons.play_arrow_rounded,
-                      onPressed: () async {
-                        final done = await context.push<bool>(
-                          AppRoutes.checkin.replaceFirst(':farmId', farm.id),
-                        );
-                        if (done == true && mounted) _load();
-                      },
-                    ),
-                  ),
-                )
-              : null,
     );
   }
 }
 
-/// Two-column metric layout whose rows size to their tallest tile.
-///
-/// Replaces GridView.count(childAspectRatio:), which fixes tile height and
-/// clips any tile whose value wraps — long addresses and multi-executive lists
-/// both did.
-class _MetricGrid extends StatelessWidget {
-  const _MetricGrid({required this.children});
+class _PhotoStrip extends StatelessWidget {
+  const _PhotoStrip({required this.urls});
 
-  final List<Widget> children;
+  static const _size = 120.0;
+
+  final List<String> urls;
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        const spacing = 10.0;
-        final tileWidth = (constraints.maxWidth - spacing) / 2;
-        return Wrap(
-          spacing: spacing,
-          runSpacing: spacing,
+    return SizedBox(
+      height: _size,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+        itemCount: urls.length,
+        separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.sm),
+        itemBuilder: (context, i) => Semantics(
+          button: true,
+          child: GestureDetector(
+            onTap: () => showPhotoGallery(
+              context,
+              urls: [for (final url in urls) resolveMediaUrl(url)],
+              initialIndex: i,
+            ),
+            child: ShineImage(
+              url: urls[i],
+              width: _size,
+              height: _size,
+              semanticLabel: context.l10n.photoNumber(i + 1, urls.length),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The one main thing to do here, always within reach of a thumb.
+class _BottomAction extends StatelessWidget {
+  const _BottomAction({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+        decoration: const BoxDecoration(
+          color: AppColors.surfaceCard,
+          border: Border(top: BorderSide(color: AppColors.hairline)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.md,
+            ),
+            child: Center(
+              heightFactor: 1,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 728),
+                child: child,
+              ),
+            ),
+          ),
+        ),
+      );
+}
+
+class _VisitsSkeleton extends StatelessWidget {
+  const _VisitsSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return ShineShimmer(
+      child: ShineCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final child in children)
-              SizedBox(width: tileWidth, child: child),
+            SkeletonLine(style: text.titleMedium, width: 96),
+            SkeletonLine(style: text.bodyMedium, width: 160),
           ],
-        );
-      },
+        ),
+      ),
+    );
+  }
+}
+
+/// Only seen when a farm is opened without coming from a list, such as from a
+/// notification.
+class _DetailSkeleton extends StatelessWidget {
+  const _DetailSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return ShineShimmer(
+      child: ListView(
+        physics: const NeverScrollableScrollPhysics(),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SkeletonBone(
+                height: 72,
+                width: 72,
+                radius: AppSpacing.radiusMd,
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SkeletonLine(style: text.titleLarge, width: 128),
+                    SkeletonLine(style: text.bodyMedium, width: 160),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.xl),
+          ShineCard(
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    const SkeletonBone(height: 48, width: 48, radius: 24),
+                    const SizedBox(width: AppSpacing.md),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SkeletonLine(style: text.titleMedium, width: 128),
+                        SkeletonLine(style: text.bodyMedium, width: 112),
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                Row(
+                  spacing: AppSpacing.sm,
+                  children: [
+                    for (var i = 0; i < 3; i++)
+                      const Expanded(
+                        child: SkeletonBone(
+                          height: 72,
+                          radius: AppSpacing.radiusMd,
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

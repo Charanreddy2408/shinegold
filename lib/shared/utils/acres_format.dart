@@ -8,9 +8,3 @@ final _acres = NumberFormat('#,##,##0.00', 'en_IN');
 /// screens either printed that raw or rounded to one decimal — so the same
 /// farm read differently depending on where you looked at it.
 String formatAcres(double acres) => _acres.format(acres);
-
-/// Acreage with the unit suffix, e.g. "3.96 ac".
-String formatAcresShort(double acres) => '${formatAcres(acres)} ac';
-
-/// Acreage with the full word, e.g. "3.96 acres".
-String formatAcresLong(double acres) => '${formatAcres(acres)} acres';

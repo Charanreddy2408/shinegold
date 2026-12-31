@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shine_gold/data/models/enums.dart';
 import 'package:shine_gold/shared/widgets/app_background.dart';
-import 'package:shine_gold/shared/widgets/info_metric_tile.dart';
 import 'package:shine_gold/shared/widgets/shine_buttons.dart';
 import 'package:shine_gold/shared/widgets/status_chip.dart';
 import 'package:shine_gold/shared/widgets/ux_components.dart';
@@ -72,36 +71,6 @@ void main() {
       );
       expect(tester.takeException(), isNull);
       expect(find.text('Needs attention'), findsOneWidget);
-    });
-
-    testWidgets('metric tiles fit a long address and executive list',
-        (tester) async {
-      await _pumpNarrow(
-        tester,
-        Row(
-          children: const [
-            Expanded(
-              child: InfoMetricTile(
-                icon: Icons.location_on_rounded,
-                label: 'Location',
-                value: 'Balaji Hills Colony, Boduppal, Medipally mandal, '
-                    'Medchal-Malkajgiri, Telangana, 500092, India',
-                color: Colors.blue,
-              ),
-            ),
-            SizedBox(width: 10),
-            Expanded(
-              child: InfoMetricTile(
-                icon: Icons.person_rounded,
-                label: 'Executives',
-                value: 'Narasimhamurthy, Charan Reddy, Mani Mamidala',
-                color: Colors.orange,
-              ),
-            ),
-          ],
-        ),
-      );
-      expect(tester.takeException(), isNull);
     });
 
     testWidgets('primary button clips a long label instead of overflowing',

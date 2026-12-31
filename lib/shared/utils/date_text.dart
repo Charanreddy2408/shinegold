@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import 'l10n_ext.dart';
@@ -11,6 +11,26 @@ String shortDay(BuildContext context, DateTime date) {
   return local.difference(DateTime.now()).inDays.abs() < 180
       ? DateFormat.MMMd(locale).format(local)
       : DateFormat.yMMMd(locale).format(local);
+}
+
+/// How far a harvest is from today: `Tomorrow`, `In 12 days`, `3 days ago`.
+String harvestCountdown(BuildContext context, DateTime date, {DateTime? now}) {
+  final days = DateUtils.dateOnly(date.toLocal())
+      .difference(DateUtils.dateOnly(now ?? DateTime.now()))
+      .inHours;
+  // Rounded, so a clock change never turns tomorrow into today.
+  final count = (days / 24).round();
+  return count >= 0
+      ? context.l10n.harvestInDays(count)
+      : context.l10n.harvestDaysAgo(-count);
+}
+
+/// Time spent: `25 min`, `1 h 10 min`. Empty when it was not measured.
+String durationText(BuildContext context, int? minutes) {
+  if (minutes == null || minutes <= 0) return '';
+  return minutes < 60
+      ? context.l10n.minutesCount(minutes)
+      : context.l10n.hoursMinutesCount(minutes ~/ 60, minutes % 60);
 }
 
 /// How old saved data is: `Updated just now`, `Updated 5 min ago`.

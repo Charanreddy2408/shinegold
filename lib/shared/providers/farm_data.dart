@@ -4,9 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/models/executive.dart';
 import '../../data/models/farm.dart';
+import '../../data/models/harvest_date_change.dart';
 import '../../data/models/pending_visit.dart';
 import '../../data/models/visit.dart';
 import '../../data/models/visit_form.dart';
+import '../services/farm_brief_cache.dart';
 import '../services/offline_visit_store.dart';
 import '../utils/location_coords.dart';
 import 'app_refresh_provider.dart';
@@ -74,7 +76,32 @@ final SavedProvider<List<FarmInvitation>> farmInvitationsProvider =
 final farmProvider = StateNotifierProvider.family<SavedNotifier<Farm?>,
     Saved<Farm?>, String>(
   (ref, id) =>
-      _saved(ref, (_) => ref.read(farmRepositoryProvider).getFarmById(id)),
+      _saved(ref, (_) async {
+    final farm = await ref.read(farmRepositoryProvider).getFarmById(id);
+    // Check-in reads the name and place from here when there is no signal.
+    if (farm != null) {
+      unawaited(
+        FarmBriefCache.instance.save(
+          id: farm.id,
+          name: farm.name,
+          latitude: farm.latitude,
+          longitude: farm.longitude,
+        ),
+      );
+    }
+    return farm;
+  }),
+);
+
+/// Every change to a farm's harvest date, newest first.
+final harvestHistoryProvider = StateNotifierProvider.family<
+    SavedNotifier<List<HarvestDateChange>>,
+    Saved<List<HarvestDateChange>>,
+    String>(
+  (ref, id) => _saved(
+    ref,
+    (_) => ref.read(farmRepositoryProvider).getHarvestDateHistory(id),
+  ),
 );
 
 /// The signed-in executive's own visits.
