@@ -113,8 +113,9 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
                     label: l10n.openPaymentPage,
                     onPressed: () => openLink(context, page),
                   ),
-                PaymentStatus.failed => ShinePrimaryButton(
-                    label: l10n.retry,
+                // Quiet on purpose: calling comes before paying again.
+                PaymentStatus.failed => ShineSecondaryButton(
+                    label: l10n.payNow,
                     onPressed: () =>
                         context.pushReplacement(AppRoutes.farmerPay),
                   ),
