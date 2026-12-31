@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/app_router.dart';
+import '../../data/models/enums.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/providers/farm_data.dart';
 import '../../shared/utils/l10n_ext.dart';
@@ -47,7 +48,11 @@ class _LogOutSheetState extends ConsumerState<_LogOutSheet> {
         onPressed: _leave,
       ),
       child: Text(
-        waiting > 0 ? l10n.visitsOnlyOnPhone(waiting) : l10n.logoutNeedsSignal,
+        waiting > 0
+            ? l10n.visitsOnlyOnPhone(waiting)
+            : ref.watch(userRoleProvider) == UserRole.farmer
+                ? l10n.logoutNeedsPin
+                : l10n.logoutNeedsSignal,
         style: Theme.of(context).textTheme.bodyLarge,
       ),
     );
