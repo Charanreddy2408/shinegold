@@ -776,7 +776,7 @@
   "pageNotFoundHelp": "The link may be old or typed wrong.",
   "goHome": "Go to home",
   "shineGoldStaff": "Shine Gold staff",
-  "farmerSignInHelp": "Use your mobile number or farmer ID, and the password you chose with your Shine Gold executive.",
+  "farmerSignInHelp": "Use the password you chose with your Shine Gold executive.",
   "tooManyPinTries": "Too many tries. Wait 15 minutes, then try again.",
   "farmerLoginOff": "This login is switched off. Call Shine Gold.",
   "amountChanged": "The amount you need to pay has changed. Check it and pay again.",
@@ -1563,5 +1563,76 @@
   "passwordChanged": "Password changed",
   "wrongPasswordNow": "The password you use now is not right. Type it again.",
   "logoutNeedsPassword": "To sign in again you need signal and your password.",
-  "savePassword": "Save password"
+  "savePassword": "Save password",
+  "statusTitle": "App status",
+  "statusRow": "Connection, updates and help",
+  "statusGood": "Everything is working",
+  "statusGoodHelp": "Your phone and Shine Gold are talking.",
+  "statusOffline": "No signal right now",
+  "statusOfflineHelp": "You can go on working. Your work stays on this phone and goes when you have signal.",
+  "statusServer": "Shine Gold is not answering",
+  "statusServerHelp": "Your phone is fine; the problem is ours. The app keeps trying by itself.",
+  "statusSlow": "Waking up Shine Gold. This can take a minute.",
+  "statusBack": "Connected again",
+  "maintenanceTitle": "We are working on Shine Gold",
+  "maintenanceHelp": "It opens again soon. Nothing you saved is lost.",
+  "maintenanceUntil": "Open again around {time}",
+  "@maintenanceUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "updateTitle": "A new Shine Gold app is ready",
+  "updateHelp": "This one is too old to go on. The update is free and keeps your work.",
+  "updateNow": "Get the new app",
+  "updateAskOffice": "Ask your Shine Gold office for the new app.",
+  "statusSignal": "Phone signal",
+  "statusSignalOn": "Connected",
+  "statusSignalOff": "Not connected",
+  "statusAnswers": "Shine Gold server",
+  "statusAnsweredIn": "Answers in {seconds} seconds",
+  "@statusAnsweredIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "statusNotAsked": "Not checked yet",
+  "statusWaiting": "Waiting on this phone",
+  "statusNothingWaiting": "Nothing. Everything has been sent.",
+  "statusVersion": "App version",
+  "statusLatest": "{version}, the newest",
+  "@statusLatest": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "statusOld": "{version}. A newer one is ready.",
+  "@statusOld": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "recentProblems": "Recent problems",
+  "noProblems": "No problems on this phone",
+  "problemServer": "Shine Gold did not answer",
+  "problemApp": "A part of the app stopped",
+  "sendToOffice": "Send to the office",
+  "sendToOfficeHelp": "Sends the version and these problems. No names, numbers or photos.",
+  "partBroken": "This part did not open. Go back and try again.",
+  "statusLastAnswer": "Last answer at {time}",
+  "@statusLastAnswer": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

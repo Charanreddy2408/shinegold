@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,6 +27,7 @@ import '../../features/farmer/money/points_screen.dart';
 import '../../features/farmer/shell/farmer_shell.dart';
 import '../../features/farmer/shop/product_screen.dart';
 import '../../features/language/language_selection_screen.dart';
+import '../../features/status/status_screen.dart';
 import '../../features/super_admin/shell/admin_shell.dart';
 import '../../features/visits/presentation/visit_report_screen.dart';
 import '../../features/welcome/welcome_screen.dart';
@@ -35,6 +38,7 @@ import '../../shared/providers/locale_provider.dart';
 import '../../shared/utils/l10n_ext.dart';
 import '../../shared/widgets/shine_buttons.dart';
 import '../../shared/widgets/shine_empty_state.dart';
+import '../../shared/widgets/weather_art.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -55,6 +59,7 @@ class AppRoutes {
   static const interactions = '/executive/interactions';
   static const interactionNew = '/executive/interactions/new';
   static const interactionEdit = '/executive/interactions/:id';
+  static const status = '/status';
   static const adminCreateFarm = '/admin/create-farm';
   static const farmer = '/farmer';
   static const farmerOrders = '/farmer/orders';
@@ -75,6 +80,16 @@ class AppRoutes {
       };
 }
 
+/// Opens the status page once, however often it is asked for.
+void openStatus(GoRouter router) {
+  if (!isStatusOpen(router)) unawaited(router.push(AppRoutes.status));
+}
+
+bool isStatusOpen(GoRouter router) =>
+    router.routerDelegate.currentConfiguration.matches.lastOrNull
+        ?.matchedLocation ==
+    AppRoutes.status;
+
 /// Notifies [GoRouter] when auth state changes without recreating the router
 /// instance.
 class _RouterRefreshNotifier extends ChangeNotifier {
@@ -88,6 +103,8 @@ class _RouterRefreshNotifier extends ChangeNotifier {
 /// Where somebody asking for [loc] goes instead, or null when it is theirs.
 @visibleForTesting
 String? redirectFor(String loc, AsyncValue<AuthSession?> authState) {
+  // Whoever cannot get in needs it most.
+  if (loc == AppRoutes.status) return null;
   if (authState.hasError) {
     if (loc == AppRoutes.welcome ||
         loc == AppRoutes.login ||
@@ -169,6 +186,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     errorBuilder: (context, _) => Scaffold(
       body: ShineEmptyState(
         icon: Icons.link_off_rounded,
+        weather: Weather.lost,
         title: context.l10n.pageNotFound,
         subtitle: context.l10n.pageNotFoundHelp,
         action: ShineSecondaryButton(
@@ -189,6 +207,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.forgotPassword,
         builder: (_, __) => const ForgotPasswordScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.status,
+        builder: (_, __) => const StatusScreen(),
       ),
       GoRoute(
         path: AppRoutes.languageSetup,

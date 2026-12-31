@@ -17,6 +17,7 @@ import '../../../shared/widgets/setting_row.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/user_avatar.dart';
 import '../../account/log_out.dart';
+import '../../status/status_row.dart';
 import 'change_farmer_password.dart';
 
 /// Who is signed in, the language, the password, and the office number.
@@ -73,6 +74,7 @@ class FarmerProfileScreen extends ConsumerWidget {
                 value: l10n.changePassword,
                 onTap: () => showChangeFarmerPassword(context),
               ),
+              const StatusRow(),
             ],
           ),
           if (office != null) ...[

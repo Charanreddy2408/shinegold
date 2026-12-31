@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/status/health_frame.dart';
 import 'l10n/app_localizations.dart';
 import 'shared/providers/app_remote_config_provider.dart';
 import 'shared/providers/locale_provider.dart';
@@ -56,7 +57,7 @@ class _ShineGoldAppState extends ConsumerState<ShineGoldApp> {
               maxScaleFactor: 1.3,
             ),
           ),
-          child: child ?? const SizedBox.shrink(),
+          child: HealthFrame(child: child ?? const SizedBox.shrink()),
         );
       },
     );

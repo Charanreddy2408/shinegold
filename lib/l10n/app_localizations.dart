@@ -2755,7 +2755,7 @@ abstract class AppLocalizations {
   /// No description provided for @farmerSignInHelp.
   ///
   /// In en, this message translates to:
-  /// **'Use your mobile number or farmer ID, and the password you chose with your Shine Gold executive.'**
+  /// **'Use the password you chose with your Shine Gold executive.'**
   String get farmerSignInHelp;
 
   /// No description provided for @tooManyPinTries.
@@ -4540,6 +4540,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save password'**
   String get savePassword;
+
+  /// No description provided for @statusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App status'**
+  String get statusTitle;
+
+  /// No description provided for @statusRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection, updates and help'**
+  String get statusRow;
+
+  /// No description provided for @statusGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is working'**
+  String get statusGood;
+
+  /// No description provided for @statusGoodHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone and Shine Gold are talking.'**
+  String get statusGoodHelp;
+
+  /// No description provided for @statusOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No signal right now'**
+  String get statusOffline;
+
+  /// No description provided for @statusOfflineHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You can go on working. Your work stays on this phone and goes when you have signal.'**
+  String get statusOfflineHelp;
+
+  /// No description provided for @statusServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Shine Gold is not answering'**
+  String get statusServer;
+
+  /// No description provided for @statusServerHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone is fine; the problem is ours. The app keeps trying by itself.'**
+  String get statusServerHelp;
+
+  /// No description provided for @statusSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Waking up Shine Gold. This can take a minute.'**
+  String get statusSlow;
+
+  /// No description provided for @statusBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected again'**
+  String get statusBack;
+
+  /// No description provided for @maintenanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We are working on Shine Gold'**
+  String get maintenanceTitle;
+
+  /// No description provided for @maintenanceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'It opens again soon. Nothing you saved is lost.'**
+  String get maintenanceHelp;
+
+  /// No description provided for @maintenanceUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Open again around {time}'**
+  String maintenanceUntil(String time);
+
+  /// No description provided for @updateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A new Shine Gold app is ready'**
+  String get updateTitle;
+
+  /// No description provided for @updateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This one is too old to go on. The update is free and keeps your work.'**
+  String get updateHelp;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the new app'**
+  String get updateNow;
+
+  /// No description provided for @updateAskOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your Shine Gold office for the new app.'**
+  String get updateAskOffice;
+
+  /// No description provided for @statusSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone signal'**
+  String get statusSignal;
+
+  /// No description provided for @statusSignalOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get statusSignalOn;
+
+  /// No description provided for @statusSignalOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get statusSignalOff;
+
+  /// No description provided for @statusAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Shine Gold server'**
+  String get statusAnswers;
+
+  /// No description provided for @statusAnsweredIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers in {seconds} seconds'**
+  String statusAnsweredIn(String seconds);
+
+  /// No description provided for @statusNotAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked yet'**
+  String get statusNotAsked;
+
+  /// No description provided for @statusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting on this phone'**
+  String get statusWaiting;
+
+  /// No description provided for @statusNothingWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing. Everything has been sent.'**
+  String get statusNothingWaiting;
+
+  /// No description provided for @statusVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'App version'**
+  String get statusVersion;
+
+  /// No description provided for @statusLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'{version}, the newest'**
+  String statusLatest(String version);
+
+  /// No description provided for @statusOld.
+  ///
+  /// In en, this message translates to:
+  /// **'{version}. A newer one is ready.'**
+  String statusOld(String version);
+
+  /// No description provided for @recentProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent problems'**
+  String get recentProblems;
+
+  /// No description provided for @noProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'No problems on this phone'**
+  String get noProblems;
+
+  /// No description provided for @problemServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Shine Gold did not answer'**
+  String get problemServer;
+
+  /// No description provided for @problemApp.
+  ///
+  /// In en, this message translates to:
+  /// **'A part of the app stopped'**
+  String get problemApp;
+
+  /// No description provided for @sendToOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to the office'**
+  String get sendToOffice;
+
+  /// No description provided for @sendToOfficeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends the version and these problems. No names, numbers or photos.'**
+  String get sendToOfficeHelp;
+
+  /// No description provided for @partBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'This part did not open. Go back and try again.'**
+  String get partBroken;
+
+  /// No description provided for @statusLastAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Last answer at {time}'**
+  String statusLastAnswer(String time);
 }
 
 class _AppLocalizationsDelegate

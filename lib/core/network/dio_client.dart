@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/app_config.dart';
 import 'api_exception.dart';
+import 'health_watch.dart';
 import 'saved_replies.dart';
 
 typedef TokenRefreshCallback = Future<String?> Function();
@@ -26,7 +27,9 @@ class DioClient {
       ),
     );
 
-    _dio.interceptors.add(this.savedReplies);
+    _dio.interceptors
+      ..add(this.savedReplies)
+      ..add(health);
 
     if (kDebugMode) {
       _dio.interceptors.add(
@@ -118,6 +121,9 @@ class DioClient {
 
   /// Last good answers, for showing data before the network replies.
   final SavedReplies savedReplies;
+
+  /// How the line to the server is doing.
+  final HealthWatch health = HealthWatch();
   TokenRefreshCallback? onRefreshToken;
   AuthFailureCallback? onAuthFailure;
   bool _refreshing = false;

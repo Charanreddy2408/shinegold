@@ -1544,7 +1544,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get farmerSignInHelp =>
-      'Use your mobile number or farmer ID, and the password you chose with your Shine Gold executive.';
+      'Use the password you chose with your Shine Gold executive.';
 
   @override
   String get tooManyPinTries =>
@@ -2710,4 +2710,127 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savePassword => 'Save password';
+
+  @override
+  String get statusTitle => 'App status';
+
+  @override
+  String get statusRow => 'Connection, updates and help';
+
+  @override
+  String get statusGood => 'Everything is working';
+
+  @override
+  String get statusGoodHelp => 'Your phone and Shine Gold are talking.';
+
+  @override
+  String get statusOffline => 'No signal right now';
+
+  @override
+  String get statusOfflineHelp =>
+      'You can go on working. Your work stays on this phone and goes when you have signal.';
+
+  @override
+  String get statusServer => 'Shine Gold is not answering';
+
+  @override
+  String get statusServerHelp =>
+      'Your phone is fine; the problem is ours. The app keeps trying by itself.';
+
+  @override
+  String get statusSlow => 'Waking up Shine Gold. This can take a minute.';
+
+  @override
+  String get statusBack => 'Connected again';
+
+  @override
+  String get maintenanceTitle => 'We are working on Shine Gold';
+
+  @override
+  String get maintenanceHelp =>
+      'It opens again soon. Nothing you saved is lost.';
+
+  @override
+  String maintenanceUntil(String time) {
+    return 'Open again around $time';
+  }
+
+  @override
+  String get updateTitle => 'A new Shine Gold app is ready';
+
+  @override
+  String get updateHelp =>
+      'This one is too old to go on. The update is free and keeps your work.';
+
+  @override
+  String get updateNow => 'Get the new app';
+
+  @override
+  String get updateAskOffice => 'Ask your Shine Gold office for the new app.';
+
+  @override
+  String get statusSignal => 'Phone signal';
+
+  @override
+  String get statusSignalOn => 'Connected';
+
+  @override
+  String get statusSignalOff => 'Not connected';
+
+  @override
+  String get statusAnswers => 'Shine Gold server';
+
+  @override
+  String statusAnsweredIn(String seconds) {
+    return 'Answers in $seconds seconds';
+  }
+
+  @override
+  String get statusNotAsked => 'Not checked yet';
+
+  @override
+  String get statusWaiting => 'Waiting on this phone';
+
+  @override
+  String get statusNothingWaiting => 'Nothing. Everything has been sent.';
+
+  @override
+  String get statusVersion => 'App version';
+
+  @override
+  String statusLatest(String version) {
+    return '$version, the newest';
+  }
+
+  @override
+  String statusOld(String version) {
+    return '$version. A newer one is ready.';
+  }
+
+  @override
+  String get recentProblems => 'Recent problems';
+
+  @override
+  String get noProblems => 'No problems on this phone';
+
+  @override
+  String get problemServer => 'Shine Gold did not answer';
+
+  @override
+  String get problemApp => 'A part of the app stopped';
+
+  @override
+  String get sendToOffice => 'Send to the office';
+
+  @override
+  String get sendToOfficeHelp =>
+      'Sends the version and these problems. No names, numbers or photos.';
+
+  @override
+  String get partBroken => 'This part did not open. Go back and try again.';
+
+  @override
+  String statusLastAnswer(String time) {
+    return 'Last answer at $time';
+  }
 }

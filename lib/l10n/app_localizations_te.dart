@@ -1550,7 +1550,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get farmerSignInHelp =>
-      'మీ మొబైల్ నంబర్ లేదా రైతు ID, మీ ఎగ్జిక్యూటివ్‌తో కలిసి పెట్టుకున్న పాస్‌వర్డ్ వాడండి.';
+      'మీ ఎగ్జిక్యూటివ్‌తో కలిసి పెట్టుకున్న పాస్‌వర్డ్ వాడండి.';
 
   @override
   String get tooManyPinTries =>
@@ -2718,4 +2718,129 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get savePassword => 'పాస్‌వర్డ్ సేవ్ చేయండి';
+
+  @override
+  String get statusTitle => 'యాప్ స్థితి';
+
+  @override
+  String get statusRow => 'కనెక్షన్, అప్‌డేట్‌లు, సహాయం';
+
+  @override
+  String get statusGood => 'అన్నీ పని చేస్తున్నాయి';
+
+  @override
+  String get statusGoodHelp => 'మీ ఫోన్, షైన్ గోల్డ్ కలిసి ఉన్నాయి.';
+
+  @override
+  String get statusOffline => 'ఇప్పుడు సిగ్నల్ లేదు';
+
+  @override
+  String get statusOfflineHelp =>
+      'మీరు పని కొనసాగించవచ్చు. మీ పని ఈ ఫోన్‌లోనే ఉంటుంది, సిగ్నల్ వచ్చాక వెళ్తుంది.';
+
+  @override
+  String get statusServer => 'షైన్ గోల్డ్ స్పందించడం లేదు';
+
+  @override
+  String get statusServerHelp =>
+      'మీ ఫోన్ బాగానే ఉంది; సమస్య మాది. యాప్ తనంతట తానే ప్రయత్నిస్తూ ఉంటుంది.';
+
+  @override
+  String get statusSlow => 'షైన్ గోల్డ్ మొదలవుతోంది. ఒక నిమిషం పట్టవచ్చు.';
+
+  @override
+  String get statusBack => 'మళ్లీ కనెక్ట్ అయింది';
+
+  @override
+  String get maintenanceTitle => 'షైన్ గోల్డ్‌పై పని జరుగుతోంది';
+
+  @override
+  String get maintenanceHelp =>
+      'త్వరలో మళ్లీ తెరుచుకుంటుంది. మీరు సేవ్ చేసినవి ఏవీ పోవు.';
+
+  @override
+  String maintenanceUntil(String time) {
+    return 'దాదాపు $timeకు మళ్లీ తెరుచుకుంటుంది';
+  }
+
+  @override
+  String get updateTitle => 'కొత్త షైన్ గోల్డ్ యాప్ సిద్ధంగా ఉంది';
+
+  @override
+  String get updateHelp =>
+      'ఇది చాలా పాతది, ఇక పని చేయదు. అప్‌డేట్ ఉచితం, మీ పని అలాగే ఉంటుంది.';
+
+  @override
+  String get updateNow => 'కొత్త యాప్ తీసుకోండి';
+
+  @override
+  String get updateAskOffice =>
+      'కొత్త యాప్ కోసం మీ షైన్ గోల్డ్ ఆఫీసును అడగండి.';
+
+  @override
+  String get statusSignal => 'ఫోన్ సిగ్నల్';
+
+  @override
+  String get statusSignalOn => 'కనెక్ట్ అయి ఉంది';
+
+  @override
+  String get statusSignalOff => 'కనెక్ట్ కాలేదు';
+
+  @override
+  String get statusAnswers => 'షైన్ గోల్డ్ సర్వర్';
+
+  @override
+  String statusAnsweredIn(String seconds) {
+    return '$seconds సెకన్లలో స్పందిస్తోంది';
+  }
+
+  @override
+  String get statusNotAsked => 'ఇంకా చూడలేదు';
+
+  @override
+  String get statusWaiting => 'ఈ ఫోన్‌లో వేచి ఉన్నవి';
+
+  @override
+  String get statusNothingWaiting => 'ఏమీ లేదు. అన్నీ వెళ్లాయి.';
+
+  @override
+  String get statusVersion => 'యాప్ వెర్షన్';
+
+  @override
+  String statusLatest(String version) {
+    return '$version, ఇదే కొత్తది';
+  }
+
+  @override
+  String statusOld(String version) {
+    return '$version. కొత్తది సిద్ధంగా ఉంది.';
+  }
+
+  @override
+  String get recentProblems => 'ఇటీవలి సమస్యలు';
+
+  @override
+  String get noProblems => 'ఈ ఫోన్‌లో సమస్యలు లేవు';
+
+  @override
+  String get problemServer => 'షైన్ గోల్డ్ స్పందించలేదు';
+
+  @override
+  String get problemApp => 'యాప్‌లో ఒక భాగం ఆగిపోయింది';
+
+  @override
+  String get sendToOffice => 'ఆఫీసుకు పంపండి';
+
+  @override
+  String get sendToOfficeHelp =>
+      'వెర్షన్, ఈ సమస్యలు మాత్రమే వెళ్తాయి. పేర్లు, నంబర్లు, ఫోటోలు వెళ్లవు.';
+
+  @override
+  String get partBroken =>
+      'ఈ భాగం తెరుచుకోలేదు. వెనక్కి వెళ్లి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String statusLastAnswer(String time) {
+    return 'చివరిగా $timeకు స్పందించింది';
+  }
 }

@@ -232,7 +232,7 @@ void main() {
       tester,
       const Scaffold(body: ExecutiveProfileScreen()),
       role: UserRole.executive,
-      size: const Size(360, 1100),
+      size: const Size(360, 1240),
     );
     await tester.tap(find.text('Log out'));
     await tester.pump();

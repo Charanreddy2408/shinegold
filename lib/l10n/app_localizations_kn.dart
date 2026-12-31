@@ -1546,7 +1546,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get farmerSignInHelp =>
-      'ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಥವಾ ರೈತ ID, ಮತ್ತು ನಿಮ್ಮ ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಜೊತೆ ಆರಿಸಿದ ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ.';
+      'ನಿಮ್ಮ ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಜೊತೆ ಆರಿಸಿದ ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ.';
 
   @override
   String get tooManyPinTries =>
@@ -2714,4 +2714,128 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get savePassword => 'ಪಾಸ್‌ವರ್ಡ್ ಉಳಿಸಿ';
+
+  @override
+  String get statusTitle => 'ಆ್ಯಪ್ ಸ್ಥಿತಿ';
+
+  @override
+  String get statusRow => 'ಸಂಪರ್ಕ, ಅಪ್‌ಡೇಟ್‌ಗಳು, ಸಹಾಯ';
+
+  @override
+  String get statusGood => 'ಎಲ್ಲವೂ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ';
+
+  @override
+  String get statusGoodHelp => 'ನಿಮ್ಮ ಫೋನ್ ಮತ್ತು ಶೈನ್ ಗೋಲ್ಡ್ ಸಂಪರ್ಕದಲ್ಲಿವೆ.';
+
+  @override
+  String get statusOffline => 'ಈಗ ಸಿಗ್ನಲ್ ಇಲ್ಲ';
+
+  @override
+  String get statusOfflineHelp =>
+      'ನೀವು ಕೆಲಸ ಮುಂದುವರಿಸಬಹುದು. ನಿಮ್ಮ ಕೆಲಸ ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ, ಸಿಗ್ನಲ್ ಬಂದಾಗ ಹೋಗುತ್ತದೆ.';
+
+  @override
+  String get statusServer => 'ಶೈನ್ ಗೋಲ್ಡ್ ಉತ್ತರಿಸುತ್ತಿಲ್ಲ';
+
+  @override
+  String get statusServerHelp =>
+      'ನಿಮ್ಮ ಫೋನ್ ಸರಿಯಾಗಿದೆ; ತೊಂದರೆ ನಮ್ಮದು. ಆ್ಯಪ್ ತಾನಾಗಿಯೇ ಪ್ರಯತ್ನಿಸುತ್ತಿರುತ್ತದೆ.';
+
+  @override
+  String get statusSlow => 'ಶೈನ್ ಗೋಲ್ಡ್ ಶುರುವಾಗುತ್ತಿದೆ. ಒಂದು ನಿಮಿಷ ಬೇಕಾಗಬಹುದು.';
+
+  @override
+  String get statusBack => 'ಮತ್ತೆ ಸಂಪರ್ಕವಾಗಿದೆ';
+
+  @override
+  String get maintenanceTitle => 'ಶೈನ್ ಗೋಲ್ಡ್ ಮೇಲೆ ಕೆಲಸ ನಡೆಯುತ್ತಿದೆ';
+
+  @override
+  String get maintenanceHelp =>
+      'ಶೀಘ್ರದಲ್ಲೇ ಮತ್ತೆ ತೆರೆಯುತ್ತದೆ. ನೀವು ಉಳಿಸಿದ್ದು ಯಾವುದೂ ಕಳೆದುಹೋಗಿಲ್ಲ.';
+
+  @override
+  String maintenanceUntil(String time) {
+    return 'ಸುಮಾರು $timeಕ್ಕೆ ಮತ್ತೆ ತೆರೆಯುತ್ತದೆ';
+  }
+
+  @override
+  String get updateTitle => 'ಹೊಸ ಶೈನ್ ಗೋಲ್ಡ್ ಆ್ಯಪ್ ಸಿದ್ಧವಾಗಿದೆ';
+
+  @override
+  String get updateHelp =>
+      'ಇದು ತುಂಬಾ ಹಳೆಯದು, ಇನ್ನು ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ. ಅಪ್‌ಡೇಟ್ ಉಚಿತ, ನಿಮ್ಮ ಕೆಲಸ ಹಾಗೆಯೇ ಇರುತ್ತದೆ.';
+
+  @override
+  String get updateNow => 'ಹೊಸ ಆ್ಯಪ್ ಪಡೆಯಿರಿ';
+
+  @override
+  String get updateAskOffice =>
+      'ಹೊಸ ಆ್ಯಪ್‌ಗಾಗಿ ನಿಮ್ಮ ಶೈನ್ ಗೋಲ್ಡ್ ಕಚೇರಿಯನ್ನು ಕೇಳಿ.';
+
+  @override
+  String get statusSignal => 'ಫೋನ್ ಸಿಗ್ನಲ್';
+
+  @override
+  String get statusSignalOn => 'ಸಂಪರ್ಕದಲ್ಲಿದೆ';
+
+  @override
+  String get statusSignalOff => 'ಸಂಪರ್ಕವಿಲ್ಲ';
+
+  @override
+  String get statusAnswers => 'ಶೈನ್ ಗೋಲ್ಡ್ ಸರ್ವರ್';
+
+  @override
+  String statusAnsweredIn(String seconds) {
+    return '$seconds ಸೆಕೆಂಡ್‌ಗಳಲ್ಲಿ ಉತ್ತರಿಸುತ್ತಿದೆ';
+  }
+
+  @override
+  String get statusNotAsked => 'ಇನ್ನೂ ನೋಡಿಲ್ಲ';
+
+  @override
+  String get statusWaiting => 'ಈ ಫೋನ್‌ನಲ್ಲಿ ಕಾಯುತ್ತಿರುವುದು';
+
+  @override
+  String get statusNothingWaiting => 'ಏನೂ ಇಲ್ಲ. ಎಲ್ಲವೂ ಹೋಗಿದೆ.';
+
+  @override
+  String get statusVersion => 'ಆ್ಯಪ್ ಆವೃತ್ತಿ';
+
+  @override
+  String statusLatest(String version) {
+    return '$version, ಇದೇ ಹೊಸದು';
+  }
+
+  @override
+  String statusOld(String version) {
+    return '$version. ಹೊಸದು ಸಿದ್ಧವಾಗಿದೆ.';
+  }
+
+  @override
+  String get recentProblems => 'ಇತ್ತೀಚಿನ ತೊಂದರೆಗಳು';
+
+  @override
+  String get noProblems => 'ಈ ಫೋನ್‌ನಲ್ಲಿ ತೊಂದರೆಗಳಿಲ್ಲ';
+
+  @override
+  String get problemServer => 'ಶೈನ್ ಗೋಲ್ಡ್ ಉತ್ತರಿಸಲಿಲ್ಲ';
+
+  @override
+  String get problemApp => 'ಆ್ಯಪ್‌ನ ಒಂದು ಭಾಗ ನಿಂತುಹೋಯಿತು';
+
+  @override
+  String get sendToOffice => 'ಕಚೇರಿಗೆ ಕಳುಹಿಸಿ';
+
+  @override
+  String get sendToOfficeHelp =>
+      'ಆವೃತ್ತಿ ಮತ್ತು ಈ ತೊಂದರೆಗಳು ಮಾತ್ರ ಹೋಗುತ್ತವೆ. ಹೆಸರು, ಸಂಖ್ಯೆ, ಫೋಟೋಗಳು ಹೋಗುವುದಿಲ್ಲ.';
+
+  @override
+  String get partBroken => 'ಈ ಭಾಗ ತೆರೆಯಲಿಲ್ಲ. ಹಿಂದೆ ಹೋಗಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String statusLastAnswer(String time) {
+    return 'ಕೊನೆಯ ಉತ್ತರ $timeಕ್ಕೆ';
+  }
 }

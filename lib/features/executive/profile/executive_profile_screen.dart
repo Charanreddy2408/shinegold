@@ -23,6 +23,7 @@ import '../../../shared/widgets/stat_tile.dart';
 import '../../account/log_out.dart';
 import '../../account/password_reset_steps.dart';
 import 'home_location_sheet.dart';
+import '../../status/status_row.dart';
 
 class ExecutiveProfileScreen extends ConsumerStatefulWidget {
   const ExecutiveProfileScreen({super.key});
@@ -162,6 +163,7 @@ class _ExecutiveProfileScreenState
               value: l10n.changePassword,
               onTap: () => showPasswordResetSheet(context, user.employeeId),
             ),
+            const StatusRow(),
           ],
         ),
         const SizedBox(height: AppSpacing.xxl),

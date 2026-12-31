@@ -17,6 +17,7 @@ import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_toast.dart';
 import '../../account/log_out.dart';
 import '../../account/new_password_fields.dart';
+import '../../status/status_row.dart';
 
 class AdminProfileScreen extends ConsumerWidget {
   const AdminProfileScreen({super.key});
@@ -168,6 +169,7 @@ class AdminProfileScreen extends ConsumerWidget {
                 value: l10n.changePassword,
                 onTap: () => _changePassword(context, ref),
               ),
+              const StatusRow(),
             ],
           ),
           const SizedBox(height: AppSpacing.xxl),

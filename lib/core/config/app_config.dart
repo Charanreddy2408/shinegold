@@ -5,6 +5,9 @@ import 'package:flutter/foundation.dart';
 class AppConfig {
   AppConfig._();
 
+  /// The same as in `pubspec.yaml`; a test holds them together.
+  static const String version = '1.0.18';
+
   /// Set to false to use live API at [baseUrl].
   static const bool useMockData = false;
 

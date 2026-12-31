@@ -5,11 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app.dart';
 import 'shared/services/app_start.dart';
+import 'shared/services/problem_log.dart';
+import 'shared/widgets/broken_part.dart';
 
 /// Nothing slow belongs here: until [runApp] the person looks at an empty
 /// launch screen. Sound, notifications and the server start when first used.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  _catchEverything();
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
@@ -25,4 +28,22 @@ Future<void> main() async {
   });
   await AppStart.load();
   runApp(const ProviderScope(child: ShineGoldApp()));
+}
+
+/// Whatever breaks is written down for the status page, and takes only its own
+/// corner of the screen with it.
+void _catchEverything() {
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details);
+    // A picture that did not load is not a broken app.
+    if (!details.silent && details.library != 'image resource service') {
+      ProblemLog.instance.crash(details.exception, details.stack);
+    }
+  };
+  PlatformDispatcher.instance.onError = (error, stack) {
+    debugPrint('$error\n$stack');
+    ProblemLog.instance.crash(error, stack);
+    return true;
+  };
+  if (!kDebugMode) ErrorWidget.builder = (_) => const BrokenPart();
 }

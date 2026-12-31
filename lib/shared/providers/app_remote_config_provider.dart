@@ -14,16 +14,14 @@ class AppRemoteConfigNotifier extends Notifier<AppRemoteConfig> {
   @override
   AppRemoteConfig build() => AppRemoteConfig.defaults;
 
-  Future<void> load() async {
-    if (AppConfig.useMockData) {
-      state = AppRemoteConfig.defaults;
-      return;
-    }
+  /// True when the server answered. Otherwise what was known stays.
+  Future<bool> load() async {
+    if (AppConfig.useMockData) return true;
     try {
-      final config = await ref.read(apiConfigDataSourceProvider).fetch();
-      state = config;
+      state = await ref.read(apiConfigDataSourceProvider).fetch();
+      return true;
     } catch (_) {
-      state = AppRemoteConfig.defaults;
+      return false;
     }
   }
 }
