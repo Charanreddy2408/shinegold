@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../shared/utils/l10n_ext.dart';
+import '../../core/theme/app_spacing.dart';
+import '../widgets/quick_action.dart';
 import '../widgets/shine_toast.dart';
 
 /// Opens phone dialer / WhatsApp for farmer contact numbers.
@@ -78,85 +80,51 @@ class ContactLauncher {
   }
 }
 
-/// Compact Call + WhatsApp action row for farmer contact.
+/// Call and WhatsApp side by side, for a farmer in a list.
 class FarmerContactActions extends StatelessWidget {
   const FarmerContactActions({
     super.key,
     required this.mobile,
-    this.farmerName,
-    this.dense = false,
+    this.farmerName = '',
+    this.extra = const [],
   });
 
   final String mobile;
-  final String? farmerName;
-  final bool dense;
+  final String farmerName;
+
+  /// Other things to do with this farm, such as directions.
+  final List<QuickAction> extra;
 
   @override
   Widget build(BuildContext context) {
-    if (mobile.trim().isEmpty) return const SizedBox.shrink();
-
-    final message = farmerName != null && farmerName!.trim().isNotEmpty
-        ? 'Hello ${farmerName!.trim()}, this is Shine Gold.'
-        : null;
-
-    if (dense) {
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IconButton(
-            tooltip: context.l10n.call,
-            onPressed: () => ContactLauncher.callOrSnack(context, mobile),
-            icon: const Icon(Icons.call_rounded),
-            color: const Color(0xFF1B7A4E),
-          ),
-          IconButton(
-            tooltip: context.l10n.whatsapp,
-            onPressed: () => ContactLauncher.whatsappOrSnack(
-              context,
-              mobile,
-              message: message,
-            ),
-            icon: const Icon(Icons.chat_rounded),
-            color: const Color(0xFF25D366),
-          ),
-        ],
-      );
-    }
-
-    return Row(
-      children: [
-        Expanded(
-          child: OutlinedButton.icon(
-            onPressed: () => ContactLauncher.callOrSnack(context, mobile),
-            icon: const Icon(Icons.call_rounded, size: 20),
-            label: Text(context.l10n.call),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: const Color(0xFF1B7A4E),
-              side: const BorderSide(color: Color(0xFF1B7A4E), width: 1.4),
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              minimumSize: const Size(0, 44),
-            ),
-          ),
+    final l10n = context.l10n;
+    final name = farmerName.trim();
+    final actions = [
+      if (mobile.trim().isNotEmpty) ...[
+        QuickAction(
+          icon: Icons.call_rounded,
+          label: l10n.call,
+          onTap: () => ContactLauncher.callOrSnack(context, mobile),
         ),
-        SizedBox(width: 10),
-        Expanded(
-          child: FilledButton.icon(
-            onPressed: () => ContactLauncher.whatsappOrSnack(
-              context,
-              mobile,
-              message: message,
-            ),
-            icon: const Icon(Icons.chat_rounded, size: 20),
-            label: Text(context.l10n.whatsapp),
-            style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF25D366),
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              minimumSize: const Size(0, 44),
-            ),
+        QuickAction(
+          icon: Icons.chat_rounded,
+          label: l10n.whatsapp,
+          onTap: () => ContactLauncher.whatsappOrSnack(
+            context,
+            mobile,
+            message: name.isEmpty ? null : l10n.farmerGreeting(name),
           ),
         ),
       ],
+      ...extra,
+    ];
+    if (actions.isEmpty) return const SizedBox.shrink();
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.sm,
+        children: [for (final action in actions) Expanded(child: action)],
+      ),
     );
   }
 }
