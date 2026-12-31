@@ -4756,6 +4756,697 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last answer at {time}'**
   String statusLastAnswer(String time);
+
+  /// No description provided for @procurement.
+  ///
+  /// In en, this message translates to:
+  /// **'Procurement'**
+  String get procurement;
+
+  /// No description provided for @procurementLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan, weigh and pay for the crop'**
+  String get procurementLine;
+
+  /// No description provided for @stagePlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get stagePlanned;
+
+  /// No description provided for @stageWeighed.
+  ///
+  /// In en, this message translates to:
+  /// **'Weighed'**
+  String get stageWeighed;
+
+  /// No description provided for @stageReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'At store'**
+  String get stageReceived;
+
+  /// No description provided for @stagePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get stagePaid;
+
+  /// No description provided for @toWeigh.
+  ///
+  /// In en, this message translates to:
+  /// **'To weigh'**
+  String get toWeigh;
+
+  /// No description provided for @toStore.
+  ///
+  /// In en, this message translates to:
+  /// **'To the store'**
+  String get toStore;
+
+  /// No description provided for @toPay.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get toPay;
+
+  /// No description provided for @pickupsToWeigh.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing to weigh} one{1 pickup to weigh} other{{count} pickups to weigh}}'**
+  String pickupsToWeigh(int count);
+
+  /// No description provided for @pickupsToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Everybody is paid} one{1 farmer to pay} other{{count} farmers to pay}}'**
+  String pickupsToPay(int count);
+
+  /// No description provided for @planPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a pickup'**
+  String get planPickup;
+
+  /// No description provided for @noPickups.
+  ///
+  /// In en, this message translates to:
+  /// **'No pickups yet'**
+  String get noPickups;
+
+  /// No description provided for @noPickupsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan one when a farm is ready to harvest. Weighing, grade and payment follow from it.'**
+  String get noPickupsHelp;
+
+  /// No description provided for @noPickupsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here right now'**
+  String get noPickupsHere;
+
+  /// No description provided for @procurementNotOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Procurement is not switched on yet'**
+  String get procurementNotOn;
+
+  /// No description provided for @procurementNotOnHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is ready. It starts working when the Shine Gold server is updated.'**
+  String get procurementNotOnHelp;
+
+  /// No description provided for @aboutKg.
+  ///
+  /// In en, this message translates to:
+  /// **'About {kg} kg'**
+  String aboutKg(String kg);
+
+  /// No description provided for @moneyToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Money to pay'**
+  String get moneyToPay;
+
+  /// No description provided for @boughtThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought in 30 days'**
+  String get boughtThisMonth;
+
+  /// No description provided for @boughtEachWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought each week, kg'**
+  String get boughtEachWeek;
+
+  /// No description provided for @byGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'By grade, kg'**
+  String get byGrade;
+
+  /// No description provided for @byCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'By crop, kg'**
+  String get byCrop;
+
+  /// No description provided for @gradeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade {letter}'**
+  String gradeName(String letter);
+
+  /// No description provided for @ratesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates for a kg'**
+  String get ratesTitle;
+
+  /// No description provided for @ratesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'What Shine Gold pays for each crop'**
+  String get ratesLine;
+
+  /// No description provided for @noRates.
+  ///
+  /// In en, this message translates to:
+  /// **'No rates set yet'**
+  String get noRates;
+
+  /// No description provided for @noRatesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Until there is a rate, a slip shows the weight and the price comes later.'**
+  String get noRatesHelp;
+
+  /// No description provided for @addCropRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a crop'**
+  String get addCropRate;
+
+  /// No description provided for @saveRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Save rate'**
+  String get saveRate;
+
+  /// No description provided for @rateSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate for {crop} saved'**
+  String rateSaved(String crop);
+
+  /// No description provided for @rateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'In rupees for 1 kg. It counts for everything weighed from now on.'**
+  String get rateHelp;
+
+  /// No description provided for @enterRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price'**
+  String get enterRate;
+
+  /// No description provided for @rateOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'A better grade cannot cost less'**
+  String get rateOrder;
+
+  /// No description provided for @whichFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Which farm?'**
+  String get whichFarm;
+
+  /// No description provided for @whichDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Which day?'**
+  String get whichDay;
+
+  /// No description provided for @howMuchCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'About how much?'**
+  String get howMuchCrop;
+
+  /// No description provided for @expectedKgLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected weight, kg'**
+  String get expectedKgLabel;
+
+  /// No description provided for @enterWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a weight in kg'**
+  String get enterWeight;
+
+  /// No description provided for @pickupNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For the driver: gate, road, who to ask'**
+  String get pickupNoteHint;
+
+  /// No description provided for @pickupPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup planned for {day}'**
+  String pickupPlanned(String day);
+
+  /// No description provided for @otherDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Other day'**
+  String get otherDay;
+
+  /// No description provided for @stepWeigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Weigh the crates'**
+  String get stepWeigh;
+
+  /// No description provided for @stepGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade and price'**
+  String get stepGrade;
+
+  /// No description provided for @stepSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer checks and signs'**
+  String get stepSign;
+
+  /// No description provided for @withCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'With crop, kg'**
+  String get withCrop;
+
+  /// No description provided for @emptyCrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty crate, kg'**
+  String get emptyCrate;
+
+  /// No description provided for @emptyCrates.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty crates'**
+  String get emptyCrates;
+
+  /// No description provided for @addCrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add crate'**
+  String get addCrate;
+
+  /// No description provided for @crateNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Crate {number}'**
+  String crateNumber(int number);
+
+  /// No description provided for @crateRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Crate removed'**
+  String get crateRemoved;
+
+  /// No description provided for @removeCrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove crate {number}'**
+  String removeCrate(int number);
+
+  /// No description provided for @cratesOnTruck.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No crates yet} one{1 crate} other{{count} crates}}'**
+  String cratesOnTruck(int count);
+
+  /// No description provided for @cratesOnScale.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 crate with crop} other{{count} crates with crop}}'**
+  String cratesOnScale(int count);
+
+  /// No description provided for @onTheScale.
+  ///
+  /// In en, this message translates to:
+  /// **'on the scale'**
+  String get onTheScale;
+
+  /// No description provided for @cropSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'crop so far'**
+  String get cropSoFar;
+
+  /// No description provided for @crateTooLight.
+  ///
+  /// In en, this message translates to:
+  /// **'The crate with crop must weigh more than the empty one'**
+  String get crateTooLight;
+
+  /// No description provided for @weighFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Weigh at least one crate'**
+  String get weighFirst;
+
+  /// No description provided for @whichGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'How good is the crop?'**
+  String get whichGrade;
+
+  /// No description provided for @chooseGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a grade'**
+  String get chooseGrade;
+
+  /// No description provided for @gradeBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get gradeBest;
+
+  /// No description provided for @gradeGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get gradeGood;
+
+  /// No description provided for @gradeFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get gradeFair;
+
+  /// No description provided for @cutQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Take weight off?'**
+  String get cutQuestion;
+
+  /// No description provided for @cutHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for what cannot be sold. The farmer sees the reason on the slip.'**
+  String get cutHelp;
+
+  /// No description provided for @takeMoreOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Take off more'**
+  String get takeMoreOff;
+
+  /// No description provided for @takeLessOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Take off less'**
+  String get takeLessOff;
+
+  /// No description provided for @whyCut.
+  ///
+  /// In en, this message translates to:
+  /// **'Why?'**
+  String get whyCut;
+
+  /// No description provided for @chooseReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason'**
+  String get chooseReason;
+
+  /// No description provided for @cutWet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wet'**
+  String get cutWet;
+
+  /// No description provided for @cutDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged'**
+  String get cutDamaged;
+
+  /// No description provided for @cutDirt.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil or stones'**
+  String get cutDirt;
+
+  /// No description provided for @cutUnripe.
+  ///
+  /// In en, this message translates to:
+  /// **'Unripe'**
+  String get cutUnripe;
+
+  /// No description provided for @cutOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken off'**
+  String get cutOther;
+
+  /// No description provided for @weightPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight paid for'**
+  String get weightPaid;
+
+  /// No description provided for @perKg.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} for 1 kg'**
+  String perKg(String amount);
+
+  /// No description provided for @priceToCome.
+  ///
+  /// In en, this message translates to:
+  /// **'Price to come'**
+  String get priceToCome;
+
+  /// No description provided for @toPayFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer gets'**
+  String get toPayFarmer;
+
+  /// No description provided for @weighingSlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Weighing slip'**
+  String get weighingSlip;
+
+  /// No description provided for @signHere.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} signs here'**
+  String signHere(String name);
+
+  /// No description provided for @signAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign again'**
+  String get signAgain;
+
+  /// No description provided for @signedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed by {name}'**
+  String signedBy(String name);
+
+  /// No description provided for @saveWeighing.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the weighing'**
+  String get saveWeighing;
+
+  /// No description provided for @weighingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Weighing saved'**
+  String get weighingSaved;
+
+  /// No description provided for @weighingKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone. It goes when you have signal.'**
+  String get weighingKept;
+
+  /// No description provided for @notSentYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent yet'**
+  String get notSentYet;
+
+  /// No description provided for @startWeighing.
+  ///
+  /// In en, this message translates to:
+  /// **'Start weighing'**
+  String get startWeighing;
+
+  /// No description provided for @arrivedAtStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived at the store'**
+  String get arrivedAtStore;
+
+  /// No description provided for @weightAtStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight at the store, kg'**
+  String get weightAtStore;
+
+  /// No description provided for @storeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'It was {kg} kg at the farm. Weigh the load again.'**
+  String storeHelp(String kg);
+
+  /// No description provided for @storeLess.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} kg less than at the farm'**
+  String storeLess(String kg);
+
+  /// No description provided for @storeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} kg more than at the farm'**
+  String storeMore(String kg);
+
+  /// No description provided for @storeSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The same as at the farm'**
+  String get storeSame;
+
+  /// No description provided for @markPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid'**
+  String get markPaid;
+
+  /// No description provided for @markPaidHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send {amount} to {name} from the bank first. Then type the number the bank gave.'**
+  String markPaidHelp(String amount, String name);
+
+  /// No description provided for @bankReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank or UPI number'**
+  String get bankReference;
+
+  /// No description provided for @enterReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the number'**
+  String get enterReference;
+
+  /// No description provided for @farmerPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is paid'**
+  String farmerPaid(String name);
+
+  /// No description provided for @cancelPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this pickup'**
+  String get cancelPickup;
+
+  /// No description provided for @cancelPickupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer no longer sees it. Say why, for the office.'**
+  String get cancelPickupHelp;
+
+  /// No description provided for @pickupCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup cancelled'**
+  String get pickupCancelled;
+
+  /// No description provided for @cancelRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get cancelRain;
+
+  /// No description provided for @cancelNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop is not ready'**
+  String get cancelNotReady;
+
+  /// No description provided for @cancelSoldElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold to somebody else'**
+  String get cancelSoldElsewhere;
+
+  /// No description provided for @cancelNoTruck.
+  ///
+  /// In en, this message translates to:
+  /// **'No truck'**
+  String get cancelNoTruck;
+
+  /// No description provided for @sendSlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Send slip'**
+  String get sendSlip;
+
+  /// No description provided for @slipMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Shine Gold weighing slip {number}\n{farmer}, {crop}\nWeight paid for: {kg} kg\nGrade {grade}, {rate} for 1 kg\nYou get: {amount}'**
+  String slipMessage(String number, String farmer, String crop, String kg,
+      String grade, String rate, String amount);
+
+  /// No description provided for @pickupNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This pickup is not here any more'**
+  String get pickupNotFound;
+
+  /// No description provided for @onItsWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On its way to the store'**
+  String get onItsWay;
+
+  /// No description provided for @waitingForMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'At the store, waiting for payment'**
+  String get waitingForMoney;
+
+  /// No description provided for @pickupOnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup: {day}'**
+  String pickupOnDay(String day);
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tomorrow;
+
+  /// No description provided for @weCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'We collect your crop'**
+  String get weCollect;
+
+  /// No description provided for @weighingSlips.
+  ///
+  /// In en, this message translates to:
+  /// **'Weighing slips'**
+  String get weighingSlips;
+
+  /// No description provided for @youGet.
+  ///
+  /// In en, this message translates to:
+  /// **'You get'**
+  String get youGet;
 }
 
 class _AppLocalizationsDelegate

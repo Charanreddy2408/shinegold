@@ -91,6 +91,7 @@ class _FarmerPageState<T> extends ConsumerState<FarmerPage<T>> {
             : ShineEmptyState.error(
                 context: context,
                 message: formatApiError(saved.error ?? ''),
+                error: saved.error,
                 onRetry: _refresh,
               ))
         : widget.empty?.call(context, data);

@@ -5,6 +5,7 @@ import '../models/farm.dart';
 import '../models/farmer_app.dart';
 import '../models/harvest_date_change.dart';
 import '../models/interaction.dart';
+import '../models/pickup.dart';
 import '../models/password_reset_request.dart';
 import '../models/user.dart';
 import '../models/visit.dart';
@@ -215,4 +216,28 @@ abstract class DashboardDataSource {
   /// [from] to [to].
   Future<DashboardStats> getStats({DateTime? from, DateTime? to});
   Future<ExecutiveDashboard> getExecutiveDashboard();
+}
+
+/// Buying the crop: a pickup is planned, weighed at the farm, received at the
+/// store and paid. Described in `docs/API_NEEDED.md`.
+abstract class ProcurementDataSource {
+  /// An executive gets their own farms' pickups, an admin all of them.
+  Future<List<Pickup>> list();
+  Future<List<CropRate>> rates();
+  Future<Pickup> plan({
+    required String farmId,
+    required String crop,
+    required DateTime day,
+    required double expectedKg,
+    String note,
+    required String actionKey,
+  });
+  Future<void> weigh(String id, Weighing weighing, {required String actionKey});
+  Future<void> receive(String id, double kg);
+  Future<void> cancel(String id, String reason);
+  Future<void> pay(String id, String reference, {required String actionKey});
+  Future<void> setRate(CropRate rate);
+
+  /// The signed-in farmer's own.
+  Future<List<Pickup>> listForFarmer();
 }

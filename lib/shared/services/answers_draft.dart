@@ -18,6 +18,10 @@ class AnswersDraft {
       : _key = 'lead_${userId}_$leadId',
         maxAge = const Duration(days: 7);
 
+  AnswersDraft.weighing({required String userId, required String pickupId})
+      : _key = 'weighing_${userId}_$pickupId',
+        maxAge = const Duration(days: 2);
+
   final String _key;
 
   /// Older answers are about something else.

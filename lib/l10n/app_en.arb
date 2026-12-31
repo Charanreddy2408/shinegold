@@ -1634,5 +1634,281 @@
         "type": "String"
       }
     }
-  }
+  },
+  "procurement": "Procurement",
+  "procurementLine": "Plan, weigh and pay for the crop",
+  "stagePlanned": "Planned",
+  "stageWeighed": "Weighed",
+  "stageReceived": "At store",
+  "stagePaid": "Paid",
+  "toWeigh": "To weigh",
+  "toStore": "To the store",
+  "toPay": "To pay",
+  "pickupsToWeigh": "{count, plural, =0{Nothing to weigh} one{1 pickup to weigh} other{{count} pickups to weigh}}",
+  "@pickupsToWeigh": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pickupsToPay": "{count, plural, =0{Everybody is paid} one{1 farmer to pay} other{{count} farmers to pay}}",
+  "@pickupsToPay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planPickup": "Plan a pickup",
+  "noPickups": "No pickups yet",
+  "noPickupsHelp": "Plan one when a farm is ready to harvest. Weighing, grade and payment follow from it.",
+  "noPickupsHere": "Nothing here right now",
+  "procurementNotOn": "Procurement is not switched on yet",
+  "procurementNotOnHelp": "The app is ready. It starts working when the Shine Gold server is updated.",
+  "aboutKg": "About {kg} kg",
+  "@aboutKg": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyToPay": "Money to pay",
+  "boughtThisMonth": "Bought in 30 days",
+  "boughtEachWeek": "Bought each week, kg",
+  "byGrade": "By grade, kg",
+  "byCrop": "By crop, kg",
+  "gradeName": "Grade {letter}",
+  "@gradeName": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "ratesTitle": "Rates for a kg",
+  "ratesLine": "What Shine Gold pays for each crop",
+  "noRates": "No rates set yet",
+  "noRatesHelp": "Until there is a rate, a slip shows the weight and the price comes later.",
+  "addCropRate": "Add a crop",
+  "saveRate": "Save rate",
+  "rateSaved": "Rate for {crop} saved",
+  "@rateSaved": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "rateHelp": "In rupees for 1 kg. It counts for everything weighed from now on.",
+  "enterRate": "Enter a price",
+  "rateOrder": "A better grade cannot cost less",
+  "whichFarm": "Which farm?",
+  "whichDay": "Which day?",
+  "howMuchCrop": "About how much?",
+  "expectedKgLabel": "Expected weight, kg",
+  "enterWeight": "Enter a weight in kg",
+  "pickupNoteHint": "For the driver: gate, road, who to ask",
+  "pickupPlanned": "Pickup planned for {day}",
+  "@pickupPlanned": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "otherDay": "Other day",
+  "stepWeigh": "Weigh the crates",
+  "stepGrade": "Grade and price",
+  "stepSign": "Farmer checks and signs",
+  "withCrop": "With crop, kg",
+  "emptyCrate": "Empty crate, kg",
+  "emptyCrates": "Empty crates",
+  "addCrate": "Add crate",
+  "crateNumber": "Crate {number}",
+  "@crateNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "crateRemoved": "Crate removed",
+  "removeCrate": "Remove crate {number}",
+  "@removeCrate": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "cratesOnTruck": "{count, plural, =0{No crates yet} one{1 crate} other{{count} crates}}",
+  "@cratesOnTruck": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cratesOnScale": "{count, plural, one{1 crate with crop} other{{count} crates with crop}}",
+  "@cratesOnScale": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onTheScale": "on the scale",
+  "cropSoFar": "crop so far",
+  "crateTooLight": "The crate with crop must weigh more than the empty one",
+  "weighFirst": "Weigh at least one crate",
+  "whichGrade": "How good is the crop?",
+  "chooseGrade": "Choose a grade",
+  "gradeBest": "Best",
+  "gradeGood": "Good",
+  "gradeFair": "Fair",
+  "cutQuestion": "Take weight off?",
+  "cutHelp": "Only for what cannot be sold. The farmer sees the reason on the slip.",
+  "takeMoreOff": "Take off more",
+  "takeLessOff": "Take off less",
+  "whyCut": "Why?",
+  "chooseReason": "Choose a reason",
+  "cutWet": "Wet",
+  "cutDamaged": "Damaged",
+  "cutDirt": "Soil or stones",
+  "cutUnripe": "Unripe",
+  "cutOther": "Taken off",
+  "weightPaid": "Weight paid for",
+  "perKg": "{amount} for 1 kg",
+  "@perKg": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "priceToCome": "Price to come",
+  "toPayFarmer": "Farmer gets",
+  "weighingSlip": "Weighing slip",
+  "signHere": "{name} signs here",
+  "@signHere": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "signAgain": "Sign again",
+  "signedBy": "Signed by {name}",
+  "@signedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saveWeighing": "Save the weighing",
+  "weighingSaved": "Weighing saved",
+  "weighingKept": "Saved on this phone. It goes when you have signal.",
+  "notSentYet": "Not sent yet",
+  "startWeighing": "Start weighing",
+  "arrivedAtStore": "Arrived at the store",
+  "weightAtStore": "Weight at the store, kg",
+  "storeHelp": "It was {kg} kg at the farm. Weigh the load again.",
+  "@storeHelp": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "storeLess": "{kg} kg less than at the farm",
+  "@storeLess": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "storeMore": "{kg} kg more than at the farm",
+  "@storeMore": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "storeSame": "The same as at the farm",
+  "markPaid": "Mark as paid",
+  "markPaidHelp": "Send {amount} to {name} from the bank first. Then type the number the bank gave.",
+  "@markPaidHelp": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReference": "Bank or UPI number",
+  "enterReference": "Type the number",
+  "farmerPaid": "{name} is paid",
+  "@farmerPaid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelPickup": "Cancel this pickup",
+  "cancelPickupHelp": "The farmer no longer sees it. Say why, for the office.",
+  "pickupCancelled": "Pickup cancelled",
+  "cancelRain": "Rain",
+  "cancelNotReady": "Crop is not ready",
+  "cancelSoldElsewhere": "Sold to somebody else",
+  "cancelNoTruck": "No truck",
+  "sendSlip": "Send slip",
+  "slipMessage": "Shine Gold weighing slip {number}\n{farmer}, {crop}\nWeight paid for: {kg} kg\nGrade {grade}, {rate} for 1 kg\nYou get: {amount}",
+  "@slipMessage": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "farmer": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "kg": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pickupNotFound": "This pickup is not here any more",
+  "onItsWay": "On its way to the store",
+  "waitingForMoney": "At the store, waiting for payment",
+  "pickupOnDay": "Pickup: {day}",
+  "@pickupOnDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tomorrow": "Tomorrow",
+  "weCollect": "We collect your crop",
+  "weighingSlips": "Weighing slips",
+  "youGet": "You get"
 }

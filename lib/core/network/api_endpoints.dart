@@ -94,5 +94,11 @@ class ApiEndpoints {
   // Geo (Nominatim proxy — works when device cannot reach public internet)
   static const geoSearch = '$_v1/geo/search';
 
+  static const procurement = '$_v1/procurement';
+  static const procurementRates = '$_v1/procurement/rates';
+  static String procurementStep(String id, String step) =>
+      '$_v1/procurement/$id/$step';
+  static const farmerPickups = '$_v1/farmer/procurement';
+
   static const health = '/health';
 }

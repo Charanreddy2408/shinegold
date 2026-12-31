@@ -2833,4 +2833,425 @@ class AppLocalizationsEn extends AppLocalizations {
   String statusLastAnswer(String time) {
     return 'Last answer at $time';
   }
+
+  @override
+  String get procurement => 'Procurement';
+
+  @override
+  String get procurementLine => 'Plan, weigh and pay for the crop';
+
+  @override
+  String get stagePlanned => 'Planned';
+
+  @override
+  String get stageWeighed => 'Weighed';
+
+  @override
+  String get stageReceived => 'At store';
+
+  @override
+  String get stagePaid => 'Paid';
+
+  @override
+  String get toWeigh => 'To weigh';
+
+  @override
+  String get toStore => 'To the store';
+
+  @override
+  String get toPay => 'To pay';
+
+  @override
+  String pickupsToWeigh(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pickups to weigh',
+      one: '1 pickup to weigh',
+      zero: 'Nothing to weigh',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pickupsToPay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farmers to pay',
+      one: '1 farmer to pay',
+      zero: 'Everybody is paid',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planPickup => 'Plan a pickup';
+
+  @override
+  String get noPickups => 'No pickups yet';
+
+  @override
+  String get noPickupsHelp =>
+      'Plan one when a farm is ready to harvest. Weighing, grade and payment follow from it.';
+
+  @override
+  String get noPickupsHere => 'Nothing here right now';
+
+  @override
+  String get procurementNotOn => 'Procurement is not switched on yet';
+
+  @override
+  String get procurementNotOnHelp =>
+      'The app is ready. It starts working when the Shine Gold server is updated.';
+
+  @override
+  String aboutKg(String kg) {
+    return 'About $kg kg';
+  }
+
+  @override
+  String get moneyToPay => 'Money to pay';
+
+  @override
+  String get boughtThisMonth => 'Bought in 30 days';
+
+  @override
+  String get boughtEachWeek => 'Bought each week, kg';
+
+  @override
+  String get byGrade => 'By grade, kg';
+
+  @override
+  String get byCrop => 'By crop, kg';
+
+  @override
+  String gradeName(String letter) {
+    return 'Grade $letter';
+  }
+
+  @override
+  String get ratesTitle => 'Rates for a kg';
+
+  @override
+  String get ratesLine => 'What Shine Gold pays for each crop';
+
+  @override
+  String get noRates => 'No rates set yet';
+
+  @override
+  String get noRatesHelp =>
+      'Until there is a rate, a slip shows the weight and the price comes later.';
+
+  @override
+  String get addCropRate => 'Add a crop';
+
+  @override
+  String get saveRate => 'Save rate';
+
+  @override
+  String rateSaved(String crop) {
+    return 'Rate for $crop saved';
+  }
+
+  @override
+  String get rateHelp =>
+      'In rupees for 1 kg. It counts for everything weighed from now on.';
+
+  @override
+  String get enterRate => 'Enter a price';
+
+  @override
+  String get rateOrder => 'A better grade cannot cost less';
+
+  @override
+  String get whichFarm => 'Which farm?';
+
+  @override
+  String get whichDay => 'Which day?';
+
+  @override
+  String get howMuchCrop => 'About how much?';
+
+  @override
+  String get expectedKgLabel => 'Expected weight, kg';
+
+  @override
+  String get enterWeight => 'Enter a weight in kg';
+
+  @override
+  String get pickupNoteHint => 'For the driver: gate, road, who to ask';
+
+  @override
+  String pickupPlanned(String day) {
+    return 'Pickup planned for $day';
+  }
+
+  @override
+  String get otherDay => 'Other day';
+
+  @override
+  String get stepWeigh => 'Weigh the crates';
+
+  @override
+  String get stepGrade => 'Grade and price';
+
+  @override
+  String get stepSign => 'Farmer checks and signs';
+
+  @override
+  String get withCrop => 'With crop, kg';
+
+  @override
+  String get emptyCrate => 'Empty crate, kg';
+
+  @override
+  String get emptyCrates => 'Empty crates';
+
+  @override
+  String get addCrate => 'Add crate';
+
+  @override
+  String crateNumber(int number) {
+    return 'Crate $number';
+  }
+
+  @override
+  String get crateRemoved => 'Crate removed';
+
+  @override
+  String removeCrate(int number) {
+    return 'Remove crate $number';
+  }
+
+  @override
+  String cratesOnTruck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count crates',
+      one: '1 crate',
+      zero: 'No crates yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cratesOnScale(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count crates with crop',
+      one: '1 crate with crop',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onTheScale => 'on the scale';
+
+  @override
+  String get cropSoFar => 'crop so far';
+
+  @override
+  String get crateTooLight =>
+      'The crate with crop must weigh more than the empty one';
+
+  @override
+  String get weighFirst => 'Weigh at least one crate';
+
+  @override
+  String get whichGrade => 'How good is the crop?';
+
+  @override
+  String get chooseGrade => 'Choose a grade';
+
+  @override
+  String get gradeBest => 'Best';
+
+  @override
+  String get gradeGood => 'Good';
+
+  @override
+  String get gradeFair => 'Fair';
+
+  @override
+  String get cutQuestion => 'Take weight off?';
+
+  @override
+  String get cutHelp =>
+      'Only for what cannot be sold. The farmer sees the reason on the slip.';
+
+  @override
+  String get takeMoreOff => 'Take off more';
+
+  @override
+  String get takeLessOff => 'Take off less';
+
+  @override
+  String get whyCut => 'Why?';
+
+  @override
+  String get chooseReason => 'Choose a reason';
+
+  @override
+  String get cutWet => 'Wet';
+
+  @override
+  String get cutDamaged => 'Damaged';
+
+  @override
+  String get cutDirt => 'Soil or stones';
+
+  @override
+  String get cutUnripe => 'Unripe';
+
+  @override
+  String get cutOther => 'Taken off';
+
+  @override
+  String get weightPaid => 'Weight paid for';
+
+  @override
+  String perKg(String amount) {
+    return '$amount for 1 kg';
+  }
+
+  @override
+  String get priceToCome => 'Price to come';
+
+  @override
+  String get toPayFarmer => 'Farmer gets';
+
+  @override
+  String get weighingSlip => 'Weighing slip';
+
+  @override
+  String signHere(String name) {
+    return '$name signs here';
+  }
+
+  @override
+  String get signAgain => 'Sign again';
+
+  @override
+  String signedBy(String name) {
+    return 'Signed by $name';
+  }
+
+  @override
+  String get saveWeighing => 'Save the weighing';
+
+  @override
+  String get weighingSaved => 'Weighing saved';
+
+  @override
+  String get weighingKept =>
+      'Saved on this phone. It goes when you have signal.';
+
+  @override
+  String get notSentYet => 'Not sent yet';
+
+  @override
+  String get startWeighing => 'Start weighing';
+
+  @override
+  String get arrivedAtStore => 'Arrived at the store';
+
+  @override
+  String get weightAtStore => 'Weight at the store, kg';
+
+  @override
+  String storeHelp(String kg) {
+    return 'It was $kg kg at the farm. Weigh the load again.';
+  }
+
+  @override
+  String storeLess(String kg) {
+    return '$kg kg less than at the farm';
+  }
+
+  @override
+  String storeMore(String kg) {
+    return '$kg kg more than at the farm';
+  }
+
+  @override
+  String get storeSame => 'The same as at the farm';
+
+  @override
+  String get markPaid => 'Mark as paid';
+
+  @override
+  String markPaidHelp(String amount, String name) {
+    return 'Send $amount to $name from the bank first. Then type the number the bank gave.';
+  }
+
+  @override
+  String get bankReference => 'Bank or UPI number';
+
+  @override
+  String get enterReference => 'Type the number';
+
+  @override
+  String farmerPaid(String name) {
+    return '$name is paid';
+  }
+
+  @override
+  String get cancelPickup => 'Cancel this pickup';
+
+  @override
+  String get cancelPickupHelp =>
+      'The farmer no longer sees it. Say why, for the office.';
+
+  @override
+  String get pickupCancelled => 'Pickup cancelled';
+
+  @override
+  String get cancelRain => 'Rain';
+
+  @override
+  String get cancelNotReady => 'Crop is not ready';
+
+  @override
+  String get cancelSoldElsewhere => 'Sold to somebody else';
+
+  @override
+  String get cancelNoTruck => 'No truck';
+
+  @override
+  String get sendSlip => 'Send slip';
+
+  @override
+  String slipMessage(String number, String farmer, String crop, String kg,
+      String grade, String rate, String amount) {
+    return 'Shine Gold weighing slip $number\n$farmer, $crop\nWeight paid for: $kg kg\nGrade $grade, $rate for 1 kg\nYou get: $amount';
+  }
+
+  @override
+  String get pickupNotFound => 'This pickup is not here any more';
+
+  @override
+  String get onItsWay => 'On its way to the store';
+
+  @override
+  String get waitingForMoney => 'At the store, waiting for payment';
+
+  @override
+  String pickupOnDay(String day) {
+    return 'Pickup: $day';
+  }
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get weCollect => 'We collect your crop';
+
+  @override
+  String get weighingSlips => 'Weighing slips';
+
+  @override
+  String get youGet => 'You get';
 }

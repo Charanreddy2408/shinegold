@@ -2843,4 +2843,424 @@ class AppLocalizationsTe extends AppLocalizations {
   String statusLastAnswer(String time) {
     return 'చివరిగా $timeకు స్పందించింది';
   }
+
+  @override
+  String get procurement => 'పంట కొనుగోలు';
+
+  @override
+  String get procurementLine => 'పంట తీసుకోవడం, తూకం, చెల్లింపు';
+
+  @override
+  String get stagePlanned => 'నిర్ణయం';
+
+  @override
+  String get stageWeighed => 'తూకం';
+
+  @override
+  String get stageReceived => 'స్టోర్';
+
+  @override
+  String get stagePaid => 'చెల్లించారు';
+
+  @override
+  String get toWeigh => 'తూకం వేయాలి';
+
+  @override
+  String get toStore => 'స్టోర్‌కు';
+
+  @override
+  String get toPay => 'చెల్లించాలి';
+
+  @override
+  String pickupsToWeigh(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count పంటలు తూకం వేయాలి',
+      one: '1 పంట తూకం వేయాలి',
+      zero: 'తూకం వేయాల్సినవి లేవు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pickupsToPay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count రైతులకు చెల్లించాలి',
+      one: '1 రైతుకు చెల్లించాలి',
+      zero: 'అందరికీ చెల్లించారు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planPickup => 'కొత్త పంట సేకరణ';
+
+  @override
+  String get noPickups => 'ఇంకా ఏమీ లేవు';
+
+  @override
+  String get noPickupsHelp =>
+      'పొలం కోతకు సిద్ధమైనప్పుడు ఒకటి నిర్ణయించండి. తూకం, గ్రేడ్, చెల్లింపు దాని నుంచే జరుగుతాయి.';
+
+  @override
+  String get noPickupsHere => 'ఇప్పుడు ఇక్కడ ఏమీ లేదు';
+
+  @override
+  String get procurementNotOn => 'పంట కొనుగోలు ఇంకా మొదలు కాలేదు';
+
+  @override
+  String get procurementNotOnHelp =>
+      'యాప్ సిద్ధంగా ఉంది. షైన్ గోల్డ్ సర్వర్ అప్‌డేట్ అయ్యాక పని చేస్తుంది.';
+
+  @override
+  String aboutKg(String kg) {
+    return 'దాదాపు $kg కిలోలు';
+  }
+
+  @override
+  String get moneyToPay => 'చెల్లించాల్సిన డబ్బు';
+
+  @override
+  String get boughtThisMonth => '30 రోజుల్లో కొన్నది';
+
+  @override
+  String get boughtEachWeek => 'ప్రతి వారం కొన్నది, కిలోలు';
+
+  @override
+  String get byGrade => 'గ్రేడ్ ప్రకారం, కిలోలు';
+
+  @override
+  String get byCrop => 'పంట ప్రకారం, కిలోలు';
+
+  @override
+  String gradeName(String letter) {
+    return 'గ్రేడ్ $letter';
+  }
+
+  @override
+  String get ratesTitle => 'కిలో ధరలు';
+
+  @override
+  String get ratesLine => 'ప్రతి పంటకు షైన్ గోల్డ్ ఇచ్చే ధర';
+
+  @override
+  String get noRates => 'ఇంకా ధరలు పెట్టలేదు';
+
+  @override
+  String get noRatesHelp =>
+      'ధర పెట్టే వరకు స్లిప్‌లో బరువు మాత్రమే ఉంటుంది, ధర తర్వాత వస్తుంది.';
+
+  @override
+  String get addCropRate => 'పంటను చేర్చండి';
+
+  @override
+  String get saveRate => 'ధర సేవ్ చేయండి';
+
+  @override
+  String rateSaved(String crop) {
+    return '$crop ధర సేవ్ అయింది';
+  }
+
+  @override
+  String get rateHelp =>
+      '1 కిలోకు రూపాయల్లో. ఇప్పటి నుంచి తూకం వేసే వాటికి వర్తిస్తుంది.';
+
+  @override
+  String get enterRate => 'ధర నమోదు చేయండి';
+
+  @override
+  String get rateOrder => 'మంచి గ్రేడ్ ధర తక్కువ ఉండకూడదు';
+
+  @override
+  String get whichFarm => 'ఏ పొలం?';
+
+  @override
+  String get whichDay => 'ఏ రోజు?';
+
+  @override
+  String get howMuchCrop => 'సుమారు ఎంత?';
+
+  @override
+  String get expectedKgLabel => 'అంచనా బరువు, కిలోలు';
+
+  @override
+  String get enterWeight => 'బరువు కిలోల్లో నమోదు చేయండి';
+
+  @override
+  String get pickupNoteHint => 'డ్రైవర్ కోసం: గేటు, రోడ్డు, ఎవరిని అడగాలి';
+
+  @override
+  String pickupPlanned(String day) {
+    return '$dayకు నిర్ణయించారు';
+  }
+
+  @override
+  String get otherDay => 'వేరే రోజు';
+
+  @override
+  String get stepWeigh => 'క్రేట్లు తూకం వేయండి';
+
+  @override
+  String get stepGrade => 'గ్రేడ్, ధర';
+
+  @override
+  String get stepSign => 'రైతు చూసి సంతకం చేస్తారు';
+
+  @override
+  String get withCrop => 'పంటతో, కిలోలు';
+
+  @override
+  String get emptyCrate => 'ఖాళీ క్రేట్, కిలోలు';
+
+  @override
+  String get emptyCrates => 'ఖాళీ క్రేట్లు';
+
+  @override
+  String get addCrate => 'క్రేట్ చేర్చండి';
+
+  @override
+  String crateNumber(int number) {
+    return 'క్రేట్ $number';
+  }
+
+  @override
+  String get crateRemoved => 'క్రేట్ తీసేశారు';
+
+  @override
+  String removeCrate(int number) {
+    return 'క్రేట్ $number తీసేయండి';
+  }
+
+  @override
+  String cratesOnTruck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count క్రేట్లు',
+      one: '1 క్రేట్',
+      zero: 'ఇంకా క్రేట్లు లేవు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cratesOnScale(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'పంటతో $count క్రేట్లు',
+      one: 'పంటతో 1 క్రేట్',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onTheScale => 'తూకంపై';
+
+  @override
+  String get cropSoFar => 'ఇప్పటి వరకు పంట';
+
+  @override
+  String get crateTooLight =>
+      'పంటతో ఉన్న క్రేట్ బరువు ఖాళీ క్రేట్ కంటే ఎక్కువ ఉండాలి';
+
+  @override
+  String get weighFirst => 'కనీసం ఒక క్రేట్ తూకం వేయండి';
+
+  @override
+  String get whichGrade => 'పంట ఎంత బాగుంది?';
+
+  @override
+  String get chooseGrade => 'గ్రేడ్ ఎంచుకోండి';
+
+  @override
+  String get gradeBest => 'చాలా బాగుంది';
+
+  @override
+  String get gradeGood => 'బాగుంది';
+
+  @override
+  String get gradeFair => 'పర్వాలేదు';
+
+  @override
+  String get cutQuestion => 'బరువు తగ్గించాలా?';
+
+  @override
+  String get cutHelp =>
+      'అమ్మలేని దానికి మాత్రమే. కారణం స్లిప్‌లో రైతుకు కనిపిస్తుంది.';
+
+  @override
+  String get takeMoreOff => 'ఇంకా తగ్గించండి';
+
+  @override
+  String get takeLessOff => 'తక్కువ తగ్గించండి';
+
+  @override
+  String get whyCut => 'ఎందుకు?';
+
+  @override
+  String get chooseReason => 'కారణం ఎంచుకోండి';
+
+  @override
+  String get cutWet => 'తడి';
+
+  @override
+  String get cutDamaged => 'దెబ్బతిన్నది';
+
+  @override
+  String get cutDirt => 'మట్టి, రాళ్లు';
+
+  @override
+  String get cutUnripe => 'పండలేదు';
+
+  @override
+  String get cutOther => 'తగ్గించింది';
+
+  @override
+  String get weightPaid => 'చెల్లించే బరువు';
+
+  @override
+  String perKg(String amount) {
+    return '1 కిలోకు $amount';
+  }
+
+  @override
+  String get priceToCome => 'ధర తర్వాత';
+
+  @override
+  String get toPayFarmer => 'రైతుకు వచ్చేది';
+
+  @override
+  String get weighingSlip => 'తూకం స్లిప్';
+
+  @override
+  String signHere(String name) {
+    return '$name ఇక్కడ సంతకం చేయాలి';
+  }
+
+  @override
+  String get signAgain => 'మళ్లీ సంతకం';
+
+  @override
+  String signedBy(String name) {
+    return '$name సంతకం చేశారు';
+  }
+
+  @override
+  String get saveWeighing => 'తూకం సేవ్ చేయండి';
+
+  @override
+  String get weighingSaved => 'తూకం సేవ్ అయింది';
+
+  @override
+  String get weighingKept => 'ఈ ఫోన్‌లో సేవ్ అయింది. సిగ్నల్ వచ్చాక వెళ్తుంది.';
+
+  @override
+  String get notSentYet => 'ఇంకా వెళ్లలేదు';
+
+  @override
+  String get startWeighing => 'తూకం మొదలుపెట్టండి';
+
+  @override
+  String get arrivedAtStore => 'స్టోర్‌కు చేరింది';
+
+  @override
+  String get weightAtStore => 'స్టోర్‌లో బరువు, కిలోలు';
+
+  @override
+  String storeHelp(String kg) {
+    return 'పొలంలో $kg కిలోలు ఉంది. లోడ్‌ను మళ్లీ తూకం వేయండి.';
+  }
+
+  @override
+  String storeLess(String kg) {
+    return 'పొలం కంటే $kg కిలోలు తక్కువ';
+  }
+
+  @override
+  String storeMore(String kg) {
+    return 'పొలం కంటే $kg కిలోలు ఎక్కువ';
+  }
+
+  @override
+  String get storeSame => 'పొలంలో ఉన్నంతే';
+
+  @override
+  String get markPaid => 'చెల్లించినట్టు గుర్తించండి';
+
+  @override
+  String markPaidHelp(String amount, String name) {
+    return 'ముందు బ్యాంక్ నుంచి $nameకు $amount పంపండి. తర్వాత బ్యాంక్ ఇచ్చిన నంబర్ టైప్ చేయండి.';
+  }
+
+  @override
+  String get bankReference => 'బ్యాంక్ లేదా UPI నంబర్';
+
+  @override
+  String get enterReference => 'నంబర్ టైప్ చేయండి';
+
+  @override
+  String farmerPaid(String name) {
+    return '$nameకు చెల్లించారు';
+  }
+
+  @override
+  String get cancelPickup => 'దీన్ని రద్దు చేయండి';
+
+  @override
+  String get cancelPickupHelp =>
+      'రైతుకు ఇక కనిపించదు. ఆఫీసు కోసం కారణం చెప్పండి.';
+
+  @override
+  String get pickupCancelled => 'రద్దు చేశారు';
+
+  @override
+  String get cancelRain => 'వర్షం';
+
+  @override
+  String get cancelNotReady => 'పంట సిద్ధంగా లేదు';
+
+  @override
+  String get cancelSoldElsewhere => 'వేరే వారికి అమ్మారు';
+
+  @override
+  String get cancelNoTruck => 'వాహనం లేదు';
+
+  @override
+  String get sendSlip => 'స్లిప్ పంపండి';
+
+  @override
+  String slipMessage(String number, String farmer, String crop, String kg,
+      String grade, String rate, String amount) {
+    return 'షైన్ గోల్డ్ తూకం స్లిప్ $number\n$farmer, $crop\nచెల్లించే బరువు: $kg కిలోలు\nగ్రేడ్ $grade, 1 కిలోకు $rate\nమీకు వచ్చేది: $amount';
+  }
+
+  @override
+  String get pickupNotFound => 'ఇది ఇప్పుడు ఇక్కడ లేదు';
+
+  @override
+  String get onItsWay => 'స్టోర్‌కు వెళ్తోంది';
+
+  @override
+  String get waitingForMoney => 'స్టోర్‌లో ఉంది, చెల్లింపు రావాలి';
+
+  @override
+  String pickupOnDay(String day) {
+    return 'తీసుకునే రోజు: $day';
+  }
+
+  @override
+  String get tomorrow => 'రేపు';
+
+  @override
+  String get weCollect => 'మీ పంట తీసుకుంటాం';
+
+  @override
+  String get weighingSlips => 'తూకం స్లిప్‌లు';
+
+  @override
+  String get youGet => 'మీకు వచ్చేది';
 }
