@@ -1,0 +1,521 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
+import 'package:shine_gold/core/network/saved_replies.dart';
+import 'package:shine_gold/core/theme/app_theme.dart';
+import 'package:shine_gold/data/datasources/mock/mock_admin_datasource.dart';
+import 'package:shine_gold/data/datasources/mock/mock_auth_datasource.dart';
+import 'package:shine_gold/data/datasources/mock/mock_farm_datasource.dart';
+import 'package:shine_gold/data/models/enums.dart';
+import 'package:shine_gold/data/models/executive.dart';
+import 'package:shine_gold/data/models/farm.dart';
+import 'package:shine_gold/data/models/password_reset_request.dart';
+import 'package:shine_gold/data/models/user.dart';
+import 'package:shine_gold/data/models/visit.dart';
+import 'package:shine_gold/data/models/visit_form.dart';
+import 'package:shine_gold/data/repositories/auth_repository.dart';
+import 'package:shine_gold/data/repositories/executive_repository.dart';
+import 'package:shine_gold/data/repositories/farm_repository.dart';
+import 'package:shine_gold/features/executive/farm_detail/farm_detail_screen.dart';
+import 'package:shine_gold/features/super_admin/dashboard/admin_dashboard_screen.dart';
+import 'package:shine_gold/features/super_admin/executives/admin_executive_profile_screen.dart';
+import 'package:shine_gold/features/super_admin/farmers/farmers_screen.dart';
+import 'package:shine_gold/features/super_admin/harvests/harvests_screen.dart';
+import 'package:shine_gold/features/super_admin/password_reset/admin_password_reset_screen.dart';
+import 'package:shine_gold/l10n/app_localizations.dart';
+import 'package:shine_gold/shared/providers/admin_data.dart';
+import 'package:shine_gold/shared/providers/auth_provider.dart';
+import 'package:shine_gold/shared/providers/farm_data.dart';
+import 'package:shine_gold/shared/providers/nearby_farms_provider.dart';
+import 'package:shine_gold/shared/providers/repository_providers.dart';
+import 'package:shine_gold/shared/providers/saved_data.dart';
+import 'package:shine_gold/shared/utils/farm_filters.dart';
+import 'package:shine_gold/shared/utils/india_map.dart';
+import 'package:shine_gold/shared/utils/location_coords.dart';
+
+final _now = DateTime.now();
+
+Farm _farm(
+  String id, {
+  String? name,
+  String location = 'Nashik, Maharashtra',
+  double lat = 0,
+  double lng = 0,
+  FarmVisitStatus status = FarmVisitStatus.pending,
+  List<AssignedExecutive> team = const [],
+  String mobile = '9988776655',
+  String farmer = 'Suresh',
+  DateTime? harvest,
+  bool teamListed = true,
+}) =>
+    Farm(
+      id: id,
+      name: name ?? 'Farm $id',
+      location: location,
+      latitude: lat,
+      longitude: lng,
+      crop: 'Jackfruit',
+      harvestDate: harvest ?? _now,
+      harvestType: 'Fruit',
+      totalAcres: 2.5,
+      plantCount: 10,
+      assignedExecutiveId: team.isEmpty ? '' : team.first.id,
+      assignedExecutiveName: team.isEmpty ? '' : team.first.name,
+      assignedExecutives: teamListed ? team : const [],
+      farmer: Farmer(
+        id: '',
+        name: farmer,
+        mobile: mobile,
+        aadharNumber: '123412341234',
+      ),
+      status: status,
+      nextVisitAvailableAt: status == FarmVisitStatus.visited
+          ? _now.add(const Duration(days: 9))
+          : null,
+    );
+
+const _ravi = Executive(
+  id: 'e1',
+  employeeId: 'EXEC001',
+  name: 'Ravi Kumar',
+  mobile: '9876543210',
+);
+const _mani = Executive(
+  id: 'e2',
+  employeeId: 'EXEC002',
+  name: 'శ్రీ వెంకట నరసింహమూర్తి రెడ్డి',
+  mobile: '9876543211',
+);
+const _raviOnFarm = AssignedExecutive(id: 'e1', name: 'Ravi Kumar');
+
+class _Executives extends ExecutiveRepository {
+  _Executives() : super(MockExecutiveDataSource());
+
+  final sent = <bool>[];
+  Object? refusal;
+
+  @override
+  Future<void> setBlocked(String id, {required bool blocked}) async {
+    sent.add(blocked);
+    if (refusal != null) throw refusal!;
+  }
+}
+
+class _Farms extends FarmRepository {
+  _Farms() : super(MockFarmDataSource());
+
+  final sent = <List<String>>[];
+  Completer<void> answer = Completer<void>();
+
+  @override
+  Future<List<String>> assignFarmExecutives(
+    String farmId, {
+    required List<String> executiveIds,
+    String mode = 'replace',
+  }) async {
+    sent.add(executiveIds);
+    await answer.future;
+    return executiveIds;
+  }
+}
+
+class _Auth extends AuthRepository {
+  _Auth() : super(MockAuthDataSource());
+
+  final approved = <String>[];
+
+  @override
+  Future<void> approvePasswordReset({
+    String? requestId,
+    String? employeeId,
+  }) async =>
+      approved.add(requestId!);
+}
+
+void main() {
+  /// The server as these tests see it. A refresh reads it again.
+  late List<Farm> farms;
+  late List<Executive> team;
+  late List<PasswordResetRequestItem> resets;
+
+  setUp(() {
+    farms = [];
+    team = const [_ravi, _mani];
+    resets = [];
+  });
+
+  Future<void> pump(
+    WidgetTester tester,
+    Widget screen, {
+    List<Override> overrides = const [],
+    String locale = 'en',
+    double width = 360,
+    double textScale = 1,
+  }) async {
+    final replies = SavedReplies(folder: () async => null);
+    tester.view.physicalSize = Size(width, 900);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = textScale;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    SavedNotifier<T> saved<T>(T Function() read) =>
+        SavedNotifier<T>(replies, () async => read());
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          currentUserProvider.overrideWithValue(
+            const User(
+              id: 'a',
+              employeeId: 'ADMIN001',
+              name: 'Priya Mehta',
+              role: UserRole.superAdmin,
+            ),
+          ),
+          farmsProvider.overrideWith((_) => saved(() => farms)),
+          farmProvider.overrideWith((_, id) => saved(() => farms.first)),
+          harvestHistoryProvider.overrideWith((_, id) => saved(() => const [])),
+          teamProvider.overrideWith((_) => saved(() => team)),
+          passwordResetsProvider.overrideWith((_) => saved(() => resets)),
+          farmersProvider.overrideWith(
+            (_) => saved(() => [for (final f in farms) f.farmer]),
+          ),
+          executiveVisitsProvider
+              .overrideWith((_, id) => saved(() => const <Visit>[])),
+          adminStatsProvider.overrideWith(
+            (_) => saved(
+              () => const DashboardStats(
+                totalFarms: 99,
+                farmersOnboarded: 7,
+                totalExecutives: 2,
+                totalVisits: 31,
+              ),
+            ),
+          ),
+          nearbyFarmsProvider.overrideWithValue(const NearbyFarms()),
+          ...overrides,
+        ],
+        child: MaterialApp(
+          theme: AppTheme.forLocale(Locale(locale)),
+          locale: Locale(locale),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: screen),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+
+  group('dashboard', () {
+    testWidgets('counts only what the farms really say', (tester) async {
+      farms = [
+        _farm('1', team: const [_raviOnFarm]),
+        _farm('2', status: FarmVisitStatus.visited, team: const [_raviOnFarm]),
+        _farm('3', status: FarmVisitStatus.visited),
+      ];
+      await pump(tester, const AdminDashboardScreen());
+
+      expect(find.text('1 farm to visit'), findsOneWidget);
+      expect(find.text('2 of 3 farms visited on time'), findsOneWidget);
+      expect(find.text('1 farm has no executive'), findsOneWidget);
+      expect(find.text('7.5 acres'), findsOneWidget);
+      expect(find.textContaining('needs a new password'), findsNothing);
+    });
+
+    testWidgets('asks for nothing when nothing is waiting', (tester) async {
+      farms = [
+        _farm('1', status: FarmVisitStatus.visited, team: const [_raviOnFarm]),
+      ];
+      await pump(tester, const AdminDashboardScreen());
+
+      expect(find.text('Needs you'), findsNothing);
+      expect(find.text('See farms to visit'), findsNothing);
+    });
+
+    for (final locale in ['en', 'te', 'kn']) {
+      testWidgets('fits a small phone with large text, $locale',
+          (tester) async {
+        farms = [for (var i = 0; i < 30; i++) _farm('$i')];
+        await pump(
+          tester,
+          const AdminDashboardScreen(),
+          locale: locale,
+          width: 320,
+          textScale: 1.3,
+        );
+        await tester.drag(find.byType(ListView).first, const Offset(0, -900));
+        await tester.pump();
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
+
+  test('farms with nobody looking after them can be listed', () {
+    final found = FarmListQuery(
+      filter: QuickFarmFilter.unassigned,
+      now: _now,
+    ).run([
+      _farm('1', team: const [_raviOnFarm]),
+      _farm('2'),
+    ]);
+    expect(found.map((f) => f.id), ['2']);
+  });
+
+  group('who looks after a farm', () {
+    Future<void> choose(WidgetTester tester) async {
+      await tester.scrollUntilVisible(
+        find.text('Ravi Kumar'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('Change').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_mani.name));
+      await tester.pump();
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('changes at once and can be undone', (tester) async {
+      farms = [
+        _farm('1', team: const [_raviOnFarm]),
+      ];
+      final repository = _Farms();
+      await pump(
+        tester,
+        const FarmDetailScreen(farmId: '1'),
+        overrides: [farmRepositoryProvider.overrideWithValue(repository)],
+      );
+      await choose(tester);
+
+      // The server has not answered yet.
+      expect(find.text(_mani.name), findsOneWidget);
+      expect(repository.sent.single, ['e1', 'e2']);
+
+      repository.answer.complete();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Undo'));
+      await tester.pump();
+      expect(repository.sent.last, ['e1']);
+      await tester.pumpAndSettle(const Duration(seconds: 6));
+    });
+
+    testWidgets('keeps the only person a short reply names', (tester) async {
+      farms = [
+        _farm('1', team: const [_raviOnFarm], teamListed: false),
+      ];
+      final repository = _Farms()..answer.complete();
+      await pump(
+        tester,
+        const FarmDetailScreen(farmId: '1'),
+        overrides: [farmRepositoryProvider.overrideWithValue(repository)],
+      );
+      await choose(tester);
+      expect(repository.sent.single, ['e1', 'e2']);
+      await tester.pumpAndSettle(const Duration(seconds: 6));
+    });
+
+    testWidgets('comes back when the server refuses', (tester) async {
+      farms = [
+        _farm('1', team: const [_raviOnFarm]),
+      ];
+      final repository = _Farms();
+      await pump(
+        tester,
+        const FarmDetailScreen(farmId: '1'),
+        overrides: [farmRepositoryProvider.overrideWithValue(repository)],
+      );
+      await choose(tester);
+      expect(find.text(_mani.name), findsOneWidget);
+
+      repository.answer.completeError(Exception('No signal'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text(_mani.name), findsNothing);
+      expect(find.textContaining('Executives not changed.'), findsOneWidget);
+      await tester.pumpAndSettle(const Duration(seconds: 8));
+    });
+  });
+
+  group('blocking an executive', () {
+    Future<void> block(WidgetTester tester) async {
+      await tester.tap(find.byTooltip('More'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Block executive'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+    }
+
+    testWidgets('is sent once and can be undone', (tester) async {
+      final repository = _Executives();
+      await pump(
+        tester,
+        const AdminExecutiveProfileScreen(executive: _ravi),
+        overrides: [
+          executiveRepositoryProvider.overrideWithValue(repository),
+        ],
+      );
+      await block(tester);
+      expect(repository.sent, [true]);
+      await tester.tap(find.text('Undo'));
+      await tester.pump();
+      expect(repository.sent, [true, false]);
+      await tester.pumpAndSettle(const Duration(seconds: 6));
+    });
+
+    testWidgets('says so when it did not work', (tester) async {
+      final repository = _Executives()..refusal = Exception('No signal');
+      await pump(
+        tester,
+        const AdminExecutiveProfileScreen(executive: _ravi),
+        overrides: [
+          executiveRepositoryProvider.overrideWithValue(repository),
+        ],
+      );
+      await block(tester);
+      expect(find.text('Blocked'), findsNothing);
+      expect(
+        find.textContaining('Nothing changed for Ravi Kumar.'),
+        findsOneWidget,
+      );
+      await tester.pumpAndSettle(const Duration(seconds: 8));
+    });
+  });
+
+  group('farmers', () {
+    test('are matched to their farms by mobile number', () {
+      final list = [
+        _farm('1', mobile: '+91 99887 76655', farmer: 'Suresh K'),
+        _farm('2', mobile: '9988776655'),
+        _farm('3', mobile: '9988776600'),
+      ];
+      const farmer = Farmer(
+        id: 'f',
+        name: 'Suresh Kulkarni',
+        mobile: '09988776655',
+        aadharNumber: '',
+      );
+      expect(farmsOfFarmer(farmer, list).map((f) => f.id), ['1', '2']);
+    });
+
+    test('without a number are matched by name, never to each other', () {
+      final list = [
+        _farm('1', mobile: '', farmer: 'Suresh'),
+        _farm('2', mobile: '', farmer: 'Lakshmi'),
+      ];
+      const farmer =
+          Farmer(id: 'f', name: 'Lakshmi', mobile: '', aadharNumber: '');
+      expect(farmsOfFarmer(farmer, list).map((f) => f.id), ['2']);
+    });
+
+    testWidgets('long names fit a small phone', (tester) async {
+      farms = [
+        for (var i = 0; i < 8; i++)
+          _farm('$i', farmer: 'శ్రీ వెంకట నరసింహమూర్తి చరణ్ రెడ్డి గారు $i'),
+      ];
+      await pump(
+        tester,
+        const FarmersScreen(),
+        locale: 'te',
+        width: 320,
+        textScale: 1.3,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('farms around you', () {
+    const here = LocationCoords(latitude: 17.38, longitude: 78.48);
+
+    test('are the ones within 25 km, nearest first', () {
+      final near = NearbyFarms.from(
+        [
+          _farm('far', lat: 19, lng: 78.48),
+          _farm('b', lat: 17.5, lng: 78.48),
+          _farm('a', lat: 17.39, lng: 78.48),
+          _farm('no place'),
+        ],
+        here,
+      );
+      expect(near.farms.map((f) => f.id), ['a', 'b']);
+      expect(near.closestKm, closeTo(1.1, 0.1));
+      expect(near.hasPlace, isTrue);
+    });
+
+    test('are not guessed when the place is not known', () {
+      final near = NearbyFarms.from(
+          [_farm('a', lat: 17, lng: 78)], const LocationCoords());
+      expect(near.hasPlace, isFalse);
+      expect(near.farms, isEmpty);
+    });
+  });
+
+  testWidgets('farms are grouped by state', (tester) async {
+    // An earlier test may have left the file half read in its own clock.
+    rootBundle.clear();
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final map = (await tester.runAsync(
+      () => container.read(indiaMapProvider.future),
+    ))!;
+    final groups = map.group([
+      _farm('1', location: 'Boduppal, Telangana'),
+      _farm('2', location: 'Plot 4', lat: 17.38, lng: 78.48),
+      _farm('3', location: 'Mysuru, Karnataka'),
+      _farm('4', location: 'Somewhere'),
+    ]);
+    expect(
+      [for (final (state, list) in groups) (state, list.length)],
+      [('Telangana', 2), ('Karnataka', 1), (null, 1)],
+    );
+  });
+
+  testWidgets('the harvest calendar moves by month', (tester) async {
+    final next = DateTime(_now.year, _now.month + 1, 12);
+    farms = [_farm('1', name: 'Hilltop', harvest: next)];
+    await pump(tester, const HarvestsScreen());
+    expect(find.text('No harvest this month'), findsOneWidget);
+    expect(find.text('Hilltop'), findsNothing);
+
+    await tester.tap(find.byTooltip('Next month'));
+    await tester.pumpAndSettle();
+    expect(find.text(DateFormat.yMMMM('en').format(next)), findsOneWidget);
+    expect(find.text('Hilltop'), findsOneWidget);
+  });
+
+  testWidgets('a new password is approved only after the warning',
+      (tester) async {
+    resets = [
+      PasswordResetRequestItem(
+        id: 'r1',
+        userId: 'e1',
+        employeeId: 'EXEC001',
+        userName: 'Ravi Kumar',
+        status: 'pending',
+        requestedAt: _now,
+      ),
+    ];
+    final repository = _Auth();
+    await pump(
+      tester,
+      const AdminPasswordResetScreen(),
+      overrides: [authRepositoryProvider.overrideWithValue(repository)],
+    );
+    await tester.tap(find.text('Approve'));
+    await tester.pumpAndSettle();
+    expect(repository.approved, isEmpty);
+    expect(find.textContaining('anyone who knows the ID'), findsOneWidget);
+    expect(find.text('Call Ravi Kumar'), findsOneWidget);
+
+    await tester.tap(find.text('Approve').last);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(repository.approved, ['r1']);
+    await tester.pumpAndSettle(const Duration(seconds: 6));
+  });
+}
