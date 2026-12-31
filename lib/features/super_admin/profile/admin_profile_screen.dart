@@ -13,6 +13,7 @@ import '../../../shared/widgets/profile_photo_editor.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/user_avatar.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/shine_toast.dart';
 
 class AdminProfileScreen extends ConsumerWidget {
   const AdminProfileScreen({super.key});
@@ -25,11 +26,10 @@ class AdminProfileScreen extends ConsumerWidget {
     Future<void> editMobile() async {
       final mobile = TextEditingController(text: user.mobile ?? '');
 
-      final saved = await showAdminFormSheet<bool>(
+      final saved = await showAdminFormSheet(
         context: context,
         title: context.l10n.editMobileNumber,
         subtitle: context.l10n.updateContactNumber,
-        icon: Icons.phone_rounded,
         submitLabel: context.l10n.saveMobileNumber,
         fields: [
           AdminFormField(
@@ -56,22 +56,17 @@ class AdminProfileScreen extends ConsumerWidget {
       disposeSheetControllers([mobile]);
 
       if (saved == true && context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.mobileNumberUpdated),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+        showShineToast(context, context.l10n.mobileNumberUpdated);
       }
     }
 
     Future<void> editAddress() async {
       final address = TextEditingController(text: user.address ?? '');
 
-      final saved = await showAdminFormSheet<bool>(
+      final saved = await showAdminFormSheet(
         context: context,
         title: context.l10n.editOfficeAddress,
         subtitle: context.l10n.updateAdminAddress,
-        icon: Icons.location_on_rounded,
         submitLabel: context.l10n.saveAddress,
         fields: [
           AdminFormField(
@@ -97,11 +92,7 @@ class AdminProfileScreen extends ConsumerWidget {
       disposeSheetControllers([address]);
 
       if (saved == true && context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.officeAddressUpdated),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+        showShineToast(context, context.l10n.officeAddressUpdated);
       }
     }
 
@@ -109,11 +100,10 @@ class AdminProfileScreen extends ConsumerWidget {
       final newPassword = TextEditingController();
       final confirmPassword = TextEditingController();
 
-      final changed = await showAdminFormSheet<bool>(
+      final changed = await showAdminFormSheet(
         context: context,
         title: context.l10n.changePassword,
         subtitle: context.l10n.chooseNewPassword,
-        icon: Icons.lock_reset_rounded,
         submitLabel: context.l10n.changePassword,
         fields: [
           AdminFormField(
@@ -160,11 +150,7 @@ class AdminProfileScreen extends ConsumerWidget {
       disposeSheetControllers([newPassword, confirmPassword]);
 
       if (changed == true && context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.passwordChangedSuccessfully),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+        showShineToast(context, context.l10n.passwordChangedSuccessfully);
       }
     }
 

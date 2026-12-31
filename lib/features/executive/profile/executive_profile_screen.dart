@@ -23,7 +23,10 @@ import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/language_picker.dart';
 import '../../../shared/widgets/profile_photo_editor.dart';
 import '../../../shared/widgets/shine_buttons.dart';
+import '../../../shared/widgets/shine_sheet.dart';
+import '../../../shared/widgets/ux_components.dart';
 import '../../../shared/widgets/user_avatar.dart';
+import '../../../shared/widgets/shine_toast.dart';
 
 class ExecutiveProfileScreen extends ConsumerStatefulWidget {
   const ExecutiveProfileScreen({super.key});
@@ -66,9 +69,7 @@ class _ExecutiveProfileScreenState extends ConsumerState<ExecutiveProfileScreen>
         1 => context.l10n.oneHarvestReminderTest,
         _ => context.l10n.harvestRemindersScheduledTest(count),
       };
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-      );
+      showShineToast(context, message);
     } finally {
       if (mounted) setState(() => _testingNotification = false);
     }
@@ -79,9 +80,7 @@ class _ExecutiveProfileScreenState extends ConsumerState<ExecutiveProfileScreen>
     try {
       await NotificationService.instance.showTestHarvestNotification();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.testNotificationSent)),
-      );
+      showShineToast(context, context.l10n.testNotificationSent);
     } finally {
       if (mounted) setState(() => _testingNotification = false);
     }
@@ -199,23 +198,13 @@ class _ExecutiveProfileScreenState extends ConsumerState<ExecutiveProfileScreen>
   }
 
   Future<void> _openUpdateLocationSheet(User user) async {
-    final updated = await showModalBottomSheet<bool>(
+    final updated = await showShineSheetBody<bool>(
       context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surfaceCard,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (ctx) => _UpdateLocationSheet(user: user),
+      builder: (_) => _UpdateLocationSheet(user: user),
     );
     if (updated == true && mounted) {
       bumpAppRefresh(ref);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.homeLocationUpdated),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      showShineToast(context, context.l10n.homeLocationUpdated);
     }
   }
 }
@@ -681,12 +670,7 @@ class _PasswordSecurityCardState extends ConsumerState<_PasswordSecurityCard> {
         _pending = false;
       });
       _setStatus(context.l10n.passwordUpdated);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.passwordUpdated),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      showShineToast(context, context.l10n.passwordUpdated);
     } catch (e) {
       if (!mounted) return;
       _setStatus(formatApiError(e), error: true);
@@ -1079,177 +1063,144 @@ class _UpdateLocationSheetState extends ConsumerState<_UpdateLocationSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final bottom = MediaQuery.viewInsetsOf(context).bottom;
-    return Padding(
-      padding: EdgeInsets.only(bottom: bottom),
-      child: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: AppColors.borderSubtle,
-                    borderRadius: BorderRadius.circular(99),
-                  ),
-                ),
+    return ShineSheetBody(
+      title: context.l10n.updateHomeLocation,
+      subtitle: context.l10n.chooseHomeLocation,
+      footer: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (_error != null) ...[
+            FriendlyErrorBanner(
+              message: _error!,
+              icon: Icons.error_outline_rounded,
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
+          ShinePrimaryButton(
+            label: context.l10n.saveLocation,
+            isLoading: _busy,
+            onPressed: _save,
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SegmentedButton<int>(
+            segments: [
+              ButtonSegment(
+                value: 0,
+                label: Text(context.l10n.enterManually),
+                icon: Icon(Icons.edit_location_alt_outlined),
               ),
-              SizedBox(height: 16),
-              Text(context.l10n.updateHomeLocation,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
-              ),
-              SizedBox(height: 6),
-              Text(context.l10n.chooseHomeLocation,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-              ),
-              SizedBox(height: 16),
-              SegmentedButton<int>(
-                segments: [
-                  ButtonSegment(
-                    value: 0,
-                    label: Text(context.l10n.enterManually),
-                    icon: Icon(Icons.edit_location_alt_outlined),
-                  ),
-                  ButtonSegment(
-                    value: 1,
-                    label: Text(context.l10n.currentLocation),
-                    icon: Icon(Icons.gps_fixed_rounded),
-                  ),
-                ],
-                selected: {_mode},
-                onSelectionChanged: _busy
-                    ? null
-                    : (values) => setState(() {
-                          _mode = values.first;
-                          _error = null;
-                          _status = null;
-                        }),
-              ),
-              SizedBox(height: 16),
-              if (_mode == 0) ...[
-                AddressAutocompleteField(
-                  controller: _address,
-                  pincodeController: _pincode,
-                  label: context.l10n.address,
-                  hint: context.l10n.startTypingToSearch,
-                  onSelected: (result) {
-                    setState(() {
-                      _lat = result.point.latitude;
-                      _lng = result.point.longitude;
-                      _resolvedAddress = result.displayName;
-                      _status = context.l10n.suggestionSelected;
-                      _error = null;
-                    });
-                  },
-                ),
-                SizedBox(height: 12),
-                TextField(
-                  controller: _pincode,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    labelText: context.l10n.pinCodeOptional,
-                    hintText: context.l10n.pinCodeHint,
-                    prefixIcon: Icon(Icons.markunread_mailbox_outlined),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                ShineSecondaryButton(
-                  label: _busy
-                      ? context.l10n.locating
-                      : context.l10n.locateFromAddress,
-                  onPressed: _busy ? null : _locateFromAddress,
-                ),
-              ] else ...[
-                Text(
-                  context.l10n.weWillUsePhoneGps,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                ),
-                const SizedBox(height: 12),
-                ShineSecondaryButton(
-                  label: _busy
-                      ? context.l10n.fetching
-                      : context.l10n.fetchCurrentLocation,
-                  onPressed: _busy ? null : _fetchCurrentLocation,
-                ),
-              ],
-              if (_lat != null && _lng != null) ...[
-                const SizedBox(height: 14),
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: AppColors.primarySoft.withValues(alpha: 0.4),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.borderSubtle),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        context.l10n.pinCoordinates(
-                          _lat!.toStringAsFixed(5),
-                          _lng!.toStringAsFixed(5),
-                        ),
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.primaryDark,
-                            ),
-                      ),
-                      if (_resolvedAddress != null) ...[
-                        const SizedBox(height: 4),
-                        Text(
-                          _resolvedAddress!,
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ],
-              if (_status != null) ...[
-                const SizedBox(height: 10),
-                Text(
-                  _status!,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.secondary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                ),
-              ],
-              if (_error != null) ...[
-                SizedBox(height: 10),
-                Text(
-                  _error!,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.error,
-                        fontWeight: FontWeight.w600,
-                      ),
-                ),
-              ],
-              SizedBox(height: 16),
-              ShinePrimaryButton(
-                label:
-                    _busy ? context.l10n.saving : context.l10n.saveLocation,
-                onPressed: _busy ? null : _save,
-              ),
-              SizedBox(height: 8),
-              ShineSecondaryButton(
-                label: context.l10n.cancel,
-                onPressed: _busy ? null : () => Navigator.pop(context, false),
+              ButtonSegment(
+                value: 1,
+                label: Text(context.l10n.currentLocation),
+                icon: Icon(Icons.gps_fixed_rounded),
               ),
             ],
+            selected: {_mode},
+            onSelectionChanged: _busy
+                ? null
+                : (values) => setState(() {
+                      _mode = values.first;
+                      _error = null;
+                      _status = null;
+                    }),
           ),
-        ),
+          SizedBox(height: 16),
+          if (_mode == 0) ...[
+            AddressAutocompleteField(
+              controller: _address,
+              pincodeController: _pincode,
+              label: context.l10n.address,
+              hint: context.l10n.startTypingToSearch,
+              onSelected: (result) {
+                setState(() {
+                  _lat = result.point.latitude;
+                  _lng = result.point.longitude;
+                  _resolvedAddress = result.displayName;
+                  _status = context.l10n.suggestionSelected;
+                  _error = null;
+                });
+              },
+            ),
+            SizedBox(height: 12),
+            TextField(
+              controller: _pincode,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(
+                labelText: context.l10n.pinCodeOptional,
+                hintText: context.l10n.pinCodeHint,
+                prefixIcon: Icon(Icons.markunread_mailbox_outlined),
+              ),
+            ),
+            const SizedBox(height: 12),
+            ShineSecondaryButton(
+              label: _busy
+                  ? context.l10n.locating
+                  : context.l10n.locateFromAddress,
+              onPressed: _busy ? null : _locateFromAddress,
+            ),
+          ] else ...[
+            Text(
+              context.l10n.weWillUsePhoneGps,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+            ),
+            const SizedBox(height: 12),
+            ShineSecondaryButton(
+              label: _busy
+                  ? context.l10n.fetching
+                  : context.l10n.fetchCurrentLocation,
+              onPressed: _busy ? null : _fetchCurrentLocation,
+            ),
+          ],
+          if (_lat != null && _lng != null) ...[
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppColors.primarySoft.withValues(alpha: 0.4),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.borderSubtle),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.pinCoordinates(
+                      _lat!.toStringAsFixed(5),
+                      _lng!.toStringAsFixed(5),
+                    ),
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primaryDark,
+                        ),
+                  ),
+                  if (_resolvedAddress != null) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      _resolvedAddress!,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+          if (_status != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              _status!,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.secondary,
+                    fontWeight: FontWeight.w600,
+                  ),
+            ),
+          ],
+        ],
       ),
     );
   }

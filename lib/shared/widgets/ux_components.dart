@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../../core/network/api_exception.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_theme.dart';
 import '../../data/models/enums.dart';
 import '../utils/enum_l10n.dart';
 import '../utils/l10n_ext.dart';
@@ -78,30 +79,38 @@ class FriendlyErrorBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: AppColors.errorSoft,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-        border: Border.all(color: AppColors.error.withValues(alpha: 0.2)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, color: AppColors.error, size: 22),
-          SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              message,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textPrimary,
-                  ),
-            ),
+    return Semantics(
+      liveRegion: true,
+      child: DecoratedBox(
+        decoration: ShapeDecoration(
+          color: AppColors.errorSoft,
+          shape: AppTheme.shape(AppSpacing.radiusMd),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.md,
+            AppSpacing.sm,
+            AppSpacing.md,
           ),
-          if (onRetry != null)
-            TextButton(onPressed: onRetry, child: Text(context.l10n.retry)),
-        ],
+          child: Row(
+            children: [
+              Icon(icon, color: AppColors.error, size: 24),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Text(
+                  message,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(color: AppColors.ink),
+                ),
+              ),
+              if (onRetry != null)
+                TextButton(onPressed: onRetry, child: Text(context.l10n.retry)),
+            ],
+          ),
+        ),
       ),
     );
   }

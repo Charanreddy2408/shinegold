@@ -36,16 +36,11 @@ void main() {
 
       await tester.pumpWidget(
         _app(
-          Builder(
-            builder: (context) => Scaffold(
+          Consumer(
+            builder: (context, ref, _) => Scaffold(
               body: Center(
                 child: ElevatedButton(
-                  onPressed: () => showModalBottomSheet<void>(
-                    context: context,
-                    backgroundColor: Colors.transparent,
-                    isScrollControlled: true,
-                    builder: (_) => const AdminMoreSheet(),
-                  ),
+                  onPressed: () => showAdminMoreSheet(context, ref),
                   child: const Text('open'),
                 ),
               ),
@@ -88,16 +83,11 @@ void main() {
         _app(
           MediaQuery(
             data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
-            child: Builder(
-              builder: (context) => Scaffold(
+            child: Consumer(
+              builder: (context, ref, _) => Scaffold(
                 body: Center(
                   child: ElevatedButton(
-                    onPressed: () => showModalBottomSheet<void>(
-                      context: context,
-                      backgroundColor: Colors.transparent,
-                      isScrollControlled: true,
-                      builder: (_) => const AdminMoreSheet(),
-                    ),
+                    onPressed: () => showAdminMoreSheet(context, ref),
                     child: const Text('open'),
                   ),
                 ),
@@ -169,8 +159,8 @@ void main() {
 
       await tester.pumpWidget(
         _app(
-          Builder(
-            builder: (context) => Scaffold(
+          Consumer(
+            builder: (context, ref, _) => Scaffold(
               body: Center(
                 child: ElevatedButton(
                   onPressed: () => showLanguagePicker(context),

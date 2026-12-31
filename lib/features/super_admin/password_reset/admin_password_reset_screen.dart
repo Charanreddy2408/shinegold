@@ -12,6 +12,7 @@ import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/shine_toast.dart';
 
 class AdminPasswordResetScreen extends ConsumerStatefulWidget {
   const AdminPasswordResetScreen({super.key});
@@ -90,23 +91,11 @@ class _AdminPasswordResetScreenState
             requestId: request.id,
           );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            context.l10n.approvedCanSetPassword(request.employeeId),
-          ),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      showShineToast(context, context.l10n.approvedCanSetPassword(request.employeeId));
       await _load();
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(formatApiError(e)),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      showShineToast(context, formatApiError(e), isError: true);
     }
   }
 

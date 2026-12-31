@@ -3,59 +3,35 @@ import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../core/network/api_exception.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_spacing.dart';
 import '../utils/contact_launcher.dart';
 import 'shine_buttons.dart';
+import 'shine_sheet.dart';
 import 'user_avatar.dart';
+import 'ux_components.dart';
 import '../utils/acres_format.dart';
 import '../utils/l10n_ext.dart';
 
-/// Slide-up form sheet with gradient header — replaces plain AlertDialogs.
-///
-/// Validation / API errors stay inside the sheet (field messages + sticky
-/// banner). Never shows a SnackBar on the screen behind the modal.
-Future<T?> showAdminFormSheet<T>({
+/// The one form sheet for admin tasks. Mistakes and server errors show inside
+/// it, and it returns true once [onSubmit] has worked.
+Future<bool?> showAdminFormSheet({
   required BuildContext context,
   required String title,
   required String subtitle,
-  required IconData icon,
   required List<Widget> fields,
   required String submitLabel,
   required Future<void> Function() onSubmit,
-}) {
-  // Clear any leftover snackbars from the parent Team / shell scaffold so
-  // they cannot sit under / above the modal.
-  ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
-
-  return showModalBottomSheet<T>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    backgroundColor: Colors.transparent,
-    barrierColor: Colors.black.withValues(alpha: 0.45),
-    builder: (ctx) {
-      // Local messenger so accidental SnackBars stay off the Team list.
-      // Align bottom — a full-screen Scaffold body otherwise parks the
-      // DraggableScrollableSheet at the top (under the status bar).
-      return ScaffoldMessenger(
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          resizeToAvoidBottomInset: true,
-          body: Align(
-            alignment: Alignment.bottomCenter,
-            child: _AdminFormSheet(
-              title: title,
-              subtitle: subtitle,
-              icon: icon,
-              fields: fields,
-              submitLabel: submitLabel,
-              onSubmit: onSubmit,
-            ),
-          ),
-        ),
-      );
-    },
-  );
-}
+}) =>
+    showShineSheetBody<bool>(
+      context: context,
+      builder: (_) => _AdminFormSheet(
+        title: title,
+        subtitle: subtitle,
+        fields: fields,
+        submitLabel: submitLabel,
+        onSubmit: onSubmit,
+      ),
+    );
 
 /// Dispose text controllers after the bottom sheet has finished unmounting.
 /// Calling [TextEditingController.dispose] immediately causes rebuild crashes
@@ -74,7 +50,6 @@ class _AdminFormSheet extends StatefulWidget {
   const _AdminFormSheet({
     required this.title,
     required this.subtitle,
-    required this.icon,
     required this.fields,
     required this.submitLabel,
     required this.onSubmit,
@@ -82,7 +57,6 @@ class _AdminFormSheet extends StatefulWidget {
 
   final String title;
   final String subtitle;
-  final IconData icon;
   final List<Widget> fields;
   final String submitLabel;
   final Future<void> Function() onSubmit;
@@ -96,26 +70,15 @@ class _AdminFormSheetState extends State<_AdminFormSheet> {
   String? _error;
   bool _attemptedSubmit = false;
   final _formKey = GlobalKey<FormState>();
-  ScrollController? _scrollController;
 
   Future<void> _handleSubmit() async {
     if (_submitting) return;
     FocusManager.instance.primaryFocus?.unfocus();
-    // Never leak toast onto Team while validating / submitting.
-    ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
-
     setState(() => _attemptedSubmit = true);
 
     final form = _formKey.currentState;
     if (form == null || !form.validate()) {
       setState(() => _error = context.l10n.pleaseFixHighlightedFields);
-      if (_scrollController != null && _scrollController!.hasClients) {
-        _scrollController!.animateTo(
-          0,
-          duration: const Duration(milliseconds: 280),
-          curve: Curves.easeOutCubic,
-        );
-      }
       return;
     }
 
@@ -126,12 +89,9 @@ class _AdminFormSheetState extends State<_AdminFormSheet> {
     try {
       await widget.onSubmit();
       if (!mounted) return;
-      await Future<void>.delayed(const Duration(milliseconds: 80));
-      if (!mounted) return;
       Navigator.of(context).pop(true);
     } catch (e) {
       if (!mounted) return;
-      // In-sheet banner only — never SnackBar (that paints on Team behind).
       setState(() {
         _submitting = false;
         _error = formatApiError(e);
@@ -141,187 +101,40 @@ class _AdminFormSheetState extends State<_AdminFormSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-    final screenHeight = MediaQuery.sizeOf(context).height;
-    // Cap sheet height so the rounded top stays below the status bar.
-    final maxHeight = (screenHeight * 0.88).clamp(360.0, screenHeight - 48);
-
-    return Padding(
-      padding: EdgeInsets.only(bottom: bottomInset),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: maxHeight),
-        child: DraggableScrollableSheet(
-          initialChildSize: 1,
-          minChildSize: 0.72,
-          maxChildSize: 1,
-          expand: false,
-          builder: (_, scrollController) {
-            _scrollController = scrollController;
-            return Material(
-              color: AppColors.surfaceCard,
-              elevation: 12,
-              shadowColor: AppColors.shadowGold,
-              borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(28)),
-              clipBehavior: Clip.antiAlias,
-              child: Column(
-                children: [
-                  const SizedBox(height: 10),
-                  Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: AppColors.borderSubtle,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                  Container(
-                    margin: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      gradient: AppColors.gradientHeader,
-                      borderRadius: BorderRadius.circular(18),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: AppColors.shadowGold,
-                          blurRadius: 14,
-                          offset: Offset(0, 5),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.18),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Icon(
-                            widget.icon,
-                            color: Colors.white,
-                            size: 22,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                widget.title,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleMedium
-                                    ?.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                widget.subtitle,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
-                                    ?.copyWith(
-                                      color: Colors.white
-                                          .withValues(alpha: 0.88),
-                                    ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Expanded(
-                    child: Form(
-                      key: _formKey,
-                      autovalidateMode: _attemptedSubmit
-                          ? AutovalidateMode.always
-                          : AutovalidateMode.onUserInteraction,
-                      child: ListView(
-                        controller: scrollController,
-                        padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-                        children: [
-                          for (final field in widget.fields)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 14),
-                              child: field,
-                            ),
-                          const SizedBox(height: 8),
-                        ],
-                      ),
-                    ),
-                  ),
-                  if (_error != null)
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                      child: Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: AppColors.errorSoft,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: AppColors.error.withValues(alpha: 0.35),
-                          ),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Icon(
-                              Icons.error_outline_rounded,
-                              color: AppColors.error,
-                              size: 20,
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                _error!,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyMedium
-                                    ?.copyWith(
-                                      color: AppColors.error,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  SafeArea(
-                    top: false,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                      child: Column(
-                        children: [
-                          ShinePrimaryButton(
-                            label: widget.submitLabel,
-                            icon: Icons.check_rounded,
-                            isLoading: _submitting,
-                            onPressed: _submitting ? null : _handleSubmit,
-                          ),
-                          SizedBox(height: 8),
-                          ShineSecondaryButton(
-                            label: context.l10n.cancel,
-                            onPressed: _submitting
-                                ? null
-                                : () => Navigator.pop(context),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
+    return Form(
+      key: _formKey,
+      autovalidateMode: _attemptedSubmit
+          ? AutovalidateMode.always
+          : AutovalidateMode.onUserInteraction,
+      child: ShineSheetBody(
+        title: widget.title,
+        subtitle: widget.subtitle,
+        footer: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Beside the button, so it is seen without scrolling.
+            if (_error != null) ...[
+              FriendlyErrorBanner(
+                message: _error!,
+                icon: Icons.error_outline_rounded,
               ),
-            );
-          },
+              const SizedBox(height: AppSpacing.md),
+            ],
+            ShinePrimaryButton(
+              label: widget.submitLabel,
+              isLoading: _submitting,
+              onPressed: _submitting ? null : _handleSubmit,
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            for (final field in widget.fields)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+                child: field,
+              ),
+          ],
         ),
       ),
     );
@@ -712,116 +525,6 @@ class _StatusDot extends StatelessWidget {
         ],
       ),
     );
-  }
-}
-
-/// Polished menu tile for admin More sheet.
-class AdminMenuTile extends StatefulWidget {
-  const AdminMenuTile({
-    super.key,
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.color,
-    required this.onTap,
-    this.delay = Duration.zero,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final Color color;
-  final VoidCallback onTap;
-  final Duration delay;
-
-  @override
-  State<AdminMenuTile> createState() => _AdminMenuTileState();
-}
-
-class _AdminMenuTileState extends State<AdminMenuTile> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: GestureDetector(
-        onTapDown: (_) => setState(() => _pressed = true),
-        onTapUp: (_) => setState(() => _pressed = false),
-        onTapCancel: () => setState(() => _pressed = false),
-        onTap: widget.onTap,
-        child: AnimatedScale(
-          scale: _pressed ? 0.97 : 1.0,
-          duration: const Duration(milliseconds: 120),
-          child: Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceCard,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: AppColors.borderSubtle),
-              boxShadow: [
-                BoxShadow(
-                  color: widget.color.withValues(alpha: 0.08),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        widget.color.withValues(alpha: 0.2),
-                        widget.color.withValues(alpha: 0.06),
-                      ],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Icon(widget.icon, color: widget.color, size: 22),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        widget.title,
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
-                      ),
-                      Text(
-                        widget.subtitle,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: AppColors.textMuted,
-                            ),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: widget.color.withValues(alpha: 0.7),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    )
-        .animate()
-        .fadeIn(delay: widget.delay, duration: 350.ms)
-        .slideX(
-          begin: 0.06,
-          end: 0,
-          delay: widget.delay,
-          curve: Curves.easeOutCubic,
-        );
   }
 }
 

@@ -22,6 +22,7 @@ import '../../../shared/widgets/ux_components.dart';
 import '../../../shared/utils/contact_launcher.dart';
 import '../../../shared/utils/acres_format.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/shine_toast.dart';
 
 class AdminExecutiveProfileScreen extends ConsumerStatefulWidget {
   const AdminExecutiveProfileScreen({
@@ -112,9 +113,7 @@ class _AdminExecutiveProfileScreenState
       if (mounted) setState(() => _executive = updated);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(formatApiError(e))),
-        );
+        showShineToast(context, formatApiError(e), isError: true);
       }
     }
   }

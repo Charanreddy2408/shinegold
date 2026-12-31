@@ -17,8 +17,27 @@ Future<T?> showShineSheet<T>({
   required WidgetBuilder builder,
   WidgetBuilder? footer,
   bool fills = false,
+}) =>
+    showShineSheetBody<T>(
+      context: context,
+      builder: (context) => ShineSheetBody(
+        title: title,
+        subtitle: subtitle,
+        footer: footer?.call(context),
+        fills: fills,
+        child: builder(context),
+      ),
+    );
+
+/// The same sheet for content that changes itself, such as a form.
+/// [builder] returns a widget that builds a [ShineSheetBody].
+Future<T?> showShineSheetBody<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
 }) {
   final still = AppMotion.reduced(context);
+  // A message from the page behind would sit half hidden under the sheet.
+  ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
@@ -31,13 +50,7 @@ Future<T?> showShineSheet<T>({
       curve: AppMotion.drawer,
       reverseCurve: AppMotion.drawer.flipped,
     ),
-    builder: (context) => ShineSheetBody(
-      title: title,
-      subtitle: subtitle,
-      footer: footer?.call(context),
-      fills: fills,
-      child: builder(context),
-    ),
+    builder: builder,
   );
 }
 

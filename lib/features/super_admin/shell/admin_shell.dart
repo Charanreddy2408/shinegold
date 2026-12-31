@@ -130,13 +130,7 @@ class _AdminShellState extends ConsumerState<AdminShell>
   }
 
   void _openMore() {
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      barrierColor: Colors.black.withValues(alpha: 0.45),
-      isScrollControlled: true,
-      builder: (_) => const AdminMoreSheet(),
-    );
+    unawaited(showAdminMoreSheet(context, ref));
   }
 
   @override

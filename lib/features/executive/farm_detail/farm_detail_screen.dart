@@ -32,6 +32,8 @@ import '../../../shared/utils/media_url.dart';
 import '../../../shared/widgets/visit_log_tile.dart';
 import '../../../shared/utils/acres_format.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/shine_toast.dart';
+import 'harvest_date_sheet.dart';
 
 class FarmDetailScreen extends ConsumerStatefulWidget {
   const FarmDetailScreen({super.key, required this.farmId});
@@ -107,133 +109,23 @@ class _FarmDetailScreenState extends ConsumerState<FarmDetailScreen> {
     final farm = _farm;
     if (farm == null || _updatingHarvest) return;
 
-    final reasonController = TextEditingController();
-    DateTime selected =
-        farm.hasHarvestDate ? farm.harvestDate : DateTime.now();
-
-    final confirmed = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surfaceCard,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (ctx) {
-        return StatefulBuilder(
-          builder: (ctx, setModalState) {
-            return Padding(
-              padding: EdgeInsets.only(
-                left: 20,
-                right: 20,
-                top: 20,
-                bottom: MediaQuery.of(ctx).viewInsets.bottom + 20,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(context.l10n.updateHarvestDate,
-                    style: Theme.of(ctx).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w800,
-                        ),
-                  ),
-                  SizedBox(height: 6),
-                  Text(
-                    farm.hasHarvestDate
-                        ? ctx.l10n.currentHarvestDate(
-                            DateFormat('dd MMM yyyy').format(farm.harvestDate),
-                          )
-                        : ctx.l10n.currentNotSet,
-                    style: Theme.of(ctx).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.textSecondary,
-                        ),
-                  ),
-                  SizedBox(height: 16),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.event_rounded, color: AppColors.primary),
-                    title: Text(DateFormat('dd MMM yyyy').format(selected)),
-                    subtitle: Text(context.l10n.tapToPickNewDate),
-                    onTap: () async {
-                      final picked = await showDatePicker(
-                        context: ctx,
-                        initialDate: selected,
-                        firstDate: DateTime(2020),
-                        lastDate: DateTime.now().add(const Duration(days: 365 * 3)),
-                      );
-                      if (picked != null) {
-                        setModalState(() => selected = picked);
-                      }
-                    },
-                  ),
-                  SizedBox(height: 8),
-                  TextField(
-                    controller: reasonController,
-                    maxLines: 2,
-                    maxLength: 500,
-                    decoration: InputDecoration(
-                      labelText: context.l10n.reasonOptional,
-                      hintText: context.l10n.whyHarvestDateChanging,
-                    ),
-                  ),
-                  SizedBox(height: 12),
-                  ShinePrimaryButton(
-                    label: context.l10n.saveHarvestDate,
-                    onPressed: () => Navigator.pop(ctx, true),
-                  ),
-                  SizedBox(height: 8),
-                  ShineSecondaryButton(
-                    label: context.l10n.cancel,
-                    onPressed: () => Navigator.pop(ctx, false),
-                  ),
-                ],
-              ),
-            );
-          },
-        );
-      },
-    );
-
-    final reason = reasonController.text.trim();
-    reasonController.dispose();
-    if (confirmed != true || !mounted) return;
-
-    final sameDay = farm.hasHarvestDate &&
-        selected.year == farm.harvestDate.year &&
-        selected.month == farm.harvestDate.month &&
-        selected.day == farm.harvestDate.day;
-    if (sameDay) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.pickDifferentDateToSave),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-      return;
-    }
+    final change = await showHarvestDateSheet(context, farm);
+    if (change == null || !mounted) return;
 
     setState(() => _updatingHarvest = true);
     try {
       await ref.read(farmRepositoryProvider).updateHarvestDate(
             farm.id,
-            harvestDate: selected,
-            reason: reason.isEmpty ? null : reason,
+            harvestDate: change.date,
+            reason: change.reason,
           );
       bumpAppRefresh(ref);
       await _load();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.harvestDateUpdated),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      showShineToast(context, context.l10n.harvestDateUpdated);
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(formatApiError(e)),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      showShineToast(context, formatApiError(e), isError: true);
     } finally {
       if (mounted) setState(() => _updatingHarvest = false);
     }

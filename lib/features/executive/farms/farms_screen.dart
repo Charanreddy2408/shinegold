@@ -21,6 +21,7 @@ import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_card.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
+import '../../../shared/widgets/shine_sheet.dart';
 import '../../../shared/widgets/ux_components.dart';
 import '../../../shared/utils/l10n_ext.dart';
 
@@ -119,89 +120,35 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
   }
 
   Future<void> _showFilters() async {
-    await showModalBottomSheet<void>(
+    // Chosen in the sheet and applied only by its button.
+    var order = _filter.sortOrder;
+    final applied = await showShineSheet<bool>(
       context: context,
-      backgroundColor: AppColors.surfaceCard,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      title: context.l10n.filters,
+      builder: (_) => StatefulBuilder(
+        builder: (context, setSheet) => RadioGroup<SortOrder>(
+          groupValue: order,
+          onChanged: (value) => setSheet(() => order = value ?? order),
+          child: Column(
+            children: [
+              for (final option in SortOrder.values)
+                RadioListTile<SortOrder>(
+                  value: option,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(_sortLabel(context, option)),
+                ),
+            ],
+          ),
+        ),
       ),
-      builder: (ctx) {
-        return StatefulBuilder(
-          builder: (context, setModalState) {
-            return Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Container(
-                      width: 40,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: AppColors.borderSubtle,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Text(context.l10n.filters,
-                          style: Theme.of(context).textTheme.titleLarge),
-                      const Spacer(),
-                      TextButton(
-                        onPressed: () {
-                          setModalState(() => _filter = const FarmFilter());
-                        },
-                        child: Text(context.l10n.clearAll),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: SortOrder.values.map((s) {
-                      return FilterChip(
-                        label: Text(_sortLabel(context, s)),
-                        selected: _filter.sortOrder == s,
-                        onSelected: (_) {
-                          setModalState(() {
-                            _filter = _filter.copyWith(sortOrder: s);
-                          });
-                        },
-                      );
-                    }).toList(),
-                  ),
-                  SizedBox(height: 20),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: () => Navigator.pop(ctx),
-                          child: Text(context.l10n.cancel),
-                        ),
-                      ),
-                      SizedBox(width: 12),
-                      Expanded(
-                        child: FilledButton(
-                          onPressed: () {
-                            Navigator.pop(ctx);
-                            _loadFarms(isRefresh: _farms.isNotEmpty);
-                          },
-                          child: Text(context.l10n.apply),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            );
-          },
-        );
-      },
+      footer: (sheet) => ShinePrimaryButton(
+        label: context.l10n.apply,
+        onPressed: () => Navigator.pop(sheet, true),
+      ),
     );
+    if (applied != true || !mounted || order == _filter.sortOrder) return;
+    setState(() => _filter = _filter.copyWith(sortOrder: order));
+    await _loadFarms(isRefresh: _farms.isNotEmpty);
   }
 
   String _sortLabel(BuildContext context, SortOrder s) {

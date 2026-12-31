@@ -17,6 +17,7 @@ import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import 'admin_executive_profile_screen.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/shine_toast.dart';
 
 class ExecutivesScreen extends ConsumerStatefulWidget {
   const ExecutivesScreen({super.key});
@@ -88,11 +89,10 @@ class _ExecutivesScreenState extends ConsumerState<ExecutivesScreen> {
     final homeLocation = _HomeLocationDraft();
     String? assignedEmployeeId;
 
-    final created = await showAdminFormSheet<bool>(
+    final created = await showAdminFormSheet(
       context: context,
       title: context.l10n.addExecutive,
       subtitle: context.l10n.addressPinLocateInfo,
-      icon: Icons.person_add_alt_1_rounded,
       submitLabel: context.l10n.createExecutive,
       fields: [
         AdminFormField(
@@ -241,9 +241,7 @@ class _ExecutivesScreenState extends ConsumerState<ExecutivesScreen> {
       final idNote = assignedEmployeeId == null || assignedEmployeeId!.isEmpty
           ? l10n.executiveCreated
           : l10n.executiveCreatedWithId(assignedEmployeeId!);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(idNote)),
-      );
+      showShineToast(context, idNote);
     }
   }
 
