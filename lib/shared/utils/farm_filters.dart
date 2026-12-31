@@ -43,6 +43,7 @@ class FarmListQuery {
               false,
         QuickFarmFilter.completed => farm.status == FarmVisitStatus.visited ||
             farm.status == FarmVisitStatus.harvested,
+        QuickFarmFilter.unassigned => farm.hasNoExecutive,
       };
 
   List<Farm> run(List<Farm> farms) {

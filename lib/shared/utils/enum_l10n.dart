@@ -27,6 +27,7 @@ extension QuickFarmFilterL10n on QuickFarmFilter {
         QuickFarmFilter.harvestSoon => l10n.harvestSoon,
         QuickFarmFilter.recentlyVisited => l10n.filterRecentlyVisited,
         QuickFarmFilter.completed => l10n.completed,
+        QuickFarmFilter.unassigned => l10n.filterNoExecutive,
       };
 }
 

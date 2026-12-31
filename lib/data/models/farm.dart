@@ -23,14 +23,14 @@ class Farmer {
   final String? photoUrl;
   final int farmsCount;
 
-  String get displayName => name.trim().isNotEmpty ? name.trim() : 'Unnamed farmer';
+  String get displayName =>
+      name.trim().isNotEmpty ? name.trim() : 'Unnamed farmer';
 
   factory Farmer.fromJson(Map<String, dynamic> json) => Farmer(
         id: json['id']?.toString() ?? '',
         name: json['name'] as String? ?? '',
-        mobile: json['mobile'] as String? ??
-            json['mobile_number'] as String? ??
-            '',
+        mobile:
+            json['mobile'] as String? ?? json['mobile_number'] as String? ?? '',
         gender: _parseGender(json['gender']),
         age: json['age'] as int?,
         aadharNumber: json['aadhar_number'] as String? ??
@@ -92,9 +92,7 @@ class VisitLog {
         (durationSeconds != null ? (durationSeconds / 60).round() : 0);
 
     return VisitLog(
-      id: json['id']?.toString() ??
-          json['visit_id']?.toString() ??
-          '',
+      id: json['id']?.toString() ?? json['visit_id']?.toString() ?? '',
       farmId: json['farm_id']?.toString() ?? '',
       date: DateTime.parse(
         (json['date'] ?? json['checkin_time']) as String,
@@ -118,8 +116,8 @@ class VisitLog {
               ?.map((e) => e as String)
               .toList() ??
           [],
-      voiceNoteUrl: json['voice_note'] as String? ??
-          json['voice_note_url'] as String?,
+      voiceNoteUrl:
+          json['voice_note'] as String? ?? json['voice_note_url'] as String?,
     );
   }
 }
@@ -171,6 +169,7 @@ class Farm {
   final String? onboardedByName;
   final Farmer farmer;
   final FarmVisitStatus status;
+
   /// Null when nobody has reported it. Never assume healthy.
   final FarmHealthStatus? healthStatus;
   final DateTime? lastVisited;
@@ -198,6 +197,19 @@ class Farm {
     return next.isAfter(DateTime.now());
   }
 
+  bool get hasNoExecutive => team.isEmpty;
+
+  /// Everyone who looks after the farm. Some replies only name one person.
+  List<AssignedExecutive> get team => assignedExecutives.isNotEmpty
+      ? assignedExecutives
+      : [
+          if (assignedExecutiveId.isNotEmpty)
+            AssignedExecutive(
+              id: assignedExecutiveId,
+              name: assignedExecutiveName,
+            ),
+        ];
+
   /// Open for a visit now: never visited, one already started, or the wait
   /// since the last visit is over.
   bool get needsVisit => switch (status) {
@@ -213,20 +225,13 @@ class Farm {
     final next = nextVisitAvailableAt;
     if (next == null) return null;
     final remaining = next.difference(DateTime.now());
-    if (!remaining.isNegative && remaining.inDays == 0 && remaining.inHours > 0) {
+    if (!remaining.isNegative &&
+        remaining.inDays == 0 &&
+        remaining.inHours > 0) {
       return 1;
     }
     if (remaining.isNegative) return null;
     return remaining.inDays;
-  }
-
-  String? get nextVisitAvailabilityLabel {
-    if (!isInVisitCooldown) return null;
-    final days = daysUntilNextVisit;
-    if (days == null) return null;
-    if (days <= 0) return 'Available for visit soon';
-    final unit = days == 1 ? 'day' : 'days';
-    return 'Available in $days $unit';
   }
 
   factory Farm.fromUpcomingHarvest(Map<String, dynamic> json) {
@@ -434,6 +439,7 @@ class Farm {
     double? distanceKm,
     HarvestStatus? harvestStatus,
     FarmHealthStatus? healthStatus,
+    List<AssignedExecutive>? assignedExecutives,
   }) =>
       Farm(
         id: id,
@@ -446,9 +452,13 @@ class Farm {
         harvestType: harvestType,
         totalAcres: totalAcres,
         plantCount: plantCount,
-        assignedExecutiveId: assignedExecutiveId,
-        assignedExecutiveName: assignedExecutiveName,
-        assignedExecutives: assignedExecutives,
+        assignedExecutiveId: assignedExecutives == null
+            ? assignedExecutiveId
+            : assignedExecutives.firstOrNull?.id ?? '',
+        assignedExecutiveName: assignedExecutives == null
+            ? assignedExecutiveName
+            : assignedExecutives.firstOrNull?.name ?? '',
+        assignedExecutives: assignedExecutives ?? this.assignedExecutives,
         onboardedById: onboardedById,
         onboardedByName: onboardedByName,
         farmer: farmer,

@@ -176,7 +176,10 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
             ),
           ),
           ChoiceRow<QuickFarmFilter>(
-            values: QuickFarmFilter.values,
+            values: [
+              for (final filter in QuickFarmFilter.values)
+                if (filter != QuickFarmFilter.unassigned) filter,
+            ],
             selected: _filter,
             label: (filter) => _chipLabel(filter, all, query),
             onSelected: (filter) => _narrow(() => _filter = filter),

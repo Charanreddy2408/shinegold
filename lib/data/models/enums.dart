@@ -50,6 +50,9 @@ enum QuickFarmFilter {
   harvestSoon,
   recentlyVisited,
   completed,
+
+  /// Nobody looks after it yet. Only an admin can change that.
+  unassigned,
 }
 
 extension FarmHealthStatusUi on FarmHealthStatus {
