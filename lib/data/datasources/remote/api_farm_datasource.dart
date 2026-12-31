@@ -32,16 +32,20 @@ class ApiFarmDataSource implements FarmDataSource {
         'assigned_to': filter.assignedExecutiveId,
       if (userLat != null) 'lat': userLat,
       if (userLng != null) 'lng': userLng,
-      'page': filter.page,
-      'page_size': filter.pageSize,
+      'page_size': maxApiPageSize,
     });
 
-    final response = await _client.dio.get(
-      ApiEndpoints.farms,
-      queryParameters: params,
+    // Quick filters and totals below work on the full list, not one page.
+    var farms = await fetchAllPages(
+      (page) async {
+        final response = await _client.dio.get(
+          ApiEndpoints.farms,
+          queryParameters: {...params, 'page': page},
+        );
+        return parsePaginated(response.data, Farm.fromJson);
+      },
+      idOf: (farm) => farm.id,
     );
-
-    var farms = parseList(response.data, Farm.fromJson);
 
     if (filter.quickFilter == QuickFarmFilter.pending) {
       farms = farms
