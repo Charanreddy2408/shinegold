@@ -180,11 +180,20 @@ class ApiVisitDataSource implements VisitDataSource {
     VisitFilter filter,
   ) async {
     final params = _visitQueryParams(filter);
-    final response = await _client.dio.get(
-      ApiEndpoints.myVisits,
-      queryParameters: params,
+    return fetchAllPages(
+      (page) async {
+        final response = await _client.dio.get(
+          ApiEndpoints.myVisits,
+          queryParameters: {
+            ...params,
+            'page': page,
+            'page_size': maxApiPageSize,
+          },
+        );
+        return parsePaginated(response.data, Visit.fromJson);
+      },
+      idOf: (visit) => visit.id,
     );
-    return parseList(response.data, Visit.fromJson);
   }
 
   @override

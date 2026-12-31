@@ -268,7 +268,41 @@ class MockSeedData {
           endedAt: DateTime.now().subtract(const Duration(days: 5, hours: 1)),
           status: VisitStatus.completed,
           textNote: 'Crop in excellent condition.',
-          mcqAnswers: {'q1': 'Good', 'q2': 'No'},
+          photos: const [
+            'https://example.com/visit-2-a.jpg',
+            'https://example.com/visit-2-b.jpg',
+          ],
+          photoCount: 2,
+          voiceNotePath: 'https://example.com/visit-2.m4a',
+          hasVoiceNote: true,
+          formAnswers: const [
+            FormAnswerDisplay(
+              questionKey: 'tree_health',
+              questionLabel: 'General Health Assessment of Trees',
+              questionType: FormQuestionType.singleChoice,
+              answer: 'good',
+            ),
+            FormAnswerDisplay(
+              questionKey: 'pests_diseases',
+              questionLabel: 'Observed Pest or Disease Presence',
+              questionType: FormQuestionType.multiChoice,
+              answerJson: ['no_major_issues'],
+            ),
+            FormAnswerDisplay(
+              questionKey: 'infrastructure_matrix',
+              questionLabel: 'Farm Infrastructure Condition',
+              questionType: FormQuestionType.matrix,
+              answerJson: {
+                'irrigation_system': 'good',
+                'field_fencing': 'fair',
+              },
+            ),
+            FormAnswerDisplay(
+              questionKey: 'action_plan',
+              questionLabel: 'Action Plan / Notes for Next Visit',
+              questionType: FormQuestionType.textarea,
+            ),
+          ],
         ),
         Visit(
           id: 'visit-3',
