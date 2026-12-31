@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../shared/utils/enum_l10n.dart';
 import '../../../core/animations/staggered_list.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
@@ -106,7 +107,7 @@ class _InteractionsListScreenState
         label: Text(context.l10n.recordButton),
       ),
       body: AppBackground(
-        header: GradientHeader(
+        header: PageHeader(
           title: context.l10n.interactions,
           subtitle: _loading
               ? context.l10n.loading
@@ -114,10 +115,9 @@ class _InteractionsListScreenState
                   _items.length,
                   _items.length == 1 ? '' : 's',
                 ),
-          compact: true,
           leading: IconButton(
             onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+            icon: const Icon(Icons.arrow_back_rounded),
           ),
         ),
         child: Column(
@@ -154,7 +154,7 @@ class _InteractionsListScreenState
                   ),
                   ...InteractionStatus.values.map(
                     (s) => _FilterChip(
-                      label: s.label,
+                      label: s.localized(context.l10n),
                       selected: _statusFilter == s,
                       color: _statusColor(s),
                       onTap: () {
@@ -319,7 +319,7 @@ class _InteractionCard extends StatelessWidget {
                               BorderRadius.circular(AppSpacing.radiusXl),
                         ),
                         child: Text(
-                          item.status.label,
+                          item.status.localized(context.l10n),
                           style: TextStyle(
                             color: statusColor,
                             fontWeight: FontWeight.w700,

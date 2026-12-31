@@ -99,11 +99,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: AppBackground(
-        header: GradientHeader(
+        header: PageHeader(
           title: context.l10n.welcomeBack,
           subtitle: context.l10n.signInToShineGold,
-          compact: true,
-          brandLogoSize: 36,
         ),
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.xl),

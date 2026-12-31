@@ -197,21 +197,20 @@ class AdminNearbyFarmsScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.canvasDeep,
       body: AppBackground(
-        header: GradientHeader(
+        header: PageHeader(
           title: context.l10n.nearbyFarms,
           subtitle:
               context.l10n.withinKmRadius(
                 AdminNearbyConfig.radiusKm.toStringAsFixed(0),
               ),
-          compact: true,
           leading: IconButton(
             onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+            icon: const Icon(Icons.arrow_back_rounded),
           ),
           trailing: IconButton(
             onPressed: () =>
                 ref.read(adminNearbyFarmsProvider.notifier).refresh(),
-            icon: const Icon(Icons.refresh_rounded, color: Colors.white),
+            icon: const Icon(Icons.refresh_rounded),
           ),
         ),
         child: Column(
@@ -274,7 +273,7 @@ class AdminNearbyFarmsScreen extends ConsumerWidget {
                                   final farm = nearby.farms[index];
                                   return FarmCard(
                                     farm: farm,
-                                    index: index,
+                                    showTeam: true,
                                     onTap: () => context.push(
                                       AppRoutes.farmDetail.replaceFirst(
                                         ':id',

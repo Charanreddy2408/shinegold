@@ -259,19 +259,14 @@ class _ExecutivesScreenState extends ConsumerState<ExecutivesScreen> {
     final filtered = _filtered;
 
     return AppBackground(
-      header: GradientHeader(
+      header: PageHeader(
         title: context.l10n.navTeam,
         subtitle: _loading
             ? context.l10n.loading
             : context.l10n.xOfYExecutives(filtered.length, _executives.length),
-        compact: true,
-        trailing: IconButton.filled(
+        trailing: IconButton(
           onPressed: _showAddSheet,
           icon: const Icon(Icons.person_add_rounded),
-          style: IconButton.styleFrom(
-            backgroundColor: Colors.white.withValues(alpha: 0.2),
-            foregroundColor: Colors.white,
-          ),
         ),
       ),
       child: Column(

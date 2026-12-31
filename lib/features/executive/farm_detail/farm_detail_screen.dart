@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../shared/utils/enum_l10n.dart';
 import '../../../core/animations/fade_slide_in.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
@@ -584,7 +585,7 @@ class _FarmDetailScreenState extends ConsumerState<FarmDetailScreen> {
                 InfoMetricTile(
                   icon: Icons.fact_check_rounded,
                   label: context.l10n.harvestStatusLabel,
-                  value: farm.harvestStatus.label,
+                  value: farm.harvestStatus.localized(context.l10n),
                   color: AppColors.secondary,
                   fullWidth: true,
                 ),

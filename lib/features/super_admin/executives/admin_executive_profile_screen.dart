@@ -137,13 +137,12 @@ class _AdminExecutiveProfileScreenState
     return Scaffold(
       backgroundColor: AppColors.canvasDeep,
       body: AppBackground(
-        header: GradientHeader(
+        header: PageHeader(
           title: _executive.name,
           subtitle: context.l10n.fieldExecutiveId(_executive.employeeId),
-          compact: true,
           leading: IconButton(
             onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+            icon: const Icon(Icons.arrow_back_rounded),
           ),
           trailing: UserAvatar(
             name: _executive.name,

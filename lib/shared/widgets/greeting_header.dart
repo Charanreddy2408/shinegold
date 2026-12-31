@@ -14,65 +14,55 @@ String greetingForTimeOfDay(BuildContext context, [DateTime? now]) {
   return context.l10n.goodEvening;
 }
 
-/// Dashboard header: brand logo on the left, date + greeting + name stacked
-/// on the right.
+/// Dashboard header: logo, who is signed in, and today's date.
 class BrandGreetingHeader extends StatelessWidget {
   const BrandGreetingHeader({
     super.key,
     required this.name,
     this.date,
-    this.logoSize = 112,
+    this.trailing,
   });
 
   /// Already-formatted name line, e.g. `G. Muddugangappa` or `Hi, Priya`.
   final String name;
   final DateTime? date;
-  final double logoSize;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final dateStr = DateFormat('EEEE, dd MMM').format(date ?? DateTime.now());
+    final text = Theme.of(context).textTheme;
+    final day = DateFormat.MMMMEEEEd(
+      Localizations.localeOf(context).toLanguageTag(),
+    ).format(date ?? DateTime.now());
+    final greeting = greetingForTimeOfDay(context);
 
-    return GradientHeader(
-      titleWidget: ShineLogo(size: logoSize),
-      trailing: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
+    return PageHeader(
+      titleWidget: Row(
         children: [
-          Text(
-            dateStr,
-            style: textTheme.bodySmall?.copyWith(
-              color: Colors.white.withValues(alpha: 0.88),
-              fontSize: 13,
-              fontWeight: FontWeight.w500,
+          const ShineLogo(size: 56),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name.isEmpty ? greeting : name,
+                  style: text.headlineSmall,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Text(
+                  name.isEmpty ? day : '$greeting · $day',
+                  style: text.bodyMedium,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
             ),
-            textAlign: TextAlign.right,
           ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            greetingForTimeOfDay(context),
-            style: textTheme.bodyMedium?.copyWith(
-              color: Colors.white.withValues(alpha: 0.9),
-              fontWeight: FontWeight.w600,
-            ),
-            textAlign: TextAlign.right,
-          ),
-          if (name.isNotEmpty) ...[
-            const SizedBox(height: 2),
-            Text(
-              name,
-              style: textTheme.titleMedium?.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w700,
-              ),
-              textAlign: TextAlign.right,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
         ],
       ),
+      trailing: trailing,
     );
   }
 }

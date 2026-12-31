@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../shared/utils/enum_l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
@@ -837,7 +838,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
           value: _gender,
           decoration: InputDecoration(labelText: context.l10n.gender),
           items: Gender.values
-              .map((g) => DropdownMenuItem(value: g, child: Text(g.label)))
+              .map((g) => DropdownMenuItem(value: g, child: Text(g.localized(context.l10n))))
               .toList(),
           onChanged: (v) => setState(() => _gender = v),
         ),

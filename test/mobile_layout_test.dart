@@ -50,13 +50,13 @@ void main() {
   testWidgets('header action sits at the right edge', (tester) async {
     await _pumpNarrow(
       tester,
-      const GradientHeader(
+      const PageHeader(
         title: 'R. DHARSHAN',
         trailing: SizedBox(key: Key('action'), width: 40, height: 40),
       ),
     );
     expect(tester.takeException(), isNull);
-    final header = tester.getRect(find.byType(GradientHeader));
+    final header = tester.getRect(find.byType(PageHeader));
     final action = tester.getRect(find.byKey(const Key('action')));
     expect(header.right - action.right, lessThan(32));
   });
@@ -71,7 +71,7 @@ void main() {
         ),
       );
       expect(tester.takeException(), isNull);
-      expect(find.text('Needs Attention'), findsOneWidget);
+      expect(find.text('Needs attention'), findsOneWidget);
     });
 
     testWidgets('metric tiles fit a long address and executive list',

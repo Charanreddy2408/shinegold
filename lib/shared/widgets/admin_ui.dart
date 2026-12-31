@@ -7,7 +7,6 @@ import '../utils/contact_launcher.dart';
 import 'shine_buttons.dart';
 import 'user_avatar.dart';
 import '../utils/acres_format.dart';
-import '../../shared/utils/l10n_ext.dart';
 import '../utils/l10n_ext.dart';
 
 /// Slide-up form sheet with gradient header — replaces plain AlertDialogs.
@@ -827,30 +826,8 @@ class _AdminMenuTileState extends State<AdminMenuTile> {
 }
 
 /// Custom page route with slide + fade for admin detail screens.
-Route<T> adminPageRoute<T>(Widget page) {
-  return PageRouteBuilder<T>(
-    pageBuilder: (_, __, ___) => page,
-    transitionDuration: const Duration(milliseconds: 380),
-    reverseTransitionDuration: const Duration(milliseconds: 300),
-    transitionsBuilder: (_, animation, __, child) {
-      final curved = CurvedAnimation(
-        parent: animation,
-        curve: Curves.easeOutCubic,
-        reverseCurve: Curves.easeInCubic,
-      );
-      return FadeTransition(
-        opacity: curved,
-        child: SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(0.06, 0),
-            end: Offset.zero,
-          ).animate(curved),
-          child: child,
-        ),
-      );
-    },
-  );
-}
+Route<T> adminPageRoute<T>(Widget page) =>
+    MaterialPageRoute<T>(builder: (_) => page);
 
 /// Harvest timeline row — not a card box.
 class AdminHarvestRow extends StatelessWidget {

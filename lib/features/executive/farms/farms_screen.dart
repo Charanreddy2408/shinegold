@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../shared/utils/enum_l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
@@ -232,16 +233,15 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
         !loc.loading && loc.error != null && !coords.hasCoords;
 
     return AppBackground(
-      header: GradientHeader(
+      header: PageHeader(
         title: context.l10n.navFarms,
         subtitle: _initialLoading
             ? context.l10n.loading
             : context.l10n.assignedFarmsCount(_farms.length),
-        compact: true,
         trailing: IconButton(
           tooltip: context.l10n.nearbyUnassignedFarms,
           onPressed: () => context.push(AppRoutes.farmInvitations),
-          icon: const Icon(Icons.explore_outlined, color: Colors.white),
+          icon: const Icon(Icons.explore_outlined),
         ),
       ),
       child: Column(
@@ -280,7 +280,7 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
                 return Padding(
                   padding: const EdgeInsets.only(right: AppSpacing.sm),
                   child: FilterChip(
-                    label: Text(f.label),
+                    label: Text(f.localized(context.l10n)),
                     selected: selected,
                     onSelected: (_) => _setQuickFilter(
                       f == QuickFarmFilter.all ? null : f,
@@ -329,7 +329,6 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
                               itemBuilder: (context, index) {
                                 return FarmCard(
                                   farm: _farms[index],
-                                  index: index,
                                   onTap: () => context.push(
                                     AppRoutes.farmDetail.replaceFirst(
                                       ':id',

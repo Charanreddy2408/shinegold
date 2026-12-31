@@ -157,7 +157,7 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
     final totalCount = _visits.length + _pending.length;
 
     return AppBackground(
-      header: GradientHeader(
+      header: PageHeader(
         title: context.l10n.myVisits,
         subtitle: _initialLoading
             ? context.l10n.loading
@@ -167,7 +167,6 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
                     totalCount,
                     _pending.length,
                   ),
-        compact: true,
         trailing: _pending.isEmpty
             ? null
             : IconButton(
@@ -179,10 +178,10 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
                         height: 18,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: AppColors.leaf,
                         ),
                       )
-                    : const Icon(Icons.cloud_upload_outlined, color: Colors.white),
+                    : const Icon(Icons.cloud_upload_outlined),
               ),
       ),
       child: Column(

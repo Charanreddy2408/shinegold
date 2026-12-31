@@ -103,10 +103,9 @@ class _ExecutiveProfileScreenState extends ConsumerState<ExecutiveProfileScreen>
     final photoUrl = user.profilePhotoUrl ?? '';
 
     return AppBackground(
-      header: GradientHeader(
+      header: PageHeader(
         title: user.name.split(' ').first,
         subtitle: context.l10n.fieldExecutive,
-        compact: true,
         trailing: UserAvatar(
           name: user.name,
           photoUrl: photoUrl.isNotEmpty ? photoUrl : null,

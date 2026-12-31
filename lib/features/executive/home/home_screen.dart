@@ -217,7 +217,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ),
                       SectionHeader(
-                        label: context.l10n.onboarded,
                         title: context.l10n.farmsYouOnboarded,
                         trailing: Container(
                           padding: const EdgeInsets.symmetric(
@@ -288,7 +287,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         )
                       else ...[
                         SectionHeader(
-                          label: context.l10n.farmsForToday,
                           title: context.l10n.farmsForToday,
                           trailing: Container(
                             padding: const EdgeInsets.symmetric(

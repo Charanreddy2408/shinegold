@@ -1,128 +1,122 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
-import 'shine_logo.dart';
+import 'balanced_text.dart';
 
-/// Warm brand canvas used behind main screens.
-class AppBackground extends StatelessWidget {
-  const AppBackground({
-    super.key,
-    required this.child,
-    this.header,
-  });
+/// The page canvas: an optional [header] that stays put, then the content.
+///
+/// A hairline appears under the header once content scrolls beneath it.
+class AppBackground extends StatefulWidget {
+  const AppBackground({super.key, required this.child, this.header});
 
   final Widget child;
   final Widget? header;
 
   @override
+  State<AppBackground> createState() => _AppBackgroundState();
+}
+
+class _AppBackgroundState extends State<AppBackground> {
+  bool _scrolled = false;
+
+  bool _onScroll(ScrollMetrics metrics) {
+    if (metrics.axis != Axis.vertical) return false;
+    final scrolled = metrics.extentBefore > 0;
+    if (scrolled != _scrolled) setState(() => _scrolled = scrolled);
+    return false;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(gradient: AppColors.gradientCanvas),
+    return ColoredBox(
+      color: AppColors.canvas,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (header != null) header!,
-          Expanded(child: child),
+          if (widget.header != null) ...[
+            widget.header!,
+            AnimatedContainer(
+              duration: AppMotion.press,
+              height: 1,
+              color: _scrolled ? AppColors.hairline : AppColors.canvas,
+            ),
+          ],
+          Expanded(
+            child: NotificationListener<ScrollUpdateNotification>(
+              onNotification: (n) => _onScroll(n.metrics),
+              child: widget.child,
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-class GradientHeader extends StatelessWidget {
-  const GradientHeader({
+/// Page title on the canvas, with room for a back button and actions.
+class PageHeader extends StatelessWidget {
+  const PageHeader({
     super.key,
     this.title,
     this.titleWidget,
     this.subtitle,
     this.trailing,
     this.leading,
-    this.compact = false,
-    this.brandLogoSize,
-  }) : assert(title != null || titleWidget != null,
-            'Provide either title or titleWidget');
+  }) : assert(
+          title != null || titleWidget != null,
+          'Provide either title or titleWidget',
+        );
 
   final String? title;
   final Widget? titleWidget;
   final String? subtitle;
   final Widget? trailing;
   final Widget? leading;
-  final bool compact;
-  final double? brandLogoSize;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        gradient: AppColors.gradientHeader,
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(AppSpacing.radiusHeader),
-          bottomRight: Radius.circular(AppSpacing.radiusHeader),
+    final text = Theme.of(context).textTheme;
+    return SafeArea(
+      bottom: false,
+      child: Padding(
+        // An icon button carries its own padding, so its side sits closer in
+        // and the icon still lines up with the content below.
+        padding: EdgeInsets.fromLTRB(
+          leading == null ? AppSpacing.lg : AppSpacing.xs,
+          AppSpacing.md,
+          trailing == null ? AppSpacing.lg : AppSpacing.sm,
+          AppSpacing.md,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadowGold,
-            blurRadius: 20,
-            offset: Offset(0, 8),
-          ),
-        ],
-      ),
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.xl,
-        compact ? AppSpacing.sm : AppSpacing.lg,
-        AppSpacing.xl,
-        compact ? AppSpacing.lg : AppSpacing.xxl,
-      ),
-      child: SafeArea(
-        bottom: false,
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            if (leading != null) ...[
-              leading!,
-              const SizedBox(width: AppSpacing.xs),
-            ],
+            if (leading != null) leading!,
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (subtitle != null) ...[
-                    Text(
-                      subtitle!,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: Colors.white.withValues(alpha: 0.88),
-                            fontSize: 13,
-                            fontWeight: FontWeight.w500,
-                          ),
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                  ],
                   titleWidget ??
-                      Text(
-                        title ?? '',
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium
-                            ?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700,
-                              fontSize: compact ? 22 : 24,
-                            ),
+                      Semantics(
+                        header: true,
+                        child: BalancedText(
+                          title!,
+                          maxLines: 2,
+                          style: text.headlineMedium,
+                        ),
                       ),
+                  if (subtitle != null && subtitle!.isNotEmpty)
+                    Text(subtitle!, style: text.bodyMedium),
                 ],
               ),
             ),
             if (trailing != null)
-              // Takes only the width it needs, leaving the rest to the title.
               ConstrainedBox(
                 constraints: BoxConstraints(
                   maxWidth: MediaQuery.sizeOf(context).width / 2,
                 ),
                 child: trailing!,
-              )
-            else if (brandLogoSize != null || compact)
-              ShineLogo(size: brandLogoSize ?? 32),
+              ),
           ],
         ),
       ),

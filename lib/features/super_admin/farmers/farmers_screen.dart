@@ -90,15 +90,14 @@ class _FarmersScreenState extends ConsumerState<FarmersScreen> {
     return Scaffold(
       backgroundColor: AppColors.canvasDeep,
       body: AppBackground(
-        header: GradientHeader(
+        header: PageHeader(
           title: context.l10n.farmers,
           subtitle: _loading
               ? context.l10n.loading
               : context.l10n.xOfYFarmers(filtered.length, _farmers.length),
-          compact: true,
           leading: IconButton(
             onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+            icon: const Icon(Icons.arrow_back_rounded),
           ),
         ),
         child: Column(

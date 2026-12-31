@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../shared/utils/enum_l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -196,15 +197,14 @@ class _InteractionFormScreenState extends ConsumerState<InteractionFormScreen> {
     return Scaffold(
       backgroundColor: AppColors.canvasDeep,
       body: AppBackground(
-        header: GradientHeader(
+        header: PageHeader(
           title: _isEdit
               ? context.l10n.editInteractionTitle
               : context.l10n.recordInteractionButton,
           subtitle: context.l10n.captureProspectFarmerDetails,
-          compact: true,
           leading: IconButton(
             onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+            icon: const Icon(Icons.arrow_back_rounded),
           ),
         ),
         child: Form(
@@ -500,7 +500,7 @@ class _OnboardingStatusPicker extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              status.label,
+                              status.localized(context.l10n),
                               style: Theme.of(context)
                                   .textTheme
                                   .titleSmall

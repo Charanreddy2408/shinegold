@@ -111,12 +111,11 @@ class _AdminFarmsScreenState extends ConsumerState<AdminFarmsScreen> {
         label: Text(context.l10n.createFarm),
       ),
       body: AppBackground(
-        header: GradientHeader(
+        header: PageHeader(
           title: context.l10n.allFarms,
           subtitle: _initialLoading
               ? context.l10n.loading
               : context.l10n.xFarmsTotal(_farms.length),
-          compact: true,
         ),
         child: Column(
           children: [
@@ -163,7 +162,7 @@ class _AdminFarmsScreenState extends ConsumerState<AdminFarmsScreen> {
                                     index: index,
                                     child: FarmCard(
                                       farm: farm,
-                                      index: index,
+                                      showTeam: true,
                                       onTap: () => context.push(
                                         AppRoutes.farmDetail.replaceFirst(
                                           ':id',

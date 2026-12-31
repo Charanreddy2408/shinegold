@@ -155,12 +155,11 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
     }).toList();
 
     return AppBackground(
-      header: GradientHeader(
+      header: PageHeader(
         title: context.l10n.navHarvests,
         subtitle: _initialLoading
             ? context.l10n.loading
             : context.l10n.xScheduled(_harvests.length),
-        compact: true,
       ),
       child: _initialLoading
           ? const ListLoadingSkeleton(itemCount: 3, itemHeight: 72)
