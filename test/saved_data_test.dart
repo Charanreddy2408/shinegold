@@ -54,7 +54,11 @@ void main() {
   tearDown(() async {
     // Let the last write finish; Windows will not delete an open file.
     await Future<void>.delayed(const Duration(milliseconds: 120));
-    folder.deleteSync(recursive: true);
+    try {
+      folder.deleteSync(recursive: true);
+    } on FileSystemException {
+      // Still held by a virus scanner or another run. It is a temp folder.
+    }
   });
 
   /// A fresh app start that finds whatever the last one saved.

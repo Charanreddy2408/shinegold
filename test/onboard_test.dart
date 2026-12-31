@@ -105,7 +105,7 @@ void main() {
     await type('Number of plants', '200');
     await tap('Next: farmer');
     await type('Farmer name', 'Lakshmi');
-    await type('Mobile Number', '9876543210');
+    await type('Mobile number', '9876543210');
     await type('Aadhaar number', '123456789012');
     expect(find.text('1234 5678 9012'), findsOneWidget);
     await type('Age', '45');
