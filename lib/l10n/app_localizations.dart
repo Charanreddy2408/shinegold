@@ -3211,7 +3211,7 @@ abstract class AppLocalizations {
   /// No description provided for @continueVisit.
   ///
   /// In en, this message translates to:
-  /// **'Continue Visit'**
+  /// **'Continue visit'**
   String get continueVisit;
 
   /// No description provided for @updateHarvestDateTitle.
@@ -3355,7 +3355,7 @@ abstract class AppLocalizations {
   /// No description provided for @startVisitButton.
   ///
   /// In en, this message translates to:
-  /// **'Start Visit'**
+  /// **'Start visit'**
   String get startVisitButton;
 
   /// No description provided for @checkinRecordsTimeLocation.
@@ -4113,6 +4113,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get clearLabel;
+
+  /// No description provided for @farmsToVisitCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 farm to visit} other{{count} farms to visit}}'**
+  String farmsToVisitCount(int count);
+
+  /// No description provided for @visitedTodayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 visited today} other{{count} visited today}}'**
+  String visitedTodayCount(int count);
+
+  /// No description provided for @nextFarmIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {farm}'**
+  String nextFarmIs(String farm);
+
+  /// No description provided for @dayRingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} farms visited today'**
+  String dayRingLabel(int done, int total);
+
+  /// No description provided for @allFarmsVisited.
+  ///
+  /// In en, this message translates to:
+  /// **'No farm needs a visit now'**
+  String get allFarmsVisited;
+
+  /// No description provided for @noFarmsAssignedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No farms yet'**
+  String get noFarmsAssignedYet;
+
+  /// No description provided for @noFarmsAssignedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first farm, or ask your admin to assign one.'**
+  String get noFarmsAssignedHint;
+
+  /// No description provided for @farmsToVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Farms to visit'**
+  String get farmsToVisit;
+
+  /// No description provided for @harvestNextTwoWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest in the next 14 days'**
+  String get harvestNextTwoWeeks;
+
+  /// No description provided for @visitsWaitingToSend.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 visit waiting to be sent} other{{count} visits waiting to be sent}}'**
+  String visitsWaitingToSend(int count);
+
+  /// No description provided for @visitsWaitingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone. They go when you have signal.'**
+  String get visitsWaitingHint;
+
+  /// No description provided for @showAllCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count}'**
+  String showAllCount(int count);
+
+  /// No description provided for @farmsAndAcres.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 farm} other{{count} farms}} · {acres} acres'**
+  String farmsAndAcres(int count, String acres);
 
   /// No description provided for @photosBlocked.
   ///

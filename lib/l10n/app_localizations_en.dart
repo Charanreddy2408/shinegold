@@ -1721,7 +1721,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noVisitsRecordedYet => 'No visits recorded yet';
 
   @override
-  String get continueVisit => 'Continue Visit';
+  String get continueVisit => 'Continue visit';
 
   @override
   String get updateHarvestDateTitle => 'Update harvest date';
@@ -1803,7 +1803,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Offline — answers & media stay on this device until sync';
 
   @override
-  String get startVisitButton => 'Start Visit';
+  String get startVisitButton => 'Start visit';
 
   @override
   String get checkinRecordsTimeLocation =>
@@ -2246,6 +2246,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearLabel => 'Clear';
+
+  @override
+  String farmsToVisitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farms to visit',
+      one: '1 farm to visit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String visitedTodayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count visited today',
+      one: '1 visited today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextFarmIs(String farm) {
+    return 'Next: $farm';
+  }
+
+  @override
+  String dayRingLabel(int done, int total) {
+    return '$done of $total farms visited today';
+  }
+
+  @override
+  String get allFarmsVisited => 'No farm needs a visit now';
+
+  @override
+  String get noFarmsAssignedYet => 'No farms yet';
+
+  @override
+  String get noFarmsAssignedHint =>
+      'Add your first farm, or ask your admin to assign one.';
+
+  @override
+  String get farmsToVisit => 'Farms to visit';
+
+  @override
+  String get harvestNextTwoWeeks => 'Harvest in the next 14 days';
+
+  @override
+  String visitsWaitingToSend(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count visits waiting to be sent',
+      one: '1 visit waiting to be sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsWaitingHint =>
+      'Saved on this phone. They go when you have signal.';
+
+  @override
+  String showAllCount(int count) {
+    return 'Show all $count';
+  }
+
+  @override
+  String farmsAndAcres(int count, String acres) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farms',
+      one: '1 farm',
+    );
+    return '$_temp0 · $acres acres';
+  }
 
   @override
   String get photosBlocked =>

@@ -936,7 +936,7 @@
   "mapLabel": "Map",
   "farmPhotosLabel": "Farm Photos",
   "noVisitsRecordedYet": "No visits recorded yet",
-  "continueVisit": "Continue Visit",
+  "continueVisit": "Continue visit",
   "updateHarvestDateTitle": "Update harvest date",
   "currentHarvestDate": "Current: {date}",
   "@currentHarvestDate": {
@@ -988,7 +988,7 @@
   "reportLabel": "Report",
   "mediaLabel": "Media",
   "offlineAnswersStayOnDevice": "Offline — answers & media stay on this device until sync",
-  "startVisitButton": "Start Visit",
+  "startVisitButton": "Start visit",
   "checkinRecordsTimeLocation": "Check-in records your time and location. You will then complete the field visit report.",
   "continueToMedia": "Continue to Media",
   "photosAndVoice": "Photos & Voice",
@@ -1267,6 +1267,74 @@
   "min3Pins": "Min 3 pins",
   "undoLabel": "Undo",
   "clearLabel": "Clear",
+  "farmsToVisitCount": "{count, plural, one{1 farm to visit} other{{count} farms to visit}}",
+  "@farmsToVisitCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "visitedTodayCount": "{count, plural, one{1 visited today} other{{count} visited today}}",
+  "@visitedTodayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nextFarmIs": "Next: {farm}",
+  "@nextFarmIs": {
+    "placeholders": {
+      "farm": {
+        "type": "String"
+      }
+    }
+  },
+  "dayRingLabel": "{done} of {total} farms visited today",
+  "@dayRingLabel": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "allFarmsVisited": "No farm needs a visit now",
+  "noFarmsAssignedYet": "No farms yet",
+  "noFarmsAssignedHint": "Add your first farm, or ask your admin to assign one.",
+  "farmsToVisit": "Farms to visit",
+  "harvestNextTwoWeeks": "Harvest in the next 14 days",
+  "visitsWaitingToSend": "{count, plural, one{1 visit waiting to be sent} other{{count} visits waiting to be sent}}",
+  "@visitsWaitingToSend": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsWaitingHint": "Saved on this phone. They go when you have signal.",
+  "showAllCount": "Show all {count}",
+  "@showAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "farmsAndAcres": "{count, plural, one{1 farm} other{{count} farms}} · {acres} acres",
+  "@farmsAndAcres": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "acres": {
+        "type": "String"
+      }
+    }
+  },
   "photosBlocked": "Photos are off for Shine Gold. Turn them on in Settings.",
   "photoNotAdded": "The photo was not added. Try again.",
   "cameraBlocked": "Camera is off for Shine Gold. Turn it on in Settings.",

@@ -2262,6 +2262,85 @@ class AppLocalizationsTe extends AppLocalizations {
   String get clearLabel => 'క్లియర్';
 
   @override
+  String farmsToVisitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ఫారమ్‌లు చూడాలి',
+      one: '1 ఫారమ్ చూడాలి',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String visitedTodayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ఈరోజు $count చూశారు',
+      one: 'ఈరోజు 1 చూశారు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextFarmIs(String farm) {
+    return 'తదుపరి: $farm';
+  }
+
+  @override
+  String dayRingLabel(int done, int total) {
+    return 'ఈరోజు $totalలో $done ఫారమ్‌లు చూశారు';
+  }
+
+  @override
+  String get allFarmsVisited => 'ఇప్పుడు ఏ ఫారమ్ చూడాల్సిన అవసరం లేదు';
+
+  @override
+  String get noFarmsAssignedYet => 'ఇంకా ఫారమ్‌లు లేవు';
+
+  @override
+  String get noFarmsAssignedHint =>
+      'మీ మొదటి ఫారమ్ జోడించండి, లేదా అడ్మిన్‌ను ఒకటి కేటాయించమని అడగండి.';
+
+  @override
+  String get farmsToVisit => 'చూడాల్సిన ఫారమ్‌లు';
+
+  @override
+  String get harvestNextTwoWeeks => 'రాబోయే 14 రోజుల్లో కోత';
+
+  @override
+  String visitsWaitingToSend(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count సందర్శనలు పంపడానికి వేచి ఉన్నాయి',
+      one: '1 సందర్శన పంపడానికి వేచి ఉంది',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsWaitingHint =>
+      'ఈ ఫోన్‌లో సేవ్ అయ్యాయి. సిగ్నల్ వచ్చినప్పుడు వెళ్తాయి.';
+
+  @override
+  String showAllCount(int count) {
+    return 'మొత్తం $count చూపించు';
+  }
+
+  @override
+  String farmsAndAcres(int count, String acres) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ఫారమ్‌లు',
+      one: '1 ఫారమ్',
+    );
+    return '$_temp0 · $acres ఎకరాలు';
+  }
+
+  @override
   String get photosBlocked =>
       'షైన్ గోల్డ్‌కు ఫోటోల అనుమతి ఆఫ్‌లో ఉంది. సెట్టింగ్స్‌లో ఆన్ చేయండి.';
 
@@ -2307,7 +2386,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String farmAddedToYours(String farm) {
-    return '$farm ఇప్పుడు మీ ఫారాలలో ఉంది';
+    return '$farm ఇప్పుడు మీ ఫారమ్‌లలో ఉంది';
   }
 
   @override
@@ -2326,7 +2405,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get searchEverything => 'అన్నింటిలో వెతకండి';
 
   @override
-  String get searchEverythingHint => 'ఫారం, రైతు లేదా ఫోన్ నంబర్';
+  String get searchEverythingHint => 'ఫారమ్, రైతు లేదా ఫోన్ నంబర్';
 
   @override
   String get actionsLabel => 'చర్యలు';
@@ -2345,7 +2424,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get farmsNotLoaded =>
-      'ఫారాలు లోడ్ కాలేదు. సిగ్నల్ చూసి మళ్లీ ప్రయత్నించండి.';
+      'ఫారమ్‌లు లోడ్ కాలేదు. సిగ్నల్ చూసి మళ్లీ ప్రయత్నించండి.';
 
   @override
   String get confirmBoundaryButton => 'సరిహద్దు నిర్ధారించండి';

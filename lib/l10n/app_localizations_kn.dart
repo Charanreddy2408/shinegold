@@ -2256,6 +2256,85 @@ class AppLocalizationsKn extends AppLocalizations {
   String get clearLabel => 'ತೆರವುಗೊಳಿಸಿ';
 
   @override
+  String farmsToVisitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಫಾರ್ಮ್‌ಗಳನ್ನು ನೋಡಬೇಕು',
+      one: '1 ಫಾರ್ಮ್ ನೋಡಬೇಕು',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String visitedTodayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ಇಂದು $count ನೋಡಿದ್ದೀರಿ',
+      one: 'ಇಂದು 1 ನೋಡಿದ್ದೀರಿ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextFarmIs(String farm) {
+    return 'ಮುಂದಿನದು: $farm';
+  }
+
+  @override
+  String dayRingLabel(int done, int total) {
+    return 'ಇಂದು $total ರಲ್ಲಿ $done ಫಾರ್ಮ್‌ಗಳನ್ನು ನೋಡಿದ್ದೀರಿ';
+  }
+
+  @override
+  String get allFarmsVisited => 'ಈಗ ಯಾವ ಫಾರ್ಮ್‌ಗೂ ಭೇಟಿ ಅಗತ್ಯವಿಲ್ಲ';
+
+  @override
+  String get noFarmsAssignedYet => 'ಇನ್ನೂ ಫಾರ್ಮ್‌ಗಳಿಲ್ಲ';
+
+  @override
+  String get noFarmsAssignedHint =>
+      'ನಿಮ್ಮ ಮೊದಲ ಫಾರ್ಮ್ ಸೇರಿಸಿ, ಅಥವಾ ಅಡ್ಮಿನ್‌ಗೆ ಒಂದನ್ನು ನಿಯೋಜಿಸಲು ಕೇಳಿ.';
+
+  @override
+  String get farmsToVisit => 'ನೋಡಬೇಕಾದ ಫಾರ್ಮ್‌ಗಳು';
+
+  @override
+  String get harvestNextTwoWeeks => 'ಮುಂದಿನ 14 ದಿನಗಳಲ್ಲಿ ಕೊಯ್ಲು';
+
+  @override
+  String visitsWaitingToSend(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಭೇಟಿಗಳು ಕಳುಹಿಸಲು ಕಾಯುತ್ತಿವೆ',
+      one: '1 ಭೇಟಿ ಕಳುಹಿಸಲು ಕಾಯುತ್ತಿದೆ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsWaitingHint =>
+      'ಈ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ. ಸಿಗ್ನಲ್ ಬಂದಾಗ ಹೋಗುತ್ತವೆ.';
+
+  @override
+  String showAllCount(int count) {
+    return 'ಎಲ್ಲಾ $count ತೋರಿಸಿ';
+  }
+
+  @override
+  String farmsAndAcres(int count, String acres) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಫಾರ್ಮ್‌ಗಳು',
+      one: '1 ಫಾರ್ಮ್',
+    );
+    return '$_temp0 · $acres ಎಕರೆ';
+  }
+
+  @override
   String get photosBlocked =>
       'ಶೈನ್ ಗೋಲ್ಡ್‌ಗೆ ಫೋಟೋಗಳ ಅನುಮತಿ ಆಫ್ ಆಗಿದೆ. ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಆನ್ ಮಾಡಿ.';
 
