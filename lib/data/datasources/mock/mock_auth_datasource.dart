@@ -7,6 +7,7 @@ import 'mock_seed_data.dart';
 
 class MockAuthDataSource implements AuthDataSource {
   bool _passwordResetApproved = false;
+  User _signedIn = MockSeedData.executiveUser;
   String? _pendingResetEmployeeId;
   final List<PasswordResetRequestItem> _resetRequests = [];
 
@@ -19,6 +20,7 @@ class MockAuthDataSource implements AuthDataSource {
     }
 
     if (employeeId.toUpperCase() == 'ADMIN001') {
+      _signedIn = MockSeedData.superAdminUser;
       return AuthSession(
         token: 'mock-token-admin',
         user: MockSeedData.superAdminUser,
@@ -27,6 +29,7 @@ class MockAuthDataSource implements AuthDataSource {
 
     if (employeeId.toUpperCase() == 'EXEC001' ||
         employeeId.toUpperCase() == 'EMP001') {
+      _signedIn = MockSeedData.executiveUser;
       return AuthSession(
         token: 'mock-token-exec',
         user: MockSeedData.executiveUser,
@@ -176,7 +179,7 @@ class MockAuthDataSource implements AuthDataSource {
   @override
   Future<User> getMe() async {
     await Future<void>.delayed(AppConfig.mockNetworkDelay);
-    return MockSeedData.executiveUser;
+    return _signedIn;
   }
 
   @override
