@@ -205,8 +205,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (_, state) {
                   final existing = state.extra;
-                  return InteractionFormScreen(
-                    existing: existing is FarmerInteraction ? existing : null,
+                  return EditLeadScreen(
+                    id: state.pathParameters['id']!,
+                    lead: existing is FarmerInteraction ? existing : null,
                   );
                 },
               ),
