@@ -3,16 +3,21 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Keeps half-finished visit answers on the phone, so a closed app or a flat
-/// battery does not mean asking the farmer everything again.
-class VisitAnswersDraft {
-  VisitAnswersDraft({required String userId, required String farmId})
-      : _key = 'visit_answers_${userId}_$farmId';
+/// Keeps a half-finished form on the phone, so a closed app or a flat battery
+/// does not mean asking the farmer everything again.
+class AnswersDraft {
+  AnswersDraft.visit({required String userId, required String farmId})
+      : _key = 'visit_answers_${userId}_$farmId',
+        maxAge = const Duration(hours: 24);
 
-  /// Older answers are about another visit.
-  static const maxAge = Duration(hours: 24);
+  AnswersDraft.newFarm({required String userId})
+      : _key = 'new_farm_$userId',
+        maxAge = const Duration(days: 7);
 
   final String _key;
+
+  /// Older answers are about something else.
+  final Duration maxAge;
 
   Future<Map<String, dynamic>> load({DateTime? now}) async {
     try {
@@ -27,7 +32,7 @@ class VisitAnswersDraft {
       }
       return json['answers'] as Map<String, dynamic>;
     } catch (e) {
-      debugPrint('Visit draft not read: $e');
+      debugPrint('Draft not read: $e');
       return {};
     }
   }
@@ -44,7 +49,7 @@ class VisitAnswersDraft {
         }),
       );
     } catch (e) {
-      debugPrint('Visit draft not saved: $e');
+      debugPrint('Draft not saved: $e');
     }
   }
 
@@ -52,7 +57,7 @@ class VisitAnswersDraft {
     try {
       await (await SharedPreferences.getInstance()).remove(_key);
     } catch (e) {
-      debugPrint('Visit draft not cleared: $e');
+      debugPrint('Draft not cleared: $e');
     }
   }
 }

@@ -19,7 +19,7 @@ import 'package:shine_gold/features/executive/checkin/voice_recorder.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
 import 'package:shine_gold/shared/providers/repository_providers.dart';
-import 'package:shine_gold/shared/services/visit_answers_draft.dart';
+import 'package:shine_gold/shared/services/answers_draft.dart';
 import 'package:shine_gold/shared/widgets/choice_row.dart';
 
 const _user = User(
@@ -192,7 +192,7 @@ Future<_Visits> _open(
   _Visits? visits,
 }) async {
   SharedPreferences.setMockInitialValues({});
-  await VisitAnswersDraft(userId: 'e1', farmId: 'f').save(saved);
+  await AnswersDraft.visit(userId: 'e1', farmId: 'f').save(saved);
   tester.view
     ..devicePixelRatio = 1
     ..physicalSize = size;
@@ -296,7 +296,7 @@ void main() {
     expect(find.text('open'), findsOneWidget);
     expect(visits.cancelled, ['v1']);
     expect(
-      await VisitAnswersDraft(userId: 'e1', farmId: 'f').load(),
+      await AnswersDraft.visit(userId: 'e1', farmId: 'f').load(),
       isEmpty,
     );
   });
@@ -388,7 +388,7 @@ void main() {
 
   test('answers older than a day are not brought back', () async {
     SharedPreferences.setMockInitialValues({});
-    final draft = VisitAnswersDraft(userId: 'e1', farmId: 'f');
+    final draft = AnswersDraft.visit(userId: 'e1', farmId: 'f');
     await draft.save(_done);
     expect(await draft.load(), _done);
     expect(

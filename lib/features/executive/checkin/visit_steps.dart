@@ -1,127 +1,21 @@
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../../data/models/visit_form.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/animated_loading.dart';
-import '../../../shared/widgets/bottom_action.dart';
 import '../../../shared/widgets/farm_row.dart';
-import '../../../shared/widgets/photo_gallery.dart';
-import '../../../shared/widgets/shine_buttons.dart';
+import '../../../shared/widgets/photo_grid.dart';
 import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
+import '../../../shared/widgets/step_form.dart';
 import '../../visits/presentation/widgets/answer_row.dart';
 import '../../visits/presentation/widgets/dynamic_visit_form.dart';
 import 'voice_recorder.dart';
 
 const maxVisitPhotos = 5;
-
-/// How far along the visit is: one bar for each step.
-class VisitProgress extends StatelessWidget {
-  const VisitProgress({super.key, required this.step, required this.count});
-
-  final int step;
-  final int count;
-
-  @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg,
-            0,
-            AppSpacing.lg,
-            AppSpacing.md,
-          ),
-          child: Row(
-            spacing: AppSpacing.xs,
-            children: [
-              for (var i = 0; i < count; i++)
-                Expanded(
-                  child: DecoratedBox(
-                    decoration: ShapeDecoration(
-                      color: i <= step ? AppColors.leaf : AppColors.hairline,
-                      shape: const StadiumBorder(),
-                    ),
-                    child: const SizedBox(height: AppSpacing.xs),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      );
-}
-
-/// The one button that moves on.
-class VisitAction extends StatelessWidget {
-  const VisitAction({
-    super.key,
-    required this.label,
-    required this.onPressed,
-    this.busy = false,
-    this.missing = 0,
-  });
-
-  final String label;
-  final VoidCallback onPressed;
-  final bool busy;
-
-  /// Required answers still to give, once they have been asked for.
-  final int missing;
-
-  @override
-  Widget build(BuildContext context) => BottomAction(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (missing > 0)
-              Semantics(
-                liveRegion: true,
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: Text(
-                    context.l10n.answersStillNeeded(missing),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelLarge
-                        ?.copyWith(color: AppColors.error),
-                  ),
-                ),
-              ),
-            ShinePrimaryButton(
-              label: label,
-              isLoading: busy,
-              onPressed: onPressed,
-            ),
-            SlowOperationNotice(active: busy),
-          ],
-        ),
-      );
-}
-
-/// Not a lazy list: a missed question must exist to be scrolled to.
-class _Step extends StatelessWidget {
-  const _Step({required this.children});
-
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: children,
-        ),
-      );
-}
 
 const _sides = EdgeInsets.symmetric(horizontal: AppSpacing.lg);
 
@@ -149,7 +43,7 @@ class ReportStep extends StatelessWidget {
     final prefill = form.prefill;
     final started = prefill.checkinTime?.toLocal();
     final locale = Localizations.localeOf(context).toLanguageTag();
-    return _Step(
+    return StepPage(
       children: [
         if (started != null)
           Padding(
@@ -204,7 +98,7 @@ class MediaStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return _Step(
+    return StepPage(
       children: [
         Padding(padding: _sides, child: Text(l10n.optionalPhotosVoice)),
         SectionHeader(
@@ -214,30 +108,11 @@ class MediaStep extends StatelessWidget {
             style: Theme.of(context).textTheme.labelLarge,
           ),
         ),
-        Padding(
-          padding: _sides,
-          child: GridView.extent(
-            maxCrossAxisExtent: 140,
-            mainAxisSpacing: AppSpacing.sm,
-            crossAxisSpacing: AppSpacing.sm,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            children: [
-              for (final (i, photo) in photos.indexed)
-                VisitPhoto(
-                  key: ValueKey(photo.path),
-                  file: photo,
-                  label: l10n.photoNumber(i + 1, photos.length),
-                  onTap: () => showPhotoGallery(
-                    context,
-                    urls: [for (final p in photos) p.path],
-                    initialIndex: i,
-                  ),
-                  onRemove: () => onRemovePhoto(i),
-                ),
-              if (photos.length < maxVisitPhotos) _AddPhoto(onTap: onAddPhoto),
-            ],
-          ),
+        PhotoGrid(
+          photos: photos,
+          max: maxVisitPhotos,
+          onAdd: onAddPhoto,
+          onRemove: onRemovePhoto,
         ),
         SectionHeader(title: l10n.voiceNote),
         Padding(
@@ -250,122 +125,6 @@ class MediaStep extends StatelessWidget {
             onToggle: onToggleVoice,
           ),
         ),
-      ],
-    );
-  }
-}
-
-class _AddPhoto extends StatelessWidget {
-  const _AddPhoto({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-        button: true,
-        child: Material(
-          color: AppColors.leafSoft,
-          shape: AppTheme.shape(AppSpacing.radiusMd),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.xs),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.add_a_photo_rounded, color: AppColors.leaf),
-                  const SizedBox(height: AppSpacing.xs),
-                  Flexible(
-                    child: Text(
-                      context.l10n.addPhotoTitle,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context)
-                          .textTheme
-                          .labelMedium
-                          ?.copyWith(color: AppColors.leaf),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
-}
-
-/// A photo still on the phone, read once and decoded at the size it is shown.
-class VisitPhoto extends StatefulWidget {
-  const VisitPhoto({
-    super.key,
-    required this.file,
-    required this.label,
-    this.onTap,
-    this.onRemove,
-  });
-
-  final XFile file;
-  final String label;
-  final VoidCallback? onTap;
-  final VoidCallback? onRemove;
-
-  @override
-  State<VisitPhoto> createState() => _VisitPhotoState();
-}
-
-class _VisitPhotoState extends State<VisitPhoto> {
-  late final Future<Uint8List> _bytes = widget.file.readAsBytes();
-
-  @override
-  Widget build(BuildContext context) {
-    final width = (140 * MediaQuery.devicePixelRatioOf(context)).round();
-    const broken = Center(
-      child: Icon(
-        Icons.image_not_supported_outlined,
-        color: AppColors.textMuted,
-      ),
-    );
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        ClipRSuperellipse(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-          child: ColoredBox(
-            color: AppColors.leafSoft,
-            child: FutureBuilder<Uint8List>(
-              future: _bytes,
-              builder: (_, read) => read.hasError
-                  ? broken
-                  : !read.hasData
-                      ? const SizedBox.shrink()
-                      : Image.memory(
-                          read.data!,
-                          fit: BoxFit.cover,
-                          cacheWidth: width,
-                          semanticLabel: widget.label,
-                          errorBuilder: (_, __, ___) => broken,
-                        ),
-            ),
-          ),
-        ),
-        if (widget.onTap != null) GestureDetector(onTap: widget.onTap),
-        if (widget.onRemove != null)
-          Align(
-            alignment: AlignmentDirectional.topEnd,
-            child: IconButton(
-              onPressed: widget.onRemove,
-              tooltip: context.l10n.removePhoto,
-              icon: const DecoratedBox(
-                decoration:
-                    BoxDecoration(color: AppColors.ink, shape: BoxShape.circle),
-                child: Padding(
-                  padding: EdgeInsets.all(AppSpacing.xs),
-                  child:
-                      Icon(Icons.close_rounded, size: 18, color: Colors.white),
-                ),
-              ),
-            ),
-          ),
       ],
     );
   }
@@ -397,7 +156,7 @@ class ReviewStep extends StatelessWidget {
       for (final a in DynamicVisitForm.toFormAnswers(form.template, answers))
         a.questionKey: a,
     };
-    return _Step(
+    return StepPage(
       children: [
         RowGroup(
           indent: AppSpacing.lg,
@@ -434,7 +193,7 @@ class ReviewStep extends StatelessWidget {
               separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.sm),
               itemBuilder: (_, i) => SizedBox.square(
                 dimension: 80,
-                child: VisitPhoto(
+                child: PhonePhoto(
                   key: ValueKey(photos[i].path),
                   file: photos[i],
                   label: l10n.photoNumber(i + 1, photos.length),

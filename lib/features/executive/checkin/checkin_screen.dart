@@ -29,7 +29,7 @@ import '../../../shared/providers/repository_providers.dart';
 import '../../../shared/providers/visit_sync_provider.dart';
 import '../../../shared/services/farm_brief_cache.dart';
 import '../../../shared/services/offline_visit_store.dart';
-import '../../../shared/services/visit_answers_draft.dart';
+import '../../../shared/services/answers_draft.dart';
 import '../../../shared/services/visit_form_cache.dart';
 import '../../../shared/services/visit_sync_service.dart';
 import '../../../shared/utils/l10n_ext.dart';
@@ -37,6 +37,7 @@ import '../../../shared/utils/photo_picker.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_toast.dart';
+import '../../../shared/widgets/step_form.dart';
 import '../../../shared/widgets/ux_components.dart';
 import '../../visits/presentation/widgets/dynamic_visit_form.dart';
 import 'visit_steps.dart';
@@ -65,7 +66,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
   late final _user = ref.read(currentUserProvider);
   late final _draft = _user == null
       ? null
-      : VisitAnswersDraft(userId: _user.id, farmId: widget.farmId);
+      : AnswersDraft.visit(userId: _user.id, farmId: widget.farmId);
 
   final _pages = PageController();
   final _questionKeys = <String, GlobalKey>{};
@@ -423,17 +424,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
     if (_step != 0) _goToStep(0, animate: false);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final target = _questionKeys[key]?.currentContext;
-      final card = target?.findRenderObject();
-      if (!mounted || target == null || card == null) return;
-      unawaited(
-        // Only the questions scroll. The pages around them stay put.
-        Scrollable.of(target).position.ensureVisible(
-              card,
-              duration:
-                  AppMotion.reduced(context) ? Duration.zero : AppMotion.quick,
-              curve: AppMotion.easeOut,
-            ),
-      );
+      if (mounted && target != null) scrollToAnswer(target);
     });
   }
 
@@ -750,18 +741,18 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
         bottomNavigationBar: form == null
             ? null
             : switch (_step) {
-                0 => VisitAction(
+                0 => StepAction(
                     label: l10n.continueToMedia,
                     missing: _fieldErrors.length,
                     onPressed: () {
                       if (_checkAnswers()) _goToStep(1);
                     },
                   ),
-                1 => VisitAction(
+                1 => StepAction(
                     label: l10n.reviewAndSubmit,
                     onPressed: _toReview,
                   ),
-                _ => VisitAction(
+                _ => StepAction(
                     label: l10n.submitVisit,
                     busy: _sending,
                     onPressed: _submit,
@@ -786,7 +777,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
                         ? l10n.startingVisit
                         : null,
               ),
-              if (form != null) VisitProgress(step: _step, count: names.length),
+              if (form != null) StepProgress(step: _step, count: names.length),
             ],
           ),
           child: form == null
