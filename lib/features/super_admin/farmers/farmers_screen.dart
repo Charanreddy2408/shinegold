@@ -14,6 +14,7 @@ import '../../../data/models/farm.dart';
 import '../../../shared/providers/repository_providers.dart';
 import '../../../shared/utils/contact_launcher.dart';
 import '../../../shared/utils/list_search.dart';
+import '../../../shared/widgets/aadhar_number_text.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/status_chip.dart';
@@ -332,7 +333,12 @@ class _FarmerExpansionTileState extends ConsumerState<_FarmerExpansionTile> {
                 _DetailRow(
                   icon: Icons.badge_outlined,
                   label: context.l10n.aadhar,
-                  value: farmer.aadharNumber!,
+                  valueWidget: AadharNumberText(
+                    number: farmer.aadharNumber!,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                  ),
                 ),
               if (farmer.mobile.isNotEmpty) ...[
                 SizedBox(height: 8),
@@ -446,12 +452,16 @@ class _DetailRow extends StatelessWidget {
   const _DetailRow({
     required this.icon,
     required this.label,
-    required this.value,
+    this.value = '',
+    this.valueWidget,
   });
 
   final IconData icon;
   final String label;
   final String value;
+
+  /// Shown instead of [value] when the row needs more than plain text.
+  final Widget? valueWidget;
 
   @override
   Widget build(BuildContext context) {
@@ -472,12 +482,13 @@ class _DetailRow extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: Text(
-              value,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-            ),
+            child: valueWidget ??
+                Text(
+                  value,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
           ),
         ],
       ),
