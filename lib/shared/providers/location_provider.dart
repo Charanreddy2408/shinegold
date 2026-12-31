@@ -221,10 +221,11 @@ class LocationNotifier extends StateNotifier<LocationState> {
     Duration interval = const Duration(minutes: 3),
   }) async {
     stopPeriodicTracking();
-    await requestLocation();
+    // Set before the first wait, so stopping during it really stops.
     _trackingTimer = Timer.periodic(interval, (_) {
       unawaited(refreshLocation());
     });
+    await requestLocation();
   }
 
   void stopPeriodicTracking() {
