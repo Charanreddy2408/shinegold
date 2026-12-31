@@ -926,7 +926,7 @@
   },
   "farmSummary": "Farm Summary",
   "harvestInformation": "Harvest Information",
-  "setHarvestDate": "SET HARVEST DATE",
+  "setHarvestDate": "Set harvest date",
   "type": "Type",
   "harvestStatusLabel": "Harvest Status",
   "updateHarvestDate": "Update harvest date",
@@ -1267,6 +1267,77 @@
   "min3Pins": "Min 3 pins",
   "undoLabel": "Undo",
   "clearLabel": "Clear",
+  "directions": "Directions",
+  "harvestInDays": "{count, plural, =0{Today} =1{Tomorrow} other{In {count} days}}",
+  "@harvestInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "harvestDaysAgo": "{count, plural, =1{Yesterday} other{{count} days ago}}",
+  "@harvestDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plantsCount": "{count, plural, =1{1 plant} other{{count} plants}}",
+  "@plantsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesCount": "{count} min",
+  "@minutesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursMinutesCount": "{hours} h {minutes} min",
+  "@hoursMinutesCount": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "photoNumber": "Photo {number} of {total}",
+  "@photoNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "farmerGreeting": "Hello {name}, this is Shine Gold.",
+  "@farmerGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "harvestDateNotSaved": "Harvest date not changed. {reason}",
+  "@harvestDateNotSaved": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "turnOnLabel": "Turn on",
   "filterToVisit": "To visit",
   "kmShort": "{km} km",

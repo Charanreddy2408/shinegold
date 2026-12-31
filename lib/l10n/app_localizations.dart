@@ -3151,7 +3151,7 @@ abstract class AppLocalizations {
   /// No description provided for @setHarvestDate.
   ///
   /// In en, this message translates to:
-  /// **'SET HARVEST DATE'**
+  /// **'Set harvest date'**
   String get setHarvestDate;
 
   /// No description provided for @type.
@@ -4113,6 +4113,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get clearLabel;
+
+  /// No description provided for @directions.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get directions;
+
+  /// No description provided for @harvestInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Today} =1{Tomorrow} other{In {count} days}}'**
+  String harvestInDays(int count);
+
+  /// No description provided for @harvestDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Yesterday} other{{count} days ago}}'**
+  String harvestDaysAgo(int count);
+
+  /// No description provided for @plantsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 plant} other{{count} plants}}'**
+  String plantsCount(int count);
+
+  /// No description provided for @minutesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String minutesCount(int count);
+
+  /// No description provided for @hoursMinutesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String hoursMinutesCount(int hours, int minutes);
+
+  /// No description provided for @photoNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {number} of {total}'**
+  String photoNumber(int number, int total);
+
+  /// No description provided for @farmerGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name}, this is Shine Gold.'**
+  String farmerGreeting(String name);
+
+  /// No description provided for @harvestDateNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest date not changed. {reason}'**
+  String harvestDateNotSaved(String reason);
 
   /// No description provided for @turnOnLabel.
   ///

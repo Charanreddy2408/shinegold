@@ -1703,7 +1703,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get harvestInformation => 'Harvest Information';
 
   @override
-  String get setHarvestDate => 'SET HARVEST DATE';
+  String get setHarvestDate => 'Set harvest date';
 
   @override
   String get type => 'Type';
@@ -2258,6 +2258,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearLabel => 'Clear';
+
+  @override
+  String get directions => 'Directions';
+
+  @override
+  String harvestInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count days',
+      one: 'Tomorrow',
+      zero: 'Today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String harvestDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: 'Yesterday',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plantsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plants',
+      one: '1 plant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String minutesCount(int count) {
+    return '$count min';
+  }
+
+  @override
+  String hoursMinutesCount(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String photoNumber(int number, int total) {
+    return 'Photo $number of $total';
+  }
+
+  @override
+  String farmerGreeting(String name) {
+    return 'Hello $name, this is Shine Gold.';
+  }
+
+  @override
+  String harvestDateNotSaved(String reason) {
+    return 'Harvest date not changed. $reason';
+  }
 
   @override
   String get turnOnLabel => 'Turn on';

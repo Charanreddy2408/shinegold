@@ -2268,6 +2268,68 @@ class AppLocalizationsKn extends AppLocalizations {
   String get clearLabel => 'ತೆರವುಗೊಳಿಸಿ';
 
   @override
+  String get directions => 'ದಾರಿ';
+
+  @override
+  String harvestInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ದಿನಗಳಲ್ಲಿ',
+      one: 'ನಾಳೆ',
+      zero: 'ಇಂದು',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String harvestDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ದಿನಗಳ ಹಿಂದೆ',
+      one: 'ನಿನ್ನೆ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plantsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಗಿಡಗಳು',
+      one: '1 ಗಿಡ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String minutesCount(int count) {
+    return '$count ನಿಮಿ';
+  }
+
+  @override
+  String hoursMinutesCount(int hours, int minutes) {
+    return '$hours ಗಂ $minutes ನಿಮಿ';
+  }
+
+  @override
+  String photoNumber(int number, int total) {
+    return '$totalರಲ್ಲಿ $numberನೇ ಫೋಟೋ';
+  }
+
+  @override
+  String farmerGreeting(String name) {
+    return 'ನಮಸ್ತೆ $name, ಶೈನ್ ಗೋಲ್ಡ್‌ನಿಂದ.';
+  }
+
+  @override
+  String harvestDateNotSaved(String reason) {
+    return 'ಕೊಯ್ಲು ದಿನಾಂಕ ಬದಲಾಗಿಲ್ಲ. $reason';
+  }
+
+  @override
   String get turnOnLabel => 'ಆನ್ ಮಾಡಿ';
 
   @override

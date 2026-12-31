@@ -2274,6 +2274,68 @@ class AppLocalizationsTe extends AppLocalizations {
   String get clearLabel => 'క్లియర్';
 
   @override
+  String get directions => 'దారి';
+
+  @override
+  String harvestInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count రోజుల్లో',
+      one: 'రేపు',
+      zero: 'ఈరోజు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String harvestDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count రోజుల క్రితం',
+      one: 'నిన్న',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plantsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count మొక్కలు',
+      one: '1 మొక్క',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String minutesCount(int count) {
+    return '$count నిమి';
+  }
+
+  @override
+  String hoursMinutesCount(int hours, int minutes) {
+    return '$hours గం $minutes నిమి';
+  }
+
+  @override
+  String photoNumber(int number, int total) {
+    return '$totalలో $numberవ ఫోటో';
+  }
+
+  @override
+  String farmerGreeting(String name) {
+    return 'నమస్తే $name, షైన్ గోల్డ్ నుండి.';
+  }
+
+  @override
+  String harvestDateNotSaved(String reason) {
+    return 'పంట తేదీ మారలేదు. $reason';
+  }
+
+  @override
   String get turnOnLabel => 'ఆన్ చేయండి';
 
   @override
