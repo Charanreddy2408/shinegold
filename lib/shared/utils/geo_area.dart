@@ -20,6 +20,19 @@ class GeoArea {
     return LatLng(lat / points.length, lng / points.length);
   }
 
+  /// Distance in km between the two pins that are furthest apart.
+  static double spanKm(List<LatLng> points) {
+    const distance = Distance();
+    var widest = 0.0;
+    for (var i = 0; i < points.length; i++) {
+      for (var j = i + 1; j < points.length; j++) {
+        final meters = distance.as(LengthUnit.Meter, points[i], points[j]);
+        if (meters > widest) widest = meters;
+      }
+    }
+    return widest / 1000;
+  }
+
   static Map<String, dynamic> toGeoJsonPolygon(List<LatLng> points) {
     final ring = [
       for (final p in points) [p.longitude, p.latitude],

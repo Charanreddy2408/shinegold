@@ -1985,6 +1985,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get harvestDateInput => 'పంట తేదీ';
 
   @override
+  String boundaryTooLarge(int km) {
+    return 'సరిహద్దు పిన్‌లు $km కి.మీ కంటే ఎక్కువ దూరంలో ఉన్నాయి. వెనక్కి వెళ్లి ఫారమ్‌ను మాత్రమే గుర్తించండి.';
+  }
+
+  @override
   String acresTooLarge(int max) {
     return 'మొత్తం ఎకరాలు $max కంటే ఎక్కువ ఉండకూడదు. సంఖ్యను సరిచూడండి.';
   }

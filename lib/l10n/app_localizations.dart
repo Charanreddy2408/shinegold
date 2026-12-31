@@ -3652,6 +3652,12 @@ abstract class AppLocalizations {
   /// **'Harvest Date'**
   String get harvestDateInput;
 
+  /// No description provided for @boundaryTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The boundary pins are more than {km} km apart. Go back and mark only the farm.'**
+  String boundaryTooLarge(int km);
+
   /// No description provided for @acresTooLarge.
   ///
   /// In en, this message translates to:

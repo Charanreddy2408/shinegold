@@ -1976,6 +1976,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get harvestDateInput => 'Harvest Date';
 
   @override
+  String boundaryTooLarge(int km) {
+    return 'The boundary pins are more than $km km apart. Go back and mark only the farm.';
+  }
+
+  @override
   String acresTooLarge(int max) {
     return 'Total acres cannot be more than $max. Check the number.';
   }

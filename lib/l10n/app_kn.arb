@@ -592,6 +592,7 @@
   "harvestTypeVegetableAndFruit": "ತರಕಾರಿ ಮತ್ತು ಹಣ್ಣು",
   "selectHarvestType": "ಕೊಯ್ಲು ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
   "harvestDateInput": "ಬೆಳೆ ಕೊಯ್ಲು ದಿನಾಂಕ",
+  "boundaryTooLarge": "ಗಡಿ ಪಿನ್‌ಗಳು {km} ಕಿ.ಮೀ ಗಿಂತ ಹೆಚ್ಚು ದೂರದಲ್ಲಿವೆ. ಹಿಂತಿರುಗಿ ಫಾರ್ಮ್ ಅನ್ನು ಮಾತ್ರ ಗುರುತಿಸಿ.",
   "acresTooLarge": "ಒಟ್ಟು ಎಕರೆಗಳು {max} ಕ್ಕಿಂತ ಹೆಚ್ಚಿರಬಾರದು. ಸಂಖ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.",
   "selectHarvestDate": "ಕೊಯ್ಲು ದಿನಾಂಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
   "totalAcresInput": "ಒಟ್ಟು ಎಕರೆಗಳು",

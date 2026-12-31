@@ -1981,6 +1981,11 @@ class AppLocalizationsKn extends AppLocalizations {
   String get harvestDateInput => 'ಬೆಳೆ ಕೊಯ್ಲು ದಿನಾಂಕ';
 
   @override
+  String boundaryTooLarge(int km) {
+    return 'ಗಡಿ ಪಿನ್‌ಗಳು $km ಕಿ.ಮೀ ಗಿಂತ ಹೆಚ್ಚು ದೂರದಲ್ಲಿವೆ. ಹಿಂತಿರುಗಿ ಫಾರ್ಮ್ ಅನ್ನು ಮಾತ್ರ ಗುರುತಿಸಿ.';
+  }
+
+  @override
   String acresTooLarge(int max) {
     return 'ಒಟ್ಟು ಎಕರೆಗಳು $max ಕ್ಕಿಂತ ಹೆಚ್ಚಿರಬಾರದು. ಸಂಖ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.';
   }

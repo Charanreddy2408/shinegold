@@ -67,6 +67,9 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
   /// Matches the backend limit.
   static const _maxAcres = 1000;
 
+  /// Pins further apart than this were dropped on a zoomed-out map.
+  static const _maxBoundaryKm = 5;
+
   @override
   void initState() {
     super.initState();
@@ -254,6 +257,10 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
     }
     if (_boundary == null || _boundary!.pins.length < 3) {
       _showError(context.l10n.pinFarmBoundaryMinimum3);
+      return false;
+    }
+    if (GeoArea.spanKm(_boundary!.pins) > _maxBoundaryKm) {
+      _showError(context.l10n.boundaryTooLarge(_maxBoundaryKm));
       return false;
     }
     if (_crop.text.trim().isEmpty) {

@@ -1093,6 +1093,14 @@
   "harvestTypeVegetableAndFruit": "Vegetable & Fruit",
   "selectHarvestType": "Select a harvest type",
   "harvestDateInput": "Harvest Date",
+  "boundaryTooLarge": "The boundary pins are more than {km} km apart. Go back and mark only the farm.",
+  "@boundaryTooLarge": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
   "acresTooLarge": "Total acres cannot be more than {max}. Check the number.",
   "@acresTooLarge": {
     "placeholders": {
