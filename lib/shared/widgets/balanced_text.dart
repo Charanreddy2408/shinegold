@@ -1,8 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
 /// A headline whose lines come out near the same length, so one word is never
-/// left alone on the last line in any language.
+/// left alone on the last line in any language. Kannada and Telugu words are
+/// long: when one is wider than its place, the headline shrinks to hold it
+/// instead of breaking the word.
 class BalancedText extends StatelessWidget {
   const BalancedText(
     this.data, {
@@ -56,14 +60,32 @@ class _RenderBalance extends RenderShiftedBox {
     markNeedsLayout();
   }
 
+  /// Below 1 when the longest word does not fit.
+  double _scale = 1;
+
+  static double _fit(RenderBox text, double width) {
+    if (!width.isFinite || width <= 0) return 1;
+    final word = text.getMinIntrinsicWidth(double.infinity);
+    return word <= width ? 1 : math.max(0.6, width / (word + 1));
+  }
+
   @override
-  Size computeDryLayout(BoxConstraints constraints) =>
-      constraints.constrain(child!.getDryLayout(constraints.loosen()));
+  Size computeDryLayout(BoxConstraints constraints) {
+    final loose = constraints.loosen();
+    final scale = _fit(child!, loose.maxWidth);
+    final size = child!.getDryLayout(
+      loose.copyWith(maxWidth: loose.maxWidth / scale),
+    );
+    return constraints.constrain(size * scale);
+  }
 
   @override
   void performLayout() {
     final text = child!;
-    final loose = constraints.loosen();
+    _scale = _fit(text, constraints.maxWidth);
+    final loose = constraints
+        .loosen()
+        .copyWith(maxWidth: constraints.maxWidth / _scale);
 
     double heightAt(double width) {
       text.layout(loose.copyWith(maxWidth: width), parentUsesSize: true);
@@ -90,8 +112,29 @@ class _RenderBalance extends RenderShiftedBox {
       heightAt(high);
     }
 
-    size = constraints.constrain(text.size);
+    size = constraints.constrain(text.size * _scale);
     (text.parentData! as BoxParentData).offset =
-        Offset(_centered ? (size.width - text.size.width) / 2 : 0, 0);
+        Offset(_centered ? (size.width - text.size.width * _scale) / 2 : 0, 0);
+  }
+
+  Matrix4 get _transform => Matrix4.diagonal3Values(_scale, _scale, 1);
+
+  @override
+  void applyPaintTransform(RenderObject child, Matrix4 transform) {
+    super.applyPaintTransform(child, transform);
+    if (_scale != 1) transform.multiply(_transform);
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    if (_scale == 1) return super.paint(context, offset);
+    final at = offset + (child!.parentData! as BoxParentData).offset;
+    layer = context.pushTransform(
+      needsCompositing,
+      at,
+      _transform,
+      (context, offset) => context.paintChild(child!, offset),
+      oldLayer: layer as TransformLayer?,
+    );
   }
 }
