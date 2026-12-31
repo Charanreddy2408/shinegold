@@ -1546,6 +1546,114 @@ abstract class AppLocalizations {
   /// **'Pending sync'**
   String get pendingSync;
 
+  /// No description provided for @updatedJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated just now'**
+  String get updatedJustNow;
+
+  /// No description provided for @updatedMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {count} min ago'**
+  String updatedMinutesAgo(int count);
+
+  /// No description provided for @updatedHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {count} h ago'**
+  String updatedHoursAgo(int count);
+
+  /// No description provided for @updatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String updatedOn(String date);
+
+  /// No description provided for @nextVisitInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Next visit tomorrow} other{Next visit in {count} days}}'**
+  String nextVisitInDays(int count);
+
+  /// No description provided for @syncSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get syncSynced;
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced'**
+  String get syncFailed;
+
+  /// No description provided for @healthHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get healthHealthy;
+
+  /// No description provided for @healthNeedsWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs water'**
+  String get healthNeedsWater;
+
+  /// No description provided for @healthNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get healthNeedsAttention;
+
+  /// No description provided for @healthCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical'**
+  String get healthCritical;
+
+  /// No description provided for @healthUrgentVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit urgently'**
+  String get healthUrgentVisit;
+
+  /// No description provided for @filterNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get filterNearby;
+
+  /// No description provided for @filterRecentlyVisited.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently visited'**
+  String get filterRecentlyVisited;
+
+  /// No description provided for @interactionReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to onboard'**
+  String get interactionReady;
+
+  /// No description provided for @interactionTakingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking time'**
+  String get interactionTakingTime;
+
+  /// No description provided for @interactionUncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure yet'**
+  String get interactionUncertain;
+
+  /// No description provided for @harvestUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get harvestUpcoming;
+
   /// No description provided for @acresLabel.
   ///
   /// In en, this message translates to:

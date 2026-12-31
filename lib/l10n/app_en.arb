@@ -318,6 +318,52 @@
   "online": "Online",
   "syncNow": "Sync now",
   "pendingSync": "Pending sync",
+  "updatedJustNow": "Updated just now",
+  "updatedMinutesAgo": "Updated {count} min ago",
+  "@updatedMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updatedHoursAgo": "Updated {count} h ago",
+  "@updatedHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updatedOn": "Updated {date}",
+  "@updatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "nextVisitInDays": "{count, plural, =1{Next visit tomorrow} other{Next visit in {count} days}}",
+  "@nextVisitInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncSynced": "Synced",
+  "syncFailed": "Not synced",
+  "healthHealthy": "Healthy",
+  "healthNeedsWater": "Needs water",
+  "healthNeedsAttention": "Needs attention",
+  "healthCritical": "Critical",
+  "healthUrgentVisit": "Visit urgently",
+  "filterNearby": "Nearby",
+  "filterRecentlyVisited": "Recently visited",
+  "interactionReady": "Ready to onboard",
+  "interactionTakingTime": "Taking time",
+  "interactionUncertain": "Not sure yet",
+  "harvestUpcoming": "Upcoming",
   "acresLabel": "{value} acres",
   "@acresLabel": {
     "placeholders": {

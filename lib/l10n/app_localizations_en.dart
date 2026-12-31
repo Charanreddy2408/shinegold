@@ -762,6 +762,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pendingSync => 'Pending sync';
 
   @override
+  String get updatedJustNow => 'Updated just now';
+
+  @override
+  String updatedMinutesAgo(int count) {
+    return 'Updated $count min ago';
+  }
+
+  @override
+  String updatedHoursAgo(int count) {
+    return 'Updated $count h ago';
+  }
+
+  @override
+  String updatedOn(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String nextVisitInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Next visit in $count days',
+      one: 'Next visit tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncSynced => 'Synced';
+
+  @override
+  String get syncFailed => 'Not synced';
+
+  @override
+  String get healthHealthy => 'Healthy';
+
+  @override
+  String get healthNeedsWater => 'Needs water';
+
+  @override
+  String get healthNeedsAttention => 'Needs attention';
+
+  @override
+  String get healthCritical => 'Critical';
+
+  @override
+  String get healthUrgentVisit => 'Visit urgently';
+
+  @override
+  String get filterNearby => 'Nearby';
+
+  @override
+  String get filterRecentlyVisited => 'Recently visited';
+
+  @override
+  String get interactionReady => 'Ready to onboard';
+
+  @override
+  String get interactionTakingTime => 'Taking time';
+
+  @override
+  String get interactionUncertain => 'Not sure yet';
+
+  @override
+  String get harvestUpcoming => 'Upcoming';
+
+  @override
   String acresLabel(String value) {
     return '$value acres';
   }

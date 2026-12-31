@@ -762,6 +762,74 @@ class AppLocalizationsTe extends AppLocalizations {
   String get pendingSync => 'సింక్ పెండింగ్';
 
   @override
+  String get updatedJustNow => 'ఇప్పుడే నవీకరించబడింది';
+
+  @override
+  String updatedMinutesAgo(int count) {
+    return '$count నిమిషాల క్రితం నవీకరించబడింది';
+  }
+
+  @override
+  String updatedHoursAgo(int count) {
+    return '$count గంటల క్రితం నవీకరించబడింది';
+  }
+
+  @override
+  String updatedOn(String date) {
+    return '$dateన నవీకరించబడింది';
+  }
+
+  @override
+  String nextVisitInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'తదుపరి సందర్శన $count రోజుల్లో',
+      one: 'తదుపరి సందర్శన రేపు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncSynced => 'సింక్ అయింది';
+
+  @override
+  String get syncFailed => 'సింక్ కాలేదు';
+
+  @override
+  String get healthHealthy => 'ఆరోగ్యంగా ఉంది';
+
+  @override
+  String get healthNeedsWater => 'నీరు కావాలి';
+
+  @override
+  String get healthNeedsAttention => 'శ్రద్ధ అవసరం';
+
+  @override
+  String get healthCritical => 'పరిస్థితి తీవ్రం';
+
+  @override
+  String get healthUrgentVisit => 'వెంటనే సందర్శించండి';
+
+  @override
+  String get filterNearby => 'దగ్గరలో';
+
+  @override
+  String get filterRecentlyVisited => 'ఇటీవల సందర్శించినవి';
+
+  @override
+  String get interactionReady => 'నమోదుకు సిద్ధం';
+
+  @override
+  String get interactionTakingTime => 'సమయం తీసుకుంటున్నారు';
+
+  @override
+  String get interactionUncertain => 'ఇంకా నిర్ణయించుకోలేదు';
+
+  @override
+  String get harvestUpcoming => 'రాబోయేది';
+
+  @override
   String acresLabel(String value) {
     return '$value ఎకరాలు';
   }

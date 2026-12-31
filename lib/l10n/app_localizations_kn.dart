@@ -762,6 +762,74 @@ class AppLocalizationsKn extends AppLocalizations {
   String get pendingSync => 'ಸಿಂಕ್ ಬಾಕಿ';
 
   @override
+  String get updatedJustNow => 'ಈಗಷ್ಟೇ ನವೀಕರಿಸಲಾಗಿದೆ';
+
+  @override
+  String updatedMinutesAgo(int count) {
+    return '$count ನಿಮಿಷಗಳ ಹಿಂದೆ ನವೀಕರಿಸಲಾಗಿದೆ';
+  }
+
+  @override
+  String updatedHoursAgo(int count) {
+    return '$count ಗಂಟೆಗಳ ಹಿಂದೆ ನವೀಕರಿಸಲಾಗಿದೆ';
+  }
+
+  @override
+  String updatedOn(String date) {
+    return '$date ರಂದು ನವೀಕರಿಸಲಾಗಿದೆ';
+  }
+
+  @override
+  String nextVisitInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ಮುಂದಿನ ಭೇಟಿ $count ದಿನಗಳಲ್ಲಿ',
+      one: 'ಮುಂದಿನ ಭೇಟಿ ನಾಳೆ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncSynced => 'ಸಿಂಕ್ ಆಗಿದೆ';
+
+  @override
+  String get syncFailed => 'ಸಿಂಕ್ ಆಗಿಲ್ಲ';
+
+  @override
+  String get healthHealthy => 'ಆರೋಗ್ಯವಾಗಿದೆ';
+
+  @override
+  String get healthNeedsWater => 'ನೀರು ಬೇಕು';
+
+  @override
+  String get healthNeedsAttention => 'ಗಮನ ಬೇಕು';
+
+  @override
+  String get healthCritical => 'ಸ್ಥಿತಿ ಗಂಭೀರ';
+
+  @override
+  String get healthUrgentVisit => 'ತಕ್ಷಣ ಭೇಟಿ ನೀಡಿ';
+
+  @override
+  String get filterNearby => 'ಹತ್ತಿರದಲ್ಲಿ';
+
+  @override
+  String get filterRecentlyVisited => 'ಇತ್ತೀಚೆಗೆ ಭೇಟಿ ನೀಡಿದವು';
+
+  @override
+  String get interactionReady => 'ನೋಂದಣಿಗೆ ಸಿದ್ಧ';
+
+  @override
+  String get interactionTakingTime => 'ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದ್ದಾರೆ';
+
+  @override
+  String get interactionUncertain => 'ಇನ್ನೂ ನಿರ್ಧರಿಸಿಲ್ಲ';
+
+  @override
+  String get harvestUpcoming => 'ಮುಂಬರುವ';
+
+  @override
   String acresLabel(String value) {
     return '$value ಎಕರೆಗಳು';
   }
