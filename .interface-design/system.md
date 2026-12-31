@@ -55,3 +55,13 @@ Lists, tabs and search results do not animate in. Everything checks `AppMotion.r
 - Icons: Material rounded, one family. Outlined at rest, filled when selected.
 - Every string in English, Telugu and Kannada. Errors say what happened and what to do.
 - No made-up numbers.
+
+## Patterns settled while building
+
+- Forms in steps: `StepProgress`, "Step 1 of 3 · Land", one `StepAction` at the bottom, back goes one step. Problems show beside the field after "next", never by disabling it.
+- `BottomAction` sits in `Scaffold.bottomNavigationBar`, so toasts float above it. It hides while typing on a tab page.
+- Half-filled forms are kept on the phone with `AnswersDraft`. Never the Aadhaar number.
+- Few choices: `ShineChoice` in a wrap. Lists: `FarmRow` in a `RowGroup`, past ones grouped by day. Only unusual statuses get a tag.
+- Maps: `MapTiles` with `MapCredit`. Small maps are still pictures; editing happens full screen.
+- Content is at most 760 wide. `isCramped` (text above 1.15x or under 340 wide) stacks what sits side by side.
+- Tabs fade through in 120 ms. Headers are light. Hints are blue, never red.
