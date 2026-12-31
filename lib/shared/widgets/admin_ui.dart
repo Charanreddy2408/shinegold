@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../core/network/api_exception.dart';
 import '../../core/theme/app_colors.dart';
@@ -17,7 +16,7 @@ import '../utils/l10n_ext.dart';
 Future<bool?> showAdminFormSheet({
   required BuildContext context,
   required String title,
-  required String subtitle,
+  required String? subtitle,
   required List<Widget> fields,
   required String submitLabel,
   required Future<void> Function() onSubmit,
@@ -56,7 +55,7 @@ class _AdminFormSheet extends StatefulWidget {
   });
 
   final String title;
-  final String subtitle;
+  final String? subtitle;
   final List<Widget> fields;
   final String submitLabel;
   final Future<void> Function() onSubmit;
@@ -195,28 +194,16 @@ class _AdminFormFieldState extends State<AdminFormField> {
       textInputAction: widget.textInputAction,
       validator: widget.validator,
       autovalidateMode: AutovalidateMode.onUserInteraction,
-      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
       decoration: InputDecoration(
         labelText: widget.label,
         hintText: widget.hint,
         errorMaxLines: 3,
-        prefixIcon: Container(
-          margin: const EdgeInsets.all(10),
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Icon(widget.icon, color: AppColors.primaryDark, size: 20),
-        ),
-        prefixIconConstraints: const BoxConstraints(minWidth: 56, minHeight: 48),
+        prefixIcon: Icon(widget.icon),
         suffixIcon: widget.obscureText
             ? IconButton(
                 tooltip: _obscured
-                ? context.l10n.showPassword
-                : context.l10n.hidePassword,
+                    ? context.l10n.showPassword
+                    : context.l10n.hidePassword,
                 icon: Icon(
                   _obscured
                       ? Icons.visibility_off_outlined
@@ -226,34 +213,6 @@ class _AdminFormFieldState extends State<AdminFormField> {
                 onPressed: () => setState(() => _obscured = !_obscured),
               )
             : null,
-        filled: true,
-        fillColor: AppColors.canvasDeep,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.borderSubtle),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.error, width: 1.4),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.error, width: 1.6),
-        ),
-        errorStyle: const TextStyle(
-          color: AppColors.error,
-          fontWeight: FontWeight.w700,
-          height: 1.25,
-        ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       ),
     );
   }
@@ -646,293 +605,5 @@ class AdminHarvestRow extends StatelessWidget {
         ],
       ),
     );
-  }
-}
-
-/// Rich contact hub for admin profile — grid tiles with actions.
-class AdminContactHub extends StatelessWidget {
-  const AdminContactHub({
-    super.key,
-    required this.mobile,
-    required this.address,
-    required this.employeeId,
-    this.onEditMobile,
-    this.onEditAddress,
-  });
-
-  final String mobile;
-  final String address;
-  final String employeeId;
-  final VoidCallback? onEditMobile;
-  final VoidCallback? onEditAddress;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Container(
-              width: 4,
-              height: 22,
-              decoration: BoxDecoration(
-                gradient: AppColors.gradientBrand,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            SizedBox(width: 10),
-            Text(
-              context.l10n.contactAndIdentity,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-            ),
-          ],
-        )
-            .animate()
-            .fadeIn(duration: 350.ms)
-            .slideX(begin: -0.04, end: 0),
-        SizedBox(height: 14),
-        Row(
-          children: [
-            Expanded(
-              child: _ContactTile(
-                icon: Icons.phone_in_talk_rounded,
-                label: context.l10n.mobile,
-                value: mobile,
-                color: AppColors.info,
-                actionIcon: Icons.edit_rounded,
-                actionHint: context.l10n.editMobile,
-                delay: 80.ms,
-                onTap: onEditMobile,
-              ),
-            ),
-            SizedBox(width: 10),
-            Expanded(
-              child: _ContactTile(
-                icon: Icons.badge_rounded,
-                label: context.l10n.employeeId,
-                value: employeeId,
-                color: AppColors.primary,
-                delay: 140.ms,
-              ),
-            ),
-          ],
-        ),
-        SizedBox(height: 10),
-        _ContactTile(
-          icon: Icons.location_on_rounded,
-          label: context.l10n.officeAddress,
-          value: address,
-          color: AppColors.secondary,
-          actionIcon: Icons.edit_rounded,
-          actionHint: context.l10n.editAddress,
-          delay: 200.ms,
-          fullWidth: true,
-          onTap: onEditAddress,
-        ),
-        const SizedBox(height: 10),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                AppColors.primary.withValues(alpha: 0.08),
-                AppColors.secondary.withValues(alpha: 0.06),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: AppColors.primary.withValues(alpha: 0.2),
-            ),
-          ),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const Icon(
-                  Icons.verified_user_rounded,
-                  color: AppColors.primaryDark,
-                  size: 22,
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.l10n.verifiedAdministrator,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      context.l10n.fullAccessFarmsTeam,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        )
-            .animate()
-            .fadeIn(delay: 260.ms, duration: 400.ms)
-            .slideY(begin: 0.06, end: 0),
-      ],
-    );
-  }
-}
-
-class _ContactTile extends StatefulWidget {
-  const _ContactTile({
-    required this.icon,
-    required this.label,
-    required this.value,
-    required this.color,
-    required this.delay,
-    this.actionIcon,
-    this.actionHint,
-    this.onTap,
-    this.fullWidth = false,
-  });
-
-  final IconData icon;
-  final String label;
-  final String value;
-  final Color color;
-  final IconData? actionIcon;
-  final String? actionHint;
-  final Duration delay;
-  final VoidCallback? onTap;
-  final bool fullWidth;
-
-  @override
-  State<_ContactTile> createState() => _ContactTileState();
-}
-
-class _ContactTileState extends State<_ContactTile> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTapDown:
-          widget.onTap == null ? null : (_) => setState(() => _pressed = true),
-      onTapUp:
-          widget.onTap == null ? null : (_) => setState(() => _pressed = false),
-      onTapCancel:
-          widget.onTap == null ? null : () => setState(() => _pressed = false),
-      onTap: widget.onTap,
-      child: AnimatedScale(
-        scale: _pressed ? 0.97 : 1.0,
-        duration: const Duration(milliseconds: 120),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: AppColors.surfaceCard,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: _pressed
-                  ? widget.color.withValues(alpha: 0.45)
-                  : AppColors.borderSubtle,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: widget.color.withValues(alpha: _pressed ? 0.06 : 0.1),
-                blurRadius: _pressed ? 8 : 16,
-                offset: Offset(0, _pressed ? 2 : 6),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          widget.color.withValues(alpha: 0.22),
-                          widget.color.withValues(alpha: 0.08),
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Icon(widget.icon, color: widget.color, size: 20),
-                  ),
-                  const Spacer(),
-                  if (widget.actionIcon != null)
-                    Tooltip(
-                      message: widget.actionHint ?? '',
-                      child: Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: widget.color.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Icon(
-                          widget.actionIcon,
-                          size: 14,
-                          color: widget.color,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 14),
-              Text(
-                widget.label.toUpperCase(),
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppColors.textMuted,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.6,
-                      fontSize: 10,
-                    ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                widget.value,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      height: 1.3,
-                    ),
-                maxLines: widget.fullWidth ? 3 : 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              if (widget.actionHint != null) ...[
-                const SizedBox(height: 8),
-                Text(
-                  widget.actionHint!,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: widget.color,
-                        fontWeight: FontWeight.w600,
-                      ),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    )
-        .animate()
-        .fadeIn(delay: widget.delay, duration: 380.ms)
-        .slideY(begin: 0.08, end: 0, delay: widget.delay, curve: Curves.easeOutCubic);
   }
 }

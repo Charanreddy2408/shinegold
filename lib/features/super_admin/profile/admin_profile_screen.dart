@@ -1,323 +1,193 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../shared/providers/auth_provider.dart';
+import '../../../shared/providers/locale_provider.dart';
+import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/admin_ui.dart';
 import '../../../shared/widgets/app_background.dart';
+import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/language_picker.dart';
 import '../../../shared/widgets/profile_photo_editor.dart';
-import '../../../shared/widgets/shine_buttons.dart';
-import '../../../shared/widgets/user_avatar.dart';
-import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/setting_row.dart';
+import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_toast.dart';
+import '../../account/log_out.dart';
+import '../../account/new_password_fields.dart';
 
 class AdminProfileScreen extends ConsumerWidget {
   const AdminProfileScreen({super.key});
 
+  /// One value in a sheet, saved to the person's own account.
+  Future<void> _edit(
+    BuildContext context, {
+    required String title,
+    required String label,
+    required IconData icon,
+    required String value,
+    required String save,
+    required String saved,
+    required FormFieldValidator<String> validator,
+    required Future<void> Function(String text) onSave,
+    TextInputType? keyboard,
+  }) async {
+    final text = TextEditingController(text: value);
+    final done = await showAdminFormSheet(
+      context: context,
+      title: title,
+      subtitle: null,
+      submitLabel: save,
+      fields: [
+        AdminFormField(
+          controller: text,
+          label: label,
+          icon: icon,
+          keyboardType: keyboard,
+          textInputAction: TextInputAction.done,
+          validator: validator,
+        ),
+      ],
+      onSubmit: () => onSave(text.text.trim()),
+    );
+    disposeSheetControllers([text]);
+    if (done == true && context.mounted) showShineToast(context, saved);
+  }
+
+  Future<void> _changePassword(BuildContext context, WidgetRef ref) async {
+    final password = TextEditingController();
+    final again = TextEditingController();
+    final done = await showAdminFormSheet(
+      context: context,
+      title: context.l10n.changePassword,
+      subtitle: null,
+      submitLabel: context.l10n.updatePassword,
+      fields: [NewPasswordFields(password: password, again: again)],
+      onSubmit: () async {
+        await ref.read(authProvider.notifier).changeAdminPassword(
+              newPassword: password.text,
+              confirmPassword: again.text,
+            );
+        TextInput.finishAutofillContext();
+      },
+    );
+    disposeSheetControllers([password, again]);
+    if (done == true && context.mounted) {
+      showShineToast(context, context.l10n.passwordUpdated);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(currentUserProvider)!;
-    final photoUrl = user.profilePhotoUrl ?? '';
+    final user = ref.watch(currentUserProvider);
+    // Only for the moment between logging out and the login screen.
+    if (user == null) return const Scaffold();
 
-    Future<void> editMobile() async {
-      final mobile = TextEditingController(text: user.mobile ?? '');
-
-      final saved = await showAdminFormSheet(
-        context: context,
-        title: context.l10n.editMobileNumber,
-        subtitle: context.l10n.updateContactNumber,
-        submitLabel: context.l10n.saveMobileNumber,
-        fields: [
-          AdminFormField(
-            controller: mobile,
-            label: context.l10n.mobileNumber,
-            icon: Icons.phone_rounded,
-            keyboardType: TextInputType.phone,
-            textInputAction: TextInputAction.done,
-            validator: (value) {
-              final digits = value?.replaceAll(RegExp(r'\D'), '') ?? '';
-              if (digits.isEmpty) return context.l10n.enterMobileNumber;
-              if (digits.length < 10) return context.l10n.enterValidMobile;
-              return null;
-            },
-          ),
-        ],
-        onSubmit: () async {
-          await ref.read(authProvider.notifier).updateProfile(
-                mobileNumber: mobile.text.trim(),
-              );
-        },
-      );
-
-      disposeSheetControllers([mobile]);
-
-      if (saved == true && context.mounted) {
-        showShineToast(context, context.l10n.mobileNumberUpdated);
-      }
-    }
-
-    Future<void> editAddress() async {
-      final address = TextEditingController(text: user.address ?? '');
-
-      final saved = await showAdminFormSheet(
-        context: context,
-        title: context.l10n.editOfficeAddress,
-        subtitle: context.l10n.updateAdminAddress,
-        submitLabel: context.l10n.saveAddress,
-        fields: [
-          AdminFormField(
-            controller: address,
-            label: context.l10n.officeAddress,
-            icon: Icons.location_on_outlined,
-            textInputAction: TextInputAction.done,
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return context.l10n.enterYourAddress;
-              }
-              return null;
-            },
-          ),
-        ],
-        onSubmit: () async {
-          await ref.read(authProvider.notifier).updateProfile(
-                address: address.text.trim(),
-              );
-        },
-      );
-
-      disposeSheetControllers([address]);
-
-      if (saved == true && context.mounted) {
-        showShineToast(context, context.l10n.officeAddressUpdated);
-      }
-    }
-
-    Future<void> changePassword() async {
-      final newPassword = TextEditingController();
-      final confirmPassword = TextEditingController();
-
-      final changed = await showAdminFormSheet(
-        context: context,
-        title: context.l10n.changePassword,
-        subtitle: context.l10n.chooseNewPassword,
-        submitLabel: context.l10n.changePassword,
-        fields: [
-          AdminFormField(
-            controller: newPassword,
-            label: context.l10n.newPassword,
-            icon: Icons.lock_outline_rounded,
-            obscureText: true,
-            textInputAction: TextInputAction.next,
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return context.l10n.enterNewPassword;
-              }
-              if (value.length < 6) {
-                return context.l10n.passwordMustBe6CharsLong;
-              }
-              return null;
-            },
-          ),
-          AdminFormField(
-            controller: confirmPassword,
-            label: context.l10n.confirmNewPassword,
-            icon: Icons.lock_rounded,
-            obscureText: true,
-            textInputAction: TextInputAction.done,
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return context.l10n.confirmNewPasswordPrompt;
-              }
-              if (value != newPassword.text) {
-                return context.l10n.passwordsDoNotMatchError;
-              }
-              return null;
-            },
-          ),
-        ],
-        onSubmit: () async {
-          await ref.read(authProvider.notifier).changeAdminPassword(
-                newPassword: newPassword.text,
-                confirmPassword: confirmPassword.text,
-              );
-        },
-      );
-
-      disposeSheetControllers([newPassword, confirmPassword]);
-
-      if (changed == true && context.mounted) {
-        showShineToast(context, context.l10n.passwordChangedSuccessfully);
-      }
-    }
-
+    final l10n = context.l10n;
+    final auth = ref.read(authProvider.notifier);
+    final mobile = user.mobile?.trim() ?? '';
+    final address = user.address?.trim() ?? '';
     return Scaffold(
-      backgroundColor: AppColors.canvasDeep,
+      backgroundColor: AppColors.canvas,
       body: AppBackground(
         header: PageHeader(
-          title: user.name.split(' ').first,
-          subtitle: context.l10n.superAdminId(user.employeeId),
-          leading: IconButton(
-            onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(Icons.arrow_back_rounded),
-          ),
-          trailing: UserAvatar(
-            name: user.name,
-            photoUrl: photoUrl.isNotEmpty ? photoUrl : null,
-            radius: 20,
-          ),
+          title: user.name,
+          subtitle: l10n.superAdminId(user.employeeId),
+          leading: const BackButton(),
         ),
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              _ProfileHero(
-                name: user.name,
-                employeeId: user.employeeId,
-                photoUrl: photoUrl,
+        child: ListView(
+          padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
+          children: [
+            const Padding(
+              padding: EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.sm,
+                AppSpacing.lg,
+                0,
               ),
-              SizedBox(height: 8),
-              Text(context.l10n.tapPhotoToUpdate,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.textMuted,
-                      fontWeight: FontWeight.w600,
-                    ),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: ProfilePhotoEditor(),
               ),
-              SizedBox(height: 20),
-              AdminContactHub(
-                mobile: user.mobile ?? '—',
-                address: user.address ?? '—',
-                employeeId: user.employeeId,
-                onEditMobile: editMobile,
-                onEditAddress: editAddress,
-              ),
-              SizedBox(height: 24),
-              ShineSecondaryButton(
-                label: context.l10n.changePassword,
-                onPressed: changePassword,
-              ).animate().fadeIn(delay: 280.ms, duration: 400.ms),
-              SizedBox(height: 10),
-              ShineSecondaryButton(
-                label: context.l10n.changeLanguage,
-                onPressed: () async {
-                  await showLanguagePicker(context);
-                },
-              ).animate().fadeIn(delay: 300.ms, duration: 400.ms),
-              SizedBox(height: 10),
-              ShineSecondaryButton(
-                label: context.l10n.logout,
-                onPressed: () async {
-                  await ref.read(authProvider.notifier).logout();
-                  if (context.mounted) context.go(AppRoutes.login);
-                },
-              ).animate().fadeIn(delay: 320.ms, duration: 400.ms),
-              const SizedBox(height: 8),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ProfileHero extends StatelessWidget {
-  const _ProfileHero({
-    required this.name,
-    required this.employeeId,
-    required this.photoUrl,
-  });
-
-  final String name;
-  final String employeeId;
-  final String photoUrl;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: AppColors.gradientHeader,
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.shadowGold,
-            blurRadius: 20,
-            offset: Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          ProfilePhotoEditor(
-            photoUrl: photoUrl,
-            fallbackSeed: employeeId,
-            userName: name,
-            radius: 38,
-            showLabel: false,
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            ),
+            SectionHeader(title: l10n.contactDetails),
+            RowGroup(
+              indent: SettingRow.indent,
               children: [
-                Text(
-                  name,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w800,
-                      ),
-                ),
-                const SizedBox(height: 6),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.18),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.25),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.admin_panel_settings_rounded,
-                        size: 14,
-                        color: Colors.white.withValues(alpha: 0.9),
-                      ),
-                      SizedBox(width: 5),
-                      Text(context.l10n.superAdministrator,
-                        style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.95),
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
+                SettingRow(
+                  icon: Icons.phone_rounded,
+                  title: l10n.mobileNumber,
+                  value: mobile.isEmpty ? l10n.enterMobileNumber : mobile,
+                  onTap: () => _edit(
+                    context,
+                    title: l10n.mobileNumber,
+                    label: l10n.mobileNumber,
+                    icon: Icons.phone_rounded,
+                    value: mobile,
+                    keyboard: TextInputType.phone,
+                    save: l10n.saveMobileNumber,
+                    saved: l10n.mobileNumberUpdated,
+                    validator: (text) =>
+                        (text ?? '').replaceAll(RegExp(r'\D'), '').length < 10
+                            ? l10n.enterValidMobile
+                            : null,
+                    onSave: (text) => auth.updateProfile(mobileNumber: text),
                   ),
                 ),
-                SizedBox(height: 8),
-                Text(context.l10n.managingShineGold,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Colors.white.withValues(alpha: 0.8),
-                      ),
+                SettingRow(
+                  icon: Icons.location_on_rounded,
+                  title: l10n.officeAddress,
+                  value: address.isEmpty ? l10n.enterYourAddress : address,
+                  onTap: () => _edit(
+                    context,
+                    title: l10n.officeAddress,
+                    label: l10n.officeAddress,
+                    icon: Icons.location_on_rounded,
+                    value: address,
+                    save: l10n.saveAddress,
+                    saved: l10n.officeAddressUpdated,
+                    validator: (text) => (text ?? '').trim().isEmpty
+                        ? l10n.enterYourAddress
+                        : null,
+                    onSave: (text) => auth.updateProfile(address: text),
+                  ),
                 ),
               ],
             ),
-          ),
-        ],
+            SectionHeader(title: l10n.appSettings),
+            RowGroup(
+              indent: SettingRow.indent,
+              children: [
+                SettingRow(
+                  icon: Icons.translate_rounded,
+                  title: l10n.languageLabel,
+                  value: LanguageList.nameOf(ref.watch(localeProvider)),
+                  onTap: () => showLanguagePicker(context),
+                ),
+                SettingRow(
+                  icon: Icons.lock_rounded,
+                  title: l10n.password,
+                  value: l10n.changePassword,
+                  onTap: () => _changePassword(context, ref),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.xxl),
+            RowGroup(
+              children: [
+                SettingRow(
+                  icon: Icons.logout_rounded,
+                  title: l10n.logout,
+                  danger: true,
+                  onTap: () => logOut(context),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
-    )
-        .animate()
-        .fadeIn(duration: 400.ms)
-        .slideY(begin: 0.06, end: 0, curve: Curves.easeOutCubic);
+    );
   }
 }
