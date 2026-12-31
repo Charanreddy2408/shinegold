@@ -263,7 +263,7 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
       ];
     }
 
-    final days = _byDay([
+    final days = visitsByDay([
       for (final v in all)
         if ((_filter == null || v.status == _filter) && _named(v.farmName)) v,
     ]);
@@ -315,20 +315,4 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
       ),
     ];
   }
-}
-
-/// Newest day first, and the newest visit first in each day.
-List<List<Visit>> _byDay(List<Visit> visits) {
-  final sorted = [...visits]
-    ..sort((a, b) => b.startedAt.compareTo(a.startedAt));
-  final days = <List<Visit>>[];
-  for (final visit in sorted) {
-    final same = days.isNotEmpty &&
-        DateUtils.isSameDay(
-          days.last.first.startedAt.toLocal(),
-          visit.startedAt.toLocal(),
-        );
-    same ? days.last.add(visit) : days.add([visit]);
-  }
-  return days;
 }
