@@ -16,6 +16,7 @@ import 'package:shine_gold/features/executive/farm_detail/farm_detail_screen.dar
 import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
 import 'package:shine_gold/shared/providers/farm_data.dart';
+import 'package:shine_gold/shared/providers/procurement_data.dart';
 import 'package:shine_gold/shared/providers/repository_providers.dart';
 import 'package:shine_gold/shared/providers/saved_data.dart';
 import 'package:shine_gold/shared/utils/date_text.dart';
@@ -121,6 +122,9 @@ void main() {
             User(id: 'e', employeeId: 'E1', name: 'Ravi', role: role),
           ),
           farmsProvider.overrideWith((_) => farms),
+          pickupsProvider.overrideWith(
+            (_) => SavedNotifier(replies, () async => const []),
+          ),
           farmProvider.overrideWith(
             (_, id) => SavedNotifier(replies, farm ?? () async => _farm()),
           ),

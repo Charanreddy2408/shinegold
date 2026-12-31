@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/admin_ui.dart';
@@ -42,6 +44,13 @@ Future<void> showAdminMoreSheet(BuildContext context, WidgetRef ref) async {
             l10n.farmers,
             l10n.farmersSubtitle,
             () => open(const FarmersScreen()),
+          ),
+          (
+            Icons.local_shipping_rounded,
+            AppColors.chart2,
+            l10n.procurement,
+            l10n.procurementLine,
+            () => unawaited(context.push(AppRoutes.procurement)),
           ),
           (
             Icons.lock_reset_rounded,

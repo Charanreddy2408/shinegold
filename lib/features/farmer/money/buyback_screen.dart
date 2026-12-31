@@ -7,6 +7,7 @@ import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/money.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../procurement/widgets/pickup_section.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/status_chip.dart';
 import '../widgets/farmer_page.dart';
@@ -42,6 +43,7 @@ class BuybackScreen extends StatelessWidget {
           ],
           result: (l10n.stillToCome, rupees(buyback.toCome)),
         ),
+        PickupSection(slipsOnly: true, title: l10n.weighingSlips),
         if (buyback.sales.isNotEmpty) ...[
           SectionHeader(title: l10n.whatYouSold),
           RowGroup(

@@ -18,6 +18,7 @@ import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/executive_tab_provider.dart';
 import '../../../shared/providers/harvest_reminder_provider.dart';
 import '../../../shared/providers/location_provider.dart';
+import '../../../shared/providers/procurement_data.dart';
 import '../../../shared/providers/visit_sync_provider.dart';
 import '../../../shared/services/offline_visit_store.dart';
 import '../../../shared/services/visit_sync_service.dart';
@@ -44,6 +45,7 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
       unawaited(_bootstrapLocation());
       unawaited(_syncHarvestReminders(showSnack: true));
       unawaited(_syncOfflineVisits(showSnack: true));
+      unawaited(ref.read(procurementProvider).sendWaiting());
     });
   }
 
@@ -58,6 +60,7 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
     if (state == AppLifecycleState.resumed) {
       unawaited(_syncHarvestReminders());
       unawaited(_syncOfflineVisits());
+      unawaited(ref.read(procurementProvider).sendWaiting());
     }
   }
 
@@ -124,6 +127,11 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
           icon: Icons.near_me_rounded,
           label: l10n.farmInvitations,
           run: () => unawaited(context.push(AppRoutes.farmInvitations)),
+        ),
+        SearchAction(
+          icon: Icons.local_shipping_rounded,
+          label: l10n.procurement,
+          run: () => unawaited(context.push(AppRoutes.procurement)),
         ),
         SearchAction(
           icon: Icons.language_rounded,

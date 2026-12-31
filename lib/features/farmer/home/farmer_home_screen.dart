@@ -12,6 +12,7 @@ import '../../../shared/providers/farmer_data.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/money.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../procurement/widgets/pickup_section.dart';
 import '../../../shared/widgets/greeting_header.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../farm/farm_land_card.dart';
@@ -71,6 +72,7 @@ class FarmerHomeScreen extends ConsumerWidget {
             ],
           ),
         ],
+        PickupSection(openOnly: true, title: l10n.weCollect),
         if (executive != null || office != null) ...[
           const SizedBox(height: AppSpacing.md),
           ContactCard(

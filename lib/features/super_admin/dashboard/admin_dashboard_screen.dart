@@ -15,10 +15,12 @@ import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/nearby_farms_provider.dart';
+import '../../../shared/providers/procurement_data.dart';
 import '../../../shared/utils/acres_format.dart';
 import '../../../shared/utils/farm_filters.dart';
 import '../../../shared/utils/india_map.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/utils/money.dart';
 import '../../../shared/widgets/admin_ui.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
@@ -62,6 +64,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       unawaited(ref.read(adminStatsProvider.notifier).ensure());
       unawaited(ref.read(teamProvider.notifier).ensure());
       unawaited(ref.read(passwordResetsProvider.notifier).ensure());
+      unawaited(ref.read(pickupsProvider.notifier).ensure());
     });
   }
 
@@ -70,6 +73,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         ref.read(adminStatsProvider.notifier).refresh(),
         ref.read(teamProvider.notifier).refresh(),
         ref.read(passwordResetsProvider.notifier).refresh(),
+        ref.read(pickupsProvider.notifier).refresh(),
         for (final span in TrendSpan.values)
           if (ref.read(adminTrendProvider(span).notifier).hasStarted)
             ref.read(adminTrendProvider(span).notifier).refresh(),
@@ -219,11 +223,22 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         .where((r) => r.isPending)
         .length;
     final alone = farms.where((f) => f.hasNoExecutive).length;
-    if (resets == 0 && alone == 0) return const [];
+    final owed = (ref.watch(pickupsProvider).data ?? const [])
+        .where((p) => p.isOwed)
+        .toList();
+    if (resets == 0 && alone == 0 && owed.isEmpty) return const [];
     return [
       SectionHeader(title: l10n.needsYou),
       RowGroup(
         children: [
+          if (owed.isNotEmpty)
+            LinkRow(
+              icon: Icons.currency_rupee_rounded,
+              color: AppColors.chart2,
+              title: l10n.pickupsToPay(owed.length),
+              line: rupees(owed.fold(0, (sum, p) => sum + p.amount)),
+              onTap: () => unawaited(context.push(AppRoutes.procurement)),
+            ),
           if (resets > 0)
             LinkRow(
               icon: Icons.lock_reset_rounded,

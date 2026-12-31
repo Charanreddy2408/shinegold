@@ -12,7 +12,10 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/enums.dart';
 import '../../../data/models/executive.dart';
 import '../../../data/models/farm.dart';
+import '../../../data/models/pickup.dart';
 import '../../../data/models/visit.dart';
+import '../../procurement/widgets/pickup_section.dart';
+import '../../../shared/providers/procurement_data.dart';
 import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
@@ -61,6 +64,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ref.read(farmsProvider.notifier).refresh(),
         ref.read(myVisitsProvider.notifier).refresh(),
         ref.read(executiveDashboardProvider.notifier).refresh(),
+        ref.read(pickupsProvider.notifier).refresh(),
       ]);
 
   void _openFarm(String id) =>
@@ -131,6 +135,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final dashboard = ref.watch(executiveDashboardProvider).data;
     final listed = {for (final f in today.toVisit.take(_shown)) f.id};
     final byId = {for (final f in farms) f.id: f};
+    final hasPickups = ref.watch(
+      pickupsProvider.select(
+        (saved) =>
+            saved.data?.any((p) => p.stage == PickupStage.planned) ?? false,
+      ),
+    );
 
     return [
       SavedNotice(saved: ref.watch(farmsProvider), onRetry: _refresh),
@@ -178,6 +188,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ],
         ),
       ],
+      const PickupSection(openOnly: true, most: 2),
       _weeks(),
       if (today.harvestSoon.isNotEmpty) ...[
         SectionHeader(title: l10n.harvestNextTwoWeeks),
@@ -207,6 +218,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             line: l10n.recordConversations,
             onTap: () => unawaited(context.push(AppRoutes.interactions)),
           ),
+          // With a pickup ahead, its own section above leads there.
+          if (!hasPickups)
+            LinkRow(
+              icon: Icons.local_shipping_rounded,
+              color: AppColors.chart1,
+              title: l10n.procurement,
+              line: l10n.procurementLine,
+              onTap: () => unawaited(context.push(AppRoutes.procurement)),
+            ),
         ],
       ),
       if (dashboard != null && dashboard.onboardedFarms.isNotEmpty)
