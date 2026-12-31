@@ -11,6 +11,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/enums.dart';
 import '../../../data/models/farm.dart';
+import '../../../data/models/visit_form.dart';
 import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/farm_data.dart';
@@ -115,8 +116,44 @@ class _FarmDetailScreenState extends ConsumerState<FarmDetailScreen> {
   }
 
   Future<void> _assign(Farm farm) async {
-    final saved = await showAdminFarmAssignSheet(context, ref, farm);
-    if (saved == true && mounted) unawaited(_refresh());
+    final team = await showAdminFarmAssignSheet(context, farm);
+    if (team == null || !mounted) return;
+    await _saveTeam(team, undo: farm.team);
+  }
+
+  /// Shows the new team at once. A refusal brings the old one back.
+  Future<void> _saveTeam(
+    List<AssignedExecutive> team, {
+    List<AssignedExecutive>? undo,
+  }) async {
+    final l10n = context.l10n;
+    try {
+      await ref.read(farmProvider(_id).notifier).change(
+            apply: (farm) => farm?.copyWith(assignedExecutives: team),
+            send: () async {
+              await ref.read(farmRepositoryProvider).assignFarmExecutives(
+                    _id,
+                    executiveIds: [for (final e in team) e.id],
+                    mode: 'replace',
+                  );
+              if (!mounted) return;
+              showShineToast(
+                context,
+                l10n.executivesUpdated,
+                onUndo:
+                    undo == null ? null : () => unawaited(_saveTeam(undo)),
+              );
+            },
+          );
+      if (mounted) bumpAppRefresh(ref);
+    } catch (e) {
+      if (!mounted) return;
+      showShineToast(
+        context,
+        l10n.executivesNotSaved(formatApiError(e)),
+        isError: true,
+      );
+    }
   }
 
   Future<void> _startVisit() async {
