@@ -1,79 +1,66 @@
-# Shine Gold design system
+# Shine Gold design
 
-Follow this on every screen. If a skill disagrees: the brief, then the logo, then this file, then the skill.
+An Android app for farmers, field executives and the office. English, Telugu
+and Kannada. Used outdoors, often on a small phone, often in a hurry.
 
-## Who and what
+## The idea
 
-- **Field executive**, outdoors, bright sun, one hand, weak signal: see today's farms, start a visit, record it, move on.
-- **Admin**, phone or laptop: see what needs attention, open the farm or person, act.
-- Feel: a well-kept field notebook. Calm, clear, quick. Many read Telugu or Kannada.
+You are standing in the field. The sky is the header, the hills run behind the
+page, and the page is a light sheet in front of them. The sky follows the clock
+on the phone (`SkyMoment`): blue morning, clear day, peach evening, pale blue
+night with a moon. It is always light, so dark text reads on it at any hour.
 
-World: rows of saplings, boundary stones, survey pegs, harvest dates, morning light, visit registers.
-Colours in it: deep leaf, new leaf, noon sun, wet soil, pale morning sky.
+Not allowed: dark pages, black headers, plain white and green, purple
+gradients, decoration that means nothing.
 
-## Signature
+## Colour (`lib/core/theme/app_colors.dart`)
 
-1. **Day ring.** The logo's crescent and rays: one ray per farm due today, filled only by finished visits. Real counts only. No farms today, no rays.
-2. **Land shape.** A farm is shown by its own boundary when we have it, else its photo, else the first letter of its name. Never a stock tractor.
+- **Gold** (`sunGradient`, ink text): the one main button of a page, and
+  whatever is chosen. Nothing else is solid gold, except days and rays that are
+  done.
+- **Leaf**: links, icons and lines you can act on.
+- **chart1 to chart6**: graphs, tiles and the icon of a setting, always in this
+  order. Every farm and person has a colour of their own (`identity`).
+- Red only for errors and leaving. Never colour alone: an icon or word says the
+  same.
+- Every pair of text and background is checked in `theme_contrast_test.dart`.
+- Hills never run behind words.
 
-Rejected: gold gradient headers, rows of identical stat tiles, coloured side stripes, emoji status, icon in a tinted square on everything.
+## Selection
 
-## Colour (`app_colors.dart`, checked by `theme_contrast_test.dart`)
+One gold pill (`Glide`). It slides to the new choice in 280 ms, front edge
+first, and turns round from wherever it is. Used in the navigation, `SkyTabs`,
+`ChoiceRow` and farmer/staff. A choice that matters less gets the white pill
+(`quiet`). Answers that stand on their own turn gold in place (`ShineChoice`).
 
-| Token | Value | Only for |
-| --- | --- | --- |
-| `leaf` | `#0B5D34` | main button, brand header, finished, healthy |
-| `sun` | `#FFC72C` | today and needs-you-now, always with `ink` on it |
-| `ink` | `#14251B` | text |
-| `canvas` | `#F5F8F2` | page |
-| `warning` / `error` / `info` | `#9A3B00` / `#B3201D` / `#0F5C86` | state, always with an icon or word |
+## Shape and space
 
-No gradients. The logo sits only on white or canvas. Light theme only: the app is used in sun.
+- Smooth corners everywhere through `AppTheme.shape`. Sheet 28, cards 20,
+  buttons and fields 16. Radii shrink inwards.
+- Steps of 4, sides 16. Cards lift with a soft green shadow, never a hard line.
+- Everything that can be tapped is at least 48 high, whatever its icon.
+- Numbers use tabular figures. Headlines are balanced over two lines.
 
-## Type (`app_typography.dart`)
+## Movement (`AppMotion`)
 
-Anek, bundled, three weights: 500, 600, 700. Sizes 32, 24, 20, 17, 15, 13 (12 under nav icons only).
-Tabular figures everywhere. Telugu and Kannada get taller lines through `AppTheme.forLocale`.
-Order by weight and colour before size. Titles that can wrap use `BalancedText`. No uppercase labels.
+- Press 120, change 200, pill 280, sheet 300, leave 150. Ease out, always.
+- Only the way in is a show: sunrise, 2.1 s signed out and 1.1 s signed in, a
+  tap skips it. Wind blows about 9 s, then everything stands still and costs
+  nothing. A touch brings a new gust.
+- What is finished is kept as a picture (`Freeze`), so only what moves is drawn.
+- Reduced motion: the finished picture, no movement.
 
-## Space, shape, depth
+## Waiting and mistakes
 
-- Steps 4, 8, 12, 16, 20, 24, 32. Page edge 16. Between groups at least twice the gap inside one.
-- Corners 8 tile, 12 control, 16 card, 24 sheet, as `RoundedSuperellipseBorder`. Nested: `AppSpacing.inner(outer, padding)`.
-- Depth: hairline border plus the one `cardShadow`. Sheets and floating buttons are the only things higher.
+- Saved data first, fresh data after (`SavedNotifier`). Skeletons for a page,
+  `SunLoader` inside a button, never a spinner.
+- The change shows at once and goes back if the server says no.
+- Undo in a toast instead of "Are you sure?".
 
-## Motion (`app_motion.dart`)
+## Build
 
-Press 120 ms to 0.96. Change 200 ms. Sheet 300 ms. Exit 150 ms. `easeOut` in and out, `drawer` for sheets, never ease-in.
-Lists, tabs and search results do not animate in. Everything checks `AppMotion.reduced(context)`.
-
-## Behaviour
-
-- One main button per screen. 48 px targets, 8 px apart.
-- Saved data first, refresh quietly, say how old it is when offline.
-- Reversible action: do it, offer Undo for 5 seconds. Confirm only for permanent deletes and payments.
-- Icons: Material rounded, one family. Outlined at rest, filled when selected.
-- Every string in English, Telugu and Kannada. Errors say what happened and what to do.
-- No made-up numbers.
-
-## Patterns settled while building
-
-- Forms in steps: `StepProgress`, "Step 1 of 3 · Land", one `StepAction` at the bottom, back goes one step. Problems show beside the field after "next", never by disabling it.
-- `BottomAction` sits in `Scaffold.bottomNavigationBar`, so toasts float above it. It hides while typing on a tab page.
-- Half-filled forms are kept on the phone with `AnswersDraft`. Never the Aadhaar number.
-- Few choices: `ShineChoice` in a wrap. Lists: `FarmRow` in a `RowGroup`, past ones grouped by day. Only unusual statuses get a tag.
-- Maps: `MapTiles` with `MapCredit`. Small maps are still pictures; editing happens full screen.
-- Content is at most 760 wide. `isCramped` (text above 1.15x or under 340 wide) stacks what sits side by side.
-- Tabs fade through in 120 ms. Headers are light. Hints are blue, never red.
-
-## The farmer side
-
-- **Farmer**, on a basic phone, maybe reading very little, checking what they owe, what is coming to them and what the soil report said. View only.
-- Feel: the passbook and khata they already keep. Large, plain, nothing to work out.
-
-1. **A full sun means all paid.** On the balance card the ring's rays fill with the share of bills paid. The amount is the largest thing on the page.
-2. **Money is a passbook.** Dated entries, newest first, by month. Arrow up and out for money paid, arrow down and in for money received, always with the word.
-3. **Sign in** with a mobile number and a 6-digit PIN on the number pad. No typing on a letter keyboard anywhere on the farmer side.
-4. Five places: Home, Shop, Money, My farm, Profile. No search, no filters that hide things.
-5. Body text is `bodyLarge` (17). Amounts are `displaySmall`, `titleLarge` or `titleMedium`, never smaller.
-6. Ordering is a typed WhatsApp message to the executive. Only paying needs a decision, and it ends in a page that says plainly: received, not received, or still waiting (do not pay again).
+- Page: `AppBackground` with `PageHeader`. Pages that open on one big thing:
+  `AppBackground.hero`. Own page: `ProfilePage`. Before sign-in: `EntryScene`.
+- Lists `RowGroup`, settings `SettingRow`, readings `StatTile`, graphs in
+  `charts.dart` and `trend_chart.dart`. Graphs show real data only.
+- Check in Telugu and Kannada at 360x640 with large text.
