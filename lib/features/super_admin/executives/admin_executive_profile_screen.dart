@@ -42,6 +42,10 @@ class _AdminExecutiveProfileScreenState
   final _searchController = TextEditingController();
   VisitStatus? _visitFilter;
   List<Visit> _visits = [];
+
+  /// Unfiltered visits behind the summary counts, so searching or filtering
+  /// the history does not change the totals.
+  List<Visit> _allVisits = [];
   List<Farm> _assignedFarms = [];
   bool _loading = true;
   String? _error;
@@ -84,6 +88,9 @@ class _AdminExecutiveProfileScreenState
           _executive = detail;
           _assignedFarms = assignedFarms;
           _visits = visits;
+          if (_visitFilter == null && _searchController.text.trim().isEmpty) {
+            _allVisits = visits;
+          }
           _loading = false;
         });
       }
@@ -113,10 +120,13 @@ class _AdminExecutiveProfileScreenState
   }
 
   int get _ongoingCount =>
-      _visits.where((v) => v.status == VisitStatus.ongoing).length;
+      _allVisits.where((v) => v.status == VisitStatus.ongoing).length;
 
   int get _completedCount =>
-      _visits.where((v) => v.status == VisitStatus.completed).length;
+      _allVisits.where((v) => v.status == VisitStatus.completed).length;
+
+  /// Cancelled visits stay in the history but are not counted as work done.
+  int get _totalCount => _ongoingCount + _completedCount;
 
   String _formatAcres(double acres) => formatAcres(acres);
 
@@ -184,7 +194,7 @@ class _AdminExecutiveProfileScreenState
                           children: [
                             _StatPill(
                               label: context.l10n.total,
-                              value: '${_visits.length}',
+                              value: '$_totalCount',
                               color: AppColors.primary,
                             ),
                             SizedBox(width: 8),
