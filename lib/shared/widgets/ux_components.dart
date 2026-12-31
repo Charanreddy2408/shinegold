@@ -10,10 +10,13 @@ import '../../core/network/api_exception.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../data/models/enums.dart';
+import '../utils/enum_l10n.dart';
+import '../utils/l10n_ext.dart';
 import '../utils/media_url.dart';
 import '../utils/voice_audio_cache.dart';
 import 'animated_loading.dart';
-import '../../shared/utils/l10n_ext.dart';
+import 'shine_card.dart';
+import 'status_chip.dart';
 
 bool _audioContextReady = false;
 
@@ -58,97 +61,6 @@ Future<void> ensureVoiceAudioContext() async {
     // permanently skip AVAudioSessionCategory.playback for the whole app
     // session, leaving iOS on its silent-switch-obeying default category —
     // the player would show "playing" with correct duration but no sound.
-  }
-}
-
-class HealthBadge extends StatelessWidget {
-  const HealthBadge({super.key, required this.status});
-
-  final FarmHealthStatus status;
-
-  Color get _color {
-    switch (status) {
-      case FarmHealthStatus.healthy:
-        return AppColors.success;
-      case FarmHealthStatus.needsWater:
-        return AppColors.warning;
-      case FarmHealthStatus.needsAttention:
-        return AppColors.warning;
-      case FarmHealthStatus.critical:
-        return AppColors.error;
-      case FarmHealthStatus.urgentVisit:
-        return AppColors.error;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: _color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(status.emoji, style: const TextStyle(fontSize: 11)),
-          const SizedBox(width: AppSpacing.xs),
-          // Flexible: chips sit in card rows beside farm names, and a long
-          // status ("Needs Attention") pushed past the available width.
-          Flexible(
-            child: Text(
-              status.label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: _color,
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class SyncStatusChip extends StatelessWidget {
-  const SyncStatusChip({super.key, required this.status});
-
-  final SyncStatus status;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = switch (status) {
-      SyncStatus.synced => AppColors.success,
-      SyncStatus.pendingSync => AppColors.warning,
-      SyncStatus.syncFailed => AppColors.error,
-    };
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(status.emoji, style: const TextStyle(fontSize: 11)),
-        const SizedBox(width: 4),
-        Flexible(
-          child: Text(
-            status.label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: color,
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ),
-      ],
-    );
   }
 }
 
@@ -239,6 +151,7 @@ class CollapsibleSection extends StatelessWidget {
   }
 }
 
+/// How the farm looks today. Four large targets with an icon and a word.
 class ConditionSelector extends StatelessWidget {
   const ConditionSelector({
     super.key,
@@ -250,78 +163,63 @@ class ConditionSelector extends StatelessWidget {
   final ValueChanged<FarmHealthStatus> onSelected;
 
   static const _options = [
-    FarmHealthStatus.healthy,
-    FarmHealthStatus.needsWater,
-    FarmHealthStatus.needsAttention,
-    FarmHealthStatus.critical,
+    (FarmHealthStatus.healthy, Icons.eco_rounded, ShineTone.done),
+    (FarmHealthStatus.needsWater, Icons.water_drop_rounded, ShineTone.info),
+    (FarmHealthStatus.needsAttention, Icons.info_rounded, ShineTone.attention),
+    (FarmHealthStatus.critical, Icons.warning_rounded, ShineTone.problem),
   ];
 
   @override
   Widget build(BuildContext context) {
-    // Wrap, not GridView(childAspectRatio:) — a fixed ratio pins tile height,
-    // so a label wrapping to two lines ("Needs Attention" on a narrow phone)
-    // overflowed the tile. Wrap lets each row size to its tallest child.
+    // Wrap, not a fixed-ratio grid, so a label that takes two lines makes its
+    // tile taller instead of overflowing it.
     return LayoutBuilder(
       builder: (context, constraints) {
-        const spacing = 12.0;
-        final tileWidth = (constraints.maxWidth - spacing) / 2;
+        final tileWidth = (constraints.maxWidth - AppSpacing.md) / 2;
         return Wrap(
-          spacing: spacing,
-          runSpacing: spacing,
-          children: _options.map((option) {
-            final isSelected = selected == option;
-            return SizedBox(
-              width: tileWidth,
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  onTap: () => onSelected(option),
-                  borderRadius: BorderRadius.circular(16),
-                  child: Ink(
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? AppColors.primary.withValues(alpha: 0.15)
-                          : AppColors.surfaceCard,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color: isSelected
-                            ? AppColors.primary
-                            : AppColors.borderSubtle,
-                        width: isSelected ? 2 : 1,
-                      ),
+          spacing: AppSpacing.md,
+          runSpacing: AppSpacing.md,
+          children: [
+            for (final (option, icon, tone) in _options)
+              SizedBox(
+                width: tileWidth,
+                child: Semantics(
+                  selected: selected == option,
+                  inMutuallyExclusiveGroup: true,
+                  child: ShineCard(
+                    onTap: () => onSelected(option),
+                    color: selected == option
+                        ? tone.background
+                        : AppColors.surfaceCard,
+                    accentColor: selected == option ? tone.foreground : null,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.sm,
+                      vertical: AppSpacing.lg,
                     ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.sm,
-                        vertical: AppSpacing.lg,
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            option.emoji,
-                            style: const TextStyle(fontSize: 28),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            option.label,
+                    child: Column(
+                      children: [
+                        Icon(
+                          selected == option
+                              ? Icons.check_circle_rounded
+                              : icon,
+                          size: 32,
+                          color: tone.foreground,
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        SizedBox(
+                          width: double.infinity,
+                          child: Text(
+                            option.localized(context.l10n),
                             textAlign: TextAlign.center,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleMedium
-                                ?.copyWith(fontSize: 14),
+                            style: Theme.of(context).textTheme.titleSmall,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
-            );
-          }).toList(),
+          ],
         );
       },
     );

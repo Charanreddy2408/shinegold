@@ -2,121 +2,172 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_theme.dart';
 import '../../data/models/enums.dart';
+import '../utils/enum_l10n.dart';
 import '../utils/l10n_ext.dart';
 
-class StatusChip extends StatelessWidget {
-  const StatusChip({
+/// What a status means, which decides its colour everywhere in the app.
+enum ShineTone {
+  done(AppColors.leaf, AppColors.leafSoft),
+  now(AppColors.ink, AppColors.sun),
+  waiting(AppColors.ink, AppColors.sunSoft),
+  attention(AppColors.warning, AppColors.warningSoft),
+  problem(AppColors.error, AppColors.errorSoft),
+  info(AppColors.info, AppColors.infoSoft),
+  quiet(AppColors.textSecondary, AppColors.surfaceSunken);
+
+  const ShineTone(this.foreground, this.background);
+
+  final Color foreground;
+  final Color background;
+}
+
+/// Short status: always a word, with an icon so colour is never alone.
+class ShineTag extends StatelessWidget {
+  const ShineTag({
     super.key,
-    required this.status,
+    required this.label,
+    this.tone = ShineTone.quiet,
+    this.icon,
   });
 
-  final dynamic status;
+  final String label;
+  final ShineTone tone;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
-    final (label, color, bg) = _resolve(context, status);
-
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs,
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        color: tone.background,
+        shape: AppTheme.shape(AppSpacing.radiusSm),
       ),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-      ),
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          color: color,
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.2,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.xs,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (icon != null) ...[
+              Icon(icon, size: 16, color: tone.foreground),
+              const SizedBox(width: AppSpacing.xs),
+            ],
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context)
+                    .textTheme
+                    .labelMedium
+                    ?.copyWith(color: tone.foreground),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
+}
 
-  (String, Color, Color) _resolve(BuildContext context, dynamic status) {
-    if (status is FarmVisitStatus) {
-      switch (status) {
-        case FarmVisitStatus.pending:
-          return (
-            context.l10n.pending,
-            AppColors.primaryDark,
-            AppColors.primarySoft,
-          );
-        case FarmVisitStatus.ongoing:
-          return (
-            context.l10n.ongoingLabel,
-            AppColors.secondary,
-            AppColors.secondaryMuted,
-          );
-        case FarmVisitStatus.visited:
-          return (
-            context.l10n.completedLabel,
-            AppColors.secondary,
-            AppColors.secondaryMuted,
-          );
-        case FarmVisitStatus.harvested:
-          return (
-            context.l10n.harvestedLabel,
-            AppColors.secondary,
-            AppColors.secondaryMuted,
-          );
-        case FarmVisitStatus.blocked:
-          return (
-            context.l10n.blockedLabel,
-            AppColors.error,
-            AppColors.errorSoft,
-          );
-      }
-    }
-    if (status is VisitStatus) {
-      switch (status) {
-        case VisitStatus.ongoing:
-          return (
-            context.l10n.ongoingLabel,
-            AppColors.secondary,
-            AppColors.secondaryMuted,
-          );
-        case VisitStatus.completed:
-          return (
-            context.l10n.completedLabel,
-            AppColors.secondary,
-            AppColors.secondaryMuted,
-          );
-        case VisitStatus.cancelled:
-          return (
-            context.l10n.cancelledLabel,
-            AppColors.error,
-            AppColors.errorSoft,
-          );
-      }
-    }
-    if (status is ExecutiveStatus) {
-      switch (status) {
-        case ExecutiveStatus.active:
-          return (
-            context.l10n.active,
-            AppColors.secondary,
-            AppColors.secondaryMuted,
-          );
-        case ExecutiveStatus.blocked:
-          return (
-            context.l10n.blockedLabel,
-            AppColors.error,
-            AppColors.errorSoft,
-          );
-      }
-    }
-    return (
-      status.toString(),
-      AppColors.textSecondary,
-      AppColors.surfaceElevated
+class StatusChip extends StatelessWidget {
+  const StatusChip({super.key, required this.status});
+
+  /// A [FarmVisitStatus], [VisitStatus] or [ExecutiveStatus].
+  final Enum status;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    const done = Icons.check_circle_rounded;
+    const blocked = Icons.block_rounded;
+    final (label, tone, icon) = switch (status) {
+      FarmVisitStatus.pending => (
+          l10n.pending,
+          ShineTone.waiting,
+          Icons.schedule_rounded,
+        ),
+      FarmVisitStatus.ongoing || VisitStatus.ongoing => (
+          l10n.ongoingLabel,
+          ShineTone.now,
+          Icons.timelapse_rounded,
+        ),
+      FarmVisitStatus.visited || VisitStatus.completed => (
+          l10n.completedLabel,
+          ShineTone.done,
+          done,
+        ),
+      FarmVisitStatus.harvested => (
+          l10n.harvestedLabel,
+          ShineTone.done,
+          Icons.agriculture_rounded,
+        ),
+      VisitStatus.cancelled => (
+          l10n.cancelledLabel,
+          ShineTone.quiet,
+          Icons.cancel_rounded,
+        ),
+      ExecutiveStatus.active => (l10n.active, ShineTone.done, done),
+      FarmVisitStatus.blocked ||
+      ExecutiveStatus.blocked =>
+        (l10n.blockedLabel, ShineTone.problem, blocked),
+      _ => (status.name, ShineTone.quiet, null),
+    };
+    return ShineTag(label: label, tone: tone, icon: icon);
+  }
+}
+
+class HealthBadge extends StatelessWidget {
+  const HealthBadge({super.key, required this.status});
+
+  final FarmHealthStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final (tone, icon) = switch (status) {
+      FarmHealthStatus.healthy => (ShineTone.done, Icons.eco_rounded),
+      FarmHealthStatus.needsWater => (
+          ShineTone.attention,
+          Icons.water_drop_rounded,
+        ),
+      FarmHealthStatus.needsAttention => (
+          ShineTone.attention,
+          Icons.info_rounded,
+        ),
+      FarmHealthStatus.critical ||
+      FarmHealthStatus.urgentVisit =>
+        (ShineTone.problem, Icons.warning_rounded),
+    };
+    return ShineTag(
+      label: status.localized(context.l10n),
+      tone: tone,
+      icon: icon,
+    );
+  }
+}
+
+class SyncStatusChip extends StatelessWidget {
+  const SyncStatusChip({super.key, required this.status});
+
+  final SyncStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final (tone, icon) = switch (status) {
+      SyncStatus.synced => (ShineTone.done, Icons.cloud_done_rounded),
+      SyncStatus.pendingSync => (
+          ShineTone.waiting,
+          Icons.cloud_upload_rounded,
+        ),
+      SyncStatus.syncFailed => (ShineTone.problem, Icons.cloud_off_rounded),
+    };
+    return ShineTag(
+      label: status.localized(context.l10n),
+      tone: tone,
+      icon: icon,
     );
   }
 }
