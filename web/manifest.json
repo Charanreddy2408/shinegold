@@ -1,12 +1,12 @@
 {
-    "name": "shine_gold",
-    "short_name": "shine_gold",
+    "name": "Shine Gold",
+    "short_name": "Shine Gold",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#D8F2E6",
+    "theme_color": "#A5DDF2",
+    "description": "Shine Gold for farmers, field executives and the office.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
