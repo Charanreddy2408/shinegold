@@ -10,8 +10,6 @@ enum HarvestStatus { upcoming, inProgress, completed }
 
 enum SortOrder { nearbyToFarthest, farthestToNearby, nameAsc }
 
-enum DashboardFilter { all, visits, onboarded }
-
 enum Gender { male, female, other }
 
 /// What the farm is harvested as. [apiValue] is stored as is, so it stays in

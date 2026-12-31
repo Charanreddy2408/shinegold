@@ -210,6 +210,8 @@ abstract class InteractionDataSource {
 }
 
 abstract class DashboardDataSource {
-  Future<DashboardStats> getStats(DashboardFilter filter);
+  /// Counts for the whole company, or only what was added on the days from
+  /// [from] to [to].
+  Future<DashboardStats> getStats({DateTime? from, DateTime? to});
   Future<ExecutiveDashboard> getExecutiveDashboard();
 }

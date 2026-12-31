@@ -1,5 +1,4 @@
 import '../datasources/contracts.dart';
-import '../models/enums.dart';
 import '../models/executive.dart';
 
 class DashboardRepository {
@@ -7,8 +6,8 @@ class DashboardRepository {
 
   final DashboardDataSource _dataSource;
 
-  Future<DashboardStats> getStats(DashboardFilter filter) =>
-      _dataSource.getStats(filter);
+  Future<DashboardStats> getStats({DateTime? from, DateTime? to}) =>
+      _dataSource.getStats(from: from, to: to);
 
   Future<ExecutiveDashboard> getExecutiveDashboard() =>
       _dataSource.getExecutiveDashboard();

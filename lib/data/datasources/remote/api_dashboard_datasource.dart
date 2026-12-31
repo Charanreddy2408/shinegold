@@ -1,6 +1,5 @@
 import '../../../core/network/api_endpoints.dart';
 import '../../../core/network/dio_client.dart';
-import '../../models/enums.dart';
 import '../../models/executive.dart';
 import '../contracts.dart';
 
@@ -10,8 +9,15 @@ class ApiDashboardDataSource implements DashboardDataSource {
   final DioClient _client;
 
   @override
-  Future<DashboardStats> getStats(DashboardFilter filter) async {
-    final response = await _client.dio.get(ApiEndpoints.dashboardAdmin);
+  Future<DashboardStats> getStats({DateTime? from, DateTime? to}) async {
+    String day(DateTime date) => date.toIso8601String().substring(0, 10);
+    final response = await _client.dio.get(
+      ApiEndpoints.dashboardAdmin,
+      queryParameters: {
+        if (from != null) 'date_from': day(from),
+        if (to != null) 'date_to': day(to),
+      },
+    );
     final data = response.data as Map<String, dynamic>;
     return DashboardStats(
       totalFarms: data['total_farms'] as int? ?? 0,

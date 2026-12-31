@@ -23,7 +23,47 @@ final adminFarmFilterProvider = StateProvider.autoDispose<QuickFarmFilter>(
 final SavedProvider<DashboardStats> adminStatsProvider = StateNotifierProvider(
   (ref) => savedNotifier(
     ref,
-    (_) => ref.read(dashboardRepositoryProvider).getStats(DashboardFilter.all),
+    (_) => ref.read(dashboardRepositoryProvider).getStats(),
+  ),
+);
+
+/// How far back a graph looks.
+enum TrendSpan {
+  weeks(8),
+  months(6);
+
+  const TrendSpan(this.count);
+
+  final int count;
+
+  /// The first day of each week or month up to [now], oldest first.
+  List<DateTime> starts(DateTime now) => [
+        for (var back = count - 1; back >= 0; back--)
+          this == weeks
+              ? DateTime(now.year, now.month, now.day - now.weekday + 1 - 7 * back)
+              : DateTime(now.year, now.month - back),
+      ];
+
+  DateTime lastDay(DateTime start) => this == weeks
+      ? DateTime(start.year, start.month, start.day + 6)
+      : DateTime(start.year, start.month + 1, 0);
+}
+
+/// What was added in the week or month that begins on [start].
+typedef TrendPoint = ({DateTime start, DashboardStats added});
+
+/// The company's growth, counted by the server week by week or month by month.
+final adminTrendProvider = StateNotifierProvider.family<
+    SavedNotifier<List<TrendPoint>>, Saved<List<TrendPoint>>, TrendSpan>(
+  (ref, span) => savedNotifier(
+    ref,
+    (_) => Future.wait([
+      for (final start in span.starts(DateTime.now()))
+        ref
+            .read(dashboardRepositoryProvider)
+            .getStats(from: start, to: span.lastDay(start))
+            .then((added) => (start: start, added: added)),
+    ]),
   ),
 );
 

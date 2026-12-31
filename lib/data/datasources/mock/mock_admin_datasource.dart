@@ -108,8 +108,19 @@ class MockDashboardDataSource implements DashboardDataSource {
   final int Function() onboardedCount;
 
   @override
-  Future<DashboardStats> getStats(DashboardFilter filter) async {
+  Future<DashboardStats> getStats({DateTime? from, DateTime? to}) async {
     await Future<void>.delayed(AppConfig.mockNetworkDelay);
+    if (from != null) {
+      // Sample counts, so the graphs have a shape in mock mode.
+      final n = from.day % 7 + from.month % 3;
+      return DashboardStats(
+        totalFarms: n ~/ 3,
+        totalExecutives: executiveCount(),
+        totalVisits: 2 + n * 2,
+        farmersOnboarded: n ~/ 2,
+        totalAcres: n * 4.5,
+      );
+    }
 
     return DashboardStats(
       totalFarms: farmCount(),
