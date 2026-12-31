@@ -37,17 +37,20 @@ class ContactLauncher {
   static Future<bool> openWhatsApp(String mobile, {String? message}) async {
     final number = whatsappNumber(mobile);
     if (number.isEmpty) return false;
-    final query = <String, String>{};
-    if (message != null && message.trim().isNotEmpty) {
-      query['text'] = message.trim();
-    }
-    final uri = Uri.https('wa.me', '/$number', query);
+    // Written out by hand: `Uri` turns spaces into plus signs, and WhatsApp
+    // shows those on some phones.
+    final text = message == null || message.trim().isEmpty
+        ? null
+        : Uri.encodeComponent(message.trim());
+    final uri = Uri.parse(
+      'https://wa.me/$number${text == null ? '' : '?text=$text'}',
+    );
     try {
       return await launchUrl(uri, mode: LaunchMode.externalApplication);
     } catch (_) {
       // Fallback: try whatsapp:// scheme on some devices.
       final alt = Uri.parse(
-        'whatsapp://send?phone=$number${message != null && message.trim().isNotEmpty ? '&text=${Uri.encodeComponent(message.trim())}' : ''}',
+        'whatsapp://send?phone=$number${text == null ? '' : '&text=$text'}',
       );
       try {
         return await launchUrl(alt, mode: LaunchMode.externalApplication);
