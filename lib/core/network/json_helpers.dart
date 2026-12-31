@@ -207,6 +207,28 @@ PaginatedResult<T> parsePaginated<T>(
   return const PaginatedResult(items: [], total: 0, page: 1, pageSize: 0);
 }
 
+/// Largest page the API accepts.
+const maxApiPageSize = 100;
+
+/// Requests pages until every item is loaded. Items are de-duplicated by [idOf]
+/// in case a record is added while the pages are being read.
+Future<List<T>> fetchAllPages<T>(
+  Future<PaginatedResult<T>> Function(int page) fetchPage, {
+  required String Function(T item) idOf,
+}) async {
+  final byId = <String, T>{};
+  var fetched = 0;
+  for (var page = 1;; page++) {
+    final result = await fetchPage(page);
+    for (final item in result.items) {
+      byId.putIfAbsent(idOf(item), () => item);
+    }
+    fetched += result.items.length;
+    if (result.items.isEmpty || fetched >= result.total) break;
+  }
+  return byId.values.toList();
+}
+
 List<T> parseList<T>(
   dynamic data,
   T Function(Map<String, dynamic> json) fromJson,
