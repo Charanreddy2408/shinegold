@@ -9,13 +9,14 @@ class LocationState {
     this.position,
     this.permissionGranted = false,
     this.loading = false,
-    this.error,
+    this.failed = false,
   });
 
   final Position? position;
   final bool permissionGranted;
   final bool loading;
-  final String? error;
+  /// The phone would not say where it is.
+  final bool failed;
 
   bool get hasFix => position != null;
 
@@ -23,14 +24,13 @@ class LocationState {
     Position? position,
     bool? permissionGranted,
     bool? loading,
-    String? error,
-    bool clearError = false,
+    bool failed = false,
   }) =>
       LocationState(
         position: position ?? this.position,
         permissionGranted: permissionGranted ?? this.permissionGranted,
         loading: loading ?? this.loading,
-        error: clearError ? null : (error ?? this.error),
+        failed: failed,
       );
 }
 
@@ -68,7 +68,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
   }
 
   Future<void> _requestLocationInternal() async {
-    state = state.copyWith(loading: true, clearError: true);
+    state = state.copyWith(loading: true);
 
     // On web, isLocationServiceEnabled() is unreliable and often false even
     // after the user grants browser location access. Still try GPS.
@@ -86,8 +86,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
       state = state.copyWith(
         loading: false,
         permissionGranted: false,
-        error:
-            'Location services are off. Turn on GPS or set your home location in Profile.',
+        failed: true,
       );
       return;
     }
@@ -101,8 +100,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
       state = state.copyWith(
         loading: false,
         permissionGranted: false,
-        error:
-            'Location permission is blocked. Enable it in Settings or set your home location in Profile.',
+        failed: true,
       );
       return;
     }
@@ -111,8 +109,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
       state = state.copyWith(
         loading: false,
         permissionGranted: false,
-        error:
-            'Location permission denied. Set your home location in Profile to sort farms by distance.',
+        failed: true,
       );
       return;
     }
@@ -165,9 +162,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
         position: state.position,
         permissionGranted: true,
         loading: false,
-        error: state.position == null
-            ? 'Could not read your current location. Try again or set a home pin in Profile.'
-            : null,
+        failed: state.position == null,
       );
     } catch (_) {
       if (state.position != null) {
@@ -177,8 +172,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
       state = const LocationState(
         permissionGranted: true,
         loading: false,
-        error:
-            'Could not read your current location. Try again or set a home pin in Profile.',
+        failed: true,
       );
     }
   }

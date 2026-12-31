@@ -314,7 +314,7 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
   bool _needsLocation() {
     final location = ref.watch(locationProvider);
     return !location.loading &&
-        location.error != null &&
+        location.failed &&
         !resolveLocationCoords(
           devicePosition: location.position,
           user: ref.watch(currentUserProvider),
