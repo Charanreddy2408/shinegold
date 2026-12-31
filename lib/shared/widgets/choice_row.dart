@@ -79,15 +79,24 @@ class ShineChoice extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.sides = AppSpacing.lg,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
 
+  /// Space left and right of the label.
+  final double sides;
+
   @override
-  Widget build(BuildContext context) =>
-      _Choice(label: label, selected: selected, filled: true, onTap: onTap);
+  Widget build(BuildContext context) => _Choice(
+        label: label,
+        selected: selected,
+        filled: true,
+        sides: sides,
+        onTap: onTap,
+      );
 }
 
 class _Choice extends StatelessWidget {
@@ -96,6 +105,7 @@ class _Choice extends StatelessWidget {
     required this.selected,
     required this.filled,
     required this.onTap,
+    this.sides = AppSpacing.lg,
   });
 
   final String label;
@@ -104,6 +114,7 @@ class _Choice extends StatelessWidget {
   /// Paints its own gold. Without it the pill sliding behind does.
   final bool filled;
   final VoidCallback onTap;
+  final double sides;
 
   @override
   Widget build(BuildContext context) {
@@ -151,8 +162,8 @@ class _Choice extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.lg,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: sides,
                     vertical: AppSpacing.sm,
                   ),
                   child: Center(

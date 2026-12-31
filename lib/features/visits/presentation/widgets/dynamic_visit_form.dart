@@ -4,8 +4,10 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../data/models/visit_form.dart';
 import '../../../../shared/utils/l10n_ext.dart';
-import '../../../../shared/widgets/choice_row.dart';
 import '../../../../shared/widgets/shine_card.dart';
+import '../../../../shared/widgets/choice_grid.dart';
+import '../../../../core/theme/app_motion.dart';
+import '../../../../core/theme/app_theme.dart';
 
 typedef FormAnswersMap = Map<String, dynamic>;
 
@@ -262,9 +264,24 @@ class _OptionRow extends StatelessWidget {
       inMutuallyExclusiveGroup: single,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-        child: ConstrainedBox(
+        customBorder: AppTheme.shape(AppSpacing.radiusMd),
+        child: AnimatedContainer(
+          duration: AppMotion.quick,
           constraints: const BoxConstraints(minHeight: AppSpacing.touchTarget),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.xs,
+          ),
+          decoration: ShapeDecoration(
+            color: AppColors.sunSoft.withValues(alpha: selected ? 1 : 0),
+            shape: AppTheme.shape(
+              AppSpacing.radiusMd,
+              side: BorderSide(
+                width: 1.5,
+                color: AppColors.sunDeep.withValues(alpha: selected ? 1 : 0),
+              ),
+            ),
+          ),
           child: Row(
             children: [
               Icon(icon,
@@ -337,17 +354,11 @@ class _RatingScale extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: [
-            for (var i = min; i <= max; i++)
-              ShineChoice(
-                label: '$i',
-                selected: value == '$i',
-                onTap: () => onChanged('$i'),
-              ),
-          ],
+        ChoiceGrid<int>(
+          values: [for (var i = min; i <= max; i++) i],
+          selected: int.tryParse(value ?? ''),
+          nameOf: (i) => '$i',
+          onSelected: (i) => onChanged('$i'),
         ),
         if (low != null || high != null)
           Padding(
@@ -405,17 +416,12 @@ class _Matrix extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
-                  children: [
-                    for (final (column, name) in columns)
-                      ShineChoice(
-                        label: name,
-                        selected: values[row] == column,
-                        onTap: () => onChanged({...values, row: column}),
-                      ),
-                  ],
+                ChoiceGrid<(String, String)>(
+                  values: columns,
+                  selected:
+                      columns.where((c) => c.$1 == values[row]).firstOrNull,
+                  nameOf: (c) => c.$2,
+                  onSelected: (c) => onChanged({...values, row: c.$1}),
                 ),
               ],
             ),
