@@ -5,8 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
-import '../../../shared/providers/admin_nearby_farms_provider.dart';
+import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/harvest_reminder_provider.dart';
+import '../../../shared/providers/location_provider.dart';
+import '../../../shared/providers/nearby_farms_provider.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/admin_ui.dart';
 import '../../../shared/widgets/language_picker.dart';
@@ -18,7 +20,7 @@ import '../farmers/farmers_screen.dart';
 import '../farms/admin_farms_screen.dart';
 import '../harvests/harvests_screen.dart';
 import '../more/admin_more_sheet.dart';
-import '../nearby/admin_nearby_farms_section.dart';
+import '../nearby/admin_nearby_farms_screen.dart';
 import '../password_reset/admin_password_reset_screen.dart';
 
 class AdminShell extends ConsumerStatefulWidget {
@@ -30,7 +32,7 @@ class AdminShell extends ConsumerStatefulWidget {
 
 class _AdminShellState extends ConsumerState<AdminShell>
     with WidgetsBindingObserver {
-  int _index = 0;
+  late final _location = ref.read(locationProvider.notifier);
 
   late final _screens = [
     const AdminDashboardScreen(),
@@ -74,14 +76,21 @@ class _AdminShellState extends ConsumerState<AdminShell>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(adminNearbyFarmsProvider.notifier).start();
+      if (!mounted) return;
+      _track();
       unawaited(ref.read(harvestReminderSyncProvider).sync());
     });
   }
 
+  /// Nearby farms follow the admin while they travel.
+  void _track() => unawaited(
+        _location.startPeriodicTracking(interval: NearbyFarms.refreshEvery),
+      );
+
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _location.stopPeriodicTracking();
     super.dispose();
   }
 
@@ -135,17 +144,14 @@ class _AdminShellState extends ConsumerState<AdminShell>
 
   @override
   Widget build(BuildContext context) {
-    // Keep nearby-farm tracking alive for the whole admin session.
-    ref.watch(adminNearbyFarmsProvider);
-
     return ShineShell(
-      currentIndex: _index,
+      currentIndex: ref.watch(adminTabIndexProvider),
       onSearch: _openSearch,
       onTap: (i) {
         if (i == 4) {
           _openMore();
         } else {
-          setState(() => _index = i);
+          ref.read(adminTabIndexProvider.notifier).state = i;
         }
       },
       items: _buildNavItems(context),

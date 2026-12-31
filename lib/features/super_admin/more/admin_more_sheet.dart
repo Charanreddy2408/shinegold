@@ -10,7 +10,7 @@ import '../../../shared/widgets/language_picker.dart';
 import '../../../shared/widgets/shine_sheet.dart';
 import '../../account/log_out.dart';
 import '../farmers/farmers_screen.dart';
-import '../nearby/admin_nearby_farms_section.dart';
+import '../nearby/admin_nearby_farms_screen.dart';
 import '../password_reset/admin_password_reset_screen.dart';
 import '../profile/admin_profile_screen.dart';
 

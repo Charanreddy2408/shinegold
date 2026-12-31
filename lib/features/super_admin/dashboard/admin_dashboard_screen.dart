@@ -1,29 +1,42 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/network/api_exception.dart';
-import '../../../core/animations/fade_slide_in.dart';
-import '../../../core/animations/staggered_list.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../shared/widgets/user_avatar.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/enums.dart';
 import '../../../data/models/executive.dart';
 import '../../../data/models/farm.dart';
-import '../../../shared/providers/app_refresh_provider.dart';
+import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/auth_provider.dart';
-import '../../../shared/providers/repository_providers.dart';
+import '../../../shared/providers/farm_data.dart';
+import '../../../shared/providers/nearby_farms_provider.dart';
+import '../../../shared/utils/acres_format.dart';
+import '../../../shared/utils/india_map.dart';
 import '../../../shared/utils/l10n_ext.dart';
-import '../../../shared/widgets/admin_farm_map.dart';
-import '../../../shared/widgets/admin_network_hero.dart';
+import '../../../shared/widgets/admin_ui.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
+import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/greeting_header.dart';
-import '../../../shared/widgets/admin_ui.dart';
-import '../../../shared/widgets/ux_components.dart';
+import '../../../shared/widgets/link_row.dart';
+import '../../../shared/widgets/ring_card.dart';
+import '../../../shared/widgets/saved_notice.dart';
+import '../../../shared/widgets/shine_card.dart';
+import '../../../shared/widgets/shine_empty_state.dart';
 import '../executives/admin_executive_profile_screen.dart';
-import '../nearby/admin_nearby_farms_section.dart';
+import '../executives/team_row.dart';
+import '../farmers/farmers_screen.dart';
+import '../farms/farms_by_state_screen.dart';
+import '../farms/india_farm_map.dart';
+import '../nearby/admin_nearby_farms_screen.dart';
+import '../password_reset/admin_password_reset_screen.dart';
+
+/// The company at a glance. Every number here is counted, none is a guess.
 class AdminDashboardScreen extends ConsumerStatefulWidget {
   const AdminDashboardScreen({super.key});
 
@@ -33,297 +46,345 @@ class AdminDashboardScreen extends ConsumerStatefulWidget {
 }
 
 class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
-  DashboardFilter _filter = DashboardFilter.all;
-  DashboardStats? _stats;
-  List<Executive> _executives = [];
-  List<Farm> _farms = [];
-  bool _loading = true;
-  String? _error;
+  static const _shown = 3;
 
   @override
   void initState() {
     super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(ref.read(farmsProvider.notifier).ensure());
+      unawaited(ref.read(adminStatsProvider.notifier).ensure());
+      unawaited(ref.read(teamProvider.notifier).ensure());
+      unawaited(ref.read(passwordResetsProvider.notifier).ensure());
     });
-    try {
-      final dashboard = ref.read(dashboardRepositoryProvider);
-      final executiveRepo = ref.read(executiveRepositoryProvider);
-      final farmRepo = ref.read(farmRepositoryProvider);
-      final results = await Future.wait([
-        dashboard.getStats(_filter),
-        executiveRepo.list(),
-        farmRepo.getFarms(const FarmFilter()),
-      ]);
-      if (mounted) {
-        setState(() {
-          _stats = results[0] as DashboardStats;
-          _executives = results[1] as List<Executive>;
-          _farms = results[2] as List<Farm>;
-          _loading = false;
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _loading = false;
-          _error = formatApiError(e);
-        });
-      }
-    }
   }
 
-  void _openExecutive(Executive exec) {
-    Navigator.of(context).push(
-      adminPageRoute(AdminExecutiveProfileScreen(executive: exec)),
-    );
+  Future<void> _refresh() => Future.wait([
+        ref.read(farmsProvider.notifier).refresh(),
+        ref.read(adminStatsProvider.notifier).refresh(),
+        ref.read(teamProvider.notifier).refresh(),
+        ref.read(passwordResetsProvider.notifier).refresh(),
+      ]);
+
+  void _open(Widget page) =>
+      unawaited(Navigator.of(context).push(adminPageRoute<void>(page)));
+
+  void _switchTab(int index) =>
+      ref.read(adminTabIndexProvider.notifier).state = index;
+
+  void _openFarms(QuickFarmFilter filter) {
+    ref.read(adminFarmFilterProvider.notifier).state = filter;
+    _switchTab(1);
   }
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<int>(appRefreshProvider, (previous, next) {
-      if (previous != null && previous != next) _load();
-    });
-
-    final adminName = ref.watch(currentUserProvider)?.name.trim() ?? '';
+    final farms = ref.watch(farmsProvider);
+    final name = ref.watch(currentUserProvider.select((u) => u?.name)) ?? '';
 
     return AppBackground(
-      header: BrandGreetingHeader(
-        name: adminName.isEmpty ? '' : context.l10n.hiName(adminName),
-      ),
-      child: _loading
-          ? const DashboardLoadingSkeleton()
-          : _error != null
-              ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: FriendlyErrorBanner(
-                      message: _error!,
-                      onRetry: _load,
-                    ),
-                  ),
+      header: BrandGreetingHeader(name: name),
+      child: farms.isFirstLoad
+          ? const _Skeleton()
+          : farms.data == null
+              ? ShineEmptyState.error(
+                  context: context,
+                  message: formatApiError(farms.error!),
+                  onRetry: _refresh,
                 )
               : RefreshIndicator(
-              onRefresh: _load,
-              color: AppColors.primary,
-              child: CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(
-                  parent: BouncingScrollPhysics(),
+                  onRefresh: _refresh,
+                  child: ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.only(bottom: AppSpacing.xxxl),
+                    children: [
+                      SavedNotice(saved: farms, onRetry: _refresh),
+                      _visits(farms.data!),
+                      ..._needsYou(farms.data!),
+                      ..._numbers(farms.data!),
+                      ..._nearby(),
+                      ..._states(farms.data!),
+                      ..._team(),
+                    ],
+                  ),
                 ),
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: AdminNetworkHero(
-                      totalVisits: _stats!.totalVisits,
-                      totalFarms: _stats!.totalFarms,
-                      totalExecutives: _stats!.totalExecutives,
-                      farmersOnboarded: _stats!.farmersOnboarded,
-                      totalAcres: _stats!.totalAcres,
-                      filter: _filter,
-                      onFilterChanged: (f) {
-                        setState(() => _filter = f);
-                        _load();
-                      },
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: AdminNearbyFarmsSection(),
-                  ),
-                  SliverToBoxAdapter(
-                    child: AdminIndiaFarmMap(
-                      key: ValueKey('admin-dashboard-india-map-${_farms.length}'),
-                      farms: _farms,
-                      onFarmTap: (farm) => context.push(
-                        AppRoutes.farmDetail.replaceFirst(':id', farm.id),
-                      ),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-                      child: FadeSlideIn(
-                        child: Text(
-                          context.l10n.operations,
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: FadeSlideIn(
-                      delay: const Duration(milliseconds: 60),
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 16),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceCard,
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: AppColors.borderSubtle),
-                        ),
-                        child: Column(
-                          children: [
-                            AdminMetricRow(
-                              icon: Icons.eco_outlined,
-                              label: context.l10n.registeredFarms,
-                              value: '${_stats!.totalFarms}',
-                              subtitle: context.l10n.activeFarmsInNetwork,
-                              color: AppColors.secondary,
-                              progress: _stats!.totalFarms > 0 ? 0.72 : 0,
-                            ),
-                            AdminMetricRow(
-                              icon: Icons.people_outline,
-                              label: context.l10n.fieldExecutives,
-                              value: '${_stats!.totalExecutives}',
-                              subtitle: context.l10n.teamMembersOnGround,
-                              color: AppColors.primary,
-                              progress: _stats!.totalExecutives > 0 ? 0.55 : 0,
-                            ),
-                            AdminMetricRow(
-                              icon: Icons.history_rounded,
-                              label: context.l10n.visitsLogged,
-                              value: '${_stats!.totalVisits}',
-                              subtitle: context.l10n.completedAndOngoingVisits,
-                              color: AppColors.info,
-                              progress: _stats!.totalVisits > 0 ? 0.68 : 0,
-                            ),
-                            AdminMetricRow(
-                              icon: Icons.square_foot_rounded,
-                              label: context.l10n.totalAcres,
-                              value: _stats!.totalAcres >= 100
-                                  ? _stats!.totalAcres.toStringAsFixed(0)
-                                  : _stats!.totalAcres.toStringAsFixed(1),
-                              subtitle: context.l10n.combinedFarmAcreage,
-                              color: AppColors.primaryDark,
-                              progress: _stats!.totalAcres > 0 ? 0.6 : 0,
-                            ),
-                            AdminMetricRow(
-                              icon: Icons.agriculture_rounded,
-                              label: context.l10n.farmersOnboardedLabel,
-                              value: '${_stats!.farmersOnboarded}',
-                              subtitle: context.l10n.newFarmersThisSeason,
-                              color: AppColors.secondarySoft,
-                              progress:
-                                  _stats!.farmersOnboarded > 0 ? 0.45 : 0,
-                              isLast: true,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 24, 16, 10),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              context.l10n.fieldTeam,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
-                                  ?.copyWith(fontWeight: FontWeight.w700),
-                            ),
-                          ),
-                          Text(
-                            context.l10n.xMembers(_executives.length),
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  color: AppColors.textMuted,
-                                ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: SizedBox(
-                      height: 118,
-                      child: ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        itemCount: _executives.length,
-                        separatorBuilder: (_, __) => const SizedBox(width: 12),
-                        itemBuilder: (context, index) {
-                          final exec = _executives[index];
-                          return StaggeredListItem(
-                            index: index,
-                            child: _TeamMemberChip(
-                              executive: exec,
-                              onTap: () => _openExecutive(exec),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                  const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                ],
+    );
+  }
+
+  Widget _visits(List<Farm> farms) {
+    final l10n = context.l10n;
+    final waiting = farms.where((f) => f.needsVisit).length;
+    final done = farms.length - waiting;
+    return RingCard(
+      title: farms.isEmpty
+          ? l10n.noFarmsAssignedYet
+          : waiting == 0
+              ? l10n.allFarmsVisited
+              : l10n.farmsToVisitCount(waiting),
+      lines: [
+        farms.isEmpty
+            ? l10n.noFarmsYetAdmin
+            : l10n.farmsUpToDate(done, farms.length),
+      ],
+      done: done,
+      total: farms.length,
+      ringLabel: l10n.farmsUpToDate(done, farms.length),
+      button: farms.isEmpty
+          ? (
+              Icons.add_location_alt_rounded,
+              l10n.createFarm,
+              () => unawaited(context.push(AppRoutes.adminCreateFarm)),
+            )
+          : waiting == 0
+              ? null
+              : (
+                  Icons.arrow_forward_rounded,
+                  l10n.seeFarmsToVisit,
+                  () => _openFarms(QuickFarmFilter.toVisit),
+                ),
+    );
+  }
+
+  List<Widget> _needsYou(List<Farm> farms) {
+    final l10n = context.l10n;
+    final resets = (ref.watch(passwordResetsProvider).data ?? const [])
+        .where((r) => r.isPending)
+        .length;
+    final alone = farms.where((f) => f.hasNoExecutive).length;
+    if (resets == 0 && alone == 0) return const [];
+    return [
+      SectionHeader(title: l10n.needsYou),
+      RowGroup(
+        children: [
+          if (resets > 0)
+            LinkRow(
+              icon: Icons.lock_reset_rounded,
+              color: AppColors.warning,
+              title: l10n.passwordRequestsWaiting(resets),
+              line: l10n.waitingForApproval,
+              onTap: () => _open(const AdminPasswordResetScreen()),
+            ),
+          if (alone > 0)
+            LinkRow(
+              icon: Icons.person_add_alt_1_rounded,
+              color: AppColors.warning,
+              title: l10n.farmsWithoutExecutive(alone),
+              line: l10n.tapToAssign,
+              onTap: () => _openFarms(QuickFarmFilter.unassigned),
+            ),
+        ],
+      ),
+    ];
+  }
+
+  List<Widget> _numbers(List<Farm> farms) {
+    final l10n = context.l10n;
+    final stats = ref.watch(adminStatsProvider).data;
+    final acres = farms.fold<double>(0, (sum, f) => sum + f.totalAcres);
+    return [
+      SectionHeader(title: l10n.inNumbers),
+      RowGroup(
+        indent: AppSpacing.lg,
+        children: [
+          _NumberRow(
+            label: l10n.navFarms,
+            line: l10n.acresLabel(formatAcres(acres)),
+            value: farms.length,
+            onTap: () => _openFarms(QuickFarmFilter.all),
+          ),
+          if (stats != null) ...[
+            _NumberRow(
+              label: l10n.farmers,
+              value: stats.farmersOnboarded,
+              onTap: () => _open(const FarmersScreen()),
+            ),
+            _NumberRow(
+              label: l10n.executives,
+              value: stats.totalExecutives,
+              onTap: () => _switchTab(2),
+            ),
+            _NumberRow(label: l10n.finishedVisits, value: stats.totalVisits),
+          ],
+        ],
+      ),
+    ];
+  }
+
+  List<Widget> _nearby() {
+    final l10n = context.l10n;
+    final near = ref.watch(nearbyFarmsProvider);
+    if (near.farms.isEmpty) return const [];
+    return [
+      SectionHeader(
+        title: l10n.nearbyFarms,
+        subtitle: near.fromHome ? l10n.measuredFromHome : null,
+        trailing: near.farms.length > _shown
+            ? TextButton(
+                onPressed: () => _open(const AdminNearbyFarmsScreen()),
+                child: Text(l10n.seeAll),
+              )
+            : null,
+      ),
+      RowGroup(
+        children: [
+          for (final farm in near.farms.take(_shown))
+            FarmRow(
+              id: farm.id,
+              name: farm.name,
+              farm: farm,
+              line: farm.crop,
+              trailing: l10n.kmShort(farm.distanceKm!.toStringAsFixed(1)),
+              onTouch: () => preloadFarm(ref, farm.id),
+              onTap: () => unawaited(
+                context.push(AppRoutes.farmDetail.replaceFirst(':id', farm.id)),
               ),
             ),
+        ],
+      ),
+    ];
+  }
+
+  List<Widget> _states(List<Farm> farms) {
+    if (farms.isEmpty) return const [];
+    final l10n = context.l10n;
+    final map = ref.watch(indiaMapProvider).valueOrNull;
+    final groups = map?.group(farms);
+    return [
+      SectionHeader(title: l10n.farmsByState),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+        child: ShineCard(
+          padding: EdgeInsets.zero,
+          onTap: () => _open(const FarmsByStateScreen()),
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.md,
+              children: [
+                // The room is kept while the outlines are read.
+                SizedBox(
+                  height: 240,
+                  child: map == null || groups == null
+                      ? null
+                      : IndiaFarmMap(map: map, groups: groups),
+                ),
+                Text(
+                  [
+                    if (groups != null)
+                      for (final (state, list) in groups.take(_shown))
+                        '${state ?? l10n.placeUnknown} ${list.length}',
+                    if ((groups?.length ?? 0) > _shown)
+                      '+${groups!.length - _shown}',
+                  ].join(' · '),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _team() {
+    final l10n = context.l10n;
+    final team = ref.watch(teamProvider).data ?? const <Executive>[];
+    if (team.isEmpty) return const [];
+    return [
+      SectionHeader(
+        title: l10n.fieldTeam,
+        trailing: team.length > _shown
+            ? TextButton(
+                onPressed: () => _switchTab(2),
+                child: Text(l10n.seeAll),
+              )
+            : null,
+      ),
+      RowGroup(
+        children: [
+          for (final executive in team.take(_shown))
+            TeamRow(
+              executive: executive,
+              onTap: () => _open(
+                AdminExecutiveProfileScreen(executive: executive),
+              ),
+            ),
+        ],
+      ),
+    ];
+  }
+}
+
+/// What is counted on the left, the count on the right.
+class _NumberRow extends StatelessWidget {
+  const _NumberRow({
+    required this.label,
+    required this.value,
+    this.line,
+    this.onTap,
+  });
+
+  final String label;
+  final String? line;
+  final int value;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return MergeSemantics(
+      child: ListTile(
+        minTileHeight: 64,
+        contentPadding: const EdgeInsetsDirectional.only(
+          start: AppSpacing.lg,
+          end: AppSpacing.md,
+        ),
+        title: Text(label, style: text.titleMedium),
+        subtitle: line == null ? null : Text(line!),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: AppSpacing.xs,
+          children: [
+            Text('$value', style: text.titleLarge),
+            // Keeps the numbers in one column on the row that opens nothing.
+            if (onTap == null)
+              const SizedBox(width: 24)
+            else
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: AppColors.textMuted,
+              ),
+          ],
+        ),
+        onTap: onTap,
+      ),
     );
   }
 }
 
-class _TeamMemberChip extends StatelessWidget {
-  const _TeamMemberChip({
-    required this.executive,
-    required this.onTap,
-  });
-
-  final Executive executive;
-  final VoidCallback onTap;
+/// Same shapes and heights as the loaded page, so nothing moves.
+class _Skeleton extends StatelessWidget {
+  const _Skeleton();
 
   @override
-  Widget build(BuildContext context) {
-    
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        width: 88,
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceCard,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.borderSubtle),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            UserAvatar(
-              name: executive.name,
-              photoUrl: executive.profilePhotoUrl,
-              radius: 22,
+  Widget build(BuildContext context) => ShineShimmer(
+        child: ListView(
+          physics: const NeverScrollableScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+          children: const [
+            SizedBox(height: AppSpacing.sm),
+            SkeletonBone(height: 224, radius: AppSpacing.radiusXl),
+            SizedBox(height: AppSpacing.xxl),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: SkeletonBone(width: 140, height: 20),
             ),
-            SizedBox(height: 5),
-            Text(
-              executive.name.split(' ').first,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 11,
-                  ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            Text(
-              context.l10n.xVisits(executive.totalVisits),
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: AppColors.textMuted,
-                    fontSize: 9,
-                    height: 1.1,
-                  ),
-              maxLines: 1,
-            ),
+            SizedBox(height: AppSpacing.lg),
+            SkeletonBone(height: 270, radius: AppSpacing.radiusLg),
           ],
         ),
-      ),
-    );
-  }
+      );
 }
