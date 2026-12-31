@@ -14,6 +14,16 @@ import '../../features/executive/interactions/interactions_list_screen.dart';
 import '../../features/executive/onboard_farm/farm_boundary_picker_screen.dart';
 import '../../features/executive/onboard_farm/onboard_farm_screen.dart';
 import '../../features/executive/shell/executive_shell.dart';
+import '../../features/farmer/farm/report_screen.dart';
+import '../../features/farmer/media/media_screen.dart';
+import '../../features/farmer/money/buyback_screen.dart';
+import '../../features/farmer/money/order_screen.dart';
+import '../../features/farmer/money/orders_screen.dart';
+import '../../features/farmer/money/pay_screen.dart';
+import '../../features/farmer/money/payment_screen.dart';
+import '../../features/farmer/money/points_screen.dart';
+import '../../features/farmer/shell/farmer_shell.dart';
+import '../../features/farmer/shop/product_screen.dart';
 import '../../features/language/language_selection_screen.dart';
 import '../../features/super_admin/shell/admin_shell.dart';
 import '../../features/visits/presentation/visit_report_screen.dart';
@@ -46,6 +56,23 @@ class AppRoutes {
   static const interactionNew = '/executive/interactions/new';
   static const interactionEdit = '/executive/interactions/:id';
   static const adminCreateFarm = '/admin/create-farm';
+  static const farmer = '/farmer';
+  static const farmerOrders = '/farmer/orders';
+  static const farmerPay = '/farmer/pay';
+  static const farmerBuyback = '/farmer/buyback';
+  static const farmerPoints = '/farmer/points';
+  static const farmerMedia = '/farmer/media';
+  static String farmerOrder(String id) => '/farmer/orders/$id';
+  static String farmerPayment(String id) => '/farmer/pay/$id';
+  static String farmerProduct(String id) => '/farmer/products/$id';
+  static String farmerReport(String id) => '/farmer/reports/$id';
+
+  /// Where each person starts.
+  static String homeFor(UserRole? role) => switch (role) {
+        UserRole.superAdmin => admin,
+        UserRole.farmer => farmer,
+        _ => executive,
+      };
 }
 
 /// Notifies [GoRouter] when auth state changes without recreating the router
@@ -58,12 +85,10 @@ class _RouterRefreshNotifier extends ChangeNotifier {
   }
 }
 
-String? _resolveRedirect(
-  GoRouterState state,
-  AsyncValue<AuthSession?> authState,
-) {
+/// Where somebody asking for [loc] goes instead, or null when it is theirs.
+@visibleForTesting
+String? redirectFor(String loc, AsyncValue<AuthSession?> authState) {
   if (authState.hasError) {
-    final loc = state.matchedLocation;
     if (loc == AppRoutes.welcome ||
         loc == AppRoutes.login ||
         loc == AppRoutes.forgotPassword) {
@@ -73,9 +98,7 @@ String? _resolveRedirect(
   }
 
   final session = authState.valueOrNull;
-  final loc = state.matchedLocation;
-  final isAuthRoute =
-      loc == AppRoutes.login || loc == AppRoutes.forgotPassword;
+  final isAuthRoute = loc == AppRoutes.login || loc == AppRoutes.forgotPassword;
   final isWelcome = loc == AppRoutes.welcome;
 
   if (authState.isLoading && !isWelcome) return AppRoutes.welcome;
@@ -99,9 +122,7 @@ String? _resolveRedirect(
   // screen comes before anything else. `null` means the flag hasn't been read
   // yet — the login flow re-checks it asynchronously, so don't guess here.
   final languagePromptDone = LocaleNotifier.languagePromptDoneCached;
-  final homeForRole = session.user.role == UserRole.superAdmin
-      ? AppRoutes.admin
-      : AppRoutes.executive;
+  final homeForRole = AppRoutes.homeFor(session.user.role);
 
   if (loc == AppRoutes.languageSetup) {
     return languagePromptDone == true ? homeForRole : null;
@@ -110,6 +131,13 @@ String? _resolveRedirect(
   if (languagePromptDone == false) return AppRoutes.languageSetup;
 
   if (isAuthRoute) return homeForRole;
+
+  // Farmers see their own pages and nothing else, and nobody else sees those.
+  final isFarmerPage =
+      loc == AppRoutes.farmer || loc.startsWith('${AppRoutes.farmer}/');
+  if (isFarmerPage != (session.user.role == UserRole.farmer)) {
+    return homeForRole;
+  }
 
   if (loc.startsWith('/executive') &&
       session.user.role == UserRole.superAdmin) {
@@ -136,10 +164,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     navigatorKey: rootNavigatorKey,
     initialLocation: AppRoutes.welcome,
     refreshListenable: refresh,
-    redirect: (context, state) => _resolveRedirect(
-      state,
-      ref.read(authProvider),
-    ),
+    redirect: (context, state) =>
+        redirectFor(state.matchedLocation, ref.read(authProvider)),
     errorBuilder: (context, _) => Scaffold(
       body: ShineEmptyState(
         icon: Icons.link_off_rounded,
@@ -222,6 +248,56 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.admin,
         builder: (_, __) => const AdminShell(),
+      ),
+      GoRoute(
+        path: AppRoutes.farmer,
+        builder: (_, __) => const FarmerShell(),
+        routes: [
+          GoRoute(
+            path: 'orders',
+            builder: (_, __) => const OrdersScreen(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, state) =>
+                    OrderScreen(id: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'pay',
+            builder: (_, __) => const PayScreen(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, state) =>
+                    PaymentScreen(id: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'buyback',
+            builder: (_, __) => const BuybackScreen(),
+          ),
+          GoRoute(
+            path: 'points',
+            builder: (_, __) => const PointsScreen(),
+          ),
+          GoRoute(
+            path: 'media',
+            builder: (_, __) => const MediaScreen(),
+          ),
+          GoRoute(
+            path: 'products/:id',
+            builder: (_, state) =>
+                ProductScreen(id: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'reports/:id',
+            builder: (_, state) =>
+                ReportScreen(id: state.pathParameters['id']!),
+          ),
+        ],
       ),
       GoRoute(
         path: AppRoutes.farmDetail,

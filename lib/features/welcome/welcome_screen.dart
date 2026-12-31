@@ -8,7 +8,6 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../data/models/enums.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/providers/locale_provider.dart';
 import '../../shared/utils/l10n_ext.dart';
@@ -68,9 +67,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
           ? AppRoutes.login
           : !languageChosen
               ? AppRoutes.languageSetup
-              : user.role == UserRole.superAdmin
-                  ? AppRoutes.admin
-                  : AppRoutes.executive,
+              : AppRoutes.homeFor(user.role),
     );
   }
 

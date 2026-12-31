@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../data/models/enums.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/providers/locale_provider.dart';
 import '../../shared/utils/l10n_ext.dart';
@@ -25,9 +24,7 @@ class LanguageSelectionScreen extends ConsumerWidget {
     await LocaleNotifier.markLanguagePromptDone();
     if (!context.mounted) return;
     context.go(
-      ref.read(userRoleProvider) == UserRole.superAdmin
-          ? AppRoutes.admin
-          : AppRoutes.executive,
+      AppRoutes.homeFor(ref.read(userRoleProvider)),
     );
   }
 
