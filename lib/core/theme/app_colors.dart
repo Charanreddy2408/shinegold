@@ -1,83 +1,72 @@
 import 'package:flutter/material.dart';
 
-/// Shine Gold brand palette — warm harvest gold + field green on clean surfaces.
+/// Shine Gold colours, taken from the logo. Each colour has one job.
+///
+/// * [leaf]: the brand, the main button, anything finished or healthy.
+/// * [sun]: today, and what needs the person now. Always with [ink] on top.
+/// * [warning], [error], [info]: state only, never decoration.
+///
+/// Text pairs are held to 4.5:1 by `test/theme_contrast_test.dart`.
 class AppColors {
   AppColors._();
 
-  // ── Brand gold ──
-  static const primary = Color(0xFFE8A317);
-  static const primaryBright = Color(0xFFF5B700);
-  static const primarySoft = Color(0xFFFFF4D6);
-  static const primaryDim = Color(0xFFC98E0A);
-  static const primaryDark = Color(0xFF8A6508);
+  // From the logo
+  static const leaf = Color(0xFF0B5D34);
+  static const leafDeep = Color(0xFF084526);
+  static const leafSoft = Color(0xFFE3F2E1);
+  static const sun = Color(0xFFFFC72C);
+  static const sunSoft = Color(0xFFFFF1C7);
 
-  static const harvestGold = primary;
-  static const harvestGoldSoft = primarySoft;
-  static const harvestGoldDim = primaryDim;
+  // Text
+  static const ink = Color(0xFF14251B);
+  static const textPrimary = ink;
+  static const textSecondary = Color(0xFF45574B);
+  static const textMuted = Color(0xFF5A6B60);
 
-  // ── Field green ──
-  static const secondary = Color(0xFF1A9B5C);
-  static const secondarySoft = Color(0xFF22C06E);
-  static const secondaryMuted = Color(0xFFD8F5E6);
-
-  static const fieldGreen = secondary;
-  static const fieldGreenSoft = secondarySoft;
-  static const fieldGreenMuted = secondaryMuted;
-
-  static const success = secondary;
-  static const warning = Color(0xFFE6A817);
-  static const error = Color(0xFFC62828);
-  static const errorSoft = Color(0xFFFFEBEE);
-  static const info = Color(0xFF2E7D9A);
-
-  // ── Surfaces ──
-  static const canvasDeep = Color(0xFFFAFAF8);
-  static const canvasMid = Color(0xFFF7F4EE);
-  static const canvasGradientEnd = Color(0xFFF0EBE0);
-  static const surfaceWarm = Color(0xFFFFFBF7);
+  // Surfaces
+  static const canvas = Color(0xFFF5F8F2);
   static const surfaceCard = Color(0xFFFFFFFF);
-  static const surfaceElevated = Color(0xFFFFFBF5);
+  static const surfaceSunken = Color(0xFFEDF2E9);
 
-  static const textPrimary = Color(0xFF1C1917);
-  static const textSecondary = Color(0xFF44403C);
-  static const textMuted = Color(0xFF78716C);
+  // Lines: hairline separates, field edges an input (3:1 or better).
+  static const hairline = Color(0xFFDDE5D9);
+  static const field = Color(0xFF7A8B80);
 
-  static const borderSubtle = Color(0xFFE7E2D9);
-  static const borderAccent = Color(0xFFE8C96A);
-  static const borderFocus = primary;
+  // State
+  static const success = leaf;
+  static const warning = Color(0xFF9A3B00);
+  static const warningSoft = Color(0xFFFFEBDD);
+  static const error = Color(0xFFB3201D);
+  static const errorSoft = Color(0xFFFDE9E7);
+  static const info = Color(0xFF0F5C86);
+  static const infoSoft = Color(0xFFE3F1F8);
 
-  static const shadowLight = Color(0x12000000);
-  static const shadowMedium = Color(0x1A000000);
-  static const shadowGold = Color(0x33E8A317);
+  // Older names, kept while screens move to the ones above.
+  static const primary = leaf;
+  static const primaryBright = leaf;
+  static const primarySoft = leafSoft;
+  static const primaryDark = leafDeep;
+  static const secondary = leaf;
+  static const secondarySoft = leaf;
+  static const secondaryMuted = leafSoft;
+  static const fieldGreen = leaf;
+  static const canvasDeep = canvas;
+  static const surfaceWarm = surfaceCard;
+  static const surfaceElevated = surfaceSunken;
+  static const borderSubtle = hairline;
+  static const shadowLight = Color(0x1414251B);
+  static const shadowGold = Color(0x1414251B);
 
-  static const gradientBrand = LinearGradient(
-    colors: [primaryBright, primary],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
+  static const gradientBrand = LinearGradient(colors: [leaf, leaf]);
+  static const gradientHeader = LinearGradient(colors: [leaf, leaf]);
+  static const gradientCanvas = LinearGradient(colors: [canvas, canvas]);
 
-  static const gradientHeader = LinearGradient(
-    colors: [Color(0xFFE8A317), Color(0xFF1A9B5C)],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
-
-  static const gradientCanvas = LinearGradient(
-    colors: [canvasDeep, canvasMid, canvasGradientEnd],
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-  );
-
-  static const double minTouchTarget = 48;
   static const double cardRadius = 16;
 
-  static List<BoxShadow> get cardShadow => const [
-        BoxShadow(
-          color: shadowLight,
-          blurRadius: 16,
-          offset: Offset(0, 4),
-        ),
-      ];
+  /// The one resting shadow: enough to lift white off the canvas.
+  static const List<BoxShadow> cardShadow = [
+    BoxShadow(color: Color(0x0D14251B), blurRadius: 6, offset: Offset(0, 2)),
+  ];
 
   static BoxDecoration cardDecoration({
     Color? color,
@@ -87,7 +76,7 @@ class AppColors {
       BoxDecoration(
         color: color ?? surfaceCard,
         borderRadius: BorderRadius.circular(radius ?? cardRadius),
-        border: Border.all(color: borderColor ?? borderSubtle),
+        border: Border.all(color: borderColor ?? hairline),
         boxShadow: cardShadow,
       );
 }
