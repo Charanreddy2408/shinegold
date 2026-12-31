@@ -36,6 +36,7 @@ import 'package:shine_gold/shared/providers/saved_data.dart';
 import 'package:shine_gold/shared/utils/farm_filters.dart';
 import 'package:shine_gold/shared/utils/india_map.dart';
 import 'package:shine_gold/shared/utils/location_coords.dart';
+import 'package:shine_gold/shared/widgets/stat_tile.dart';
 
 final _now = DateTime.now();
 
@@ -220,10 +221,15 @@ void main() {
       ];
       await pump(tester, const AdminDashboardScreen());
 
-      expect(find.text('1 farm to visit'), findsOneWidget);
-      expect(find.text('2 of 3 farms visited on time'), findsOneWidget);
+      double tile(String label) => tester
+          .widget<StatTile>(
+            find.byWidgetPredicate((w) => w is StatTile && w.label == label),
+          )
+          .value;
+      expect(tile('Farms'), 3);
+      expect(tile('Farms to visit'), 1);
+      expect(tile('Total acres'), 7.5);
       expect(find.text('1 farm has no executive'), findsOneWidget);
-      expect(find.text('7.5 acres'), findsOneWidget);
       expect(find.textContaining('needs a new password'), findsNothing);
     });
 
@@ -234,7 +240,6 @@ void main() {
       await pump(tester, const AdminDashboardScreen());
 
       expect(find.text('Needs you'), findsNothing);
-      expect(find.text('See farms to visit'), findsNothing);
     });
 
     for (final locale in ['en', 'te', 'kn']) {
@@ -248,7 +253,10 @@ void main() {
           width: 320,
           textScale: 1.3,
         );
-        await tester.drag(find.byType(ListView).first, const Offset(0, -900));
+        await tester.drag(
+          find.byType(CustomScrollView).first,
+          const Offset(0, -900),
+        );
         await tester.pump();
         expect(tester.takeException(), isNull);
       });
