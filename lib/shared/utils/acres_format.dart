@@ -1,8 +1,8 @@
 import 'package:intl/intl.dart';
 
-final _acres = NumberFormat('#,##,##0.00', 'en_IN');
+final _acres = NumberFormat('#,##,##0.##', 'en_IN');
 
-/// Acreage always renders to two decimals.
+/// Acreage to two decimals at most: `12`, `12.5`, `3.96`.
 ///
 /// Boundary polygons produce values like 3.9584887807792346, and several
 /// screens either printed that raw or rounded to one decimal — so the same
