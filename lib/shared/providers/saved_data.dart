@@ -31,6 +31,9 @@ class SavedNotifier<T> extends StateNotifier<Saved<T>> {
   final Future<T> Function() _load;
 
   int _run = 0;
+
+  /// Whether anything has asked for this data yet.
+  bool get hasStarted => _run > 0;
   int _changes = 0;
 
   /// Loads unless it is already loading or newer than [maxAge]. Safe to call

@@ -1,0 +1,74 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../data/models/farm.dart';
+import '../../data/models/visit.dart';
+import '../utils/location_coords.dart';
+import 'app_refresh_provider.dart';
+import 'app_remote_config_provider.dart';
+import 'auth_provider.dart';
+import 'location_provider.dart';
+import 'repository_providers.dart';
+import 'saved_data.dart';
+
+typedef SavedProvider<T>
+    = StateNotifierProvider<SavedNotifier<T>, Saved<T>>;
+
+SavedNotifier<T> _saved<T>(
+  StateNotifierProviderRef<SavedNotifier<T>, Saved<T>> ref,
+  Future<T> Function(String userId) load,
+) {
+  // A new person signing in starts from nothing.
+  final userId = ref.watch(currentUserProvider.select((u) => u?.id)) ?? '';
+  final notifier = SavedNotifier<T>(
+    ref.watch(savedRepliesProvider),
+    () => load(userId),
+  );
+  // Something changed elsewhere: refresh what has already been opened.
+  ref.listen(appRefreshProvider, (_, __) {
+    if (notifier.hasStarted) unawaited(notifier.refresh());
+  });
+  return notifier;
+}
+
+/// Every farm this person can see. Lists and search filter it on the phone, so
+/// they work with no signal.
+final SavedProvider<List<Farm>> farmsProvider = StateNotifierProvider(
+  (ref) => _saved(ref, (_) {
+    final coords = resolveLocationCoords(
+      devicePosition: ref.read(locationProvider).position,
+      user: ref.read(currentUserProvider),
+    );
+    return ref.read(farmRepositoryProvider).getFarms(
+          const FarmFilter(),
+          userLat: coords.latitude,
+          userLng: coords.longitude,
+          recentVisitWindowDays:
+              ref.read(appRemoteConfigProvider).farmVisitCooldownDays,
+        );
+  }),
+);
+
+/// One farm in full.
+final farmProvider = StateNotifierProvider.family<SavedNotifier<Farm?>,
+    Saved<Farm?>, String>(
+  (ref, id) =>
+      _saved(ref, (_) => ref.read(farmRepositoryProvider).getFarmById(id)),
+);
+
+/// The signed-in executive's own visits.
+final SavedProvider<List<Visit>> myVisitsProvider = StateNotifierProvider(
+  (ref) => _saved(
+    ref,
+    (userId) => ref
+        .read(visitRepositoryProvider)
+        .getMyVisits(userId, const VisitFilter()),
+  ),
+);
+
+/// Fetches a farm before it is opened: call it when a finger lands on a card,
+/// and for the first few farms of the day.
+void preloadFarm(WidgetRef ref, String id) {
+  unawaited(ref.read(farmProvider(id).notifier).ensure());
+}
