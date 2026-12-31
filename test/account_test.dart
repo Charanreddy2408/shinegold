@@ -108,6 +108,8 @@ void main() {
       (tester) async {
     final auth = _Auth();
     await _pump(tester, const LoginScreen(), auth: auth);
+    await tester.tap(find.text('Shine Gold staff'));
+    await tester.pump();
 
     final fields = tester.widgetList<EditableText>(find.byType(EditableText));
     expect(fields.first.autofillHints, [AutofillHints.username]);

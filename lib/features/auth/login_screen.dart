@@ -1,28 +1,24 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/config/app_config.dart';
-import '../../core/network/api_exception.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../data/models/enums.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/providers/locale_provider.dart';
 import '../../shared/utils/l10n_ext.dart';
-import '../../shared/widgets/animated_loading.dart';
 import '../../shared/widgets/balanced_text.dart';
 import '../../shared/widgets/choice_row.dart';
 import '../../shared/widgets/language_picker.dart';
-import '../../shared/widgets/shine_buttons.dart';
 import '../../shared/widgets/shine_logo.dart';
-import '../../shared/widgets/ux_components.dart';
-import '../account/new_password_fields.dart';
+import 'farmer_sign_in.dart';
+import 'staff_sign_in.dart';
 
+/// Farmers and staff sign in here, each in their own way. The phone remembers
+/// which one used it last, and starts with the farmer on a new phone.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -31,70 +27,29 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-  final _form = GlobalKey<FormState>();
-  final _id = TextEditingController();
-  final _password = TextEditingController();
-  final _passwordFocus = FocusNode();
-  bool _busy = false;
-  String? _error;
+  /// Null for the moment it takes to read who was here last.
+  bool? _isFarmer;
 
   @override
   void initState() {
     super.initState();
-    unawaited(_fillLastId());
+    unawaited(_recall());
   }
 
-  Future<void> _fillLastId() async {
-    final id =
-        await AuthNotifier.loadLastEmployeeId() ?? AppConfig.defaultEmployeeId;
-    if (mounted && _id.text.isEmpty) _id.text = id;
+  Future<void> _recall() async {
+    final farmer = await AuthNotifier.loadLastFarmerMobile() != null ||
+        await AuthNotifier.loadLastEmployeeId() == null;
+    if (mounted) setState(() => _isFarmer ??= farmer);
   }
 
-  @override
-  void dispose() {
-    _id.dispose();
-    _password.dispose();
-    _passwordFocus.dispose();
-    super.dispose();
-  }
-
-  void _clearError() {
-    if (_error != null) setState(() => _error = null);
-  }
-
-  Future<void> _signIn() async {
-    if (_busy || !_form.currentState!.validate()) return;
-    FocusManager.instance.primaryFocus?.unfocus();
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      await ref
-          .read(authProvider.notifier)
-          .login(_id.text.trim(), _password.text);
-      // Offers to save the password, now that it is known to be right.
-      TextInput.finishAutofillContext();
-      final languageChosen = await LocaleNotifier.isLanguagePromptDone();
-      if (!mounted) return;
-      context.go(
-        !languageChosen
-            ? AppRoutes.languageSetup
-            : ref.read(userRoleProvider) == UserRole.superAdmin
-                ? AppRoutes.admin
-                : AppRoutes.executive,
-      );
-    } catch (e) {
-      if (!mounted) return;
-      final message = userFacingErrorMessage(e);
-      setState(() {
-        _error = message.contains('Invalid employee ID')
-            ? context.l10n.invalidCredentials
-            : message;
-      });
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+  Future<void> _enter() async {
+    final languageChosen = await LocaleNotifier.isLanguagePromptDone();
+    if (!mounted) return;
+    context.go(
+      languageChosen
+          ? AppRoutes.homeFor(ref.read(userRoleProvider))
+          : AppRoutes.languageSetup,
+    );
   }
 
   Future<void> _setLanguage(Locale locale) async {
@@ -119,99 +74,46 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     keyboardDismissBehavior:
                         ScrollViewKeyboardDismissBehavior.onDrag,
                     padding: const EdgeInsets.all(AppSpacing.lg),
-                    child: Form(
-                      key: _form,
-                      child: AutofillGroup(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          spacing: AppSpacing.lg,
-                          children: [
-                            const Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              child: Hero(tag: ShineLogo, child: ShineLogo(size: 104)),
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Semantics(
-                                  header: true,
-                                  child: BalancedText(
-                                    l10n.signInToShineGold,
-                                    style: text.displaySmall,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: AppSpacing.lg,
+                      children: [
+                        const Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child:
+                              Hero(tag: ShineLogo, child: ShineLogo(size: 104)),
+                        ),
+                        Semantics(
+                          header: true,
+                          child: BalancedText(
+                            l10n.signInToShineGold,
+                            style: text.displaySmall,
+                          ),
+                        ),
+                        IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            spacing: AppSpacing.sm,
+                            children: [
+                              for (final farmer in const [true, false])
+                                Expanded(
+                                  child: ShineChoice(
+                                    label: farmer
+                                        ? l10n.farmer
+                                        : l10n.shineGoldStaff,
+                                    selected: _isFarmer == farmer,
+                                    onTap: () =>
+                                        setState(() => _isFarmer = farmer),
                                   ),
                                 ),
-                                const SizedBox(height: AppSpacing.xs),
-                                Text(
-                                  l10n.useEmployeeCredentials,
-                                  style: text.bodyMedium,
-                                ),
-                              ],
-                            ),
-                            TextFormField(
-                              controller: _id,
-                              onChanged: (_) => _clearError(),
-                              autocorrect: false,
-                              enableSuggestions: false,
-                              textCapitalization: TextCapitalization.characters,
-                              autofillHints: const [AutofillHints.username],
-                              textInputAction: TextInputAction.next,
-                              decoration: InputDecoration(
-                                labelText: l10n.employeeId,
-                                hintText: l10n.employeeIdHint,
-                              ),
-                              onFieldSubmitted: (_) =>
-                                  _passwordFocus.requestFocus(),
-                              validator: (id) => (id ?? '').trim().isEmpty
-                                  ? l10n.enterEmployeeId
-                                  : null,
-                            ),
-                            PasswordField(
-                              controller: _password,
-                              focusNode: _passwordFocus,
-                              label: l10n.password,
-                              hint: AutofillHints.password,
-                              onChanged: (_) => _clearError(),
-                              onSubmitted: _signIn,
-                              validator: (password) => (password ?? '').isEmpty
-                                  ? l10n.enterPassword
-                                  : null,
-                            ),
-                            if (_error != null)
-                              FriendlyErrorBanner(
-                                message: _error!,
-                                icon: Icons.error_outline_rounded,
-                              ),
-                            Column(
-                              children: [
-                                ShinePrimaryButton(
-                                  label: l10n.signIn,
-                                  isLoading: _busy,
-                                  onPressed: _signIn,
-                                ),
-                                SlowOperationNotice(
-                                  active: _busy,
-                                  message: l10n.stillConnecting,
-                                ),
-                              ],
-                            ),
-                            Center(
-                              child: TextButton(
-                                onPressed: _busy
-                                    ? null
-                                    : () =>
-                                        context.push(AppRoutes.forgotPassword),
-                                child: Text(l10n.forgotPassword),
-                              ),
-                            ),
-                            if (AppConfig.showDemoCredentials)
-                              Text(
-                                l10n.demoCredentials,
-                                textAlign: TextAlign.center,
-                                style: text.bodySmall,
-                              ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
+                        if (_isFarmer == true)
+                          FarmerSignIn(onSignedIn: _enter)
+                        else if (_isFarmer == false)
+                          StaffSignIn(onSignedIn: _enter),
+                      ],
                     ),
                   ),
                 ),
