@@ -17,6 +17,7 @@ import 'package:shine_gold/data/repositories/auth_repository.dart';
 import 'package:shine_gold/features/account/pin_field.dart';
 import 'package:shine_gold/features/auth/login_screen.dart';
 import 'package:shine_gold/features/farmer/farm/my_farm_screen.dart';
+import 'package:shine_gold/features/farmer/farm/report_screen.dart';
 import 'package:shine_gold/features/farmer/home/farmer_home_screen.dart';
 import 'package:shine_gold/features/farmer/media/media_screen.dart';
 import 'package:shine_gold/features/farmer/money/buyback_screen.dart';
@@ -27,6 +28,7 @@ import 'package:shine_gold/features/farmer/money/pay_screen.dart';
 import 'package:shine_gold/features/farmer/money/payment_screen.dart';
 import 'package:shine_gold/features/farmer/money/points_screen.dart';
 import 'package:shine_gold/features/farmer/profile/change_pin_sheet.dart';
+import 'package:shine_gold/features/farmer/profile/farmer_profile_screen.dart';
 import 'package:shine_gold/features/farmer/shop/product_screen.dart';
 import 'package:shine_gold/features/farmer/shop/shop_screen.dart';
 import 'package:shine_gold/features/farmer/widgets/balance_card.dart';
@@ -451,6 +453,27 @@ void main() {
           expect(tester.takeException(), isNull);
         }
       }
+    });
+  }
+
+  for (final MapEntry(key: name, value: screen) in {
+    ...screens,
+    'sign-in': () => const LoginScreen(),
+    'payment': () => const PaymentScreen(id: 'pay2'),
+    'profile': () => const FarmerProfileScreen(),
+    'report': () => const ReportScreen(id: 'r2'),
+  }.entries) {
+    testWidgets('$name can be tapped, heard and read', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await _pump(
+        tester,
+        screen(),
+        auth: name == 'sign-in' ? _Auth() : null,
+      );
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      semantics.dispose();
     });
   }
 
