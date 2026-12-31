@@ -16,7 +16,6 @@ dependencies:
   go_router: ^14.6.2
   dio: ^5.7.0
   shared_preferences: ^2.3.3
-  google_fonts: ^6.2.1
   flutter_animate: ^4.5.2
   shimmer: ^3.0.0
   intl: ^0.20.2
@@ -69,3 +68,31 @@ flutter:
   assets:
     - assets/images/logo.png
     - assets/maps/india_states.json
+    - assets/fonts/OFL.txt
+  # Anek (SIL Open Font License): one family drawn for English, Telugu and
+  # Kannada. Bundled so text is right offline. Subset to three weights.
+  fonts:
+    - family: Anek
+      fonts:
+        - asset: assets/fonts/AnekLatin-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/AnekLatin-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/AnekLatin-Bold.ttf
+          weight: 700
+    - family: AnekTelugu
+      fonts:
+        - asset: assets/fonts/AnekTelugu-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/AnekTelugu-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/AnekTelugu-Bold.ttf
+          weight: 700
+    - family: AnekKannada
+      fonts:
+        - asset: assets/fonts/AnekKannada-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/AnekKannada-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/AnekKannada-Bold.ttf
+          weight: 700
