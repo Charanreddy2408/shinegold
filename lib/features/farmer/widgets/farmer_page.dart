@@ -1,0 +1,172 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/network/api_exception.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../shared/providers/farm_data.dart';
+import '../../../shared/widgets/animated_loading.dart';
+import '../../../shared/widgets/app_background.dart';
+import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/saved_notice.dart';
+import '../../../shared/widgets/shine_empty_state.dart';
+
+/// Every page of the farmer's app: saved data at once, a fresh copy behind it,
+/// pull down to refresh, and a plain word when there is nothing yet.
+///
+/// [main] decides what the page waits for. [also] is loaded with it and shows
+/// up when it comes.
+class FarmerPage<T> extends ConsumerStatefulWidget {
+  const FarmerPage({
+    super.key,
+    this.title,
+    this.subtitle,
+    this.header,
+    this.isTab = false,
+    required this.main,
+    this.also = const [],
+    required this.children,
+    this.empty,
+    this.skeleton,
+    this.bottom,
+  });
+
+  final String? title;
+  final String? subtitle;
+
+  /// Instead of [title], for the home page.
+  final Widget? header;
+
+  /// A tab has no way back.
+  final bool isTab;
+  final SavedProvider<T> main;
+  final List<SavedProvider<Object?>> also;
+  final List<Widget> Function(BuildContext context, T data) children;
+
+  /// What to show instead of [children] when there is nothing in the data.
+  final Widget? Function(BuildContext context, T data)? empty;
+
+  /// The page's own shape while it loads the very first time.
+  final Widget? skeleton;
+
+  /// The one main button, always in reach.
+  final Widget? Function(BuildContext context, T data)? bottom;
+
+  @override
+  ConsumerState<FarmerPage<T>> createState() => _FarmerPageState<T>();
+}
+
+class _FarmerPageState<T> extends ConsumerState<FarmerPage<T>> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      for (final provider in [widget.main, ...widget.also]) {
+        unawaited(ref.read(provider.notifier).ensure());
+      }
+    });
+  }
+
+  Future<void> _refresh() => Future.wait([
+        for (final provider in [widget.main, ...widget.also])
+          ref.read(provider.notifier).refresh(),
+      ]);
+
+  @override
+  Widget build(BuildContext context) {
+    final saved = ref.watch(widget.main);
+    final data = saved.data;
+    final nothing = data == null
+        ? (saved.isFirstLoad
+            ? null
+            : ShineEmptyState.error(
+                context: context,
+                message: formatApiError(saved.error ?? ''),
+                onRetry: _refresh,
+              ))
+        : widget.empty?.call(context, data);
+    return Scaffold(
+      backgroundColor: AppColors.canvas,
+      bottomNavigationBar:
+          data == null ? null : widget.bottom?.call(context, data),
+      body: AppBackground(
+        header: widget.header ??
+            PageHeader(
+              title: widget.title,
+              subtitle: widget.subtitle,
+              leading: widget.isTab ? null : const BackButton(),
+            ),
+        child: RefreshIndicator(
+          onRefresh: _refresh,
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverToBoxAdapter(
+                child: SavedNotice(saved: saved, onRetry: _refresh),
+              ),
+              if (saved.isFirstLoad)
+                SliverToBoxAdapter(
+                  child: ShineShimmer(
+                    child: widget.skeleton ?? const RowsSkeleton(),
+                  ),
+                )
+              else if (nothing != null || data == null)
+                SliverFillRemaining(hasScrollBody: false, child: nothing)
+              else
+                SliverList.list(children: widget.children(context, data)),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: AppSpacing.xxxl),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A list on its way. Put it in a [ShineShimmer].
+class RowsSkeleton extends StatelessWidget {
+  const RowsSkeleton({super.key, this.count = 4});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      child: RowGroup(
+        children: [
+          for (var i = 0; i < count; i++)
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Row(
+                spacing: AppSpacing.md,
+                children: [
+                  const SkeletonBone(
+                    width: 48,
+                    height: 48,
+                    radius: AppSpacing.radiusMd,
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SkeletonLine(style: text.titleMedium, width: 140),
+                        SkeletonLine(style: text.bodyMedium, width: 88),
+                      ],
+                    ),
+                  ),
+                  SkeletonLine(style: text.titleMedium, width: 56),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
