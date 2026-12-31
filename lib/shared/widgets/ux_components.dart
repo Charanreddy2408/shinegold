@@ -11,6 +11,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/enums.dart';
+import '../utils/cramped.dart';
 import '../utils/enum_l10n.dart';
 import '../utils/l10n_ext.dart';
 import '../utils/media_url.dart';
@@ -65,25 +66,41 @@ Future<void> ensureVoiceAudioContext() async {
   }
 }
 
+/// A problem or a hint above the content, with one thing to do about it.
 class FriendlyErrorBanner extends StatelessWidget {
   const FriendlyErrorBanner({
     super.key,
     required this.message,
     this.onRetry,
     this.icon = Icons.wifi_off_rounded,
+    this.actionLabel,
+    this.isError = true,
   });
 
   final String message;
   final VoidCallback? onRetry;
   final IconData icon;
 
+  /// What the button says when it is not "Retry".
+  final String? actionLabel;
+
+  /// Off for a hint: nothing is broken, so nothing is red.
+  final bool isError;
+
   @override
   Widget build(BuildContext context) {
+    final button = onRetry == null
+        ? null
+        : TextButton(
+            onPressed: onRetry,
+            child: Text(actionLabel ?? context.l10n.retry),
+          );
+    final below = button != null && isCramped(context);
     return Semantics(
       liveRegion: true,
       child: DecoratedBox(
         decoration: ShapeDecoration(
-          color: AppColors.errorSoft,
+          color: isError ? AppColors.errorSoft : AppColors.infoSoft,
           shape: AppTheme.shape(AppSpacing.radiusMd),
         ),
         child: Padding(
@@ -93,21 +110,30 @@ class FriendlyErrorBanner extends StatelessWidget {
             AppSpacing.sm,
             AppSpacing.md,
           ),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Icon(icon, color: AppColors.error, size: 24),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Text(
-                  message,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyMedium
-                      ?.copyWith(color: AppColors.ink),
-                ),
+              Row(
+                children: [
+                  Icon(
+                    icon,
+                    color: isError ? AppColors.error : AppColors.info,
+                    size: 24,
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Text(
+                      message,
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(color: AppColors.ink),
+                    ),
+                  ),
+                  if (!below && button != null) button,
+                ],
               ),
-              if (onRetry != null)
-                TextButton(onPressed: onRetry, child: Text(context.l10n.retry)),
+              if (below) button,
             ],
           ),
         ),

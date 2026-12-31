@@ -4,6 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/models/enums.dart';
+import '../../../shared/utils/cramped.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/balanced_text.dart';
 import '../../../shared/widgets/day_ring.dart';
@@ -32,8 +33,7 @@ class DayCard extends StatelessWidget {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final next = today.toVisit.firstOrNull;
-    final large = MediaQuery.textScalerOf(context).scale(1) > 1.15 ||
-        MediaQuery.sizeOf(context).width < 340;
+    final large = isCramped(context);
 
     final title = !hasFarms
         ? l10n.noFarmsAssignedYet

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../data/models/farm.dart';
+import '../utils/cramped.dart';
 import 'farm_mark.dart';
 import 'shine_card.dart';
 
@@ -37,8 +38,7 @@ class FarmRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     // With large text the number moves under the name instead of squeezing it.
-    final stacked = MediaQuery.textScalerOf(context).scale(1) > 1.15 ||
-        MediaQuery.sizeOf(context).width < 340;
+    final stacked = isCramped(context);
     final below = [
       if (stacked && trailing.isNotEmpty) trailing,
       if (line.isNotEmpty) line,
