@@ -1529,7 +1529,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get enterMobileNumber => 'మీ మొబైల్ నంబర్ నమోదు చేయండి';
 
   @override
-  String get enterValidMobile => 'చెల్లుబాటు అయ్యే మొబైల్ నంబర్ నమోదు చేయండి';
+  String get enterValidMobile => '10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి';
 
   @override
   String get mobileNumberUpdated => 'మొబైల్ నంబర్ అప్‌డేట్ అయింది';
@@ -2011,10 +2011,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get viewDashboard => 'డాష్‌బోర్డ్ చూడండి';
 
   @override
-  String get onboardAnother => 'మరొకటి ఆన్‌బోర్డ్ చేయండి';
+  String get onboardAnother => 'మరో ఫారమ్ ఆన్‌బోర్డ్ చేయండి';
 
   @override
-  String get nextFarmerDetails => 'తదుపరి: రైతు వివరాలు';
+  String get nextFarmerDetails => 'తర్వాత: రైతు';
 
   @override
   String get farmNameInput => 'ఫారమ్ పేరు';
@@ -2023,7 +2023,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get editFarmBoundary => 'ఫారమ్ సరిహద్దు సవరించండి';
 
   @override
-  String get markFarmBoundaryOnMap => 'మ్యాప్‌లో ఫారమ్ సరిహద్దు గుర్తించండి';
+  String get markFarmBoundaryOnMap => 'మ్యాప్‌లో భూమిని గుర్తించండి';
 
   @override
   String get yourCurrentGpsShown =>
@@ -2034,17 +2034,16 @@ class AppLocalizationsTe extends AppLocalizations {
       'GPS కోసం వేచి ఉంది… మీపై మ్యాప్‌ను సెంటర్ చేయడానికి లొకేషన్ ఎనేబుల్ చేయండి';
 
   @override
-  String get locationAddressOptional => 'లొకేషన్ చిరునామా (ఐచ్ఛికం)';
+  String get locationAddressOptional => 'చిరునామా (ఐచ్ఛికం)';
 
   @override
-  String get locationAddressHint =>
-      'ప్రాంతం, నగరం, పిన్ — ప్రదర్శన మాత్రమే; మ్యాప్ పిన్ దూరాన్ని నడిపిస్తుంది';
+  String get locationAddressHint => 'గ్రామం, మండలం, పిన్ కోడ్';
 
   @override
   String get cropInput => 'పంట';
 
   @override
-  String get harvestTypeInput => 'పంట రకం';
+  String get harvestTypeInput => 'కోత రకం';
 
   @override
   String get harvestTypeBabyFruit => 'లేత కాయ';
@@ -2062,11 +2061,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get selectHarvestType => 'కోత రకాన్ని ఎంచుకోండి';
 
   @override
-  String get harvestDateInput => 'పంట తేదీ';
+  String get harvestDateInput => 'కోత తేదీ';
 
   @override
   String boundaryTooLarge(int km) {
-    return 'సరిహద్దు పిన్‌లు $km కి.మీ కంటే ఎక్కువ దూరంలో ఉన్నాయి. వెనక్కి వెళ్లి ఫారమ్‌ను మాత్రమే గుర్తించండి.';
+    return 'మూలల మధ్య $km కి.మీ కంటే ఎక్కువ దూరం ఉంది. ఈ ఫారమ్ మూలలను మాత్రమే ఉంచండి.';
   }
 
   @override
@@ -2123,14 +2122,13 @@ class AppLocalizationsTe extends AppLocalizations {
   String get enterFarmName => 'ఫారమ్ పేరు నమోదు చేయండి';
 
   @override
-  String get pinFarmBoundaryMinimum3 =>
-      'మ్యాప్‌లో ఫారమ్ సరిహద్దును పిన్ చేయండి (కనీసం 3 పిన్‌లు)';
+  String get pinFarmBoundaryMinimum3 => 'భూమికి కనీసం 3 మూలలు గుర్తించండి';
 
   @override
   String get enterCropName => 'పంట పేరు నమోదు చేయండి';
 
   @override
-  String get enterNumberOfPlants => 'మొక్కల సంఖ్యను నమోదు చేయండి';
+  String get enterNumberOfPlants => 'మొక్కల సంఖ్య నమోదు చేయండి';
 
   @override
   String get enterFarmerName => 'రైతు పేరు నమోదు చేయండి';
@@ -2139,15 +2137,13 @@ class AppLocalizationsTe extends AppLocalizations {
   String get enterFarmerMobile => 'రైతు మొబైల్ నంబర్ నమోదు చేయండి';
 
   @override
-  String get enterValid12DigitAadhar =>
-      'చెల్లుబాటు అయ్యే 12-అంకెల ఆధార్ నంబర్ నమోదు చేయండి';
+  String get enterValid12DigitAadhar => 'ఆధార్ నంబర్ 12 అంకెలు నమోదు చేయండి';
 
   @override
-  String get pleaseSelectGender => 'దయచేసి లింగాన్ని ఎంచుకోండి';
+  String get pleaseSelectGender => 'లింగాన్ని ఎంచుకోండి';
 
   @override
-  String get enterValidFarmerAge =>
-      'చెల్లుబాటు అయ్యే రైతు వయస్సును నమోదు చేయండి';
+  String get enterValidFarmerAge => 'రైతు వయస్సు నమోదు చేయండి';
 
   @override
   String get enterHarvestTypeOnFarmDetails =>
@@ -2158,7 +2154,7 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఫారమ్ సరిహద్దు అవసరం. వెనుకకు వెళ్లి సరిహద్దును గుర్తించండి.';
 
   @override
-  String get farmCreatedSuccessfully => 'ఫారమ్ విజయవంతంగా సృష్టించబడింది';
+  String get farmCreatedSuccessfully => 'ఫారమ్ జోడించబడింది';
 
   @override
   String maximumPhotosAllowed(int max) {
@@ -2176,13 +2172,13 @@ class AppLocalizationsTe extends AppLocalizations {
   String get selectFarmBoundary => 'ఫారమ్ సరిహద్దు ఎంచుకోండి';
 
   @override
-  String get recenterOnMyLocation => 'నా లొకేషన్‌పై రీసెంటర్ చేయండి';
+  String get recenterOnMyLocation => 'నేను ఉన్న చోటికి వెళ్లండి';
 
   @override
   String get showIndia => 'భారతదేశం చూపించు';
 
   @override
-  String get searchVillageDistrict => 'భారతదేశంలో గ్రామం, జిల్లా వెతకండి...';
+  String get searchVillageDistrict => 'గ్రామం లేదా పట్టణం వెతకండి';
 
   @override
   String get farmBoundaryStatus => 'ఫారమ్ సరిహద్దు — స్థితి';
@@ -2205,8 +2201,7 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get tapMapAtEachCorner =>
-      'ఫారమ్ యొక్క ప్రతి మూలలో మ్యాప్‌ను ట్యాప్ చేయండి.';
+  String get tapMapAtEachCorner => 'భూమి ప్రతి మూలలో నొక్కండి.';
 
   @override
   String get gpsLocationLabel => 'GPS స్థానం';
@@ -2272,6 +2267,75 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get clearLabel => 'క్లియర్';
+
+  @override
+  String get landStep => 'భూమి';
+
+  @override
+  String get nextCrop => 'తర్వాత: పంట';
+
+  @override
+  String get saveFarm => 'ఫారమ్ సేవ్ చేయండి';
+
+  @override
+  String cornersMarked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count మూలలు గుర్తించారు',
+      one: '1 మూల గుర్తించారు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String markMoreCorners(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ఇంకా $count మూలలు గుర్తించండి',
+      one: 'ఇంకా 1 మూల గుర్తించండి',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cornerNumber(int number) {
+    return 'మూల $number';
+  }
+
+  @override
+  String get dragCornerToMove => 'మూలను జరపడానికి దాన్ని పట్టుకుని లాగండి.';
+
+  @override
+  String get addressFromMap => 'మ్యాప్ నుండి నింపాము. తప్పుగా ఉంటే మార్చండి.';
+
+  @override
+  String get keptYourAnswers => 'మీరు ముందు నింపిన వివరాలు అలాగే ఉన్నాయి.';
+
+  @override
+  String get startAgain => 'మళ్లీ మొదలుపెట్టండి';
+
+  @override
+  String get formCleared => 'ఫారం ఖాళీ అయింది';
+
+  @override
+  String farmNotSaved(String reason) {
+    return 'ఫారమ్ ఇంకా సేవ్ కాలేదు. $reason';
+  }
+
+  @override
+  String farmAdded(String farm) {
+    return '$farm జోడించబడింది';
+  }
+
+  @override
+  String get couldNotFindYou =>
+      'మీరు ఎక్కడ ఉన్నారో తెలియలేదు. గ్రామాన్ని వెతకండి, లేదా మ్యాప్‌ను ఫారమ్ దగ్గరికి జరపండి.';
+
+  @override
+  String get noPlaceFound =>
+      'ఆ ప్రదేశం దొరకలేదు. స్పెల్లింగ్ చూడండి, లేదా మ్యాప్‌ను ఫారమ్ దగ్గరికి జరపండి.';
 
   @override
   String hoursCount(int count) {
@@ -2637,7 +2701,7 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఫారమ్‌లు లోడ్ కాలేదు. సిగ్నల్ చూసి మళ్లీ ప్రయత్నించండి.';
 
   @override
-  String get confirmBoundaryButton => 'సరిహద్దు నిర్ధారించండి';
+  String get confirmBoundaryButton => 'సరిహద్దు సేవ్ చేయండి';
 
   @override
   String addMorePins(int count, String plural) {
@@ -2649,8 +2713,7 @@ class AppLocalizationsTe extends AppLocalizations {
       'మీ ప్రస్తుత స్థానం వద్ద మ్యాప్‌ను తెరవడానికి లొకేషన్ ఆన్ చేయండి.';
 
   @override
-  String get farmBoundaryMustBeInIndia =>
-      'ఫారమ్ సరిహద్దు భారతదేశం లోపల ఉండాలి.';
+  String get farmBoundaryMustBeInIndia => 'భూమి భారతదేశం లోపల ఉండాలి.';
 
   @override
   String get couldNotGetGpsEnableLocation =>
@@ -2662,7 +2725,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get yourGpsOutsideIndiaSearch =>
-      'మీ GPS భారతదేశం బయట ఉంది. ఫారమ్ గ్రామాన్ని వెతికి, తర్వాత పిన్‌లను గుర్తించండి.';
+      'మీ లొకేషన్ భారతదేశం బయట ఉంది. బదులుగా గ్రామాన్ని వెతకండి.';
 
   @override
   String get recordInteractionButton => 'ఇంటరాక్షన్ రికార్డ్ చేయండి';
@@ -2858,7 +2921,7 @@ class AppLocalizationsTe extends AppLocalizations {
       'జూమ్‌కు పించ్ · పాన్‌కు డ్రాగ్ · వివరాలకు పిన్ ట్యాప్';
 
   @override
-  String get viewFarmDetails => 'ఫారమ్ వివరాలు చూడండి';
+  String get viewFarmDetails => 'ఫారమ్ చూడండి';
 
   @override
   String get indiaFarmMap => 'భారత ఫారమ్ మ్యాప్';
@@ -3058,7 +3121,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get locationSearchFailed =>
-      'స్థాన శోధన విఫలమైంది — మీరు మ్యాప్‌లో గుర్తించవచ్చు.';
+      'వెతకడానికి సిగ్నల్ కావాలి. మ్యాప్‌ను చేతితో ఫారమ్ దగ్గరికి జరపవచ్చు.';
 
   @override
   String get pickLocationInsideIndia =>
@@ -3264,5 +3327,5 @@ class AppLocalizationsTe extends AppLocalizations {
   String get enterAcresManually => 'ఎకరాలను మాన్యువల్‌గా నమోదు చేయండి';
 
   @override
-  String get enterTotalAcres => 'మొత్తం ఎకరాలను నమోదు చేయండి';
+  String get enterTotalAcres => 'ఎకరాలు నమోదు చేయండి';
 }

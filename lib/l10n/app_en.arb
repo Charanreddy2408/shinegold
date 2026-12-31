@@ -1122,24 +1122,24 @@
   "farmOnboardedExclaim": "Farm Onboarded!",
   "farmAddedSuccessfully": "The farm has been added successfully.",
   "viewDashboard": "View dashboard",
-  "onboardAnother": "Onboard Another",
-  "nextFarmerDetails": "Next: Farmer Details",
-  "farmNameInput": "Farm Name",
+  "onboardAnother": "Onboard another farm",
+  "nextFarmerDetails": "Next: farmer",
+  "farmNameInput": "Farm name",
   "editFarmBoundary": "Edit farm boundary",
-  "markFarmBoundaryOnMap": "Mark farm boundary on map",
+  "markFarmBoundaryOnMap": "Mark the land on the map",
   "yourCurrentGpsShown": "Your current GPS is shown on the map — tap the button to mark boundary pins",
   "waitingForGpsEnableLocation": "Waiting for GPS… enable location to center the map on you",
-  "locationAddressOptional": "Location address (optional)",
-  "locationAddressHint": "Area, city, PIN — display only; map pin drives distance",
+  "locationAddressOptional": "Address (optional)",
+  "locationAddressHint": "Village, mandal, PIN code",
   "cropInput": "Crop",
-  "harvestTypeInput": "Harvest Type",
+  "harvestTypeInput": "Harvest type",
   "harvestTypeBabyFruit": "Baby fruit",
   "harvestTypeVegetable": "Vegetable",
   "harvestTypeFruit": "Fruit",
   "harvestTypeVegetableAndFruit": "Vegetable & Fruit",
-  "selectHarvestType": "Select a harvest type",
-  "harvestDateInput": "Harvest Date",
-  "boundaryTooLarge": "The boundary pins are more than {km} km apart. Go back and mark only the farm.",
+  "selectHarvestType": "Choose the harvest type",
+  "harvestDateInput": "Harvest date",
+  "boundaryTooLarge": "The corners are more than {km} km apart. Keep only the corners of this farm.",
   "@boundaryTooLarge": {
     "placeholders": {
       "km": {
@@ -1155,9 +1155,9 @@
       }
     }
   },
-  "selectHarvestDate": "Select the harvest date",
-  "totalAcresInput": "Total Acres",
-  "numberOfPlantsInput": "Number of Plants",
+  "selectHarvestDate": "Choose the harvest date",
+  "totalAcresInput": "Total acres",
+  "numberOfPlantsInput": "Number of plants",
   "totalPlantsOnFarm": "Total plants on this farm",
   "farmPhotosSectionLabel": "Farm Photos",
   "addPhotoLabel": "Add photo",
@@ -1172,22 +1172,22 @@
   },
   "farmerNameInput": "Farmer name",
   "mobileNumberInput": "Mobile Number",
-  "aadharNumberInput": "Aadhar Number",
+  "aadharNumberInput": "Aadhaar number",
   "aadharHint": "12-digit Aadhar",
   "genderInput": "Gender",
   "ageInput": "Age",
-  "enterFarmName": "Enter farm name",
-  "pinFarmBoundaryMinimum3": "Pin the farm boundary on the map (minimum 3 pins)",
-  "enterCropName": "Enter crop name",
-  "enterNumberOfPlants": "Enter number of plants",
-  "enterFarmerName": "Enter farmer name",
+  "enterFarmName": "Enter the farm name",
+  "pinFarmBoundaryMinimum3": "Mark at least 3 corners of the land",
+  "enterCropName": "Enter the crop",
+  "enterNumberOfPlants": "Enter the number of plants",
+  "enterFarmerName": "Enter the farmer's name",
   "enterFarmerMobile": "Enter farmer mobile number",
-  "enterValid12DigitAadhar": "Enter a valid 12-digit Aadhar number",
-  "pleaseSelectGender": "Please select gender",
-  "enterValidFarmerAge": "Enter a valid farmer age",
+  "enterValid12DigitAadhar": "Enter all 12 digits of the Aadhaar number",
+  "pleaseSelectGender": "Choose the gender",
+  "enterValidFarmerAge": "Enter the farmer's age",
   "enterHarvestTypeOnFarmDetails": "Enter harvest type on the farm details step",
   "farmBoundaryRequiredGoBack": "Farm boundary is required. Go back and mark the boundary.",
-  "farmCreatedSuccessfully": "Farm created successfully",
+  "farmCreatedSuccessfully": "Farm added",
   "maximumPhotosAllowed": "Maximum {max} photos allowed",
   "@maximumPhotosAllowed": {
     "placeholders": {
@@ -1199,9 +1199,9 @@
   "removeLabel": "Remove",
   "youMustBeSignedInToOnboard": "You must be signed in to onboard a farm.",
   "selectFarmBoundary": "Select Farm Boundary",
-  "recenterOnMyLocation": "Recenter on my location",
+  "recenterOnMyLocation": "Go to where I am",
   "showIndia": "Show India",
-  "searchVillageDistrict": "Search village, district in India...",
+  "searchVillageDistrict": "Search village or town",
   "farmBoundaryStatus": "Farm boundary — status",
   "tapMapToDropBoundary": "Tap the map to drop boundary corners",
   "boundaryPinsLabel": "Boundary pins",
@@ -1224,7 +1224,7 @@
       }
     }
   },
-  "tapMapAtEachCorner": "Tap the map at each corner of the farm.",
+  "tapMapAtEachCorner": "Tap each corner of the land.",
   "gpsLocationLabel": "GPS location",
   "gettingFix": "Getting a fix…",
   "noGpsFixYet": "No GPS fix yet.",
@@ -1267,6 +1267,57 @@
   "min3Pins": "Min 3 pins",
   "undoLabel": "Undo",
   "clearLabel": "Clear",
+  "landStep": "Land",
+  "nextCrop": "Next: crop",
+  "saveFarm": "Save farm",
+  "cornersMarked": "{count, plural, one{1 corner marked} other{{count} corners marked}}",
+  "@cornersMarked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "markMoreCorners": "{count, plural, one{Mark 1 more corner} other{Mark {count} more corners}}",
+  "@markMoreCorners": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cornerNumber": "Corner {number}",
+  "@cornerNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "dragCornerToMove": "Drag a corner to move it.",
+  "addressFromMap": "Filled in from the map. Change it if it is wrong.",
+  "enterValidMobile": "Enter a 10-digit mobile number",
+  "keptYourAnswers": "We kept what you filled in earlier.",
+  "startAgain": "Start again",
+  "formCleared": "Form cleared",
+  "farmNotSaved": "The farm is not saved yet. {reason}",
+  "@farmNotSaved": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "farmAdded": "{farm} is added",
+  "@farmAdded": {
+    "placeholders": {
+      "farm": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotFindYou": "We could not find where you are. Search for the village, or move the map to the farm.",
+  "noPlaceFound": "No place found. Check the spelling, or move the map to the farm.",
   "hoursCount": "{count} h",
   "@hoursCount": {
     "placeholders": {
@@ -1580,7 +1631,7 @@
   },
   "nothingMatchesHint": "Check the spelling, or try the phone number.",
   "farmsNotLoaded": "Farms could not load. Check your signal and try again.",
-  "confirmBoundaryButton": "Confirm boundary",
+  "confirmBoundaryButton": "Save boundary",
   "addMorePins": "Add {count} more pin{plural}",
   "@addMorePins": {
     "placeholders": {
@@ -1593,10 +1644,10 @@
     }
   },
   "turnOnLocationToOpenMap": "Turn on location to open the map at your current position.",
-  "farmBoundaryMustBeInIndia": "Farm boundary must be inside India.",
+  "farmBoundaryMustBeInIndia": "The land must be inside India.",
   "couldNotGetGpsEnableLocation": "Could not get GPS. Enable location and try again.",
   "gpsOutsideIndiaSearchVillage": "Your GPS is outside India. Open the boundary map and search the farm village.",
-  "yourGpsOutsideIndiaSearch": "Your GPS is outside India. Search for the farm village, then mark pins.",
+  "yourGpsOutsideIndiaSearch": "Your location is outside India. Search for the village instead.",
   "recordInteractionButton": "Record interaction",
   "editInteractionTitle": "Edit interaction",
   "captureProspectFarmerDetails": "Capture prospect farmer details from your conversation",
@@ -1693,7 +1744,7 @@
   "harvestSoon": "Harvest soon",
   "farmNetworkIndia": "Farm Network — India",
   "pinchToZoomHint": "Pinch to zoom · drag to pan · tap a pin for farm details",
-  "viewFarmDetails": "View Farm Details",
+  "viewFarmDetails": "View farm",
   "indiaFarmMap": "India farm map",
   "fullScreenMap": "Full screen map",
   "resetView": "Reset view",
@@ -1853,7 +1904,7 @@
       }
     }
   },
-  "locationSearchFailed": "Location search failed — you can still pin on the map.",
+  "locationSearchFailed": "Search needs signal. You can still move the map to the farm by hand.",
   "pickLocationInsideIndia": "Please pick a location inside India.",
   "gpsOptionalPinManually": "GPS is optional here — you can still pin the boundary manually. Tap Recenter to retry.",
   "optionalTypeAddressPrevious": "Optional — you can type the address on the previous screen. This never blocks Confirm.",
@@ -2003,5 +2054,5 @@
   },
   "boundaryReady": "Boundary ready",
   "enterAcresManually": "Enter acres measured on the ground",
-  "enterTotalAcres": "Enter total acres"
+  "enterTotalAcres": "Enter the acres"
 }

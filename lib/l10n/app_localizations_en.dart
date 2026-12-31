@@ -1522,7 +1522,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterMobileNumber => 'Enter your mobile number';
 
   @override
-  String get enterValidMobile => 'Enter a valid mobile number';
+  String get enterValidMobile => 'Enter a 10-digit mobile number';
 
   @override
   String get mobileNumberUpdated => 'Mobile number updated';
@@ -2004,19 +2004,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewDashboard => 'View dashboard';
 
   @override
-  String get onboardAnother => 'Onboard Another';
+  String get onboardAnother => 'Onboard another farm';
 
   @override
-  String get nextFarmerDetails => 'Next: Farmer Details';
+  String get nextFarmerDetails => 'Next: farmer';
 
   @override
-  String get farmNameInput => 'Farm Name';
+  String get farmNameInput => 'Farm name';
 
   @override
   String get editFarmBoundary => 'Edit farm boundary';
 
   @override
-  String get markFarmBoundaryOnMap => 'Mark farm boundary on map';
+  String get markFarmBoundaryOnMap => 'Mark the land on the map';
 
   @override
   String get yourCurrentGpsShown =>
@@ -2027,17 +2027,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Waiting for GPS… enable location to center the map on you';
 
   @override
-  String get locationAddressOptional => 'Location address (optional)';
+  String get locationAddressOptional => 'Address (optional)';
 
   @override
-  String get locationAddressHint =>
-      'Area, city, PIN — display only; map pin drives distance';
+  String get locationAddressHint => 'Village, mandal, PIN code';
 
   @override
   String get cropInput => 'Crop';
 
   @override
-  String get harvestTypeInput => 'Harvest Type';
+  String get harvestTypeInput => 'Harvest type';
 
   @override
   String get harvestTypeBabyFruit => 'Baby fruit';
@@ -2052,14 +2051,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get harvestTypeVegetableAndFruit => 'Vegetable & Fruit';
 
   @override
-  String get selectHarvestType => 'Select a harvest type';
+  String get selectHarvestType => 'Choose the harvest type';
 
   @override
-  String get harvestDateInput => 'Harvest Date';
+  String get harvestDateInput => 'Harvest date';
 
   @override
   String boundaryTooLarge(int km) {
-    return 'The boundary pins are more than $km km apart. Go back and mark only the farm.';
+    return 'The corners are more than $km km apart. Keep only the corners of this farm.';
   }
 
   @override
@@ -2068,13 +2067,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get selectHarvestDate => 'Select the harvest date';
+  String get selectHarvestDate => 'Choose the harvest date';
 
   @override
-  String get totalAcresInput => 'Total Acres';
+  String get totalAcresInput => 'Total acres';
 
   @override
-  String get numberOfPlantsInput => 'Number of Plants';
+  String get numberOfPlantsInput => 'Number of plants';
 
   @override
   String get totalPlantsOnFarm => 'Total plants on this farm';
@@ -2100,7 +2099,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobileNumberInput => 'Mobile Number';
 
   @override
-  String get aadharNumberInput => 'Aadhar Number';
+  String get aadharNumberInput => 'Aadhaar number';
 
   @override
   String get aadharHint => '12-digit Aadhar';
@@ -2112,32 +2111,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ageInput => 'Age';
 
   @override
-  String get enterFarmName => 'Enter farm name';
+  String get enterFarmName => 'Enter the farm name';
 
   @override
-  String get pinFarmBoundaryMinimum3 =>
-      'Pin the farm boundary on the map (minimum 3 pins)';
+  String get pinFarmBoundaryMinimum3 => 'Mark at least 3 corners of the land';
 
   @override
-  String get enterCropName => 'Enter crop name';
+  String get enterCropName => 'Enter the crop';
 
   @override
-  String get enterNumberOfPlants => 'Enter number of plants';
+  String get enterNumberOfPlants => 'Enter the number of plants';
 
   @override
-  String get enterFarmerName => 'Enter farmer name';
+  String get enterFarmerName => 'Enter the farmer\'s name';
 
   @override
   String get enterFarmerMobile => 'Enter farmer mobile number';
 
   @override
-  String get enterValid12DigitAadhar => 'Enter a valid 12-digit Aadhar number';
+  String get enterValid12DigitAadhar =>
+      'Enter all 12 digits of the Aadhaar number';
 
   @override
-  String get pleaseSelectGender => 'Please select gender';
+  String get pleaseSelectGender => 'Choose the gender';
 
   @override
-  String get enterValidFarmerAge => 'Enter a valid farmer age';
+  String get enterValidFarmerAge => 'Enter the farmer\'s age';
 
   @override
   String get enterHarvestTypeOnFarmDetails =>
@@ -2148,7 +2147,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Farm boundary is required. Go back and mark the boundary.';
 
   @override
-  String get farmCreatedSuccessfully => 'Farm created successfully';
+  String get farmCreatedSuccessfully => 'Farm added';
 
   @override
   String maximumPhotosAllowed(int max) {
@@ -2166,13 +2165,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectFarmBoundary => 'Select Farm Boundary';
 
   @override
-  String get recenterOnMyLocation => 'Recenter on my location';
+  String get recenterOnMyLocation => 'Go to where I am';
 
   @override
   String get showIndia => 'Show India';
 
   @override
-  String get searchVillageDistrict => 'Search village, district in India...';
+  String get searchVillageDistrict => 'Search village or town';
 
   @override
   String get farmBoundaryStatus => 'Farm boundary — status';
@@ -2194,7 +2193,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tapMapAtEachCorner => 'Tap the map at each corner of the farm.';
+  String get tapMapAtEachCorner => 'Tap each corner of the land.';
 
   @override
   String get gpsLocationLabel => 'GPS location';
@@ -2260,6 +2259,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearLabel => 'Clear';
+
+  @override
+  String get landStep => 'Land';
+
+  @override
+  String get nextCrop => 'Next: crop';
+
+  @override
+  String get saveFarm => 'Save farm';
+
+  @override
+  String cornersMarked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count corners marked',
+      one: '1 corner marked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String markMoreCorners(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mark $count more corners',
+      one: 'Mark 1 more corner',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cornerNumber(int number) {
+    return 'Corner $number';
+  }
+
+  @override
+  String get dragCornerToMove => 'Drag a corner to move it.';
+
+  @override
+  String get addressFromMap =>
+      'Filled in from the map. Change it if it is wrong.';
+
+  @override
+  String get keptYourAnswers => 'We kept what you filled in earlier.';
+
+  @override
+  String get startAgain => 'Start again';
+
+  @override
+  String get formCleared => 'Form cleared';
+
+  @override
+  String farmNotSaved(String reason) {
+    return 'The farm is not saved yet. $reason';
+  }
+
+  @override
+  String farmAdded(String farm) {
+    return '$farm is added';
+  }
+
+  @override
+  String get couldNotFindYou =>
+      'We could not find where you are. Search for the village, or move the map to the farm.';
+
+  @override
+  String get noPlaceFound =>
+      'No place found. Check the spelling, or move the map to the farm.';
 
   @override
   String hoursCount(int count) {
@@ -2627,7 +2696,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Farms could not load. Check your signal and try again.';
 
   @override
-  String get confirmBoundaryButton => 'Confirm boundary';
+  String get confirmBoundaryButton => 'Save boundary';
 
   @override
   String addMorePins(int count, String plural) {
@@ -2639,7 +2708,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Turn on location to open the map at your current position.';
 
   @override
-  String get farmBoundaryMustBeInIndia => 'Farm boundary must be inside India.';
+  String get farmBoundaryMustBeInIndia => 'The land must be inside India.';
 
   @override
   String get couldNotGetGpsEnableLocation =>
@@ -2651,7 +2720,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yourGpsOutsideIndiaSearch =>
-      'Your GPS is outside India. Search for the farm village, then mark pins.';
+      'Your location is outside India. Search for the village instead.';
 
   @override
   String get recordInteractionButton => 'Record interaction';
@@ -2844,7 +2913,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pinch to zoom · drag to pan · tap a pin for farm details';
 
   @override
-  String get viewFarmDetails => 'View Farm Details';
+  String get viewFarmDetails => 'View farm';
 
   @override
   String get indiaFarmMap => 'India farm map';
@@ -3043,7 +3112,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationSearchFailed =>
-      'Location search failed — you can still pin on the map.';
+      'Search needs signal. You can still move the map to the farm by hand.';
 
   @override
   String get pickLocationInsideIndia => 'Please pick a location inside India.';
@@ -3247,5 +3316,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterAcresManually => 'Enter acres measured on the ground';
 
   @override
-  String get enterTotalAcres => 'Enter total acres';
+  String get enterTotalAcres => 'Enter the acres';
 }

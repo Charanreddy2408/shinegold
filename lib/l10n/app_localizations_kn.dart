@@ -1526,7 +1526,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get enterMobileNumber => 'ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ';
 
   @override
-  String get enterValidMobile => 'ಮಾನ್ಯವಾದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ';
+  String get enterValidMobile => '10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ';
 
   @override
   String get mobileNumberUpdated => 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಪ್‌ಡೇಟ್ ಆಯಿತು';
@@ -2008,10 +2008,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get viewDashboard => 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ನೋಡಿ';
 
   @override
-  String get onboardAnother => 'ಮತ್ತೊಂದನ್ನು ಆನ್‌ಬೋರ್ಡ್ ಮಾಡಿ';
+  String get onboardAnother => 'ಮತ್ತೊಂದು ಫಾರ್ಮ್ ಆನ್‌ಬೋರ್ಡ್ ಮಾಡಿ';
 
   @override
-  String get nextFarmerDetails => 'ಮುಂದೆ: ರೈತರ ವಿವರಗಳು';
+  String get nextFarmerDetails => 'ಮುಂದೆ: ರೈತ';
 
   @override
   String get farmNameInput => 'ಫಾರ್ಮ್ ಹೆಸರು';
@@ -2020,7 +2020,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get editFarmBoundary => 'ಫಾರ್ಮ್ ಗಡಿ ಸಂಪಾದಿಸಿ';
 
   @override
-  String get markFarmBoundaryOnMap => 'ನಕ್ಷೆಯಲ್ಲಿ ಫಾರ್ಮ್ ಗಡಿ ಗುರುತಿಸಿ';
+  String get markFarmBoundaryOnMap => 'ನಕ್ಷೆಯಲ್ಲಿ ಜಮೀನನ್ನು ಗುರುತಿಸಿ';
 
   @override
   String get yourCurrentGpsShown =>
@@ -2031,17 +2031,16 @@ class AppLocalizationsKn extends AppLocalizations {
       'GPSಗಾಗಿ ಕಾಯುತ್ತಿದೆ… ನಕ್ಷೆಯನ್ನು ನಿಮ್ಮ ಮೇಲೆ ಕೇಂದ್ರೀಕರಿಸಲು ಲೊಕೇಶನ್ ಸಕ್ರಿಯಗೊಳಿಸಿ';
 
   @override
-  String get locationAddressOptional => 'ಸ್ಥಳ ವಿಳಾಸ (ಐಚ್ಛಿಕ)';
+  String get locationAddressOptional => 'ವಿಳಾಸ (ಐಚ್ಛಿಕ)';
 
   @override
-  String get locationAddressHint =>
-      'ಪ್ರದೇಶ, ನಗರ, ಪಿನ್ — ಪ್ರದರ್ಶನ ಮಾತ್ರ; ನಕ್ಷೆ ಪಿನ್ ದೂರವನ್ನು ನಿರ್ಧರಿಸುತ್ತದೆ';
+  String get locationAddressHint => 'ಗ್ರಾಮ, ತಾಲೂಕು, ಪಿನ್ ಕೋಡ್';
 
   @override
   String get cropInput => 'ಬೆಳೆ';
 
   @override
-  String get harvestTypeInput => 'ಬೆಳೆ ಕೊಯ್ಲು ಪ್ರಕಾರ';
+  String get harvestTypeInput => 'ಕೊಯ್ಲು ಪ್ರಕಾರ';
 
   @override
   String get harvestTypeBabyFruit => 'ಬೇಬಿ ಫ್ರೂಟ್';
@@ -2059,11 +2058,11 @@ class AppLocalizationsKn extends AppLocalizations {
   String get selectHarvestType => 'ಕೊಯ್ಲು ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ';
 
   @override
-  String get harvestDateInput => 'ಬೆಳೆ ಕೊಯ್ಲು ದಿನಾಂಕ';
+  String get harvestDateInput => 'ಕೊಯ್ಲು ದಿನಾಂಕ';
 
   @override
   String boundaryTooLarge(int km) {
-    return 'ಗಡಿ ಪಿನ್‌ಗಳು $km ಕಿ.ಮೀ ಗಿಂತ ಹೆಚ್ಚು ದೂರದಲ್ಲಿವೆ. ಹಿಂತಿರುಗಿ ಫಾರ್ಮ್ ಅನ್ನು ಮಾತ್ರ ಗುರುತಿಸಿ.';
+    return 'ಮೂಲೆಗಳ ನಡುವೆ $km ಕಿ.ಮೀ ಗಿಂತ ಹೆಚ್ಚು ದೂರವಿದೆ. ಈ ಫಾರ್ಮ್‌ನ ಮೂಲೆಗಳನ್ನು ಮಾತ್ರ ಇರಿಸಿ.';
   }
 
   @override
@@ -2120,8 +2119,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get enterFarmName => 'ಫಾರ್ಮ್ ಹೆಸರು ನಮೂದಿಸಿ';
 
   @override
-  String get pinFarmBoundaryMinimum3 =>
-      'ನಕ್ಷೆಯಲ್ಲಿ ಫಾರ್ಮ್ ಗಡಿ ಪಿನ್ ಮಾಡಿ (ಕನಿಷ್ಠ 3 ಪಿನ್‌ಗಳು)';
+  String get pinFarmBoundaryMinimum3 => 'ಜಮೀನಿನ ಕನಿಷ್ಠ 3 ಮೂಲೆಗಳನ್ನು ಗುರುತಿಸಿ';
 
   @override
   String get enterCropName => 'ಬೆಳೆ ಹೆಸರು ನಮೂದಿಸಿ';
@@ -2136,13 +2134,13 @@ class AppLocalizationsKn extends AppLocalizations {
   String get enterFarmerMobile => 'ರೈತರ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ';
 
   @override
-  String get enterValid12DigitAadhar => 'ಮಾನ್ಯ 12-ಅಂಕಿಯ ಆಧಾರ್ ನಮೂದಿಸಿ';
+  String get enterValid12DigitAadhar => 'ಆಧಾರ್ ಸಂಖ್ಯೆಯ 12 ಅಂಕಿಗಳನ್ನು ನಮೂದಿಸಿ';
 
   @override
-  String get pleaseSelectGender => 'ದಯವಿಟ್ಟು ಲಿಂಗ ಆಯ್ಕೆಮಾಡಿ';
+  String get pleaseSelectGender => 'ಲಿಂಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ';
 
   @override
-  String get enterValidFarmerAge => 'ಮಾನ್ಯ ರೈತರ ವಯಸ್ಸು ನಮೂದಿಸಿ';
+  String get enterValidFarmerAge => 'ರೈತರ ವಯಸ್ಸು ನಮೂದಿಸಿ';
 
   @override
   String get enterHarvestTypeOnFarmDetails =>
@@ -2153,7 +2151,7 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಫಾರ್ಮ್ ಗಡಿ ಅಗತ್ಯ. ಹಿಂದೆ ಹೋಗಿ ಗಡಿ ಗುರುತಿಸಿ.';
 
   @override
-  String get farmCreatedSuccessfully => 'ಫಾರ್ಮ್ ಯಶಸ್ವಿಯಾಗಿ ರಚಿಸಲಾಗಿದೆ';
+  String get farmCreatedSuccessfully => 'ಫಾರ್ಮ್ ಸೇರಿಸಲಾಗಿದೆ';
 
   @override
   String maximumPhotosAllowed(int max) {
@@ -2171,13 +2169,13 @@ class AppLocalizationsKn extends AppLocalizations {
   String get selectFarmBoundary => 'ಫಾರ್ಮ್ ಗಡಿ ಆಯ್ಕೆಮಾಡಿ';
 
   @override
-  String get recenterOnMyLocation => 'ನನ್ನ ಸ್ಥಳಕ್ಕೆ ಮರುಕೇಂದ್ರೀಕರಿಸಿ';
+  String get recenterOnMyLocation => 'ನಾನಿರುವ ಸ್ಥಳಕ್ಕೆ ಹೋಗಿ';
 
   @override
   String get showIndia => 'ಭಾರತ ತೋರಿಸಿ';
 
   @override
-  String get searchVillageDistrict => 'ಭಾರತದಲ್ಲಿ ಗ್ರಾಮ, ಜಿಲ್ಲೆ ಹುಡುಕಿ...';
+  String get searchVillageDistrict => 'ಗ್ರಾಮ ಅಥವಾ ಪಟ್ಟಣ ಹುಡುಕಿ';
 
   @override
   String get farmBoundaryStatus => 'ಫಾರ್ಮ್ ಗಡಿ — ಸ್ಥಿತಿ';
@@ -2200,8 +2198,7 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get tapMapAtEachCorner =>
-      'ಫಾರ್ಮ್‌ನ ಪ್ರತಿ ಮೂಲೆಯಲ್ಲಿ ನಕ್ಷೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.';
+  String get tapMapAtEachCorner => 'ಜಮೀನಿನ ಪ್ರತಿ ಮೂಲೆಯಲ್ಲಿ ಒತ್ತಿ.';
 
   @override
   String get gpsLocationLabel => 'GPS ಸ್ಥಳ';
@@ -2267,6 +2264,75 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get clearLabel => 'ತೆರವುಗೊಳಿಸಿ';
+
+  @override
+  String get landStep => 'ಜಮೀನು';
+
+  @override
+  String get nextCrop => 'ಮುಂದೆ: ಬೆಳೆ';
+
+  @override
+  String get saveFarm => 'ಫಾರ್ಮ್ ಉಳಿಸಿ';
+
+  @override
+  String cornersMarked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಮೂಲೆಗಳನ್ನು ಗುರುತಿಸಲಾಗಿದೆ',
+      one: '1 ಮೂಲೆ ಗುರುತಿಸಲಾಗಿದೆ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String markMoreCorners(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ಇನ್ನೂ $count ಮೂಲೆಗಳನ್ನು ಗುರುತಿಸಿ',
+      one: 'ಇನ್ನೂ 1 ಮೂಲೆ ಗುರುತಿಸಿ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cornerNumber(int number) {
+    return 'ಮೂಲೆ $number';
+  }
+
+  @override
+  String get dragCornerToMove => 'ಮೂಲೆಯನ್ನು ಸರಿಸಲು ಅದನ್ನು ಹಿಡಿದು ಎಳೆಯಿರಿ.';
+
+  @override
+  String get addressFromMap => 'ನಕ್ಷೆಯಿಂದ ತುಂಬಲಾಗಿದೆ. ತಪ್ಪಿದ್ದರೆ ಬದಲಾಯಿಸಿ.';
+
+  @override
+  String get keptYourAnswers => 'ನೀವು ಮೊದಲು ತುಂಬಿದ ವಿವರಗಳು ಹಾಗೆಯೇ ಇವೆ.';
+
+  @override
+  String get startAgain => 'ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ';
+
+  @override
+  String get formCleared => 'ಫಾರಂ ಖಾಲಿಯಾಗಿದೆ';
+
+  @override
+  String farmNotSaved(String reason) {
+    return 'ಫಾರ್ಮ್ ಇನ್ನೂ ಉಳಿದಿಲ್ಲ. $reason';
+  }
+
+  @override
+  String farmAdded(String farm) {
+    return '$farm ಸೇರಿಸಲಾಗಿದೆ';
+  }
+
+  @override
+  String get couldNotFindYou =>
+      'ನೀವು ಎಲ್ಲಿದ್ದೀರಿ ಎಂದು ತಿಳಿಯಲಿಲ್ಲ. ಗ್ರಾಮವನ್ನು ಹುಡುಕಿ, ಅಥವಾ ನಕ್ಷೆಯನ್ನು ಫಾರ್ಮ್ ಬಳಿಗೆ ಸರಿಸಿ.';
+
+  @override
+  String get noPlaceFound =>
+      'ಆ ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ. ಕಾಗುಣಿತ ನೋಡಿ, ಅಥವಾ ನಕ್ಷೆಯನ್ನು ಫಾರ್ಮ್ ಬಳಿಗೆ ಸರಿಸಿ.';
 
   @override
   String hoursCount(int count) {
@@ -2634,7 +2700,7 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಫಾರ್ಮ್‌ಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಸಿಗ್ನಲ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 
   @override
-  String get confirmBoundaryButton => 'ಗಡಿ ದೃಢೀಕರಿಸಿ';
+  String get confirmBoundaryButton => 'ಗಡಿ ಉಳಿಸಿ';
 
   @override
   String addMorePins(int count, String plural) {
@@ -2646,7 +2712,7 @@ class AppLocalizationsKn extends AppLocalizations {
       'ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಾನದಲ್ಲಿ ನಕ್ಷೆ ತೆರೆಯಲು ಲೊಕೇಶನ್ ಆನ್ ಮಾಡಿ.';
 
   @override
-  String get farmBoundaryMustBeInIndia => 'ಫಾರ್ಮ್ ಗಡಿ ಭಾರತದೊಳಗೆ ಇರಬೇಕು.';
+  String get farmBoundaryMustBeInIndia => 'ಜಮೀನು ಭಾರತದೊಳಗೆ ಇರಬೇಕು.';
 
   @override
   String get couldNotGetGpsEnableLocation =>
@@ -2658,7 +2724,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get yourGpsOutsideIndiaSearch =>
-      'ನಿಮ್ಮ GPS ಭಾರತದ ಹೊರಗಿದೆ. ಫಾರ್ಮ್ ಗ್ರಾಮ ಹುಡುಕಿ, ನಂತರ ಪಿನ್‌ಗಳನ್ನು ಗುರುತಿಸಿ.';
+      'ನಿಮ್ಮ ಸ್ಥಳ ಭಾರತದ ಹೊರಗಿದೆ. ಬದಲಿಗೆ ಗ್ರಾಮವನ್ನು ಹುಡುಕಿ.';
 
   @override
   String get recordInteractionButton => 'ಸಂವಹನ ರೆಕಾರ್ಡ್ ಮಾಡಿ';
@@ -2852,7 +2918,7 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಝೂಮ್‌ಗೆ ಪಿಂಚ್ · ಪ್ಯಾನ್‌ಗೆ ಡ್ರ್ಯಾಗ್ · ವಿವರಗಳಿಗೆ ಪಿನ್ ಟ್ಯಾಪ್';
 
   @override
-  String get viewFarmDetails => 'ಫಾರ್ಮ್ ವಿವರಗಳನ್ನು ನೋಡಿ';
+  String get viewFarmDetails => 'ಫಾರ್ಮ್ ನೋಡಿ';
 
   @override
   String get indiaFarmMap => 'ಭಾರತ ಫಾರ್ಮ್ ನಕ್ಷೆ';
@@ -3052,7 +3118,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get locationSearchFailed =>
-      'ಸ್ಥಳ ಹುಡುಕಾಟ ವಿಫಲವಾಗಿದೆ — ನೀವು ನಕ್ಷೆಯಲ್ಲಿ ಗುರುತಿಸಬಹುದು.';
+      'ಹುಡುಕಲು ಸಿಗ್ನಲ್ ಬೇಕು. ನಕ್ಷೆಯನ್ನು ಕೈಯಿಂದ ಫಾರ್ಮ್ ಬಳಿಗೆ ಸರಿಸಬಹುದು.';
 
   @override
   String get pickLocationInsideIndia =>
@@ -3258,5 +3324,5 @@ class AppLocalizationsKn extends AppLocalizations {
   String get enterAcresManually => 'ಎಕರೆಗಳನ್ನು ಕೈಯಿಂದ ನಮೂದಿಸಿ';
 
   @override
-  String get enterTotalAcres => 'ಒಟ್ಟು ಎಕರೆಗಳನ್ನು ನಮೂದಿಸಿ';
+  String get enterTotalAcres => 'ಎಕರೆಗಳನ್ನು ನಮೂದಿಸಿ';
 }

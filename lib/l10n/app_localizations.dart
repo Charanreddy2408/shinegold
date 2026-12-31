@@ -2851,7 +2851,7 @@ abstract class AppLocalizations {
   /// No description provided for @enterValidMobile.
   ///
   /// In en, this message translates to:
-  /// **'Enter a valid mobile number'**
+  /// **'Enter a 10-digit mobile number'**
   String get enterValidMobile;
 
   /// No description provided for @mobileNumberUpdated.
@@ -3661,19 +3661,19 @@ abstract class AppLocalizations {
   /// No description provided for @onboardAnother.
   ///
   /// In en, this message translates to:
-  /// **'Onboard Another'**
+  /// **'Onboard another farm'**
   String get onboardAnother;
 
   /// No description provided for @nextFarmerDetails.
   ///
   /// In en, this message translates to:
-  /// **'Next: Farmer Details'**
+  /// **'Next: farmer'**
   String get nextFarmerDetails;
 
   /// No description provided for @farmNameInput.
   ///
   /// In en, this message translates to:
-  /// **'Farm Name'**
+  /// **'Farm name'**
   String get farmNameInput;
 
   /// No description provided for @editFarmBoundary.
@@ -3685,7 +3685,7 @@ abstract class AppLocalizations {
   /// No description provided for @markFarmBoundaryOnMap.
   ///
   /// In en, this message translates to:
-  /// **'Mark farm boundary on map'**
+  /// **'Mark the land on the map'**
   String get markFarmBoundaryOnMap;
 
   /// No description provided for @yourCurrentGpsShown.
@@ -3703,13 +3703,13 @@ abstract class AppLocalizations {
   /// No description provided for @locationAddressOptional.
   ///
   /// In en, this message translates to:
-  /// **'Location address (optional)'**
+  /// **'Address (optional)'**
   String get locationAddressOptional;
 
   /// No description provided for @locationAddressHint.
   ///
   /// In en, this message translates to:
-  /// **'Area, city, PIN — display only; map pin drives distance'**
+  /// **'Village, mandal, PIN code'**
   String get locationAddressHint;
 
   /// No description provided for @cropInput.
@@ -3721,7 +3721,7 @@ abstract class AppLocalizations {
   /// No description provided for @harvestTypeInput.
   ///
   /// In en, this message translates to:
-  /// **'Harvest Type'**
+  /// **'Harvest type'**
   String get harvestTypeInput;
 
   /// No description provided for @harvestTypeBabyFruit.
@@ -3751,19 +3751,19 @@ abstract class AppLocalizations {
   /// No description provided for @selectHarvestType.
   ///
   /// In en, this message translates to:
-  /// **'Select a harvest type'**
+  /// **'Choose the harvest type'**
   String get selectHarvestType;
 
   /// No description provided for @harvestDateInput.
   ///
   /// In en, this message translates to:
-  /// **'Harvest Date'**
+  /// **'Harvest date'**
   String get harvestDateInput;
 
   /// No description provided for @boundaryTooLarge.
   ///
   /// In en, this message translates to:
-  /// **'The boundary pins are more than {km} km apart. Go back and mark only the farm.'**
+  /// **'The corners are more than {km} km apart. Keep only the corners of this farm.'**
   String boundaryTooLarge(int km);
 
   /// No description provided for @acresTooLarge.
@@ -3775,19 +3775,19 @@ abstract class AppLocalizations {
   /// No description provided for @selectHarvestDate.
   ///
   /// In en, this message translates to:
-  /// **'Select the harvest date'**
+  /// **'Choose the harvest date'**
   String get selectHarvestDate;
 
   /// No description provided for @totalAcresInput.
   ///
   /// In en, this message translates to:
-  /// **'Total Acres'**
+  /// **'Total acres'**
   String get totalAcresInput;
 
   /// No description provided for @numberOfPlantsInput.
   ///
   /// In en, this message translates to:
-  /// **'Number of Plants'**
+  /// **'Number of plants'**
   String get numberOfPlantsInput;
 
   /// No description provided for @totalPlantsOnFarm.
@@ -3835,7 +3835,7 @@ abstract class AppLocalizations {
   /// No description provided for @aadharNumberInput.
   ///
   /// In en, this message translates to:
-  /// **'Aadhar Number'**
+  /// **'Aadhaar number'**
   String get aadharNumberInput;
 
   /// No description provided for @aadharHint.
@@ -3859,31 +3859,31 @@ abstract class AppLocalizations {
   /// No description provided for @enterFarmName.
   ///
   /// In en, this message translates to:
-  /// **'Enter farm name'**
+  /// **'Enter the farm name'**
   String get enterFarmName;
 
   /// No description provided for @pinFarmBoundaryMinimum3.
   ///
   /// In en, this message translates to:
-  /// **'Pin the farm boundary on the map (minimum 3 pins)'**
+  /// **'Mark at least 3 corners of the land'**
   String get pinFarmBoundaryMinimum3;
 
   /// No description provided for @enterCropName.
   ///
   /// In en, this message translates to:
-  /// **'Enter crop name'**
+  /// **'Enter the crop'**
   String get enterCropName;
 
   /// No description provided for @enterNumberOfPlants.
   ///
   /// In en, this message translates to:
-  /// **'Enter number of plants'**
+  /// **'Enter the number of plants'**
   String get enterNumberOfPlants;
 
   /// No description provided for @enterFarmerName.
   ///
   /// In en, this message translates to:
-  /// **'Enter farmer name'**
+  /// **'Enter the farmer\'s name'**
   String get enterFarmerName;
 
   /// No description provided for @enterFarmerMobile.
@@ -3895,19 +3895,19 @@ abstract class AppLocalizations {
   /// No description provided for @enterValid12DigitAadhar.
   ///
   /// In en, this message translates to:
-  /// **'Enter a valid 12-digit Aadhar number'**
+  /// **'Enter all 12 digits of the Aadhaar number'**
   String get enterValid12DigitAadhar;
 
   /// No description provided for @pleaseSelectGender.
   ///
   /// In en, this message translates to:
-  /// **'Please select gender'**
+  /// **'Choose the gender'**
   String get pleaseSelectGender;
 
   /// No description provided for @enterValidFarmerAge.
   ///
   /// In en, this message translates to:
-  /// **'Enter a valid farmer age'**
+  /// **'Enter the farmer\'s age'**
   String get enterValidFarmerAge;
 
   /// No description provided for @enterHarvestTypeOnFarmDetails.
@@ -3925,7 +3925,7 @@ abstract class AppLocalizations {
   /// No description provided for @farmCreatedSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Farm created successfully'**
+  /// **'Farm added'**
   String get farmCreatedSuccessfully;
 
   /// No description provided for @maximumPhotosAllowed.
@@ -3955,7 +3955,7 @@ abstract class AppLocalizations {
   /// No description provided for @recenterOnMyLocation.
   ///
   /// In en, this message translates to:
-  /// **'Recenter on my location'**
+  /// **'Go to where I am'**
   String get recenterOnMyLocation;
 
   /// No description provided for @showIndia.
@@ -3967,7 +3967,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchVillageDistrict.
   ///
   /// In en, this message translates to:
-  /// **'Search village, district in India...'**
+  /// **'Search village or town'**
   String get searchVillageDistrict;
 
   /// No description provided for @farmBoundaryStatus.
@@ -4003,7 +4003,7 @@ abstract class AppLocalizations {
   /// No description provided for @tapMapAtEachCorner.
   ///
   /// In en, this message translates to:
-  /// **'Tap the map at each corner of the farm.'**
+  /// **'Tap each corner of the land.'**
   String get tapMapAtEachCorner;
 
   /// No description provided for @gpsLocationLabel.
@@ -4113,6 +4113,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get clearLabel;
+
+  /// No description provided for @landStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Land'**
+  String get landStep;
+
+  /// No description provided for @nextCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: crop'**
+  String get nextCrop;
+
+  /// No description provided for @saveFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Save farm'**
+  String get saveFarm;
+
+  /// No description provided for @cornersMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 corner marked} other{{count} corners marked}}'**
+  String cornersMarked(int count);
+
+  /// No description provided for @markMoreCorners.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Mark 1 more corner} other{Mark {count} more corners}}'**
+  String markMoreCorners(int count);
+
+  /// No description provided for @cornerNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Corner {number}'**
+  String cornerNumber(int number);
+
+  /// No description provided for @dragCornerToMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag a corner to move it.'**
+  String get dragCornerToMove;
+
+  /// No description provided for @addressFromMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in from the map. Change it if it is wrong.'**
+  String get addressFromMap;
+
+  /// No description provided for @keptYourAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'We kept what you filled in earlier.'**
+  String get keptYourAnswers;
+
+  /// No description provided for @startAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get startAgain;
+
+  /// No description provided for @formCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Form cleared'**
+  String get formCleared;
+
+  /// No description provided for @farmNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The farm is not saved yet. {reason}'**
+  String farmNotSaved(String reason);
+
+  /// No description provided for @farmAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{farm} is added'**
+  String farmAdded(String farm);
+
+  /// No description provided for @couldNotFindYou.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not find where you are. Search for the village, or move the map to the farm.'**
+  String get couldNotFindYou;
+
+  /// No description provided for @noPlaceFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No place found. Check the spelling, or move the map to the farm.'**
+  String get noPlaceFound;
 
   /// No description provided for @hoursCount.
   ///
@@ -4567,7 +4657,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirmBoundaryButton.
   ///
   /// In en, this message translates to:
-  /// **'Confirm boundary'**
+  /// **'Save boundary'**
   String get confirmBoundaryButton;
 
   /// No description provided for @addMorePins.
@@ -4585,7 +4675,7 @@ abstract class AppLocalizations {
   /// No description provided for @farmBoundaryMustBeInIndia.
   ///
   /// In en, this message translates to:
-  /// **'Farm boundary must be inside India.'**
+  /// **'The land must be inside India.'**
   String get farmBoundaryMustBeInIndia;
 
   /// No description provided for @couldNotGetGpsEnableLocation.
@@ -4603,7 +4693,7 @@ abstract class AppLocalizations {
   /// No description provided for @yourGpsOutsideIndiaSearch.
   ///
   /// In en, this message translates to:
-  /// **'Your GPS is outside India. Search for the farm village, then mark pins.'**
+  /// **'Your location is outside India. Search for the village instead.'**
   String get yourGpsOutsideIndiaSearch;
 
   /// No description provided for @recordInteractionButton.
@@ -4957,7 +5047,7 @@ abstract class AppLocalizations {
   /// No description provided for @viewFarmDetails.
   ///
   /// In en, this message translates to:
-  /// **'View Farm Details'**
+  /// **'View farm'**
   String get viewFarmDetails;
 
   /// No description provided for @indiaFarmMap.
@@ -5293,7 +5383,7 @@ abstract class AppLocalizations {
   /// No description provided for @locationSearchFailed.
   ///
   /// In en, this message translates to:
-  /// **'Location search failed — you can still pin on the map.'**
+  /// **'Search needs signal. You can still move the map to the farm by hand.'**
   String get locationSearchFailed;
 
   /// No description provided for @pickLocationInsideIndia.
@@ -5635,7 +5725,7 @@ abstract class AppLocalizations {
   /// No description provided for @enterTotalAcres.
   ///
   /// In en, this message translates to:
-  /// **'Enter total acres'**
+  /// **'Enter the acres'**
   String get enterTotalAcres;
 }
 
