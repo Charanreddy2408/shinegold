@@ -224,6 +224,12 @@ void main() {
     expect(fields.map((f) => f.keyboardType),
         [TextInputType.phone, TextInputType.number]);
     expect(fields.last.autofillHints, [AutofillHints.password]);
+    expect(fields.last.obscureText, isTrue);
+    // The whole box can be tapped, not only its middle.
+    expect(
+      tester.getSize(find.byType(TextField).last).height,
+      greaterThanOrEqualTo(60),
+    );
 
     await tester.tap(find.text('Sign in'));
     await tester.pump();

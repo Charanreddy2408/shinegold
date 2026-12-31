@@ -118,11 +118,12 @@ class _PinFieldState extends State<PinField> {
                   child: TextField(
                     controller: widget.controller,
                     focusNode: _focus,
-                    expands: true,
-                    maxLines: null,
+                    // Keeps screen readers and keyboards from repeating it.
+                    obscureText: _hidden,
                     showCursor: false,
                     autocorrect: false,
                     enableSuggestions: false,
+                    enableIMEPersonalizedLearning: false,
                     keyboardType: TextInputType.number,
                     textInputAction: TextInputAction.done,
                     autofillHints: [widget.hint],
@@ -133,7 +134,7 @@ class _PinFieldState extends State<PinField> {
                     style: const TextStyle(color: Colors.transparent),
                     decoration: const InputDecoration(
                       filled: false,
-                      isCollapsed: true,
+                      contentPadding: EdgeInsets.zero,
                       border: InputBorder.none,
                       enabledBorder: InputBorder.none,
                       focusedBorder: InputBorder.none,
