@@ -433,6 +433,12 @@ class AppLocalizationsTe extends AppLocalizations {
   String get aadhar => 'ఆధార్';
 
   @override
+  String get showAadhar => 'ఆధార్ నంబర్ చూపించు';
+
+  @override
+  String get hideAadhar => 'ఆధార్ నంబర్ దాచు';
+
+  @override
   String get call => 'కాల్';
 
   @override

@@ -177,6 +177,8 @@
   "plants": "Plants",
   "plantCount": "Plant count",
   "aadhar": "Aadhar",
+  "showAadhar": "Show Aadhar number",
+  "hideAadhar": "Hide Aadhar number",
   "call": "Call",
   "whatsapp": "WhatsApp",
   "checkIn": "Check in",

@@ -910,6 +910,18 @@ abstract class AppLocalizations {
   /// **'Aadhar'**
   String get aadhar;
 
+  /// No description provided for @showAadhar.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Aadhar number'**
+  String get showAadhar;
+
+  /// No description provided for @hideAadhar.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide Aadhar number'**
+  String get hideAadhar;
+
   /// No description provided for @call.
   ///
   /// In en, this message translates to:

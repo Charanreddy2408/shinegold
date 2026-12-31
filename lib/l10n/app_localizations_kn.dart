@@ -434,6 +434,12 @@ class AppLocalizationsKn extends AppLocalizations {
   String get aadhar => 'ಆಧಾರ್';
 
   @override
+  String get showAadhar => 'ಆಧಾರ್ ಸಂಖ್ಯೆ ತೋರಿಸಿ';
+
+  @override
+  String get hideAadhar => 'ಆಧಾರ್ ಸಂಖ್ಯೆ ಮರೆಮಾಡಿ';
+
+  @override
   String get call => 'ಕರೆ';
 
   @override

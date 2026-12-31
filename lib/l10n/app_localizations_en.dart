@@ -434,6 +434,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aadhar => 'Aadhar';
 
   @override
+  String get showAadhar => 'Show Aadhar number';
+
+  @override
+  String get hideAadhar => 'Hide Aadhar number';
+
+  @override
   String get call => 'Call';
 
   @override
