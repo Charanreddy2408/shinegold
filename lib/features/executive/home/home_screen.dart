@@ -101,6 +101,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         child: ShineEmptyState.error(
           context: context,
           message: formatApiError(farms.error!),
+          error: farms.error,
           onRetry: _refresh,
         ),
       );

@@ -354,6 +354,7 @@ class _AdminExecutiveProfileScreenState
             child: ShineEmptyState.error(
               context: context,
               message: formatApiError(error!),
+              error: error,
               onRetry: _refresh,
             ),
           ),

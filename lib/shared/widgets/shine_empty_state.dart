@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../core/network/trouble.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../utils/l10n_ext.dart';
 import 'balanced_text.dart';
 import 'shine_buttons.dart';
+import 'weather_art.dart';
 
 /// Nothing to show: says what this place is and what to do next.
 class ShineEmptyState extends StatelessWidget {
@@ -14,6 +16,7 @@ class ShineEmptyState extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.action,
+    this.weather,
   });
 
   /// Loading failed. Names the problem and offers another try.
@@ -22,10 +25,12 @@ class ShineEmptyState extends StatelessWidget {
     required BuildContext context,
     required String message,
     required VoidCallback onRetry,
+    Object? error,
   }) =>
       ShineEmptyState(
         key: key,
         icon: Icons.cloud_off_rounded,
+        weather: weatherOf(Trouble.of(error)),
         title: message,
         action: ShineSecondaryButton(
           label: context.l10n.retry,
@@ -38,6 +43,18 @@ class ShineEmptyState extends StatelessWidget {
   final String title;
   final String? subtitle;
   final Widget? action;
+
+  /// The scene of a problem. Without one the [icon] rises over the field.
+  final Weather? weather;
+
+  static Weather weatherOf(Trouble trouble) => switch (trouble) {
+        Trouble.offline => Weather.cloudy,
+        Trouble.server || Trouble.other => Weather.storm,
+        Trouble.maintenance || Trouble.notReady => Weather.digging,
+        Trouble.outdated => Weather.growing,
+        Trouble.notAllowed => Weather.fenced,
+        Trouble.gone => Weather.lost,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -52,8 +69,11 @@ class ShineEmptyState extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 40, color: AppColors.leaf),
-              const SizedBox(height: AppSpacing.md),
+              WeatherArt(
+                weather ?? Weather.clear,
+                icon: weather == null ? icon : null,
+              ),
+              const SizedBox(height: AppSpacing.lg),
               SizedBox(
                 width: double.infinity,
                 child: BalancedText(

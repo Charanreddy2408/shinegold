@@ -70,6 +70,7 @@ class _EditLeadScreenState extends ConsumerState<EditLeadScreen> {
                 ? ShineEmptyState.error(
                     context: context,
                     message: formatApiError(saved.error!),
+                    error: saved.error,
                     onRetry: () => ref.read(leadsProvider.notifier).refresh(),
                   )
                 : ShineEmptyState(

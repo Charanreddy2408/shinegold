@@ -145,6 +145,7 @@ class _AdminPasswordResetScreenState
                   child: ShineEmptyState.error(
                     context: context,
                     message: formatApiError(saved.error!),
+                    error: saved.error,
                     onRetry: _refresh,
                   ),
                 )

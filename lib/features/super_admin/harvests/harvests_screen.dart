@@ -115,6 +115,7 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
               ? ShineEmptyState.error(
                   context: context,
                   message: formatApiError(error),
+                  error: error,
                   onRetry: _refresh,
                 )
               : ShineEmptyState(

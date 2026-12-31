@@ -98,6 +98,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         child: ShineEmptyState.error(
           context: context,
           message: formatApiError(farms.error!),
+          error: farms.error,
           onRetry: _refresh,
         ),
       );

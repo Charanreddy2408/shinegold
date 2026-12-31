@@ -4,10 +4,13 @@ import '../l10n/app_text.dart';
 import 'json_helpers.dart';
 
 class ApiException implements Exception {
-  ApiException(this.message, {this.statusCode});
+  ApiException(this.message, {this.statusCode, this.code});
 
   final String message;
   final int? statusCode;
+
+  /// The server's own short name for the reason, such as `maintenance`.
+  final String? code;
 
   bool get isUnauthorized => statusCode == 401;
   bool get isForbidden => statusCode == 403;
@@ -46,6 +49,17 @@ int? errorStatus(Object error) => switch (error) {
               : null),
       _ => null,
     };
+
+/// Whether the server says it is closed for work.
+bool isMaintenance(Object error) => switch (error) {
+      final ApiException e => e.code == 'maintenance',
+      final DioException e => _code(e.response?.data) == 'maintenance' ||
+          (e.error is ApiException && isMaintenance(e.error!)),
+      _ => false,
+    };
+
+String? _code(Object? body) =>
+    body is Map && body['code'] is String ? body['code'] as String : null;
 
 /// What to tell the person: what happened and what to do about it. A 401 means
 /// signing in again.
@@ -98,5 +112,6 @@ ApiException apiExceptionFromDio(DioException error) {
   return ApiException(
     useful ? said : _messageForStatus(status),
     statusCode: status,
+    code: _code(error.response?.data),
   );
 }

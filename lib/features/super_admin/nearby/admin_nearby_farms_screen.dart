@@ -142,6 +142,7 @@ class _AdminNearbyFarmsScreenState
       return ShineEmptyState.error(
         context: context,
         message: formatApiError(error),
+        error: error,
         onRetry: _refresh,
       );
     }

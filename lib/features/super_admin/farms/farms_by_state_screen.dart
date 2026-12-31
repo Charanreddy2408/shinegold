@@ -66,6 +66,7 @@ class _FarmsByStateScreenState extends ConsumerState<FarmsByStateScreen> {
                 ? ShineEmptyState.error(
                     context: context,
                     message: formatApiError(saved.error!),
+                    error: saved.error,
                     onRetry: _refresh,
                   )
                 : const _Skeleton()

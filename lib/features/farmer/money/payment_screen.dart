@@ -132,6 +132,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
                   : ShineEmptyState.error(
                       context: context,
                       message: formatApiError(_error!),
+                      error: _error,
                       onRetry: _ask,
                     ),
             ),

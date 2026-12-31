@@ -103,6 +103,7 @@ class _FarmInvitationsScreenState extends ConsumerState<FarmInvitationsScreen> {
                   child: ShineEmptyState.error(
                     context: context,
                     message: formatApiError(saved.error!),
+                    error: saved.error,
                     onRetry: _refresh,
                   ),
                 )

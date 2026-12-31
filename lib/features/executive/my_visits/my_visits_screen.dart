@@ -242,6 +242,7 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
             ShineEmptyState.error(
               context: context,
               message: formatApiError(error),
+              error: error,
               onRetry: _refresh,
             ),
           ),

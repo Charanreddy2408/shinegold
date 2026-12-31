@@ -236,6 +236,7 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
               ? ShineEmptyState.error(
                   context: context,
                   message: formatApiError(error),
+                  error: error,
                   onRetry: _refresh,
                 )
               : ShineEmptyState(

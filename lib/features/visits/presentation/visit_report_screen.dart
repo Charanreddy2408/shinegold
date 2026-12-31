@@ -96,6 +96,7 @@ class _VisitReportScreenState extends ConsumerState<VisitReportScreen> {
                     message: saved.error == null
                         ? l10n.visitReportNotFound
                         : formatApiError(saved.error!),
+                    error: saved.error,
                     onRetry: _refresh,
                   )
                 : RefreshIndicator(

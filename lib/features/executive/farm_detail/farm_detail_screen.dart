@@ -33,6 +33,7 @@ import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
+import '../../../shared/widgets/weather_art.dart';
 import '../../../shared/widgets/shine_toast.dart';
 import '../../../shared/widgets/user_avatar.dart';
 import '../../super_admin/farms/admin_farm_assign_sheet.dart';
@@ -211,12 +212,18 @@ class _FarmDetailScreenState extends ConsumerState<FarmDetailScreen> {
             : notFound
                 ? ShineEmptyState(
                     icon: Icons.search_off_rounded,
+                    weather: Weather.lost,
                     title: l10n.farmNotFound,
+                    action: ShineSecondaryButton(
+                      label: l10n.goHome,
+                      onPressed: () => context.go(AppRoutes.homeFor(role)),
+                    ),
                   )
                 : saved.error != null
                     ? ShineEmptyState.error(
                         context: context,
                         message: formatApiError(saved.error!),
+                        error: saved.error,
                         onRetry: _refresh,
                       )
                     : const _DetailSkeleton(),
