@@ -53,3 +53,24 @@ extension HarvestStatusL10n on HarvestStatus {
         HarvestStatus.completed => l10n.completed,
       };
 }
+
+extension HarvestTypeL10n on HarvestType {
+  String localized(AppLocalizations l10n) => switch (this) {
+        HarvestType.babyFruit => l10n.harvestTypeBabyFruit,
+        HarvestType.vegetable => l10n.harvestTypeVegetable,
+        HarvestType.fruit => l10n.harvestTypeFruit,
+        HarvestType.vegetableAndFruit => l10n.harvestTypeVegetableAndFruit,
+      };
+}
+
+/// A stored harvest type in the person's language. Older farms have free text,
+/// shown as it was typed, and some have a date there by mistake, left out.
+String harvestTypeText(AppLocalizations l10n, String stored) {
+  final text = stored.trim();
+  for (final type in HarvestType.values) {
+    if (type.apiValue.toLowerCase() == text.toLowerCase()) {
+      return type.localized(l10n);
+    }
+  }
+  return RegExp(r'^\d').hasMatch(text) ? '' : text;
+}

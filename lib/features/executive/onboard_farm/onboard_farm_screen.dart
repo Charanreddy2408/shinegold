@@ -324,14 +324,6 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
     return true;
   }
 
-  String _harvestTypeLabel(HarvestType type) => switch (type) {
-        HarvestType.babyFruit => context.l10n.harvestTypeBabyFruit,
-        HarvestType.vegetable => context.l10n.harvestTypeVegetable,
-        HarvestType.fruit => context.l10n.harvestTypeFruit,
-        HarvestType.vegetableAndFruit =>
-          context.l10n.harvestTypeVegetableAndFruit,
-      };
-
   void _showError(String message) {
     showShineToast(context, message, isError: true);
   }
@@ -679,7 +671,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
               .map(
                 (type) => DropdownMenuItem(
                   value: type,
-                  child: Text(_harvestTypeLabel(type)),
+                  child: Text(type.localized(context.l10n)),
                 ),
               )
               .toList(),
