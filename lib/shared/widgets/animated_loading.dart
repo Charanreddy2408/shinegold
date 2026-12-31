@@ -206,38 +206,6 @@ class ListLoadingSkeleton extends StatelessWidget {
   }
 }
 
-/// Profile / settings style shimmer.
-class ProfileLoadingSkeleton extends StatelessWidget {
-  const ProfileLoadingSkeleton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ShineShimmer(
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-        physics: const NeverScrollableScrollPhysics(),
-        children: const [
-          Center(
-            child: SkeletonBone(height: 88, width: 88, radius: 44),
-          ),
-          SizedBox(height: 16),
-          Center(child: SkeletonBone(height: 18, width: 160, radius: AppSpacing.radiusSm)),
-          SizedBox(height: 8),
-          Center(child: SkeletonBone(height: 14, width: 100, radius: AppSpacing.radiusSm)),
-          SizedBox(height: 20),
-          SkeletonBone(height: 72, radius: AppSpacing.radiusLg),
-          SizedBox(height: 10),
-          SkeletonBone(height: 72, radius: AppSpacing.radiusLg),
-          SizedBox(height: 10),
-          SkeletonBone(height: 72, radius: AppSpacing.radiusLg),
-          SizedBox(height: 10),
-          SkeletonBone(height: 120, radius: AppSpacing.radiusLg),
-        ],
-      ),
-    );
-  }
-}
-
 /// Thin line shown while refreshing. Its height is always reserved, so the
 /// content below never moves.
 class SoftRefreshBar extends StatelessWidget {
