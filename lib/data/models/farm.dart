@@ -1,4 +1,5 @@
 import 'enums.dart';
+import '../../shared/utils/land_shape.dart';
 import 'visit_form.dart';
 
 class Farmer {
@@ -142,7 +143,7 @@ class Farm {
     this.onboardedByName,
     this.plantCount,
     this.assignedExecutives = const [],
-    this.healthStatus = FarmHealthStatus.healthy,
+    this.healthStatus,
     this.lastVisited,
     this.visitCooldownDays = 30,
     this.nextVisitAvailableAt,
@@ -150,6 +151,7 @@ class Farm {
     this.visitLogs = const [],
     this.distanceKm,
     this.photoUrls = const [],
+    this.boundary = const [],
   });
 
   final String id;
@@ -169,7 +171,8 @@ class Farm {
   final String? onboardedByName;
   final Farmer farmer;
   final FarmVisitStatus status;
-  final FarmHealthStatus healthStatus;
+  /// Null when nobody has reported it. Never assume healthy.
+  final FarmHealthStatus? healthStatus;
   final DateTime? lastVisited;
   final int visitCooldownDays;
   final DateTime? nextVisitAvailableAt;
@@ -177,6 +180,9 @@ class Farm {
   final List<VisitLog> visitLogs;
   final double? distanceKm;
   final List<String> photoUrls;
+
+  /// Land corners as (latitude, longitude). Empty when not drawn or not sent.
+  final List<(double, double)> boundary;
 
   static final DateTime unsetHarvestDate =
       DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);
@@ -348,7 +354,7 @@ class Farm {
           : FarmVisitStatus.pending,
       healthStatus: json['health_status'] is String
           ? FarmHealthStatus.values.byName(json['health_status'] as String)
-          : FarmHealthStatus.healthy,
+          : null,
       lastVisited: json['last_visited'] != null
           ? DateTime.parse(json['last_visited'] as String)
           : null,
@@ -369,6 +375,7 @@ class Farm {
               ?.map((e) => e as String)
               .toList() ??
           [],
+      boundary: boundaryFromGeoJson(json['boundary_geojson']),
     );
   }
 
@@ -443,6 +450,7 @@ class Farm {
         visitLogs: visitLogs ?? this.visitLogs,
         distanceKm: distanceKm ?? this.distanceKm,
         photoUrls: photoUrls,
+        boundary: boundary,
       );
 }
 
