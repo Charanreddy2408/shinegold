@@ -11,6 +11,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../core/network/action_key.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -26,6 +27,7 @@ import '../../../shared/providers/visit_sync_provider.dart';
 import '../../../shared/services/farm_brief_cache.dart';
 import '../../../shared/services/offline_visit_store.dart';
 import '../../../shared/services/visit_form_cache.dart';
+import '../../../shared/services/visit_sync_service.dart';
 import '../../../shared/utils/photo_picker.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/ux_components.dart';
@@ -46,6 +48,10 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
   final _pageController = PageController();
   int _step = 0;
   Visit? _visit;
+
+  /// One start, whether it goes out now or is synced later.
+  final _actionKey = newActionKey();
+  late final VisitSyncService _visitSync = ref.read(visitSyncServiceProvider);
   VisitFormContext? _formContext;
   FormAnswersMap _answers = {};
   Map<String, String> _fieldErrors = {};
@@ -84,6 +90,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
   @override
   void initState() {
     super.initState();
+    _visitSync;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _cleanupStaleVisits();
       _recoverLostPhoto();
@@ -114,7 +121,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
           started.day == now.day;
       final sameFarm = ongoing.farmId == widget.farmId;
       if (!sameFarm || !sameDay) {
-        await ref.read(visitRepositoryProvider).cancelVisit(ongoing.id);
+        await _visitSync.releaseOpenVisit(user.id);
       }
     } catch (e) {
       // Non-fatal cleanup — keep going into check-in (including offline).
@@ -157,6 +164,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
 
   @override
   void dispose() {
+    _visitSync.visitOnScreen = null;
     _saveDebounce?.cancel();
     _clearVoiceTimers();
     _pageController.dispose();
@@ -278,10 +286,20 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
       final lng = loc.position?.longitude ?? farmLng;
 
       try {
-        final ongoing =
-            await ref.read(visitRepositoryProvider).getOngoingVisit(user.id);
-        if (ongoing != null) {
-          await ref.read(visitRepositoryProvider).cancelVisit(ongoing.id);
+        if (!await _visitSync.releaseOpenVisit(user.id)) {
+          // A saved visit is still being sent. Send it first; if it cannot go
+          // yet, keep this one on the phone rather than throw either away.
+          await ref.read(visitSyncCoordinatorProvider).syncNow();
+          if (!await _visitSync.releaseOpenVisit(user.id)) {
+            if (await _beginOfflineVisit(
+              userName: user.name,
+              latitude: lat,
+              longitude: lng,
+            )) {
+              _goToStep(1);
+            }
+            return;
+          }
         }
 
         _visit = await ref.read(visitRepositoryProvider).startVisit(
@@ -291,7 +309,9 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
               executiveName: user.name,
               latitude: lat,
               longitude: lng,
+              actionKey: _actionKey,
             );
+        _visitSync.visitOnScreen = _visit!.id;
 
         _formContext = await ref
             .read(visitRepositoryProvider)
@@ -337,7 +357,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
       return false;
     }
 
-    final localId = 'local-${const Uuid().v4()}';
+    final localId = 'local-$_actionKey';
     final now = DateTime.now();
     _offlineMode = true;
     _visit = Visit(
@@ -690,7 +710,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
   }) async {
     final visit = _visit!;
     final localId =
-        visit.id.startsWith('local-') ? visit.id : 'local-${const Uuid().v4()}';
+        visit.id.startsWith('local-') ? visit.id : 'local-$_actionKey';
 
     var pending = PendingVisit(
       localId: localId,
@@ -711,6 +731,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
 
     pending = await OfflineVisitStore.instance.persistMedia(pending);
     await OfflineVisitStore.instance.enqueue(pending);
+    _visitSync.visitOnScreen = null;
 
     if (!mounted) return;
     setState(() => _submitted = true);
