@@ -64,17 +64,18 @@ class _DayRingPainter extends CustomPainter {
     const top = -math.pi / 2;
 
     // The crescent: thick at the lower left, tapering, as in the logo.
-    final body = Path()
-      ..addOval(Rect.fromCircle(center: center, radius: outer * 0.74));
-    final bite = Path()
-      ..addOval(
-        Rect.fromCircle(
-          center: center + Offset(outer * 0.045, -outer * 0.045),
-          radius: outer * 0.665,
-        ),
-      );
+    // The inner circle lies wholly inside the outer one, so even-odd leaves
+    // just the crescent.
     canvas.drawPath(
-      Path.combine(PathOperation.difference, body, bite),
+      Path()
+        ..fillType = PathFillType.evenOdd
+        ..addOval(Rect.fromCircle(center: center, radius: outer * 0.74))
+        ..addOval(
+          Rect.fromCircle(
+            center: center + Offset(outer * 0.045, -outer * 0.045),
+            radius: outer * 0.665,
+          ),
+        ),
       Paint()..color = Colors.white,
     );
 
