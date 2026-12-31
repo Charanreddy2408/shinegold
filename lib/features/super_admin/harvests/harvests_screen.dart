@@ -1,21 +1,32 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import '../../../core/network/api_exception.dart';
+import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../data/models/executive.dart';
-import '../../../shared/providers/app_refresh_provider.dart';
-import '../../../shared/providers/repository_providers.dart';
-import '../../../shared/utils/async_ui.dart';
+import '../../../core/theme/app_motion.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../data/models/farm.dart';
+import '../../../shared/providers/farm_data.dart';
+import '../../../shared/utils/date_text.dart';
+import '../../../shared/utils/enum_l10n.dart';
+import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/list_search.dart';
-import '../../../shared/widgets/admin_ui.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
+import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/saved_notice.dart';
+import '../../../shared/widgets/shine_buttons.dart';
+import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
-import '../../../shared/widgets/ux_components.dart';
-import '../../../shared/utils/l10n_ext.dart';
 
+/// When each farm is ready, month by month. Read from the saved farms, so
+/// changing month never waits.
 class HarvestsScreen extends ConsumerStatefulWidget {
   const HarvestsScreen({super.key});
 
@@ -24,318 +35,411 @@ class HarvestsScreen extends ConsumerStatefulWidget {
 }
 
 class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
-  final _searchController = TextEditingController();
-  final _searchDebounce = Debouncer(delay: const Duration(milliseconds: 250));
-  final _loadGen = LoadGeneration();
-  final Map<String, List<Harvest>> _monthCache = {};
+  static final _first = DateTime(2020);
+  static final _last = DateTime(2035, 12, 31);
 
-  DateTime _focusedDay = DateTime.now();
-  DateTime? _selectedDay;
-  List<Harvest> _harvests = [];
-  bool _initialLoading = true;
-  bool _refreshing = false;
-  String? _error;
-  String _searchQuery = '';
+  final _search = TextEditingController();
+  DateTime _month = DateUtils.dateOnly(DateTime.now());
+
+  /// Null while the whole month is listed.
+  DateTime? _day;
 
   @override
   void initState() {
     super.initState();
-    _searchController.addListener(_onSearchChanged);
-    _loadMonth(_focusedDay, isRefresh: false);
-  }
-
-  void _onSearchChanged() {
-    _searchDebounce.run(() {
-      if (!mounted) return;
-      setState(() => _searchQuery = _searchController.text);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(ref.read(farmsProvider.notifier).ensure());
     });
   }
 
   @override
   void dispose() {
-    _searchController.removeListener(_onSearchChanged);
-    _searchDebounce.dispose();
-    _searchController.dispose();
+    _search.dispose();
     super.dispose();
   }
 
-  String _monthKey(DateTime month) =>
-      '${month.year}-${month.month.toString().padLeft(2, '0')}';
+  Future<void> _refresh() => ref.read(farmsProvider.notifier).refresh();
 
-  Future<void> _load() => _loadMonth(_focusedDay, isRefresh: true);
-
-  Future<void> _loadMonth(DateTime month, {bool isRefresh = true}) async {
-    final key = _monthKey(month);
-    final gen = _loadGen.next();
-    final cached = _monthCache[key];
-
-    if (cached != null && isRefresh) {
-      // Soft: show cached month immediately, refresh in background.
-      if (mounted) {
-        setState(() {
-          _focusedDay = month;
-          _harvests = cached;
-          _refreshing = true;
-          _error = null;
-        });
-      }
-    } else if (cached != null) {
-      if (mounted) {
-        setState(() {
-          _focusedDay = month;
-          _harvests = cached;
-          _initialLoading = false;
-          _refreshing = false;
-          _error = null;
-        });
-      }
-      return;
-    } else if (mounted) {
-      setState(() {
-        _focusedDay = month;
-        if (_harvests.isEmpty) {
-          _initialLoading = true;
-        } else {
-          _refreshing = true;
-        }
-        _error = null;
-      });
-    }
-
-    try {
-      final harvests =
-          await ref.read(harvestRepositoryProvider).getByMonth(month);
-      if (!mounted || !_loadGen.isCurrent(gen)) return;
-      _monthCache[key] = harvests;
-      setState(() {
-        _harvests = harvests;
-        _initialLoading = false;
-        _refreshing = false;
-      });
-    } catch (e) {
-      if (!mounted || !_loadGen.isCurrent(gen)) return;
-      setState(() {
-        _initialLoading = false;
-        _refreshing = false;
-        // Keep prior month data visible when a soft refresh fails.
-        if (_harvests.isEmpty) {
-          _error = formatApiError(e);
-        }
-      });
-    }
-  }
-
-  List<Harvest> _forDay(DateTime day) {
-    return _harvests
-        .where(
-          (h) =>
-              h.harvestDate.year == day.year &&
-              h.harvestDate.month == day.month &&
-              h.harvestDate.day == day.day,
-        )
-        .toList();
+  void _show(DateTime month) {
+    if (month.isBefore(_first) || month.isAfter(_last)) return;
+    setState(() {
+      _month = month;
+      _day = null;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<int>(appRefreshProvider, (previous, next) {
-      if (previous != null && previous != next) {
-        _monthCache.clear();
-        _loadMonth(_focusedDay, isRefresh: true);
-      }
-    });
-
-    final selected = _selectedDay ?? _focusedDay;
-    final dayHarvests = _forDay(selected).where((h) {
-      return matchesListSearch(_searchQuery, [
-        h.farmName,
-        h.crop,
-        h.harvestType,
-      ]);
-    }).toList();
+    final l10n = context.l10n;
+    final saved = ref.watch(farmsProvider);
+    final farms = [
+      for (final f in saved.data ?? const <Farm>[])
+        if (f.hasHarvestDate) f,
+    ]..sort((a, b) => a.harvestDate.compareTo(b.harvestDate));
 
     return AppBackground(
       header: PageHeader(
-        title: context.l10n.navHarvests,
-        subtitle: _initialLoading
-            ? context.l10n.loading
-            : context.l10n.xScheduled(_harvests.length),
+        title: l10n.navHarvests,
+        subtitle:
+            saved.isFirstLoad ? l10n.loading : l10n.harvestCount(farms.length),
       ),
-      child: _initialLoading
-          ? const ListLoadingSkeleton(itemCount: 3, itemHeight: 72)
-          : _error != null && _harvests.isEmpty
-              ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: FriendlyErrorBanner(
-                      message: _error!,
-                      onRetry: _load,
-                    ),
-                  ),
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SoftRefreshBar(visible: _refreshing),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                      child: Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceCard,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: AppColors.borderSubtle),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.shadowLight.withValues(alpha: 0.06),
-                              blurRadius: 16,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: TableCalendar<Harvest>(
-                          firstDay: DateTime.utc(2020),
-                          lastDay: DateTime.utc(2030, 12, 31),
-                          focusedDay: _focusedDay,
-                          selectedDayPredicate: (day) =>
-                              isSameDay(_selectedDay, day),
-                          eventLoader: _forDay,
-                          calendarStyle: CalendarStyle(
-                            todayDecoration: BoxDecoration(
-                              color: AppColors.primary.withValues(alpha: 0.2),
-                              shape: BoxShape.circle,
-                            ),
-                            todayTextStyle: const TextStyle(
-                              color: AppColors.primaryDark,
-                              fontWeight: FontWeight.w700,
-                            ),
-                            selectedDecoration: const BoxDecoration(
-                              gradient: AppColors.gradientBrand,
-                              shape: BoxShape.circle,
-                            ),
-                            selectedTextStyle: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700,
-                            ),
-                            markerDecoration: const BoxDecoration(
-                              color: AppColors.secondary,
-                              shape: BoxShape.circle,
-                            ),
-                            markerSize: 6,
-                            outsideDaysVisible: false,
-                            weekendTextStyle: TextStyle(
-                              color:
-                                  AppColors.textSecondary.withValues(alpha: 0.7),
-                            ),
-                          ),
-                          headerStyle: HeaderStyle(
-                            titleCentered: true,
-                            formatButtonVisible: false,
-                            titleTextStyle: Theme.of(context)
-                                .textTheme
-                                .titleMedium!
-                                .copyWith(fontWeight: FontWeight.w700),
-                            leftChevronIcon: const Icon(
-                              Icons.chevron_left_rounded,
-                              color: AppColors.primary,
-                            ),
-                            rightChevronIcon: const Icon(
-                              Icons.chevron_right_rounded,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                          daysOfWeekStyle: DaysOfWeekStyle(
-                            weekdayStyle: Theme.of(context)
-                                .textTheme
-                                .labelSmall!
-                                .copyWith(fontWeight: FontWeight.w600),
-                            weekendStyle: Theme.of(context)
-                                .textTheme
-                                .labelSmall!
-                                .copyWith(
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.secondary,
-                                ),
-                          ),
-                          onDaySelected: (selectedDay, focusedDay) {
-                            setState(() {
-                              _selectedDay = selectedDay;
-                              _focusedDay = focusedDay;
-                            });
-                          },
-                          onPageChanged: (focusedDay) {
-                            // Keep current calendar/list visible while the month loads.
-                            _loadMonth(focusedDay, isRefresh: true);
-                          },
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                      child: ShineSearchBar(
-                        controller: _searchController,
-                        hint: context.l10n.searchHarvestsByCrop,
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 4,
-                            height: 20,
-                            decoration: BoxDecoration(
-                              color: AppColors.secondary,
-                              borderRadius: BorderRadius.circular(2),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Text(
-                            context.l10n.harvestsOnDate(
-                              selected.day,
-                              selected.month,
-                              selected.year,
-                            ),
-                            style:
-                                Theme.of(context).textTheme.titleSmall?.copyWith(
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Expanded(
-                      child: dayHarvests.isEmpty
-                          ? ShineEmptyState(
-                              icon: Icons.search_off_rounded,
-                              title: _searchQuery.isEmpty
-                                  ? context.l10n.noHarvests
-                                  : context.l10n.noMatches,
-                              subtitle: _searchQuery.isEmpty
-                                  ? context.l10n.nothingScheduledDate
-                                  : context.l10n.tryDifferentSearch,
-                            )
-                          : ListView.builder(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 16),
-                              physics: const BouncingScrollPhysics(),
-                              itemCount: dayHarvests.length,
-                              itemBuilder: (_, i) {
-                                final h = dayHarvests[i];
-                                return AdminHarvestRow(
-                                  key: ValueKey(
-                                    '${h.farmId}-${h.harvestDate.toIso8601String()}',
-                                  ),
-                                  farmName: h.farmName,
-                                  crop: h.crop,
-                                  harvestType: h.harvestType,
-                                  isLast: i == dayHarvests.length - 1,
-                                );
-                              },
-                            ),
-                    ),
-                  ],
-                ),
+      child: RefreshIndicator(
+        onRefresh: _refresh,
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          slivers: [
+            SliverToBoxAdapter(
+              child: SavedNotice(saved: saved, onRetry: _refresh),
+            ),
+            ..._body(saved.isFirstLoad, saved.error, farms),
+            const SliverToBoxAdapter(
+              child: SizedBox(height: AppSpacing.xxxl),
+            ),
+          ],
+        ),
+      ),
     );
   }
+
+  List<Widget> _body(bool loading, Object? error, List<Farm> farms) {
+    final l10n = context.l10n;
+    Widget fill(Widget child) =>
+        SliverFillRemaining(hasScrollBody: false, child: child);
+
+    if (loading) return const [SliverToBoxAdapter(child: _Skeleton())];
+    if (farms.isEmpty) {
+      return [
+        fill(
+          error != null && ref.read(farmsProvider).data == null
+              ? ShineEmptyState.error(
+                  context: context,
+                  message: formatApiError(error),
+                  onRetry: _refresh,
+                )
+              : ShineEmptyState(
+                  icon: Icons.calendar_month_rounded,
+                  title: l10n.noHarvestDatesYet,
+                  subtitle: l10n.harvestDatesHint,
+                ),
+        ),
+      ];
+    }
+
+    // A search looks through every month, so the calendar steps aside.
+    final searching = _search.text.trim().isNotEmpty;
+    final shown = searching
+        ? [
+            for (final f in farms)
+              if (matchesListSearch(
+                _search.text,
+                [f.name, f.crop, f.farmer.name, f.location],
+              ))
+                f,
+          ]
+        : [
+            for (final f in farms)
+              if (_day != null
+                  ? DateUtils.isSameDay(f.harvestDate, _day)
+                  : DateUtils.isSameMonth(f.harvestDate, _month))
+                f,
+          ];
+    return [
+      SliverToBoxAdapter(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.sm,
+            AppSpacing.lg,
+            AppSpacing.lg,
+          ),
+          child: ShineSearchBar(
+            controller: _search,
+            hint: l10n.searchFarmFarmerMobile,
+            onChanged: (_) => setState(() {}),
+          ),
+        ),
+      ),
+      if (!searching) SliverToBoxAdapter(child: _calendar(farms)),
+      if (shown.isEmpty)
+        SliverToBoxAdapter(child: _nothing(farms, searching: searching))
+      else
+        ..._days(shown),
+      if (_day != null && !searching)
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.lg,
+              AppSpacing.lg,
+              0,
+            ),
+            child: ShineSecondaryButton(
+              label: l10n.showWholeMonth,
+              onPressed: () => setState(() => _day = null),
+            ),
+          ),
+        ),
+    ];
+  }
+
+  List<Widget> _days(List<Farm> farms) {
+    final l10n = context.l10n;
+    final days = <List<Farm>>[];
+    for (final farm in farms) {
+      days.isNotEmpty &&
+              DateUtils.isSameDay(days.last.first.harvestDate, farm.harvestDate)
+          ? days.last.add(farm)
+          : days.add([farm]);
+    }
+    return [
+      SliverList.builder(
+        itemCount: days.length,
+        itemBuilder: (context, i) {
+          final date = days[i].first.harvestDate;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SectionHeader(
+                title: shortDay(context, date),
+                subtitle: harvestCountdown(context, date),
+              ),
+              RowGroup(
+                children: [
+                  for (final farm in days[i])
+                    FarmRow(
+                      id: farm.id,
+                      name: farm.name,
+                      farm: farm,
+                      line: [
+                        farm.crop,
+                        harvestTypeText(l10n, farm.harvestType),
+                      ].where((part) => part.isNotEmpty).join(' · '),
+                      onTouch: () => preloadFarm(ref, farm.id),
+                      onTap: () => unawaited(
+                        context.push(
+                          AppRoutes.farmDetail.replaceFirst(':id', farm.id),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          );
+        },
+      ),
+    ];
+  }
+
+  Widget _nothing(List<Farm> farms, {required bool searching}) {
+    final l10n = context.l10n;
+    final from = _day ?? DateTime(_month.year, _month.month);
+    final next = farms
+        .where((f) => f.harvestDate.isAfter(from))
+        .firstOrNull
+        ?.harvestDate;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.xxl),
+      child: searching
+          ? ShineEmptyState(
+              icon: Icons.search_off_rounded,
+              title: l10n.noMatches,
+              subtitle: l10n.tryDifferentSearch,
+            )
+          : ShineEmptyState(
+              icon: Icons.event_available_rounded,
+              title: _day != null
+                  ? l10n.noHarvestThisDay
+                  : l10n.noHarvestThisMonth,
+              action: next == null || _day != null
+                  ? null
+                  : ShineSecondaryButton(
+                      label: l10n.nextHarvestOn(shortDay(context, next)),
+                      onPressed: () => _show(DateUtils.dateOnly(next)),
+                    ),
+            ),
+    );
+  }
+
+  Widget _calendar(List<Farm> farms) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final counts = <DateTime, int>{};
+    for (final farm in farms) {
+      final day = DateUtils.dateOnly(farm.harvestDate);
+      counts[day] = (counts[day] ?? 0) + 1;
+    }
+    final scale = MediaQuery.textScalerOf(context).scale(15) / 15;
+    final weekday = text.labelMedium?.copyWith(color: AppColors.textSecondary);
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+      child: ShineCard(
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                IconButton(
+                  tooltip: l10n.previousMonth,
+                  icon: const Icon(Icons.chevron_left_rounded),
+                  onPressed: () =>
+                      _show(DateTime(_month.year, _month.month - 1)),
+                ),
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    liveRegion: true,
+                    child: Text(
+                      DateFormat.yMMMM(locale).format(_month),
+                      textAlign: TextAlign.center,
+                      style: text.titleMedium,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  tooltip: l10n.nextMonth,
+                  icon: const Icon(Icons.chevron_right_rounded),
+                  onPressed: () =>
+                      _show(DateTime(_month.year, _month.month + 1)),
+                ),
+              ],
+            ),
+            TableCalendar<void>(
+              locale: locale,
+              firstDay: _first,
+              lastDay: _last,
+              focusedDay: _month,
+              headerVisible: false,
+              availableGestures: AvailableGestures.horizontalSwipe,
+              pageAnimationEnabled: !AppMotion.reduced(context),
+              pageAnimationDuration: AppMotion.quick,
+              pageAnimationCurve: AppMotion.easeOut,
+              rowHeight: 48,
+              daysOfWeekHeight: 28 * scale,
+              calendarStyle: const CalendarStyle(outsideDaysVisible: false),
+              onPageChanged: (month) {
+                if (!DateUtils.isSameMonth(month, _month)) _show(month);
+              },
+              onDaySelected: (day, _) {
+                final date = DateUtils.dateOnly(day.toLocal());
+                setState(() {
+                  _day = DateUtils.isSameDay(date, _day) ? null : date;
+                });
+              },
+              calendarBuilders: CalendarBuilders(
+                // Long day names stay one size and never wrap.
+                dowBuilder: (context, day) => ExcludeSemantics(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        DateFormat.E(locale).format(day),
+                        style: weekday,
+                        textScaler: TextScaler.noScaling,
+                      ),
+                    ),
+                  ),
+                ),
+                prioritizedBuilder: (context, day, focused) {
+                  if (!DateUtils.isSameMonth(day, focused)) return null;
+                  final date = DateTime(day.year, day.month, day.day);
+                  return _Day(
+                    date: date,
+                    count: counts[date] ?? 0,
+                    selected: DateUtils.isSameDay(date, _day),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One day: yellow when something is ready, ringed when it is today, green
+/// when it is the chosen one.
+class _Day extends StatelessWidget {
+  const _Day({
+    required this.date,
+    required this.count,
+    required this.selected,
+  });
+
+  final DateTime date;
+  final int count;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final today = DateUtils.isSameDay(date, DateTime.now());
+    final l10n = context.l10n;
+    return Semantics(
+      button: true,
+      selected: selected,
+      excludeSemantics: true,
+      label: [
+        shortDay(context, date),
+        if (today) l10n.today,
+        if (count > 0) l10n.harvestCount(count),
+      ].join(', '),
+      child: Center(
+        child: Container(
+          width: 40,
+          height: 40,
+          alignment: Alignment.center,
+          decoration: ShapeDecoration(
+            color: selected
+                ? AppColors.leaf
+                : count > 0
+                    ? AppColors.sun
+                    : null,
+            shape: CircleBorder(
+              side: today && !selected
+                  ? const BorderSide(color: AppColors.leaf, width: 2)
+                  : BorderSide.none,
+            ),
+          ),
+          child: Text(
+            '${date.day}',
+            // The circle is a fixed size, so the number stops growing in time.
+            textScaler:
+                MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: selected
+                      ? Colors.white
+                      : count > 0 || today
+                          ? AppColors.ink
+                          : AppColors.textSecondary,
+                ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Skeleton extends StatelessWidget {
+  const _Skeleton();
+
+  @override
+  Widget build(BuildContext context) => const ShineShimmer(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+          child: Column(
+            children: [
+              SizedBox(height: AppSpacing.sm),
+              SkeletonBone(height: 52, radius: AppSpacing.radiusMd),
+              SizedBox(height: AppSpacing.lg),
+              SkeletonBone(height: 334, radius: AppSpacing.radiusLg),
+              SizedBox(height: AppSpacing.xxl),
+              SkeletonBone(height: 146, radius: AppSpacing.radiusLg),
+            ],
+          ),
+        ),
+      );
 }
