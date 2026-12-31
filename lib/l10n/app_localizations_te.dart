@@ -2262,6 +2262,31 @@ class AppLocalizationsTe extends AppLocalizations {
   String get clearLabel => 'క్లియర్';
 
   @override
+  String get searchEverything => 'అన్నింటిలో వెతకండి';
+
+  @override
+  String get searchEverythingHint => 'ఫారం, రైతు లేదా ఫోన్ నంబర్';
+
+  @override
+  String get actionsLabel => 'చర్యలు';
+
+  @override
+  String get openLabel => 'తెరవండి';
+
+  @override
+  String nothingMatches(String query) {
+    return '“$query”కు ఏదీ సరిపోలలేదు';
+  }
+
+  @override
+  String get nothingMatchesHint =>
+      'స్పెల్లింగ్ చూడండి, లేదా ఫోన్ నంబర్‌తో వెతకండి.';
+
+  @override
+  String get farmsNotLoaded =>
+      'ఫారాలు లోడ్ కాలేదు. సిగ్నల్ చూసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
   String get confirmBoundaryButton => 'సరిహద్దు నిర్ధారించండి';
 
   @override

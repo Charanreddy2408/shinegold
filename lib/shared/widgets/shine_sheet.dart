@@ -8,13 +8,15 @@ import 'balanced_text.dart';
 /// The one bottom sheet. It follows the finger, dims with the drag, closes on
 /// distance or a flick, and can be caught and turned around while it moves.
 ///
-/// [footer] stays above the keyboard while the content scrolls.
+/// [footer] stays above the keyboard while the content scrolls. With [fills]
+/// the sheet keeps full height and the content does its own scrolling.
 Future<T?> showShineSheet<T>({
   required BuildContext context,
   required String title,
   String? subtitle,
   required WidgetBuilder builder,
   WidgetBuilder? footer,
+  bool fills = false,
 }) {
   final still = AppMotion.reduced(context);
   return showModalBottomSheet<T>(
@@ -33,6 +35,7 @@ Future<T?> showShineSheet<T>({
       title: title,
       subtitle: subtitle,
       footer: footer?.call(context),
+      fills: fills,
       child: builder(context),
     ),
   );
@@ -45,12 +48,14 @@ class ShineSheetBody extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.footer,
+    this.fills = false,
     required this.child,
   });
 
   final String title;
   final String? subtitle;
   final Widget? footer;
+  final bool fills;
   final Widget child;
 
   @override
@@ -61,7 +66,7 @@ class ShineSheetBody extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: fills ? MainAxisSize.max : MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
@@ -96,7 +101,7 @@ class ShineSheetBody extends StatelessWidget {
                 ],
               ),
             ),
-            Flexible(
+            if (fills) Expanded(child: child) else Flexible(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.xl,

@@ -293,6 +293,7 @@ void main() {
       await _pump(
         tester,
         ShineShell(
+          onSearch: () async {},
           currentIndex: 0,
           onTap: (_) {},
           tabs: const [Text('page')],

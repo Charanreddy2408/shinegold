@@ -2248,6 +2248,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearLabel => 'Clear';
 
   @override
+  String get searchEverything => 'Search everything';
+
+  @override
+  String get searchEverythingHint => 'Farm, farmer or phone number';
+
+  @override
+  String get actionsLabel => 'Actions';
+
+  @override
+  String get openLabel => 'Open';
+
+  @override
+  String nothingMatches(String query) {
+    return 'Nothing matches “$query”';
+  }
+
+  @override
+  String get nothingMatchesHint =>
+      'Check the spelling, or try the phone number.';
+
+  @override
+  String get farmsNotLoaded =>
+      'Farms could not load. Check your signal and try again.';
+
+  @override
   String get confirmBoundaryButton => 'Confirm boundary';
 
   @override

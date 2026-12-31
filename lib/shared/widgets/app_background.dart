@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
+import '../utils/l10n_ext.dart';
 import 'balanced_text.dart';
+import 'shine_bottom_nav.dart';
 
 /// The page canvas: an optional [header] that stays put, then the content.
 ///
@@ -78,6 +80,7 @@ class PageHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final search = ShineShell.searchOf(context);
     return SafeArea(
       bottom: false,
       child: Padding(
@@ -86,7 +89,7 @@ class PageHeader extends StatelessWidget {
         padding: EdgeInsets.fromLTRB(
           leading == null ? AppSpacing.lg : AppSpacing.xs,
           AppSpacing.md,
-          trailing == null ? AppSpacing.lg : AppSpacing.sm,
+          trailing == null && search == null ? AppSpacing.lg : AppSpacing.sm,
           AppSpacing.md,
         ),
         child: Row(
@@ -116,6 +119,12 @@ class PageHeader extends StatelessWidget {
                   maxWidth: MediaQuery.sizeOf(context).width / 2,
                 ),
                 child: trailing!,
+              ),
+            if (search != null)
+              IconButton(
+                onPressed: search,
+                tooltip: context.l10n.searchEverything,
+                icon: const Icon(Icons.search_rounded),
               ),
           ],
         ),

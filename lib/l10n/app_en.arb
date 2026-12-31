@@ -1267,6 +1267,20 @@
   "min3Pins": "Min 3 pins",
   "undoLabel": "Undo",
   "clearLabel": "Clear",
+  "searchEverything": "Search everything",
+  "searchEverythingHint": "Farm, farmer or phone number",
+  "actionsLabel": "Actions",
+  "openLabel": "Open",
+  "nothingMatches": "Nothing matches “{query}”",
+  "@nothingMatches": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingMatchesHint": "Check the spelling, or try the phone number.",
+  "farmsNotLoaded": "Farms could not load. Check your signal and try again.",
   "confirmBoundaryButton": "Confirm boundary",
   "addMorePins": "Add {count} more pin{plural}",
   "@addMorePins": {

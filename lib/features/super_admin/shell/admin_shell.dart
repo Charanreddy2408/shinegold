@@ -2,16 +2,24 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/router/app_router.dart';
 import '../../../shared/providers/admin_nearby_farms_provider.dart';
 import '../../../shared/providers/harvest_reminder_provider.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/admin_ui.dart';
+import '../../../shared/widgets/language_picker.dart';
 import '../../../shared/widgets/shine_bottom_nav.dart';
+import '../../search/search_sheet.dart';
 import '../dashboard/admin_dashboard_screen.dart';
 import '../executives/executives_screen.dart';
+import '../farmers/farmers_screen.dart';
 import '../farms/admin_farms_screen.dart';
 import '../harvests/harvests_screen.dart';
 import '../more/admin_more_sheet.dart';
+import '../nearby/admin_nearby_farms_section.dart';
+import '../password_reset/admin_password_reset_screen.dart';
 
 class AdminShell extends ConsumerStatefulWidget {
   const AdminShell({super.key});
@@ -84,6 +92,43 @@ class _AdminShellState extends ConsumerState<AdminShell>
     }
   }
 
+  Future<void> _openSearch() {
+    final l10n = context.l10n;
+    void open(Widget page) =>
+        unawaited(Navigator.of(context).push(adminPageRoute<void>(page)));
+    return showSearchEverything(
+      context,
+      withVisits: false,
+      actions: [
+        SearchAction(
+          icon: Icons.add_location_alt_rounded,
+          label: l10n.createFarm,
+          run: () => unawaited(context.push(AppRoutes.adminCreateFarm)),
+        ),
+        SearchAction(
+          icon: Icons.agriculture_rounded,
+          label: l10n.farmers,
+          run: () => open(const FarmersScreen()),
+        ),
+        SearchAction(
+          icon: Icons.near_me_rounded,
+          label: l10n.nearbyFarms,
+          run: () => open(const AdminNearbyFarmsScreen()),
+        ),
+        SearchAction(
+          icon: Icons.lock_reset_rounded,
+          label: l10n.passwordResets,
+          run: () => open(const AdminPasswordResetScreen()),
+        ),
+        SearchAction(
+          icon: Icons.language_rounded,
+          label: l10n.changeLanguage,
+          run: () => unawaited(showLanguagePicker(context)),
+        ),
+      ],
+    );
+  }
+
   void _openMore() {
     showModalBottomSheet<void>(
       context: context,
@@ -101,6 +146,7 @@ class _AdminShellState extends ConsumerState<AdminShell>
 
     return ShineShell(
       currentIndex: _index,
+      onSearch: _openSearch,
       onTap: (i) {
         if (i == 4) {
           _openMore();

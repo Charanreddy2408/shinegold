@@ -4114,6 +4114,48 @@ abstract class AppLocalizations {
   /// **'Clear'**
   String get clearLabel;
 
+  /// No description provided for @searchEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Search everything'**
+  String get searchEverything;
+
+  /// No description provided for @searchEverythingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm, farmer or phone number'**
+  String get searchEverythingHint;
+
+  /// No description provided for @actionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get actionsLabel;
+
+  /// No description provided for @openLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openLabel;
+
+  /// No description provided for @nothingMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches “{query}”'**
+  String nothingMatches(String query);
+
+  /// No description provided for @nothingMatchesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the spelling, or try the phone number.'**
+  String get nothingMatchesHint;
+
+  /// No description provided for @farmsNotLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Farms could not load. Check your signal and try again.'**
+  String get farmsNotLoaded;
+
   /// No description provided for @confirmBoundaryButton.
   ///
   /// In en, this message translates to:

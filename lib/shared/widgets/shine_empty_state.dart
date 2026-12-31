@@ -93,6 +93,8 @@ class ShineSearchBar extends StatelessWidget {
     this.onFilterTap,
     this.filterActive = false,
     this.onChanged,
+    this.onSubmitted,
+    this.autofocus = false,
   });
 
   final TextEditingController controller;
@@ -102,6 +104,8 @@ class ShineSearchBar extends StatelessWidget {
   /// Shows on the filter button that the list below is narrowed.
   final bool filterActive;
   final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+  final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
@@ -113,6 +117,8 @@ class ShineSearchBar extends StatelessWidget {
             builder: (context, value, _) => TextField(
               controller: controller,
               onChanged: onChanged,
+              onSubmitted: onSubmitted,
+              autofocus: autofocus,
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
                 hintText: hint,

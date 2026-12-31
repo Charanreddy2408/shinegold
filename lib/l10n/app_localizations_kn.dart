@@ -2256,6 +2256,31 @@ class AppLocalizationsKn extends AppLocalizations {
   String get clearLabel => 'ತೆರವುಗೊಳಿಸಿ';
 
   @override
+  String get searchEverything => 'ಎಲ್ಲದರಲ್ಲೂ ಹುಡುಕಿ';
+
+  @override
+  String get searchEverythingHint => 'ಫಾರ್ಮ್, ರೈತ ಅಥವಾ ಫೋನ್ ಸಂಖ್ಯೆ';
+
+  @override
+  String get actionsLabel => 'ಕ್ರಿಯೆಗಳು';
+
+  @override
+  String get openLabel => 'ತೆರೆಯಿರಿ';
+
+  @override
+  String nothingMatches(String query) {
+    return '“$query” ಗೆ ಯಾವುದೂ ಹೊಂದಿಕೆಯಾಗಿಲ್ಲ';
+  }
+
+  @override
+  String get nothingMatchesHint =>
+      'ಕಾಗುಣಿತ ಪರಿಶೀಲಿಸಿ, ಅಥವಾ ಫೋನ್ ಸಂಖ್ಯೆಯಿಂದ ಹುಡುಕಿ.';
+
+  @override
+  String get farmsNotLoaded =>
+      'ಫಾರ್ಮ್‌ಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಸಿಗ್ನಲ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
   String get confirmBoundaryButton => 'ಗಡಿ ದೃಢೀಕರಿಸಿ';
 
   @override

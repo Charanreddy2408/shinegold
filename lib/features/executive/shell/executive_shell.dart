@@ -2,8 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/router/app_router.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/language_picker.dart';
+import '../../search/search_sheet.dart';
 import '../farms/farms_screen.dart';
 import '../home/home_screen.dart';
 import '../my_visits/my_visits_screen.dart';
@@ -117,6 +121,36 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
     }
   }
 
+  Future<void> _openSearch() {
+    final l10n = context.l10n;
+    return showSearchEverything(
+      context,
+      withVisits: true,
+      actions: [
+        SearchAction(
+          icon: Icons.add_location_alt_rounded,
+          label: l10n.onboardFarm,
+          run: () => _onTabSelected(3),
+        ),
+        SearchAction(
+          icon: Icons.forum_rounded,
+          label: l10n.addInteraction,
+          run: () => unawaited(context.push(AppRoutes.interactionNew)),
+        ),
+        SearchAction(
+          icon: Icons.near_me_rounded,
+          label: l10n.farmInvitations,
+          run: () => unawaited(context.push(AppRoutes.farmInvitations)),
+        ),
+        SearchAction(
+          icon: Icons.language_rounded,
+          label: l10n.changeLanguage,
+          run: () => unawaited(showLanguagePicker(context)),
+        ),
+      ],
+    );
+  }
+
   void _onTabSelected(int index) {
     if (index == 0) {
       bumpAppRefresh(ref);
@@ -131,6 +165,7 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
     return ShineShell(
       currentIndex: tabIndex,
       onTap: _onTabSelected,
+      onSearch: _openSearch,
       busy: ValueListenableBuilder<bool>(
         valueListenable: ref.watch(visitSyncCoordinatorProvider).isSyncing,
         builder: (_, syncing, __) => SoftRefreshBar(visible: syncing),
