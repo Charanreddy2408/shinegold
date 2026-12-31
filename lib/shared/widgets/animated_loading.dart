@@ -206,42 +206,6 @@ class ListLoadingSkeleton extends StatelessWidget {
   }
 }
 
-/// Detail screen shimmer (farm detail, profile sections).
-class DetailLoadingSkeleton extends StatelessWidget {
-  const DetailLoadingSkeleton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ShineShimmer(
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-        physics: const NeverScrollableScrollPhysics(),
-        children: const [
-          SkeletonBone(height: 180, radius: AppSpacing.radiusLg),
-          SizedBox(height: 14),
-          Row(
-            children: [
-              Expanded(child: SkeletonBone(height: 64, radius: AppSpacing.radiusMd)),
-              SizedBox(width: 10),
-              Expanded(child: SkeletonBone(height: 64, radius: AppSpacing.radiusMd)),
-            ],
-          ),
-          SizedBox(height: 14),
-          SkeletonBone(height: 22, width: 160, radius: AppSpacing.radiusSm),
-          SizedBox(height: 10),
-          SkeletonBone(height: 88, radius: AppSpacing.radiusLg),
-          SizedBox(height: 10),
-          SkeletonBone(height: 88, radius: AppSpacing.radiusLg),
-          SizedBox(height: 10),
-          SkeletonBone(height: 88, radius: AppSpacing.radiusLg),
-          SizedBox(height: 14),
-          SkeletonBone(height: 48, radius: AppSpacing.radiusMd),
-        ],
-      ),
-    );
-  }
-}
-
 /// Profile / settings style shimmer.
 class ProfileLoadingSkeleton extends StatelessWidget {
   const ProfileLoadingSkeleton({super.key});
@@ -286,22 +250,6 @@ class SoftRefreshBar extends StatelessWidget {
         height: 3,
         child: visible ? const LinearProgressIndicator(minHeight: 3) : null,
       );
-}
-
-class PulseLoader extends StatelessWidget {
-  const PulseLoader({super.key, this.size = 32, this.color = AppColors.primary});
-
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CircularProgressIndicator(strokeWidth: 2.5, color: color),
-    );
-  }
 }
 
 /// Timer-driven notice for operations that can legitimately take a while

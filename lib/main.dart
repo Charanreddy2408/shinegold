@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app.dart';
 import 'shared/providers/locale_provider.dart';
 import 'shared/services/notification_service.dart';
-import 'shared/widgets/ux_components.dart';
+import 'shared/widgets/voice_note_player.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

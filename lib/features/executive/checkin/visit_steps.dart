@@ -10,11 +10,13 @@ import '../../../core/theme/app_theme.dart';
 import '../../../data/models/visit_form.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/animated_loading.dart';
+import '../../../shared/widgets/bottom_action.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/photo_gallery.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
-import '../../../shared/widgets/ux_components.dart' show showPhotoGallery;
+import '../../visits/presentation/widgets/answer_row.dart';
 import '../../visits/presentation/widgets/dynamic_visit_form.dart';
 import 'voice_recorder.dart';
 
@@ -55,8 +57,7 @@ class VisitProgress extends StatelessWidget {
       );
 }
 
-/// The one button that moves on. It sits in the page's bottom bar, so messages
-/// slide in above it and never cover it.
+/// The one button that moves on.
 class VisitAction extends StatelessWidget {
   const VisitAction({
     super.key,
@@ -74,54 +75,33 @@ class VisitAction extends StatelessWidget {
   final int missing;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-        decoration: const BoxDecoration(
-          color: AppColors.surfaceCard,
-          border: Border(top: BorderSide(color: AppColors.hairline)),
-        ),
-        child: SafeArea(
-          top: false,
-          child: Align(
-            heightFactor: 1,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 760),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.lg,
-                  AppSpacing.md,
-                  AppSpacing.lg,
-                  AppSpacing.md,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (missing > 0)
-                      Semantics(
-                        liveRegion: true,
-                        child: Padding(
-                          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                          child: Text(
-                            context.l10n.answersStillNeeded(missing),
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelLarge
-                                ?.copyWith(color: AppColors.error),
-                          ),
-                        ),
-                      ),
-                    ShinePrimaryButton(
-                      label: label,
-                      isLoading: busy,
-                      onPressed: onPressed,
-                    ),
-                    SlowOperationNotice(active: busy),
-                  ],
+  Widget build(BuildContext context) => BottomAction(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (missing > 0)
+              Semantics(
+                liveRegion: true,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: Text(
+                    context.l10n.answersStillNeeded(missing),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context)
+                        .textTheme
+                        .labelLarge
+                        ?.copyWith(color: AppColors.error),
+                  ),
                 ),
               ),
+            ShinePrimaryButton(
+              label: label,
+              isLoading: busy,
+              onPressed: onPressed,
             ),
-          ),
+            SlowOperationNotice(active: busy),
+          ],
         ),
       );
 }
@@ -423,7 +403,7 @@ class ReviewStep extends StatelessWidget {
           indent: AppSpacing.lg,
           children: [
             for (final q in form.template.inputQuestions)
-              _Answer(
+              AnswerRow(
                 question: q.label,
                 answer: given[q.questionKey] == null
                     ? null
@@ -476,46 +456,6 @@ class ReviewStep extends StatelessWidget {
   }
 }
 
-class _Answer extends StatelessWidget {
-  const _Answer({
-    required this.question,
-    required this.answer,
-    required this.onTap,
-  });
-
-  final String question;
-  final String? answer;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Semantics(
-      button: true,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg,
-            vertical: AppSpacing.md,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(question, style: text.bodyMedium),
-              Text(
-                answer ?? context.l10n.notAnswered,
-                style: text.titleMedium?.copyWith(
-                  color: answer == null ? AppColors.textMuted : null,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 /// The form is on its way. Same shape as the first questions.
 class ReportSkeleton extends StatelessWidget {

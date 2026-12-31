@@ -17,22 +17,21 @@ import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/repository_providers.dart';
 import '../../../shared/utils/contact_launcher.dart';
 import '../../../shared/utils/l10n_ext.dart';
-import '../../../shared/utils/media_url.dart';
 import '../../../shared/utils/open_maps.dart';
 import '../../../shared/widgets/aadhar_number_text.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_map_preview.dart';
+import '../../../shared/widgets/bottom_action.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/photo_gallery.dart';
 import '../../../shared/widgets/quick_action.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
-import '../../../shared/widgets/shine_image.dart';
 import '../../../shared/widgets/shine_toast.dart';
 import '../../../shared/widgets/user_avatar.dart';
-import '../../../shared/widgets/ux_components.dart' show showPhotoGallery;
 import '../../super_admin/farms/admin_farm_assign_sheet.dart';
 import 'farm_identity.dart';
 import 'harvest_card.dart';
@@ -180,7 +179,7 @@ class _FarmDetailScreenState extends ConsumerState<FarmDetailScreen> {
                     : const _DetailSkeleton(),
       ),
       bottomNavigationBar: farm != null && works && !farm.isInVisitCooldown
-          ? _BottomAction(
+          ? BottomAction(
               child: ShinePrimaryButton(
                 label: farm.status == FarmVisitStatus.ongoing
                     ? l10n.continueVisit
@@ -263,7 +262,7 @@ class _FarmDetailScreenState extends ConsumerState<FarmDetailScreen> {
       ],
       if (farm.photoUrls.isNotEmpty) ...[
         SectionHeader(title: l10n.photosLabel),
-        _PhotoStrip(urls: farm.photoUrls),
+        PhotoStrip(urls: farm.photoUrls),
       ],
       if (hasPlace) ...[
         SectionHeader(title: l10n.mapLabel),
@@ -381,74 +380,6 @@ class _FarmerCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class _PhotoStrip extends StatelessWidget {
-  const _PhotoStrip({required this.urls});
-
-  static const _size = 120.0;
-
-  final List<String> urls;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: _size,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-        itemCount: urls.length,
-        separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.sm),
-        itemBuilder: (context, i) => Semantics(
-          button: true,
-          child: GestureDetector(
-            onTap: () => showPhotoGallery(
-              context,
-              urls: [for (final url in urls) resolveMediaUrl(url)],
-              initialIndex: i,
-            ),
-            child: ShineImage(
-              url: urls[i],
-              width: _size,
-              height: _size,
-              semanticLabel: context.l10n.photoNumber(i + 1, urls.length),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// The one main thing to do here, always within reach of a thumb.
-class _BottomAction extends StatelessWidget {
-  const _BottomAction({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-        decoration: const BoxDecoration(
-          color: AppColors.surfaceCard,
-          border: Border(top: BorderSide(color: AppColors.hairline)),
-        ),
-        child: SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.lg,
-              vertical: AppSpacing.md,
-            ),
-            child: Center(
-              heightFactor: 1,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 728),
-                child: child,
-              ),
-            ),
-          ),
-        ),
-      );
 }
 
 class _VisitsSkeleton extends StatelessWidget {
