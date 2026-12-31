@@ -6,6 +6,7 @@ import '../../data/models/farm.dart';
 import '../utils/acres_format.dart';
 import '../utils/date_text.dart';
 import '../utils/l10n_ext.dart';
+import 'animated_loading.dart';
 import 'farm_mark.dart';
 import 'shine_card.dart';
 import 'status_chip.dart';
@@ -43,10 +44,11 @@ class FarmCard extends StatelessWidget {
       farm.crop,
     ].firstWhere((s) => s.trim().isNotEmpty, orElse: () => '');
     final facts = [
-      if (farm.totalAcres > 0) formatAcresShort(farm.totalAcres),
+      if (farm.totalAcres > 0) l10n.acresLabel(formatAcres(farm.totalAcres)),
       if (farm.distanceKm != null)
         l10n.kmAway(farm.distanceKm!.toStringAsFixed(1)),
-    ].join(' · ');
+      // A number never parts from its unit at the end of a line.
+    ].map((fact) => fact.replaceAll(' ', '\u00A0')).join(' · ');
     final team = farm.assignedExecutives.length > 1
         ? farm.assignedExecutives.map((e) => e.name).join(', ')
         : farm.assignedExecutiveName;
@@ -124,6 +126,50 @@ class FarmCard extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A [FarmCard] that is still loading: same lines, same height.
+class FarmCardSkeleton extends StatelessWidget {
+  const FarmCardSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return ShineShimmer(
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.md),
+        child: ShineCard(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SkeletonBone(
+                height: 56,
+                width: 56,
+                radius: AppSpacing.radiusMd,
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SkeletonLine(style: text.titleMedium, width: 160),
+                    SkeletonLine(style: text.bodyMedium, width: 140),
+                    SkeletonLine(style: text.bodyMedium, width: 120),
+                    const SizedBox(height: AppSpacing.sm),
+                    const SkeletonBone(height: 28, width: 96),
+                    const SizedBox(height: AppSpacing.md),
+                    SkeletonLine(style: text.labelMedium, width: 128),
+                    const SizedBox(height: AppSpacing.xs),
+                    SkeletonLine(style: text.labelMedium, width: 112),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),

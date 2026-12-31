@@ -86,6 +86,28 @@ class SkeletonBone extends StatelessWidget {
       );
 }
 
+/// A bone that takes exactly the room one line of text would, at any text size
+/// and in any language.
+class SkeletonLine extends StatelessWidget {
+  const SkeletonLine({super.key, required this.style, required this.width});
+
+  final TextStyle? style;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+        alignment: AlignmentDirectional.centerStart,
+        children: [
+          Visibility.maintain(visible: false, child: Text(' ', style: style)),
+          SkeletonBone(
+            width: width,
+            height: MediaQuery.textScalerOf(context)
+                .scale((style?.fontSize ?? 15) * 0.8),
+          ),
+        ],
+      );
+}
+
 class _BonePainter extends CustomPainter {
   _BonePainter(this.pulse, this.radius) : super(repaint: pulse);
 
