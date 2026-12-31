@@ -103,6 +103,7 @@ class AuthNotifier extends StateNotifier<AsyncValue<AuthSession?>> {
   Future<void> clearSession() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_sessionKey);
+    await _dio.savedReplies.clear();
     _dio.updateToken(null);
     state = const AsyncValue.data(null);
     try {
@@ -169,6 +170,7 @@ class AuthNotifier extends StateNotifier<AsyncValue<AuthSession?>> {
     // Deliberate logout (not a dropped session): re-arm the first-run language
     // screen so the next sign-in starts with the language choice again.
     await LocaleNotifier.resetLanguagePrompt();
+    await _dio.savedReplies.clear();
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_sessionKey);
     _dio.updateToken(null);

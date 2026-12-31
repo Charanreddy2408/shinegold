@@ -5,12 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../config/app_config.dart';
 import 'api_exception.dart';
 import 'json_helpers.dart';
+import 'saved_replies.dart';
 
 typedef TokenRefreshCallback = Future<String?> Function();
 typedef AuthFailureCallback = Future<void> Function();
 
 class DioClient {
-  DioClient({String? token}) {
+  DioClient({String? token, SavedReplies? savedReplies})
+      : savedReplies = savedReplies ?? SavedReplies() {
     _dio = Dio(
       BaseOptions(
         baseUrl: AppConfig.baseUrl,
@@ -24,6 +26,8 @@ class DioClient {
         },
       ),
     );
+
+    _dio.interceptors.add(this.savedReplies);
 
     if (kDebugMode) {
       _dio.interceptors.add(
@@ -109,6 +113,9 @@ class DioClient {
   }
 
   late final Dio _dio;
+
+  /// Last good answers, for showing data before the network replies.
+  final SavedReplies savedReplies;
   TokenRefreshCallback? onRefreshToken;
   AuthFailureCallback? onAuthFailure;
   bool _refreshing = false;
