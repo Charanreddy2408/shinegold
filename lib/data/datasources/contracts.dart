@@ -2,6 +2,7 @@ import '../../core/network/json_helpers.dart';
 import '../models/enums.dart';
 import '../models/executive.dart';
 import '../models/farm.dart';
+import '../models/farmer_app.dart';
 import '../models/harvest_date_change.dart';
 import '../models/interaction.dart';
 import '../models/password_reset_request.dart';
@@ -11,6 +12,13 @@ import '../models/visit_form.dart';
 
 abstract class AuthDataSource {
   Future<AuthSession> login(String employeeId, String password);
+
+  /// Farmers sign in with their mobile number and a 6-digit PIN.
+  Future<AuthSession> loginFarmer(String mobile, String pin);
+  Future<void> changeFarmerPin({
+    required String currentPin,
+    required String newPin,
+  });
   Future<void> logout({String? refreshToken});
   Future<AuthSession> refreshSession(String refreshToken);
   Future<User> getMe();
@@ -92,6 +100,9 @@ abstract class FarmDataSource {
     String mode = 'replace',
   });
 
+  /// Creates the login of the farm's farmer, or replaces their PIN.
+  Future<void> setFarmerPin(String farmId, String pin);
+
   Future<HarvestDateChange> updateHarvestDate(
     String farmId, {
     required DateTime harvestDate,
@@ -160,6 +171,23 @@ abstract class ExecutiveDataSource {
 abstract class FarmerDataSource {
   Future<List<FarmerWithFarms>> list();
   Future<FarmerWithFarms?> getById(String id);
+}
+
+/// Everything the signed-in farmer sees. View only, except paying.
+abstract class FarmerAppDataSource {
+  Future<FarmerAccount> getAccount();
+  Future<FarmerBalance> getBalance();
+  Future<List<Product>> listProducts();
+  Future<List<FarmerOrder>> listOrders();
+  Future<List<FarmerPayment>> listPayments();
+  Future<FarmerPayment> getPayment(String id);
+
+  /// Asks for a payment page for [amount] paise.
+  Future<FarmerPayment> startPayment(int amount, {required String actionKey});
+  Future<Buyback> getBuyback();
+  Future<PointsWallet> getPoints();
+  Future<List<FarmReport>> listReports();
+  Future<List<MediaItem>> listMedia();
 }
 
 abstract class InteractionDataSource {

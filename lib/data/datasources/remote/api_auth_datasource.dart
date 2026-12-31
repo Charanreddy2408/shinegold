@@ -22,6 +22,27 @@ class ApiAuthDataSource implements AuthDataSource {
   }
 
   @override
+  Future<AuthSession> loginFarmer(String mobile, String pin) async {
+    final response = await _client.dio.post(
+      ApiEndpoints.farmerLogin,
+      data: {'mobile_number': mobile, 'pin': pin},
+    );
+    return AuthSession.fromLoginResponse(
+      response.data as Map<String, dynamic>,
+    );
+  }
+
+  @override
+  Future<void> changeFarmerPin({
+    required String currentPin,
+    required String newPin,
+  }) =>
+      _client.dio.put(
+        ApiEndpoints.farmerPin,
+        data: {'current_pin': currentPin, 'new_pin': newPin},
+      );
+
+  @override
   Future<void> logout({String? refreshToken}) async {
     try {
       await _client.dio.post(

@@ -1,4 +1,4 @@
-enum UserRole { executive, superAdmin }
+enum UserRole { executive, superAdmin, farmer }
 
 enum FarmVisitStatus { pending, ongoing, visited, harvested, blocked }
 

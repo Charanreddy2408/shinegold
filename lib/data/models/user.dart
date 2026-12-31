@@ -33,7 +33,8 @@ class User {
     final stats = json['stats'];
     return User(
       id: json['id'].toString(),
-      employeeId: json['employee_id'] as String,
+      // Farmers have none: they sign in with their mobile number.
+      employeeId: json['employee_id'] as String? ?? '',
       name: json['name'] as String,
       role: json['role'] is String
           ? _parseRole(json['role'] as String)

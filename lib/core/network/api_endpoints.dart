@@ -6,6 +6,8 @@ class ApiEndpoints {
 
   // Auth
   static const login = '$_v1/auth/login';
+  static const farmerLogin = '$_v1/auth/login/farmer';
+  static const farmerPin = '$_v1/auth/farmer/pin';
   static const logout = '$_v1/auth/logout';
   static const refresh = '$_v1/auth/refresh';
   static const authMe = '$_v1/auth/me';
@@ -44,6 +46,7 @@ class ApiEndpoints {
   static String farmById(String id) => '$_v1/farms/$id';
   static String assignFarm(String id) => '$_v1/farms/$id/assign';
   static String acceptFarm(String id) => '$_v1/farms/$id/accept';
+  static String farmerLoginFor(String id) => '$_v1/farms/$id/farmer-login';
   static String farmHarvestDate(String id) => '$_v1/farms/$id/harvest-date';
   static String farmHarvestDateHistory(String id) =>
       '$_v1/farms/$id/harvest-date-history';
@@ -64,6 +67,19 @@ class ApiEndpoints {
 
   // Farmers
   static const farmers = '$_v1/farmers';
+
+  // The signed-in farmer
+  static const farmerAccount = '$_v1/farmer/account';
+  static const farmerBalance = '$_v1/farmer/balance';
+  static const farmerProducts = '$_v1/farmer/products';
+  static const farmerOrders = '$_v1/farmer/orders';
+  static const farmerPayments = '$_v1/farmer/payments';
+  static String farmerPaymentById(String id) => '$_v1/farmer/payments/$id';
+  static const farmerBuyback = '$_v1/farmer/buyback';
+  static const farmerPoints = '$_v1/farmer/points';
+  static const farmerReports = '$_v1/farmer/reports';
+  static const media = '$_v1/media';
+
   static String farmerById(String id) => '$_v1/farmers/$id';
 
   // Interactions (prospect / acquisition logs)

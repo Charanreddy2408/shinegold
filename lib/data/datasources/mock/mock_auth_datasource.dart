@@ -1,13 +1,16 @@
 import '../../../core/config/app_config.dart';
+import '../../../core/network/api_exception.dart';
 import '../../../core/network/json_helpers.dart';
 import '../../models/password_reset_request.dart';
 import '../../models/user.dart';
 import '../contracts.dart';
+import 'mock_farmer_seed.dart';
 import 'mock_seed_data.dart';
 
 class MockAuthDataSource implements AuthDataSource {
   bool _passwordResetApproved = false;
   User _signedIn = MockSeedData.executiveUser;
+  String _farmerPin = MockFarmerSeed.pin;
   String? _pendingResetEmployeeId;
   final List<PasswordResetRequestItem> _resetRequests = [
     PasswordResetRequestItem(
@@ -57,14 +60,38 @@ class MockAuthDataSource implements AuthDataSource {
   }
 
   @override
+  Future<AuthSession> loginFarmer(String mobile, String pin) async {
+    await Future<void>.delayed(AppConfig.mockNetworkDelay);
+    if (mobile != MockFarmerSeed.user.mobile || pin != _farmerPin) {
+      throw ApiException('Wrong mobile number or PIN', statusCode: 401);
+    }
+    _signedIn = MockFarmerSeed.user;
+    return const AuthSession(
+      token: 'mock-token-farmer',
+      user: MockFarmerSeed.user,
+    );
+  }
+
+  @override
+  Future<void> changeFarmerPin({
+    required String currentPin,
+    required String newPin,
+  }) async {
+    await Future<void>.delayed(AppConfig.mockNetworkDelay);
+    if (currentPin != _farmerPin) {
+      throw ApiException('The current PIN is wrong', statusCode: 400);
+    }
+    _farmerPin = newPin;
+  }
+
+  @override
   Future<void> requestPasswordReset(String employeeId) async {
     await Future<void>.delayed(AppConfig.mockNetworkDelay);
     _pendingResetEmployeeId = employeeId;
     _passwordResetApproved = false;
     _resetRequests.removeWhere(
       (r) =>
-          r.employeeId.toUpperCase() == employeeId.toUpperCase() &&
-          r.isPending,
+          r.employeeId.toUpperCase() == employeeId.toUpperCase() && r.isPending,
     );
     _resetRequests.insert(
       0,
