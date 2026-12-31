@@ -1958,7 +1958,7 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಆಫ್‌ಲೈನ್ ಭೇಟಿಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ — ನಿಧಾನ ಸಂಪರ್ಕದಲ್ಲಿ ಕೆಲವು ನಿಮಿಷಗಳು ಬೇಕಾಗಬಹುದು…';
 
   @override
-  String get searchByFarmName => 'ಫಾರ್ಮ್ ಹೆಸರಿನಿಂದ ಹುಡುಕಿ...';
+  String get searchByFarmName => 'ಫಾರ್ಮ್ ಹೆಸರಿನಿಂದ ಹುಡುಕಿ';
 
   @override
   String get allLabel => 'ಎಲ್ಲಾ';
@@ -1971,7 +1971,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get yourFarmVisitsAppearHere =>
-      'ನಿಮ್ಮ ಫಾರ್ಮ್ ಭೇಟಿಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ';
+      'ಫಾರ್ಮ್ ತೆರೆದು ಭೇಟಿ ಪ್ರಾರಂಭಿಸಿ. ನಿಮ್ಮ ಭೇಟಿಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.';
 
   @override
   String get offlineVisitSyncedSingular => '1 ಆಫ್‌ಲೈನ್ ಭೇಟಿ ಸಿಂಕ್ ಆಯಿತು';
@@ -1983,7 +1983,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get stillOfflineSyncRetryLater =>
-      'ಇನ್ನೂ ಆಫ್‌ಲೈನ್ — ಸಿಂಕ್ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುತ್ತದೆ';
+      'ಇನ್ನೂ ಸಿಗ್ನಲ್ ಇಲ್ಲ. ಭೇಟಿಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ, ನಂತರ ಹೋಗುತ್ತವೆ.';
 
   @override
   String get nothingWaitingToSync => 'ಸಿಂಕ್‌ಗಾಗಿ ಏನೂ ಕಾಯುತ್ತಿಲ್ಲ';
@@ -2267,6 +2267,68 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get clearLabel => 'ತೆರವುಗೊಳಿಸಿ';
+
+  @override
+  String hoursCount(int count) {
+    return '$count ಗಂ';
+  }
+
+  @override
+  String visitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಭೇಟಿಗಳು',
+      one: '1 ಭೇಟಿ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಫೋಟೋಗಳು',
+      one: '1 ಫೋಟೋ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String visitsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಭೇಟಿಗಳನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ',
+      one: '1 ಭೇಟಿ ಕಳುಹಿಸಲಾಗಿದೆ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sendNow => 'ಈಗ ಕಳುಹಿಸಿ';
+
+  @override
+  String get noVisitsFound => 'ಭೇಟಿಗಳು ಸಿಗಲಿಲ್ಲ';
+
+  @override
+  String get startedLabel => 'ಶುರುವಾಯಿತು';
+
+  @override
+  String get finishedLabel => 'ಮುಗಿಯಿತು';
+
+  @override
+  String get timeSpentLabel => 'ಕಳೆದ ಸಮಯ';
+
+  @override
+  String get pdfNotMade => 'PDF ಸಿದ್ಧವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get playVoiceNote => 'ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಕೇಳಿ';
+
+  @override
+  String get pauseVoiceNote => 'ಧ್ವನಿ ಟಿಪ್ಪಣಿ ನಿಲ್ಲಿಸಿ';
 
   @override
   String get recordingNow => 'ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ';
@@ -3095,14 +3157,14 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get offlineTapPlayToRetry =>
-      'ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿರುವಂತಿದೆ — ಸಂಪರ್ಕಗೊಂಡ ನಂತರ ಪ್ಲೇ ಒತ್ತಿ.';
+      'ಸಿಗ್ನಲ್ ಇಲ್ಲ. ಸಿಗ್ನಲ್ ಬಂದ ಮೇಲೆ ಮತ್ತೆ ಪ್ಲೇ ಒತ್ತಿ.';
 
   @override
   String get youAppearOffline => 'ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿರುವಂತಿದೆ';
 
   @override
   String get couldNotLoadVoiceNote =>
-      'ಈ ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಒತ್ತಿ.';
+      'ಈ ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ಲೇ ಒತ್ತಿ.';
 
   @override
   String get playingVoiceNote => 'ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಪ್ಲೇ ಆಗುತ್ತಿದೆ...';

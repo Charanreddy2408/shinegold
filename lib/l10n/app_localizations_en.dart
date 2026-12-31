@@ -490,7 +490,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sortFarthest => 'Farthest first';
 
   @override
-  String get myVisits => 'My Visits';
+  String get myVisits => 'My visits';
 
   @override
   String get noVisitsYet => 'No visits yet';
@@ -1955,7 +1955,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Syncing offline visits — this can take a few minutes on a slow connection…';
 
   @override
-  String get searchByFarmName => 'Search by farm name...';
+  String get searchByFarmName => 'Search by farm name';
 
   @override
   String get allLabel => 'All';
@@ -1967,7 +1967,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get completedLabel => 'Completed';
 
   @override
-  String get yourFarmVisitsAppearHere => 'Your farm visits will appear here';
+  String get yourFarmVisitsAppearHere =>
+      'Open a farm and tap Start visit. Your visits are listed here.';
 
   @override
   String get offlineVisitSyncedSingular => '1 offline visit synced';
@@ -1979,7 +1980,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stillOfflineSyncRetryLater =>
-      'Still offline — sync will retry later';
+      'No signal yet. The visits stay on this phone and go later.';
 
   @override
   String get nothingWaitingToSync => 'Nothing waiting to sync';
@@ -2259,6 +2260,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearLabel => 'Clear';
+
+  @override
+  String hoursCount(int count) {
+    return '$count h';
+  }
+
+  @override
+  String visitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count visits',
+      one: '1 visit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String visitsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count visits sent',
+      one: '1 visit sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sendNow => 'Send now';
+
+  @override
+  String get noVisitsFound => 'No visits found';
+
+  @override
+  String get startedLabel => 'Started';
+
+  @override
+  String get finishedLabel => 'Finished';
+
+  @override
+  String get timeSpentLabel => 'Time spent';
+
+  @override
+  String get pdfNotMade => 'The PDF was not made. Try again.';
+
+  @override
+  String get playVoiceNote => 'Play voice note';
+
+  @override
+  String get pauseVoiceNote => 'Pause voice note';
 
   @override
   String get recordingNow => 'Recording';
@@ -2709,7 +2772,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get downloadPDFButton => 'Download PDF';
 
   @override
-  String get preparingPdf => 'Preparing PDF…';
+  String get preparingPdf => 'Making the PDF…';
 
   @override
   String get downloadReportPdf => 'Download report PDF';
@@ -2722,7 +2785,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noStructuredReportAnswers =>
-      'No structured report answers were saved for this visit.';
+      'No answers were saved for this visit.';
 
   @override
   String get additionalNotesLabel => 'Additional notes';
@@ -2732,7 +2795,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voiceNoteRecordedButNotAvailable =>
-      'Voice note was recorded but the audio file is not available.';
+      'A voice note was recorded, but the sound file is missing.';
 
   @override
   String photosCountLabel(int count) {
@@ -2914,7 +2977,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewFullReport => 'View full report';
 
   @override
-  String get visitReportNotFound => 'Visit report not found.';
+  String get visitReportNotFound => 'This visit report was not found.';
 
   @override
   String onboardedBy(String name) {
@@ -3083,14 +3146,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineTapPlayToRetry =>
-      'You appear to be offline — tap play to retry once connected.';
+      'No signal. Tap play again when you have signal.';
 
   @override
   String get youAppearOffline => 'You appear to be offline';
 
   @override
   String get couldNotLoadVoiceNote =>
-      'Couldn\'t load this voice note. Tap to retry.';
+      'This voice note did not load. Tap play to try again.';
 
   @override
   String get playingVoiceNote => 'Playing voice note...';

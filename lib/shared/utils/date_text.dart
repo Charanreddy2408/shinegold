@@ -13,6 +13,17 @@ String shortDay(BuildContext context, DateTime date) {
       : DateFormat.yMMMd(locale).format(local);
 }
 
+/// A past day as people say it: `Today`, `Yesterday`, then `14 Jan`.
+String dayName(BuildContext context, DateTime date) {
+  final today = DateUtils.dateOnly(DateTime.now());
+  final day = DateUtils.dateOnly(date.toLocal());
+  if (day == today) return context.l10n.today;
+  if (day == DateUtils.dateOnly(today.subtract(const Duration(hours: 12)))) {
+    return context.l10n.yesterday;
+  }
+  return shortDay(context, date);
+}
+
 /// How far a harvest is from today: `Tomorrow`, `In 12 days`, `3 days ago`.
 String harvestCountdown(BuildContext context, DateTime date, {DateTime? now}) {
   final days = DateUtils.dateOnly(date.toLocal())
@@ -25,12 +36,14 @@ String harvestCountdown(BuildContext context, DateTime date, {DateTime? now}) {
       : context.l10n.harvestDaysAgo(-count);
 }
 
-/// Time spent: `25 min`, `1 h 10 min`. Empty when it was not measured.
+/// Time spent: `25 min`, `1 h`, `1 h 10 min`. Empty when it was not measured.
 String durationText(BuildContext context, int? minutes) {
   if (minutes == null || minutes <= 0) return '';
-  return minutes < 60
-      ? context.l10n.minutesCount(minutes)
-      : context.l10n.hoursMinutesCount(minutes ~/ 60, minutes % 60);
+  final (hours, rest) = (minutes ~/ 60, minutes % 60);
+  if (hours == 0) return context.l10n.minutesCount(rest);
+  return rest == 0
+      ? context.l10n.hoursCount(hours)
+      : context.l10n.hoursMinutesCount(hours, rest);
 }
 
 /// How old saved data is: `Updated just now`, `Updated 5 min ago`.

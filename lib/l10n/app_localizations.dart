@@ -1021,7 +1021,7 @@ abstract class AppLocalizations {
   /// No description provided for @myVisits.
   ///
   /// In en, this message translates to:
-  /// **'My Visits'**
+  /// **'My visits'**
   String get myVisits;
 
   /// No description provided for @noVisitsYet.
@@ -3571,7 +3571,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchByFarmName.
   ///
   /// In en, this message translates to:
-  /// **'Search by farm name...'**
+  /// **'Search by farm name'**
   String get searchByFarmName;
 
   /// No description provided for @allLabel.
@@ -3595,7 +3595,7 @@ abstract class AppLocalizations {
   /// No description provided for @yourFarmVisitsAppearHere.
   ///
   /// In en, this message translates to:
-  /// **'Your farm visits will appear here'**
+  /// **'Open a farm and tap Start visit. Your visits are listed here.'**
   String get yourFarmVisitsAppearHere;
 
   /// No description provided for @offlineVisitSyncedSingular.
@@ -3613,7 +3613,7 @@ abstract class AppLocalizations {
   /// No description provided for @stillOfflineSyncRetryLater.
   ///
   /// In en, this message translates to:
-  /// **'Still offline — sync will retry later'**
+  /// **'No signal yet. The visits stay on this phone and go later.'**
   String get stillOfflineSyncRetryLater;
 
   /// No description provided for @nothingWaitingToSync.
@@ -4113,6 +4113,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get clearLabel;
+
+  /// No description provided for @hoursCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h'**
+  String hoursCount(int count);
+
+  /// No description provided for @visitCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 visit} other{{count} visits}}'**
+  String visitCount(int count);
+
+  /// No description provided for @photoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 photo} other{{count} photos}}'**
+  String photoCount(int count);
+
+  /// No description provided for @visitsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 visit sent} other{{count} visits sent}}'**
+  String visitsSent(int count);
+
+  /// No description provided for @sendNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Send now'**
+  String get sendNow;
+
+  /// No description provided for @noVisitsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No visits found'**
+  String get noVisitsFound;
+
+  /// No description provided for @startedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get startedLabel;
+
+  /// No description provided for @finishedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get finishedLabel;
+
+  /// No description provided for @timeSpentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time spent'**
+  String get timeSpentLabel;
+
+  /// No description provided for @pdfNotMade.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF was not made. Try again.'**
+  String get pdfNotMade;
+
+  /// No description provided for @playVoiceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Play voice note'**
+  String get playVoiceNote;
+
+  /// No description provided for @pauseVoiceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause voice note'**
+  String get pauseVoiceNote;
 
   /// No description provided for @recordingNow.
   ///
@@ -4753,7 +4825,7 @@ abstract class AppLocalizations {
   /// No description provided for @preparingPdf.
   ///
   /// In en, this message translates to:
-  /// **'Preparing PDF…'**
+  /// **'Making the PDF…'**
   String get preparingPdf;
 
   /// No description provided for @downloadReportPdf.
@@ -4777,7 +4849,7 @@ abstract class AppLocalizations {
   /// No description provided for @noStructuredReportAnswers.
   ///
   /// In en, this message translates to:
-  /// **'No structured report answers were saved for this visit.'**
+  /// **'No answers were saved for this visit.'**
   String get noStructuredReportAnswers;
 
   /// No description provided for @additionalNotesLabel.
@@ -4795,7 +4867,7 @@ abstract class AppLocalizations {
   /// No description provided for @voiceNoteRecordedButNotAvailable.
   ///
   /// In en, this message translates to:
-  /// **'Voice note was recorded but the audio file is not available.'**
+  /// **'A voice note was recorded, but the sound file is missing.'**
   String get voiceNoteRecordedButNotAvailable;
 
   /// No description provided for @photosCountLabel.
@@ -5131,7 +5203,7 @@ abstract class AppLocalizations {
   /// No description provided for @visitReportNotFound.
   ///
   /// In en, this message translates to:
-  /// **'Visit report not found.'**
+  /// **'This visit report was not found.'**
   String get visitReportNotFound;
 
   /// No description provided for @onboardedBy.
@@ -5389,7 +5461,7 @@ abstract class AppLocalizations {
   /// No description provided for @offlineTapPlayToRetry.
   ///
   /// In en, this message translates to:
-  /// **'You appear to be offline — tap play to retry once connected.'**
+  /// **'No signal. Tap play again when you have signal.'**
   String get offlineTapPlayToRetry;
 
   /// No description provided for @youAppearOffline.
@@ -5401,7 +5473,7 @@ abstract class AppLocalizations {
   /// No description provided for @couldNotLoadVoiceNote.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t load this voice note. Tap to retry.'**
+  /// **'This voice note did not load. Tap play to try again.'**
   String get couldNotLoadVoiceNote;
 
   /// No description provided for @playingVoiceNote.

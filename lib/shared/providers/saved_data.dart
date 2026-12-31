@@ -20,7 +20,7 @@ class Saved<T> {
   final bool refreshing;
 
   /// Nothing to show yet: the only time a loading shape is right.
-  bool get isFirstLoad => data == null && error == null;
+  bool get isFirstLoad => data == null && error == null && at == null;
 }
 
 /// Shows saved data first, refreshes behind it, and makes changes at once.

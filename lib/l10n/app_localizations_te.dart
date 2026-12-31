@@ -457,7 +457,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get downloadPdf => 'PDF డౌన్‌లోడ్';
 
   @override
-  String get sharePdf => 'PDF షేర్';
+  String get sharePdf => 'PDF షేర్ చేయండి';
 
   @override
   String get lastVisit => 'చివరి సందర్శన';
@@ -1961,7 +1961,7 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఆఫ్‌లైన్ సందర్శనలను సింక్ చేస్తోంది — నెమ్మదిగా కనెక్షన్‌లో ఇది కొన్ని నిమిషాలు పట్టవచ్చు…';
 
   @override
-  String get searchByFarmName => 'ఫారమ్ పేరుతో వెతకండి...';
+  String get searchByFarmName => 'ఫారమ్ పేరుతో వెతకండి';
 
   @override
   String get allLabel => 'అన్నీ';
@@ -1973,7 +1973,8 @@ class AppLocalizationsTe extends AppLocalizations {
   String get completedLabel => 'పూర్తయింది';
 
   @override
-  String get yourFarmVisitsAppearHere => 'మీ ఫారమ్ సందర్శనలు ఇక్కడ కనిపిస్తాయి';
+  String get yourFarmVisitsAppearHere =>
+      'ఫారమ్ తెరిచి సందర్శన ప్రారంభించండి. మీ సందర్శనలు ఇక్కడ కనిపిస్తాయి.';
 
   @override
   String get offlineVisitSyncedSingular => '1 ఆఫ్‌లైన్ సందర్శన సింక్ అయింది';
@@ -1985,7 +1986,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get stillOfflineSyncRetryLater =>
-      'ఇంకా ఆఫ్‌లైన్ — సింక్ తర్వాత మళ్లీ ప్రయత్నిస్తుంది';
+      'ఇంకా సిగ్నల్ లేదు. సందర్శనలు ఈ ఫోన్‌లోనే ఉంటాయి, తర్వాత వెళ్తాయి.';
 
   @override
   String get nothingWaitingToSync => 'సింక్ కోసం ఏమీ వేచి లేదు';
@@ -2271,6 +2272,68 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get clearLabel => 'క్లియర్';
+
+  @override
+  String hoursCount(int count) {
+    return '$count గం';
+  }
+
+  @override
+  String visitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count సందర్శనలు',
+      one: '1 సందర్శన',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ఫోటోలు',
+      one: '1 ఫోటో',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String visitsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count సందర్శనలు పంపబడ్డాయి',
+      one: '1 సందర్శన పంపబడింది',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sendNow => 'ఇప్పుడు పంపండి';
+
+  @override
+  String get noVisitsFound => 'సందర్శనలు కనబడలేదు';
+
+  @override
+  String get startedLabel => 'మొదలైంది';
+
+  @override
+  String get finishedLabel => 'ముగిసింది';
+
+  @override
+  String get timeSpentLabel => 'గడిపిన సమయం';
+
+  @override
+  String get pdfNotMade => 'PDF తయారు కాలేదు. మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get playVoiceNote => 'వాయిస్ నోట్ వినండి';
+
+  @override
+  String get pauseVoiceNote => 'వాయిస్ నోట్ ఆపండి';
 
   @override
   String get recordingNow => 'రికార్డ్ అవుతోంది';
@@ -3100,14 +3163,14 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get offlineTapPlayToRetry =>
-      'మీరు ఆఫ్‌లైన్‌లో ఉన్నట్టున్నారు — కనెక్ట్ అయ్యాక ప్లే నొక్కండి.';
+      'సిగ్నల్ లేదు. సిగ్నల్ వచ్చాక మళ్లీ ప్లే నొక్కండి.';
 
   @override
   String get youAppearOffline => 'మీరు ఆఫ్‌లైన్‌లో ఉన్నట్టున్నారు';
 
   @override
   String get couldNotLoadVoiceNote =>
-      'ఈ వాయిస్ నోట్ లోడ్ కాలేదు. మళ్లీ ప్రయత్నించడానికి నొక్కండి.';
+      'ఈ వాయిస్ నోట్ లోడ్ కాలేదు. మళ్లీ ప్లే నొక్కండి.';
 
   @override
   String get playingVoiceNote => 'వాయిస్ నోట్ ప్లే అవుతోంది...';
