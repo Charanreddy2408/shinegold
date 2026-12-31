@@ -11,10 +11,18 @@ import 'shine_bottom_nav.dart';
 ///
 /// A hairline appears under the header once content scrolls beneath it.
 class AppBackground extends StatefulWidget {
-  const AppBackground({super.key, required this.child, this.header});
+  const AppBackground({
+    super.key,
+    required this.child,
+    this.header,
+    this.maxWidth = 760,
+  });
 
   final Widget child;
   final Widget? header;
+
+  /// Lines and cards stay readable on a laptop instead of stretching across.
+  final double maxWidth;
 
   @override
   State<AppBackground> createState() => _AppBackgroundState();
@@ -30,6 +38,14 @@ class _AppBackgroundState extends State<AppBackground> {
     return false;
   }
 
+  Widget _column(Widget child) => Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: widget.maxWidth),
+          child: child,
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
@@ -38,7 +54,7 @@ class _AppBackgroundState extends State<AppBackground> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (widget.header != null) ...[
-            widget.header!,
+            _column(widget.header!),
             AnimatedContainer(
               duration: AppMotion.press,
               height: 1,
@@ -48,7 +64,7 @@ class _AppBackgroundState extends State<AppBackground> {
           Expanded(
             child: NotificationListener<ScrollUpdateNotification>(
               onNotification: (n) => _onScroll(n.metrics),
-              child: widget.child,
+              child: _column(widget.child),
             ),
           ),
         ],
