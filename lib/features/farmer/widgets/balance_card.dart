@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../../data/models/farmer_app.dart';
 import '../../../shared/utils/cramped.dart';
 import '../../../shared/utils/l10n_ext.dart';
@@ -50,7 +49,6 @@ class BalanceCard extends StatelessWidget {
       icon: allPaid ? Icons.check_rounded : Icons.currency_rupee_rounded,
       button: owes && onPay != null
           ? ShinePrimaryButton(
-              onLeaf: true,
               label: l10n.payNow,
               onPressed: onPay,
             )
@@ -59,7 +57,7 @@ class BalanceCard extends StatelessWidget {
   }
 }
 
-/// The leaf card with the logo's sun beside one large amount.
+/// One large amount on the night field, with the logo's sun beside it.
 class SunCard extends StatelessWidget {
   const SunCard({
     super.key,
@@ -87,77 +85,65 @@ class SunCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final ring = isCramped(context) ? 72.0 : 96.0;
-    TextStyle? white(TextStyle? style) => style?.copyWith(color: Colors.white);
+    final ring = isCramped(context) ? 80.0 : 116.0;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
+        AppSpacing.xl,
         AppSpacing.sm,
-        AppSpacing.lg,
-        0,
+        AppSpacing.xl,
+        AppSpacing.xxl,
       ),
-      child: DecoratedBox(
-        decoration: ShapeDecoration(
-          color: AppColors.leaf,
-          shape: AppTheme.shape(AppSpacing.radiusXl),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            spacing: AppSpacing.lg,
             children: [
-              Row(
-                spacing: AppSpacing.lg,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Semantics(
-                          header: true,
-                          child: Text(
-                            title,
-                            style: white(
-                              amount == null
-                                  ? text.headlineSmall
-                                  : text.bodyLarge,
-                            ),
-                          ),
-                        ),
-                        if (amount != null)
-                          // An amount is never cut or broken over two lines.
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: AlignmentDirectional.centerStart,
-                            child: Text(
-                              amount!,
-                              style: white(text.displaySmall),
-                            ),
-                          ),
-                        for (final line in lines)
-                          Padding(
-                            padding: const EdgeInsets.only(top: AppSpacing.xs),
-                            child: Text(line, style: white(text.bodyMedium)),
-                          ),
-                      ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        title,
+                        style: amount == null
+                            ? text.headlineMedium
+                            : text.titleMedium,
+                      ),
                     ),
-                  ),
-                  DayRing(
-                    done: rays,
-                    total: totalRays,
-                    size: ring,
-                    semanticLabel: ringLabel,
-                    child: Icon(icon, color: Colors.white, size: ring * 0.36),
-                  ),
-                ],
+                    if (amount != null)
+                      // An amount is never cut or broken over two lines.
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          amount!,
+                          style: text.displayLarge,
+                        ),
+                      ),
+                    for (final line in lines)
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.xs),
+                        child: Text(line, style: text.bodyMedium),
+                      ),
+                  ],
+                ),
               ),
-              if (button != null) ...[
-                const SizedBox(height: AppSpacing.xl),
-                button!,
-              ],
+              DayRing(
+                done: rays,
+                total: totalRays,
+                size: ring,
+                semanticLabel: ringLabel,
+                child: Icon(icon, color: AppColors.sun, size: ring * 0.36),
+              ),
             ],
           ),
-        ),
+          if (button != null) ...[
+            const SizedBox(height: AppSpacing.xl),
+            button!,
+          ],
+        ],
       ),
     );
   }

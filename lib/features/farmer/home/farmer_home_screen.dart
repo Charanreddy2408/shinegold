@@ -11,7 +11,6 @@ import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/farmer_data.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/money.dart';
-import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/greeting_header.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
@@ -53,13 +52,12 @@ class FarmerHomeScreen extends ConsumerWidget {
         farmReportsProvider,
       ],
       skeleton: const _Skeleton(),
+      hero: (context, balance) => BalanceCard(
+        balance: balance,
+        onPay: () => unawaited(context.push(AppRoutes.farmerPay)),
+      ),
       children: (context, balance) => [
-        BalanceCard(
-          balance: balance,
-          onPay: () => unawaited(context.push(AppRoutes.farmerPay)),
-        ),
         if (buyback != null && buyback.toCome > 0) ...[
-          const SizedBox(height: AppSpacing.md),
           RowGroup(
             children: [
               MoneyRow(
@@ -118,14 +116,6 @@ class _Skeleton extends StatelessWidget {
         child: Column(
           spacing: AppSpacing.md,
           children: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-              child: SkeletonBone(
-                width: double.infinity,
-                height: 208,
-                radius: AppSpacing.radiusXl,
-              ),
-            ),
             RowsSkeleton(count: 1),
             RowsSkeleton(count: 2),
           ],

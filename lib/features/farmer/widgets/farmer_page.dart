@@ -7,9 +7,11 @@ import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/providers/farm_data.dart';
+import '../../../shared/providers/saved_data.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/night_field.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 
@@ -28,6 +30,7 @@ class FarmerPage<T> extends ConsumerStatefulWidget {
     required this.main,
     this.also = const [],
     required this.children,
+    this.hero,
     this.empty,
     this.skeleton,
     this.bottom,
@@ -44,6 +47,9 @@ class FarmerPage<T> extends ConsumerStatefulWidget {
   final SavedProvider<T> main;
   final List<SavedProvider<Object?>> also;
   final List<Widget> Function(BuildContext context, T data) children;
+
+  /// What the page opens with, on the night field above the sheet.
+  final Widget Function(BuildContext context, T data)? hero;
 
   /// What to show instead of [children] when there is nothing in the data.
   final Widget? Function(BuildContext context, T data)? empty;
@@ -92,36 +98,60 @@ class _FarmerPageState<T> extends ConsumerState<FarmerPage<T>> {
       backgroundColor: AppColors.canvas,
       bottomNavigationBar:
           data == null ? null : widget.bottom?.call(context, data),
-      body: AppBackground(
-        header: widget.header ??
-            PageHeader(
-              title: widget.title,
-              subtitle: widget.subtitle,
-              leading: widget.isTab ? null : const BackButton(),
+      body: _body(context, saved, data, nothing),
+    );
+  }
+
+  Widget _body(
+    BuildContext context,
+    Saved<T> saved,
+    T? data,
+    Widget? nothing,
+  ) {
+    final header = widget.header ??
+        PageHeader(
+          title: widget.title,
+          subtitle: widget.subtitle,
+          leading: widget.isTab ? null : const BackButton(),
+        );
+    if (widget.hero != null && (data != null || saved.isFirstLoad)) {
+      return AppBackground.hero(
+        header: header,
+        onRefresh: _refresh,
+        hero: data == null ? const HeroSkeleton() : widget.hero!(context, data),
+        sheet: [
+          SavedNotice(saved: saved, onRetry: _refresh),
+          if (data == null)
+            ShineShimmer(child: widget.skeleton ?? const RowsSkeleton())
+          else
+            ...widget.children(context, data),
+        ],
+      );
+    }
+    return AppBackground(
+      header: header,
+      child: RefreshIndicator(
+        onRefresh: _refresh,
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
+            SliverToBoxAdapter(
+              child: SavedNotice(saved: saved, onRetry: _refresh),
             ),
-        child: RefreshIndicator(
-          onRefresh: _refresh,
-          child: CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: [
+            if (saved.isFirstLoad)
               SliverToBoxAdapter(
-                child: SavedNotice(saved: saved, onRetry: _refresh),
-              ),
-              if (saved.isFirstLoad)
-                SliverToBoxAdapter(
-                  child: ShineShimmer(
-                    child: widget.skeleton ?? const RowsSkeleton(),
-                  ),
-                )
-              else if (nothing != null || data == null)
-                SliverFillRemaining(hasScrollBody: false, child: nothing)
-              else
-                SliverList.list(children: widget.children(context, data)),
-              const SliverToBoxAdapter(
-                child: SizedBox(height: AppSpacing.xxxl),
-              ),
-            ],
-          ),
+                child: ShineShimmer(
+                  child: widget.skeleton ?? const RowsSkeleton(),
+                ),
+              )
+            else if (nothing != null || data == null)
+              SliverFillRemaining(hasScrollBody: false, child: nothing)
+            else
+              SliverList.list(children: widget.children(context, data)),
+            const SliverToBoxAdapter(
+              child: SizedBox(height: AppSpacing.xxxl),
+            ),
+          ],
         ),
       ),
     );

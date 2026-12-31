@@ -23,6 +23,7 @@ import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../widgets/balance_card.dart';
 import '../widgets/contact_card.dart';
+import '../widgets/farmer_page.dart';
 
 /// How one payment stands, in plain words. Only the server says it is received;
 /// coming back from the payment page proves nothing.
@@ -122,35 +123,25 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
                 _ => ShinePrimaryButton(label: l10n.done, onPressed: _done),
               },
             ),
-      body: AppBackground(
-        header: PageHeader(
-          title: l10n.payShineGold,
-          leading: const BackButton(),
-        ),
-        child: payment == null
-            ? (_error == null
-                ? const ShineShimmer(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: AppSpacing.lg,
-                        vertical: AppSpacing.sm,
-                      ),
-                      child: SkeletonBone(
-                        width: double.infinity,
-                        height: 136,
-                        radius: AppSpacing.radiusXl,
-                      ),
+      body: payment != null
+          ? _body(payment)
+          : AppBackground(
+              header: _header,
+              child: _error == null
+                  ? const ShineShimmer(child: RowsSkeleton(count: 1))
+                  : ShineEmptyState.error(
+                      context: context,
+                      message: formatApiError(_error!),
+                      onRetry: _ask,
                     ),
-                  )
-                : ShineEmptyState.error(
-                    context: context,
-                    message: formatApiError(_error!),
-                    onRetry: _ask,
-                  ))
-            : _body(payment),
-      ),
+            ),
     );
   }
+
+  Widget get _header => PageHeader(
+        title: context.l10n.payShineGold,
+        leading: const BackButton(),
+      );
 
   Widget _body(FarmerPayment payment) {
     final l10n = context.l10n;
@@ -171,24 +162,25 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
     };
     final account = ref.watch(farmerAccountProvider).data;
     final office = account?.officeMobile ?? account?.executive?.mobile;
-    return ListView(
-      padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
-      children: [
-        Semantics(
-          liveRegion: true,
-          child: SunCard(
-            title: title,
-            amount: rupees(payment.amount),
-            rays: paid ? 12 : 0,
-            totalRays: 12,
-            ringLabel: title,
-            icon: paid
-                ? Icons.check_rounded
-                : failed
-                    ? Icons.close_rounded
-                    : Icons.hourglass_bottom_rounded,
-          ),
+    return AppBackground.hero(
+      header: _header,
+      onRefresh: _ask,
+      hero: Semantics(
+        liveRegion: true,
+        child: SunCard(
+          title: title,
+          amount: rupees(payment.amount),
+          rays: paid ? 12 : 0,
+          totalRays: 12,
+          ringLabel: title,
+          icon: paid
+              ? Icons.check_rounded
+              : failed
+                  ? Icons.close_rounded
+                  : Icons.hourglass_bottom_rounded,
         ),
+      ),
+      sheet: [
         Padding(
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(
@@ -201,10 +193,9 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
               if (payment.status != PaymentStatus.created) ...[
                 Text(shortDay(context, payment.at), style: text.bodyLarge),
                 if (payment.reference != null)
-                  SelectableText(
-                    l10n.referenceNumber(payment.reference!),
-                    style: text.bodyLarge,
-                  ),
+                  SelectionArea(
+                      child: Text(l10n.referenceNumber(payment.reference!),
+                          style: text.bodyLarge)),
               ],
             ],
           ),

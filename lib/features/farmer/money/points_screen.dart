@@ -7,6 +7,7 @@ import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/money.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../widgets/balance_card.dart';
 import '../widgets/farmer_page.dart';
 import '../widgets/money_row.dart';
 
@@ -21,30 +22,26 @@ class PointsScreen extends StatelessWidget {
     return FarmerPage<PointsWallet>(
       title: l10n.pointsLabel,
       main: pointsProvider,
+      hero: (context, wallet) => SunCard(
+        title: l10n.pointsLabel,
+        amount: '${wallet.balance}',
+        lines: [
+          if (wallet.value > 0) l10n.pointsOffNextOrder(rupees(wallet.value)),
+        ],
+        rays: wallet.balance > 0 ? 12 : 0,
+        totalRays: 12,
+        ringLabel: l10n.pointsCount(wallet.balance),
+        icon: Icons.stars_rounded,
+      ),
       children: (context, wallet) => [
         Padding(
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.lg,
-            AppSpacing.sm,
+            0,
             AppSpacing.lg,
-            AppSpacing.xxl,
+            AppSpacing.lg,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.pointsCount(wallet.balance),
-                style: text.displaySmall,
-              ),
-              if (wallet.value > 0)
-                Text(
-                  l10n.pointsOffNextOrder(rupees(wallet.value)),
-                  style: text.bodyLarge,
-                ),
-              const SizedBox(height: AppSpacing.lg),
-              Text(l10n.referralHelp, style: text.bodyLarge),
-            ],
-          ),
+          child: Text(l10n.referralHelp, style: text.bodyLarge),
         ),
         if (wallet.entries.isNotEmpty)
           RowGroup(

@@ -7,13 +7,16 @@ import 'package:intl/intl.dart';
 
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/farmer_app.dart';
+import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/farmer_data.dart';
 import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/money.dart';
 import '../../../shared/widgets/animated_loading.dart';
+import '../../../shared/widgets/charts.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/link_row.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
@@ -36,21 +39,22 @@ class MoneyScreen extends ConsumerWidget {
       title: l10n.navMoney,
       main: farmerBalanceProvider,
       also: [buybackProvider, pointsProvider, farmerPaymentsProvider],
+      hero: (context, balance) => BalanceCard(
+        balance: balance,
+        onPay: () => unawaited(context.push(AppRoutes.farmerPay)),
+      ),
       children: (context, balance) => [
-        BalanceCard(
-          balance: balance,
-          onPay: () => unawaited(context.push(AppRoutes.farmerPay)),
-        ),
-        const SizedBox(height: AppSpacing.md),
         RowGroup(
           children: [
             LinkRow(
               icon: Icons.receipt_long_rounded,
+              color: AppColors.chart3,
               title: l10n.ordersAndBills,
               onTap: () => unawaited(context.push(AppRoutes.farmerOrders)),
             ),
             LinkRow(
               icon: Icons.agriculture_rounded,
+              color: AppColors.chart4,
               title: l10n.soldToShineGold,
               line: buyback != null && buyback.toCome > 0
                   ? l10n.amountToCome(rupees(buyback.toCome))
@@ -59,15 +63,86 @@ class MoneyScreen extends ConsumerWidget {
             ),
             LinkRow(
               icon: Icons.stars_rounded,
+              color: AppColors.chart2,
               title: l10n.pointsLabel,
               line: points == null ? null : l10n.pointsCount(points.balance),
               onTap: () => unawaited(context.push(AppRoutes.farmerPoints)),
             ),
           ],
         ),
+        if (balance.billed > 0)
+          ChartCard(
+            title: l10n.paidOutOf(rupees(balance.paid), rupees(balance.billed)),
+            child: ShareBar(
+              parts: [
+                ChartPart(
+                  label: l10n.paidLabel,
+                  value: balance.paid.toDouble(),
+                  color: AppColors.chart1,
+                  text: rupees(balance.paid),
+                ),
+                ChartPart(
+                  label: l10n.beingChecked,
+                  value: balance.checking.toDouble(),
+                  color: AppColors.chart3,
+                  text: rupees(balance.checking),
+                ),
+                ChartPart(
+                  label: l10n.youNeedToPay,
+                  value: balance.toPay.toDouble(),
+                  color: AppColors.chart2,
+                  text: rupees(balance.toPay),
+                ),
+              ],
+            ),
+          ),
+        const _Months(),
         SectionHeader(title: l10n.passbook),
         const _Passbook(),
       ],
+    );
+  }
+}
+
+/// What went out and what came in, over the last six months.
+class _Months extends ConsumerWidget {
+  const _Months();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final months = TrendSpan.months.starts(DateTime.now());
+    final paid = List<double>.filled(months.length, 0);
+    final got = List<double>.filled(months.length, 0);
+    void add(List<double> to, DateTime at, int paise) {
+      final day = at.toLocal();
+      final i =
+          months.indexWhere((m) => m.year == day.year && m.month == day.month);
+      if (i >= 0) to[i] += paise;
+    }
+
+    for (final payment
+        in ref.watch(farmerPaymentsProvider).data ?? const <FarmerPayment>[]) {
+      if (payment.status == PaymentStatus.paid) {
+        add(paid, payment.at, payment.amount);
+      }
+    }
+    for (final payout
+        in ref.watch(buybackProvider).data?.payouts ?? const <BuybackPayout>[]) {
+      add(got, payout.paidAt, payout.amount);
+    }
+    if ([...paid, ...got].every((n) => n == 0)) return const SizedBox.shrink();
+    final month =
+        DateFormat.MMM(Localizations.localeOf(context).toLanguageTag());
+    return ChartCard(
+      title: l10n.moneyEachMonth,
+      child: ColumnChart(
+        labels: [for (final m in months) month.format(m)],
+        series: [paid, got],
+        names: [l10n.youPaid, l10n.shineGoldPaidYou],
+        colors: const [AppColors.chart3, AppColors.chart1],
+        write: (paise) => rupeesShort(paise.round()),
+      ),
     );
   }
 }
