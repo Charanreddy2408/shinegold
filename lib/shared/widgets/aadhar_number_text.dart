@@ -56,8 +56,7 @@ class _AadharNumberTextState extends ConsumerState<AadharNumberText> {
           IconButton(
             tooltip:
                 revealed ? context.l10n.hideAadhar : context.l10n.showAadhar,
-            visualDensity: VisualDensity.compact,
-            iconSize: 18,
+            iconSize: 20,
             color: AppColors.textMuted,
             onPressed: () => setState(() => _revealed = !_revealed),
             icon: Icon(
