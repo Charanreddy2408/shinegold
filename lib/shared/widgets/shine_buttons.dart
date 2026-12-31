@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import 'press_scale.dart';
 
+/// The main action. One per screen.
+///
+/// While [isLoading] the label stays put, so the button never changes size or
+/// leaves people guessing what is happening.
 class ShinePrimaryButton extends StatelessWidget {
   const ShinePrimaryButton({
     super.key,
@@ -19,68 +23,15 @@ class ShinePrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final enabled = onPressed != null && !isLoading;
-
     return SizedBox(
       width: double.infinity,
-      height: AppSpacing.buttonHeight,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: enabled ? AppColors.gradientBrand : null,
-          color: enabled ? null : AppColors.primarySoft,
-          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-          boxShadow: enabled
-              ? const [
-                  BoxShadow(
-                    color: AppColors.shadowGold,
-                    blurRadius: 12,
-                    offset: Offset(0, 4),
-                  ),
-                ]
-              : null,
-        ),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: isLoading ? null : onPressed,
-            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-            child: Center(
-              child: isLoading
-                  ? const SizedBox(
-                      width: 22,
-                      height: 22,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.5,
-                        color: Colors.white,
-                      ),
-                    )
-                  : Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (icon != null) ...[
-                          Icon(icon, size: 20, color: Colors.white),
-                          const SizedBox(width: AppSpacing.sm),
-                        ],
-                        // Flexible + ellipsis: a long label beside the icon
-                        // overflowed the button on narrow screens.
-                        Flexible(
-                          child: Text(
-                            label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleMedium
-                                ?.copyWith(
-                                  color: Colors.white,
-                                  fontSize: 15,
-                                ),
-                          ),
-                        ),
-                      ],
-                    ),
-            ),
+      child: Semantics(
+        liveRegion: isLoading,
+        child: PressScale(
+          builder: (_, states) => FilledButton(
+            statesController: states,
+            onPressed: isLoading ? null : onPressed,
+            child: _ButtonLabel(label: label, icon: icon, isLoading: isLoading),
           ),
         ),
       ),
@@ -93,37 +44,68 @@ class ShineSecondaryButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
+    this.isLoading = false,
+    this.icon,
   });
 
   final String label;
   final VoidCallback? onPressed;
+  final bool isLoading;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      height: AppSpacing.buttonHeight,
-      child: OutlinedButton(
-        onPressed: onPressed,
-        style: OutlinedButton.styleFrom(
-          backgroundColor: AppColors.surfaceCard,
-          foregroundColor: AppColors.secondary,
-          side: const BorderSide(color: AppColors.secondary, width: 1.5),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-          ),
-        ),
-        child: Text(
-          label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: AppColors.secondary,
-                fontSize: 15,
-              ),
+      child: PressScale(
+        builder: (_, states) => OutlinedButton(
+          statesController: states,
+          onPressed: isLoading ? null : onPressed,
+          child: _ButtonLabel(label: label, icon: icon, isLoading: isLoading),
         ),
       ),
+    );
+  }
+}
+
+class _ButtonLabel extends StatelessWidget {
+  const _ButtonLabel({
+    required this.label,
+    required this.icon,
+    required this.isLoading,
+  });
+
+  final String label;
+  final IconData? icon;
+  final bool isLoading;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (isLoading) ...[
+          const SizedBox.square(
+            dimension: 20,
+            child: CircularProgressIndicator(strokeWidth: 2.5),
+          ),
+          const SizedBox(width: AppSpacing.sm),
+        ] else if (icon != null) ...[
+          Icon(icon, size: 20),
+          const SizedBox(width: AppSpacing.sm),
+        ],
+        // Two lines, because Telugu and Kannada labels run long and a clipped
+        // action is worse than a taller button.
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ],
     );
   }
 }
