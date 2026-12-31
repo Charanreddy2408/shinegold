@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import 'stat_tile.dart';
+import 'sun_loader.dart';
 
 /// One thing about you or the app, on one line inside a `RowGroup`. With
 /// [onTap] it can be changed and says so with an arrow.
@@ -11,17 +13,21 @@ class SettingRow extends StatelessWidget {
     required this.icon,
     required this.title,
     this.value,
+    this.color = AppColors.chart1,
     this.onTap,
     this.busy = false,
     this.danger = false,
   });
 
   /// Where the hairline between two rows starts.
-  static const double indent = 56;
+  static const double indent = 68;
 
   final IconData icon;
   final String title;
   final String? value;
+
+  /// Behind the icon, so a setting is found again at a glance.
+  final Color color;
   final VoidCallback? onTap;
   final bool busy;
   final bool danger;
@@ -29,7 +35,6 @@ class SettingRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final color = danger ? AppColors.error : AppColors.leaf;
     return MergeSemantics(
       child: Semantics(
         button: onTap != null,
@@ -45,25 +50,26 @@ class SettingRow extends StatelessWidget {
               child: Row(
                 spacing: AppSpacing.lg,
                 children: [
-                  Icon(icon, color: color),
+                  TintIcon(
+                    icon: icon,
+                    color: danger ? AppColors.error : color,
+                    size: 36,
+                  ),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           title,
-                          style: text.titleMedium
-                              ?.copyWith(color: danger ? color : null),
+                          style: text.titleMedium?.copyWith(
+                              color: danger ? AppColors.error : null),
                         ),
                         if (value != null) Text(value!, style: text.bodyMedium),
                       ],
                     ),
                   ),
                   if (busy)
-                    const SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2.5),
-                    )
+                    const SunLoader()
                   else if (onTap != null && !danger)
                     const Icon(
                       Icons.chevron_right_rounded,

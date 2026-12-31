@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/farmer_app.dart';
 import '../../../shared/providers/auth_provider.dart';
@@ -8,9 +9,9 @@ import '../../../shared/providers/farmer_data.dart';
 import '../../../shared/providers/locale_provider.dart';
 import '../../../shared/utils/contact_launcher.dart';
 import '../../../shared/utils/l10n_ext.dart';
-import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/language_picker.dart';
+import '../../../shared/widgets/profile_page.dart';
 import '../../../shared/widgets/setting_row.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/user_avatar.dart';
@@ -31,81 +32,68 @@ class FarmerProfileScreen extends ConsumerWidget {
         .watch<FarmerAccount?>(farmerAccountProvider.select((a) => a.data))
         ?.officeMobile;
     return Scaffold(
-      body: AppBackground(
-        header: PageHeader(
-          titleWidget: Row(
-            spacing: AppSpacing.md,
+      body: ProfilePage(
+        name: user.name,
+        role: l10n.farmer,
+        photo: UserAvatar(
+          name: user.name,
+          photoUrl: user.profilePhotoUrl,
+          radius: 48,
+        ),
+        onRefresh: ref.read(farmerAccountProvider.notifier).refresh,
+        children: [
+          RowGroup(
+            indent: SettingRow.indent,
             children: [
-              UserAvatar(
-                name: user.name,
-                photoUrl: user.profilePhotoUrl,
-                radius: 28,
+              SettingRow(
+                icon: Icons.phone_rounded,
+                color: AppColors.chart1,
+                title: l10n.mobileNumber,
+                value: user.mobile,
               ),
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    user.name,
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
-                ),
+              SettingRow(
+                icon: Icons.translate_rounded,
+                color: AppColors.chart3,
+                title: l10n.languageLabel,
+                value: LanguageList.nameOf(ref.watch(localeProvider)),
+                onTap: () => showLanguagePicker(context),
+              ),
+              SettingRow(
+                icon: Icons.lock_rounded,
+                color: AppColors.chart5,
+                title: l10n.pinLabel,
+                value: l10n.changePin,
+                onTap: () => showChangePinSheet(context),
               ),
             ],
           ),
-        ),
-        child: ListView(
-          padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
-          children: [
-            const SizedBox(height: AppSpacing.sm),
+          if (office != null) ...[
+            SectionHeader(title: l10n.shineGoldOffice),
             RowGroup(
               indent: SettingRow.indent,
               children: [
                 SettingRow(
-                  icon: Icons.phone_rounded,
-                  title: l10n.mobileNumber,
-                  value: user.mobile,
-                ),
-                SettingRow(
-                  icon: Icons.translate_rounded,
-                  title: l10n.languageLabel,
-                  value: LanguageList.nameOf(ref.watch(localeProvider)),
-                  onTap: () => showLanguagePicker(context),
-                ),
-                SettingRow(
-                  icon: Icons.lock_rounded,
-                  title: l10n.pinLabel,
-                  value: l10n.changePin,
-                  onTap: () => showChangePinSheet(context),
-                ),
-              ],
-            ),
-            if (office != null) ...[
-              SectionHeader(title: l10n.shineGoldOffice),
-              RowGroup(
-                indent: SettingRow.indent,
-                children: [
-                  SettingRow(
-                    icon: Icons.call_rounded,
-                    title: l10n.call,
-                    value: office,
-                    onTap: () => ContactLauncher.callOrSnack(context, office),
-                  ),
-                ],
-              ),
-            ],
-            const SizedBox(height: AppSpacing.xxl),
-            RowGroup(
-              children: [
-                SettingRow(
-                  icon: Icons.logout_rounded,
-                  title: l10n.logout,
-                  danger: true,
-                  onTap: () => logOut(context),
+                  icon: Icons.call_rounded,
+                  color: AppColors.chart1,
+                  title: l10n.call,
+                  value: office,
+                  onTap: () => ContactLauncher.callOrSnack(context, office),
                 ),
               ],
             ),
           ],
-        ),
+          const SizedBox(height: AppSpacing.xxl),
+          RowGroup(
+            children: [
+              SettingRow(
+                icon: Icons.logout_rounded,
+                title: l10n.logout,
+                danger: true,
+                onTap: () => logOut(context),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

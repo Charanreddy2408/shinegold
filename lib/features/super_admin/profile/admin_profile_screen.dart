@@ -8,9 +8,9 @@ import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/locale_provider.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/admin_ui.dart';
-import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/language_picker.dart';
+import '../../../shared/widgets/profile_page.dart';
 import '../../../shared/widgets/profile_photo_editor.dart';
 import '../../../shared/widgets/setting_row.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
@@ -91,102 +91,97 @@ class AdminProfileScreen extends ConsumerWidget {
     final address = user.address?.trim() ?? '';
     return Scaffold(
       backgroundColor: AppColors.canvas,
-      body: AppBackground(
-        header: PageHeader(
-          title: user.name,
-          subtitle: l10n.superAdminId(user.employeeId),
-          leading: const BackButton(),
-        ),
-        child: ListView(
-          padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
-          children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(
-                AppSpacing.lg,
-                AppSpacing.sm,
-                AppSpacing.lg,
-                0,
-              ),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: ProfilePhotoEditor(),
-              ),
-            ),
-            SectionHeader(title: l10n.contactDetails),
-            RowGroup(
-              indent: SettingRow.indent,
-              children: [
-                SettingRow(
-                  icon: Icons.phone_rounded,
+      body: ProfilePage(
+        name: user.name,
+        role: l10n.superAdminId(user.employeeId),
+        leading: const BackButton(),
+        photo: const ProfilePhotoEditor(radius: 48),
+        onRefresh: () async {
+          try {
+            await auth.refreshUser();
+          } catch (_) {
+            // What the phone already knows stays on screen.
+          }
+        },
+        children: [
+          SectionHeader(title: l10n.contactDetails),
+          RowGroup(
+            indent: SettingRow.indent,
+            children: [
+              SettingRow(
+                icon: Icons.phone_rounded,
+                color: AppColors.chart1,
+                title: l10n.mobileNumber,
+                value: mobile.isEmpty ? l10n.enterMobileNumber : mobile,
+                onTap: () => _edit(
+                  context,
                   title: l10n.mobileNumber,
-                  value: mobile.isEmpty ? l10n.enterMobileNumber : mobile,
-                  onTap: () => _edit(
-                    context,
-                    title: l10n.mobileNumber,
-                    label: l10n.mobileNumber,
-                    icon: Icons.phone_rounded,
-                    value: mobile,
-                    keyboard: TextInputType.phone,
-                    save: l10n.saveMobileNumber,
-                    saved: l10n.mobileNumberUpdated,
-                    validator: (text) =>
-                        (text ?? '').replaceAll(RegExp(r'\D'), '').length < 10
-                            ? l10n.enterValidMobile
-                            : null,
-                    onSave: (text) => auth.updateProfile(mobileNumber: text),
-                  ),
+                  label: l10n.mobileNumber,
+                  icon: Icons.phone_rounded,
+                  value: mobile,
+                  keyboard: TextInputType.phone,
+                  save: l10n.saveMobileNumber,
+                  saved: l10n.mobileNumberUpdated,
+                  validator: (text) =>
+                      (text ?? '').replaceAll(RegExp(r'\D'), '').length < 10
+                          ? l10n.enterValidMobile
+                          : null,
+                  onSave: (text) => auth.updateProfile(mobileNumber: text),
                 ),
-                SettingRow(
-                  icon: Icons.location_on_rounded,
+              ),
+              SettingRow(
+                icon: Icons.location_on_rounded,
+                color: AppColors.chart4,
+                title: l10n.officeAddress,
+                value: address.isEmpty ? l10n.enterYourAddress : address,
+                onTap: () => _edit(
+                  context,
                   title: l10n.officeAddress,
-                  value: address.isEmpty ? l10n.enterYourAddress : address,
-                  onTap: () => _edit(
-                    context,
-                    title: l10n.officeAddress,
-                    label: l10n.officeAddress,
-                    icon: Icons.location_on_rounded,
-                    value: address,
-                    save: l10n.saveAddress,
-                    saved: l10n.officeAddressUpdated,
-                    validator: (text) => (text ?? '').trim().isEmpty
-                        ? l10n.enterYourAddress
-                        : null,
-                    onSave: (text) => auth.updateProfile(address: text),
-                  ),
+                  label: l10n.officeAddress,
+                  icon: Icons.location_on_rounded,
+                  value: address,
+                  save: l10n.saveAddress,
+                  saved: l10n.officeAddressUpdated,
+                  validator: (text) => (text ?? '').trim().isEmpty
+                      ? l10n.enterYourAddress
+                      : null,
+                  onSave: (text) => auth.updateProfile(address: text),
                 ),
-              ],
-            ),
-            SectionHeader(title: l10n.appSettings),
-            RowGroup(
-              indent: SettingRow.indent,
-              children: [
-                SettingRow(
-                  icon: Icons.translate_rounded,
-                  title: l10n.languageLabel,
-                  value: LanguageList.nameOf(ref.watch(localeProvider)),
-                  onTap: () => showLanguagePicker(context),
-                ),
-                SettingRow(
-                  icon: Icons.lock_rounded,
-                  title: l10n.password,
-                  value: l10n.changePassword,
-                  onTap: () => _changePassword(context, ref),
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.xxl),
-            RowGroup(
-              children: [
-                SettingRow(
-                  icon: Icons.logout_rounded,
-                  title: l10n.logout,
-                  danger: true,
-                  onTap: () => logOut(context),
-                ),
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+          SectionHeader(title: l10n.appSettings),
+          RowGroup(
+            indent: SettingRow.indent,
+            children: [
+              SettingRow(
+                icon: Icons.translate_rounded,
+                color: AppColors.chart3,
+                title: l10n.languageLabel,
+                value: LanguageList.nameOf(ref.watch(localeProvider)),
+                onTap: () => showLanguagePicker(context),
+              ),
+              SettingRow(
+                icon: Icons.lock_rounded,
+                color: AppColors.chart5,
+                title: l10n.password,
+                value: l10n.changePassword,
+                onTap: () => _changePassword(context, ref),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.xxl),
+          RowGroup(
+            children: [
+              SettingRow(
+                icon: Icons.logout_rounded,
+                title: l10n.logout,
+                danger: true,
+                onTap: () => logOut(context),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

@@ -11,6 +11,7 @@ import '../utils/l10n_ext.dart';
 import '../utils/photo_picker.dart';
 import 'shine_toast.dart';
 import 'user_avatar.dart';
+import 'sun_loader.dart';
 
 /// Your own photo. Tapping it takes or chooses another, which shows at once
 /// while it is being sent.
@@ -76,7 +77,7 @@ class _ProfilePhotoEditorState extends ConsumerState<ProfilePhotoEditor> {
             decoration: const ShapeDecoration(
               color: AppColors.leaf,
               shape: CircleBorder(
-                side: BorderSide(color: AppColors.canvas, width: 3),
+                side: BorderSide(color: AppColors.surfaceCard, width: 3),
               ),
             ),
             child: SizedBox.square(
@@ -87,12 +88,8 @@ class _ProfilePhotoEditorState extends ConsumerState<ProfilePhotoEditor> {
                       color: Colors.white,
                       size: 18,
                     )
-                  : const Padding(
-                      padding: EdgeInsets.all(9),
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
-                      ),
+                  : const Center(
+                      child: SunLoader(size: 20, color: Colors.white),
                     ),
             ),
           ),
