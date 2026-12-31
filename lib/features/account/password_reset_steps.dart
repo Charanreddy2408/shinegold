@@ -215,6 +215,8 @@ class _PasswordResetStepsState extends ConsumerState<PasswordResetSteps> {
         ),
       _ => Form(
           key: _form,
+          // What was wrong stops being red as soon as it is right.
+          autovalidateMode: AutovalidateMode.onUserInteractionIfError,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.lg,

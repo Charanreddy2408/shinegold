@@ -106,6 +106,8 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
     final text = Theme.of(context).textTheme;
     return Form(
       key: _form,
+      // What was wrong stops being red as soon as it is right.
+      autovalidateMode: AutovalidateMode.onUserInteractionIfError,
       child: AutofillGroup(
         child: SignInBody(
           busy: _busy,

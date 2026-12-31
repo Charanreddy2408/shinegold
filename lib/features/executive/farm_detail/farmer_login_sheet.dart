@@ -81,6 +81,8 @@ class _FarmerLoginSheetState extends ConsumerState<_FarmerLoginSheet> {
       ),
       child: Form(
         key: _form,
+        // What was wrong stops being red as soon as it is right.
+        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.lg,
