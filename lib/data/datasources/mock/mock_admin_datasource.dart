@@ -160,6 +160,19 @@ class MockDashboardDataSource implements DashboardDataSource {
     return ExecutiveDashboard(
       greetingName: 'Rahul Sharma',
       dashboardDate: DateTime.now(),
+      onboardedFarmsCount: farms.length,
+      onboardedAcresTotal: farms.fold(0, (sum, f) => sum + f.totalAcres),
+      onboardedFarms: [
+        for (final f in farms)
+          OnboardedFarmSummary(
+            farmId: f.id,
+            farmName: f.name,
+            crop: f.crop,
+            totalAcres: f.totalAcres,
+            status: f.status.name,
+            harvestDate: f.harvestDate,
+          ),
+      ],
       totalFarms: farms.length,
       visitedCount:
           farms.where((f) => f.status == FarmVisitStatus.visited).length,

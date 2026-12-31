@@ -198,6 +198,17 @@ class Farm {
     return next.isAfter(DateTime.now());
   }
 
+  /// Open for a visit now: never visited, one already started, or the wait
+  /// since the last visit is over.
+  bool get needsVisit => switch (status) {
+        FarmVisitStatus.pending || FarmVisitStatus.ongoing => true,
+        FarmVisitStatus.visited => !(nextVisitAvailableAt ??
+                lastVisited?.add(Duration(days: visitCooldownDays)) ??
+                DateTime(0))
+            .isAfter(DateTime.now()),
+        FarmVisitStatus.harvested || FarmVisitStatus.blocked => false,
+      };
+
   int? get daysUntilNextVisit {
     final next = nextVisitAvailableAt;
     if (next == null) return null;

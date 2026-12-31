@@ -2,8 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/models/executive.dart';
 import '../../data/models/farm.dart';
+import '../../data/models/pending_visit.dart';
 import '../../data/models/visit.dart';
+import '../services/offline_visit_store.dart';
 import '../utils/location_coords.dart';
 import 'app_refresh_provider.dart';
 import 'app_remote_config_provider.dart';
@@ -66,6 +69,41 @@ final SavedProvider<List<Visit>> myVisitsProvider = StateNotifierProvider(
         .getMyVisits(userId, const VisitFilter()),
   ),
 );
+
+/// The executive's own totals and the farms they brought in.
+final SavedProvider<ExecutiveDashboard> executiveDashboardProvider =
+    StateNotifierProvider(
+  (ref) => _saved(
+    ref,
+    (_) => ref.read(dashboardRepositoryProvider).getExecutiveDashboard(),
+  ),
+);
+
+/// Visits finished on this phone that the server does not have yet.
+final queuedVisitsProvider =
+    StateNotifierProvider<QueuedVisits, List<PendingVisit>>(
+  (_) => QueuedVisits(OfflineVisitStore.instance),
+);
+
+class QueuedVisits extends StateNotifier<List<PendingVisit>> {
+  QueuedVisits(this._store) : super(const []) {
+    _store.pendingCount.addListener(_read);
+    unawaited(_read());
+  }
+
+  final OfflineVisitStore _store;
+
+  Future<void> _read() async {
+    final visits = await _store.all();
+    if (mounted) state = visits;
+  }
+
+  @override
+  void dispose() {
+    _store.pendingCount.removeListener(_read);
+    super.dispose();
+  }
+}
 
 /// Fetches a farm before it is opened: call it when a finger lands on a card,
 /// and for the first few farms of the day.
