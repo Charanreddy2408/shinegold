@@ -1,90 +1,64 @@
+import 'dart:ui' show FontFeature;
+
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
+/// One type scale: 32, 24, 20, 17, 15, 13, with 12 only under nav icons.
+///
+/// The lightest weight is 500 because thin strokes vanish in sunlight. Figures
+/// are tabular throughout, so counts, acres and timers never shift.
 class AppTypography {
   AppTypography._();
 
-  static const String _fontFamily = 'Roboto';
+  static const String family = 'Anek';
+  static const List<String> fallback = ['AnekTelugu', 'AnekKannada'];
 
-  static final TextTheme textTheme = TextTheme(
-    displayLarge: const TextStyle(
-      fontFamily: _fontFamily,
-      color: AppColors.textPrimary,
-      fontWeight: FontWeight.w700,
-      fontSize: 32,
-      height: 1.2,
-      letterSpacing: -0.5,
-    ),
-    headlineMedium: const TextStyle(
-      fontFamily: _fontFamily,
-      color: AppColors.textPrimary,
-      fontWeight: FontWeight.w700,
-      fontSize: 22,
-      height: 1.25,
-      letterSpacing: -0.3,
-    ),
-    headlineSmall: const TextStyle(
-      fontFamily: _fontFamily,
-      color: AppColors.textPrimary,
-      fontWeight: FontWeight.w700,
-      fontSize: 18,
-      height: 1.3,
-    ),
-    titleLarge: const TextStyle(
-      fontFamily: _fontFamily,
-      color: AppColors.textPrimary,
-      fontWeight: FontWeight.w600,
-      fontSize: 18,
-      height: 1.3,
-    ),
-    titleMedium: const TextStyle(
-      fontFamily: _fontFamily,
-      color: AppColors.textPrimary,
-      fontWeight: FontWeight.w600,
-      fontSize: 16,
-      height: 1.35,
-    ),
-    titleSmall: const TextStyle(
-      fontFamily: _fontFamily,
-      color: AppColors.textPrimary,
-      fontWeight: FontWeight.w600,
-      fontSize: 14,
-      height: 1.35,
-    ),
-    bodyLarge: const TextStyle(
-      fontFamily: _fontFamily,
-      color: AppColors.textPrimary,
-      fontSize: 16,
-      height: 1.5,
-    ),
-    bodyMedium: const TextStyle(
-      fontFamily: _fontFamily,
-      color: AppColors.textSecondary,
-      fontSize: 14,
-      height: 1.45,
-    ),
-    labelLarge: const TextStyle(
-      fontFamily: _fontFamily,
-      color: AppColors.primaryDark,
-      fontWeight: FontWeight.w700,
-      fontSize: 11,
-      letterSpacing: 0.8,
-    ),
-    labelSmall: const TextStyle(
-      fontFamily: _fontFamily,
-      color: AppColors.textMuted,
-      fontSize: 12,
-      height: 1.35,
-    ),
-  );
+  static final TextTheme textTheme = build();
 
-  static const TextStyle statNumber = TextStyle(
-    fontFamily: _fontFamily,
-    color: AppColors.textPrimary,
-    fontWeight: FontWeight.w800,
-    fontSize: 28,
-    height: 1.1,
-    letterSpacing: -0.5,
-  );
+  /// Telugu and Kannada stack marks above and below the letter, so they need
+  /// taller lines than Latin or two-line titles collide.
+  static TextTheme build({bool tallScript = false}) {
+    TextStyle style(
+      double size,
+      FontWeight weight,
+      double height, {
+      Color color = AppColors.ink,
+      double tracking = 0,
+    }) =>
+        TextStyle(
+          fontFamily: family,
+          fontFamilyFallback: fallback,
+          fontSize: size,
+          fontWeight: weight,
+          height: tallScript ? (height < 1.45 ? 1.45 : height + 0.1) : height,
+          letterSpacing: tallScript ? 0 : tracking,
+          color: color,
+          fontFeatures: const [FontFeature.tabularFigures()],
+        );
+
+    const medium = FontWeight.w500;
+    const semi = FontWeight.w600;
+    const bold = FontWeight.w700;
+
+    return TextTheme(
+      displayLarge: style(32, bold, 1.15, tracking: -0.5),
+      displayMedium: style(32, bold, 1.15, tracking: -0.5),
+      displaySmall: style(32, bold, 1.15, tracking: -0.5),
+      headlineLarge: style(24, bold, 1.25, tracking: -0.3),
+      headlineMedium: style(24, bold, 1.25, tracking: -0.3),
+      headlineSmall: style(20, bold, 1.3, tracking: -0.2),
+      titleLarge: style(20, semi, 1.3, tracking: -0.2),
+      titleMedium: style(17, semi, 1.35),
+      titleSmall: style(15, semi, 1.35),
+      bodyLarge: style(17, medium, 1.45),
+      bodyMedium: style(15, medium, 1.45, color: AppColors.textSecondary),
+      bodySmall: style(13, medium, 1.45, color: AppColors.textMuted),
+      labelLarge: style(15, semi, 1.3),
+      labelMedium: style(13, semi, 1.3, color: AppColors.textSecondary),
+      labelSmall: style(13, medium, 1.3, color: AppColors.textMuted),
+    );
+  }
+
+  static final TextStyle statNumber = textTheme.displayLarge!;
 }
