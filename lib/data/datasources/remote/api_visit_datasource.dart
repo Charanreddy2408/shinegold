@@ -3,6 +3,7 @@ import 'dart:io' show File;
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../core/network/action_key.dart';
 import '../../../core/network/api_endpoints.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/network/json_helpers.dart';
@@ -27,6 +28,7 @@ class ApiVisitDataSource implements VisitDataSource {
     required String executiveName,
     required double latitude,
     required double longitude,
+    String? actionKey,
   }) async {
     final response = await _client.dio.post(
       ApiEndpoints.visitCheckin,
@@ -35,6 +37,7 @@ class ApiVisitDataSource implements VisitDataSource {
         'checkin_lat': latitude,
         'checkin_lng': longitude,
       },
+      options: actionOptions(actionKey),
     );
     return Visit.fromCheckin(
       response.data as Map<String, dynamic>,

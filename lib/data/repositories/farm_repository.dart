@@ -48,12 +48,14 @@ class FarmRepository {
     String executiveId,
     String executiveName, {
     List<String>? uploadedPhotoUrls,
+    String? actionKey,
   }) =>
       _dataSource.onboardFarm(
         request,
         executiveId,
         executiveName,
         uploadedPhotoUrls: uploadedPhotoUrls,
+        actionKey: actionKey,
       );
 
   Future<List<FarmInvitation>> getFarmInvitations({
@@ -76,11 +78,13 @@ class FarmRepository {
     OnboardFarmRequest request, {
     List<String> executiveIds = const [],
     List<String>? uploadedPhotoUrls,
+    String? actionKey,
   }) =>
       _dataSource.createFarmAsAdmin(
         request,
         executiveIds: executiveIds,
         uploadedPhotoUrls: uploadedPhotoUrls,
+        actionKey: actionKey,
       );
 
   Future<List<String>> assignFarmExecutives(

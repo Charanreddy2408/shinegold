@@ -11,6 +11,7 @@ import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../../shared/utils/enum_l10n.dart';
+import '../../../core/network/action_key.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
@@ -43,6 +44,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
   int _step = 0;
   bool _loading = false;
   bool _success = false;
+  String _actionKey = newActionKey();
   bool _openingBoundary = false;
   bool _previewMapCentered = false;
   FarmBoundarySelection? _boundary;
@@ -129,6 +131,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
 
   void _resetForm() {
     _success = false;
+    _actionKey = newActionKey();
     _step = 0;
     _boundary = null;
     _farmName.clear();
@@ -409,6 +412,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
         await ref.read(farmRepositoryProvider).createFarmAsAdmin(
               request,
               uploadedPhotoUrls: uploadedPhotoUrls,
+              actionKey: _actionKey,
             );
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -422,6 +426,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
               user.id,
               user.name,
               uploadedPhotoUrls: uploadedPhotoUrls,
+              actionKey: _actionKey,
             );
         if (mounted) setState(() => _success = true);
         bumpAppRefresh(ref);

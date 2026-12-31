@@ -31,7 +31,10 @@ class MockInteractionDataSource implements InteractionDataSource {
   }
 
   @override
-  Future<FarmerInteraction> create(CreateInteractionRequest request) async {
+  Future<FarmerInteraction> create(
+    CreateInteractionRequest request, {
+    String? actionKey,
+  }) async {
     final now = DateTime.now();
     final item = FarmerInteraction(
       id: 'mock-${now.millisecondsSinceEpoch}',

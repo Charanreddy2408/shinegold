@@ -13,8 +13,11 @@ class InteractionRepository {
   }) =>
       _dataSource.listMine(search: search, status: status);
 
-  Future<FarmerInteraction> create(CreateInteractionRequest request) =>
-      _dataSource.create(request);
+  Future<FarmerInteraction> create(
+    CreateInteractionRequest request, {
+    String? actionKey,
+  }) =>
+      _dataSource.create(request, actionKey: actionKey);
 
   Future<FarmerInteraction> update(
     String id,

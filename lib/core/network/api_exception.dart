@@ -36,6 +36,16 @@ bool isNetworkError(Object error) {
   return false;
 }
 
+/// The HTTP status behind a failure, or null when the server never answered.
+int? errorStatus(Object error) => switch (error) {
+      final ApiException e => e.statusCode,
+      final DioException e => e.response?.statusCode ??
+          (e.error is ApiException
+              ? (e.error! as ApiException).statusCode
+              : null),
+      _ => null,
+    };
+
 /// Extract a user-facing message from any API / network failure.
 String userFacingErrorMessage(Object error) {
   if (error is ApiException) return error.message;

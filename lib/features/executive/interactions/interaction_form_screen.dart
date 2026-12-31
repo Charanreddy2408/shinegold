@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../shared/utils/enum_l10n.dart';
+import '../../../core/network/action_key.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -124,6 +125,8 @@ class _InteractionFormScreenState extends ConsumerState<InteractionFormScreen> {
     return _crop?.trim() ?? '';
   }
 
+  final _actionKey = newActionKey();
+
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     if (_crop == null) {
@@ -168,6 +171,7 @@ class _InteractionFormScreenState extends ConsumerState<InteractionFormScreen> {
             status: _status,
             notes: _notes.text.trim().isEmpty ? null : _notes.text.trim(),
           ),
+          actionKey: _actionKey,
         );
       }
       if (!mounted) return;

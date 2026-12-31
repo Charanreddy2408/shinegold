@@ -68,6 +68,7 @@ abstract class FarmDataSource {
     String executiveId,
     String executiveName, {
     List<String>? uploadedPhotoUrls,
+    String? actionKey,
   });
 
   Future<List<FarmInvitation>> getFarmInvitations({
@@ -83,6 +84,7 @@ abstract class FarmDataSource {
     OnboardFarmRequest request, {
     List<String> executiveIds = const [],
     List<String>? uploadedPhotoUrls,
+    String? actionKey,
   });
 
   Future<List<String>> assignFarmExecutives(
@@ -108,6 +110,7 @@ abstract class VisitDataSource {
     required String executiveName,
     required double latitude,
     required double longitude,
+    String? actionKey,
   });
 
   Future<Visit> submitVisit({
@@ -172,7 +175,10 @@ abstract class InteractionDataSource {
     InteractionStatus? status,
   });
 
-  Future<FarmerInteraction> create(CreateInteractionRequest request);
+  Future<FarmerInteraction> create(
+    CreateInteractionRequest request, {
+    String? actionKey,
+  });
 
   Future<FarmerInteraction> update(
     String id,

@@ -1,3 +1,4 @@
+import '../../../core/network/action_key.dart';
 import '../../../core/network/api_endpoints.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/network/json_helpers.dart';
@@ -27,10 +28,14 @@ class ApiInteractionDataSource implements InteractionDataSource {
   }
 
   @override
-  Future<FarmerInteraction> create(CreateInteractionRequest request) async {
+  Future<FarmerInteraction> create(
+    CreateInteractionRequest request, {
+    String? actionKey,
+  }) async {
     final response = await _client.dio.post(
       ApiEndpoints.interactions,
       data: request.toJson(),
+      options: actionOptions(actionKey),
     );
     return FarmerInteraction.fromJson(
       Map<String, dynamic>.from(response.data as Map),

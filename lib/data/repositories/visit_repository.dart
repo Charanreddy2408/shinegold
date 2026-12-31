@@ -15,6 +15,7 @@ class VisitRepository {
     required String executiveName,
     required double latitude,
     required double longitude,
+    String? actionKey,
   }) =>
       _dataSource.startVisit(
         farmId: farmId,
@@ -23,6 +24,7 @@ class VisitRepository {
         executiveName: executiveName,
         latitude: latitude,
         longitude: longitude,
+        actionKey: actionKey,
       );
 
   Future<VisitFormContext> getVisitFormContext(String visitId) =>

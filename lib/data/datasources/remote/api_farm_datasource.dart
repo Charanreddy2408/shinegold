@@ -1,3 +1,4 @@
+import '../../../core/network/action_key.dart';
 import '../../../core/network/api_endpoints.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/network/json_helpers.dart';
@@ -103,6 +104,7 @@ class ApiFarmDataSource implements FarmDataSource {
     String executiveId,
     String executiveName, {
     List<String>? uploadedPhotoUrls,
+    String? actionKey,
   }) async {
     List<String>? photos = uploadedPhotoUrls;
     if (photos == null && request.photoPaths.isNotEmpty) {
@@ -115,6 +117,7 @@ class ApiFarmDataSource implements FarmDataSource {
     final response = await _client.dio.post(
       ApiEndpoints.farms,
       data: request.toJson(uploadedPhotos: photos),
+      options: actionOptions(actionKey),
     );
     final data = response.data as Map<String, dynamic>;
     final farmId = data['id']?.toString();
@@ -153,6 +156,7 @@ class ApiFarmDataSource implements FarmDataSource {
     OnboardFarmRequest request, {
     List<String> executiveIds = const [],
     List<String>? uploadedPhotoUrls,
+    String? actionKey,
   }) async {
     List<String>? photos = uploadedPhotoUrls;
     if (photos == null && request.photoPaths.isNotEmpty) {
@@ -167,7 +171,11 @@ class ApiFarmDataSource implements FarmDataSource {
       body['executive_ids'] = executiveIds;
     }
 
-    final response = await _client.dio.post(ApiEndpoints.farmsAdmin, data: body);
+    final response = await _client.dio.post(
+      ApiEndpoints.farmsAdmin,
+      data: body,
+      options: actionOptions(actionKey),
+    );
     final data = response.data as Map<String, dynamic>;
     final farmId = data['id']?.toString();
     if (farmId != null) {
