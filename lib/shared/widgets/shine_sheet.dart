@@ -1,0 +1,125 @@
+import 'package:flutter/material.dart';
+
+import '../../core/theme/app_motion.dart';
+import '../../core/theme/app_spacing.dart';
+import '../utils/l10n_ext.dart';
+import 'balanced_text.dart';
+
+/// The one bottom sheet. It follows the finger, dims with the drag, closes on
+/// distance or a flick, and can be caught and turned around while it moves.
+///
+/// [footer] stays above the keyboard while the content scrolls.
+Future<T?> showShineSheet<T>({
+  required BuildContext context,
+  required String title,
+  String? subtitle,
+  required WidgetBuilder builder,
+  WidgetBuilder? footer,
+}) {
+  final still = AppMotion.reduced(context);
+  return showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: true,
+    constraints: const BoxConstraints(maxWidth: 640),
+    sheetAnimationStyle: AnimationStyle(
+      duration: still ? Duration.zero : AppMotion.sheet,
+      reverseDuration: still ? Duration.zero : AppMotion.quick,
+      curve: AppMotion.drawer,
+      reverseCurve: AppMotion.drawer.flipped,
+    ),
+    builder: (context) => ShineSheetBody(
+      title: title,
+      subtitle: subtitle,
+      footer: footer?.call(context),
+      child: builder(context),
+    ),
+  );
+}
+
+/// Layout inside a sheet: title, scrolling content, fixed footer.
+class ShineSheetBody extends StatelessWidget {
+  const ShineSheetBody({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.footer,
+    required this.child,
+  });
+
+  final String title;
+  final String? subtitle;
+  final Widget? footer;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(
+                left: AppSpacing.xl,
+                right: AppSpacing.sm,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: AppSpacing.sm),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Semantics(
+                            header: true,
+                            child: BalancedText(title, style: text.titleLarge),
+                          ),
+                          if (subtitle != null)
+                            Text(subtitle!, style: text.bodyMedium),
+                        ],
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => Navigator.maybePop(context),
+                    tooltip: context.l10n.close,
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                ],
+              ),
+            ),
+            Flexible(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.xl,
+                  AppSpacing.lg,
+                  AppSpacing.xl,
+                  AppSpacing.lg,
+                ),
+                child: child,
+              ),
+            ),
+            if (footer != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.xl,
+                  AppSpacing.sm,
+                  AppSpacing.xl,
+                  AppSpacing.lg,
+                ),
+                child: footer,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
