@@ -8,13 +8,11 @@ import 'package:go_router/go_router.dart';
 import '../../core/config/app_config.dart';
 import '../../core/network/api_exception.dart';
 import '../../core/router/app_router.dart';
-import '../../core/theme/app_spacing.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/utils/l10n_ext.dart';
-import '../../shared/widgets/animated_loading.dart';
-import '../../shared/widgets/shine_buttons.dart';
 import '../../shared/widgets/ux_components.dart';
 import '../account/new_password_fields.dart';
+import 'sign_in_body.dart';
 
 /// Executives and admins: an employee ID and a password.
 class StaffSignIn extends ConsumerStatefulWidget {
@@ -92,11 +90,15 @@ class _StaffSignInState extends ConsumerState<StaffSignIn> {
     return Form(
       key: _form,
       child: AutofillGroup(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.lg,
-          children: [
-            Text(l10n.useEmployeeCredentials, style: text.bodyLarge),
+        child: SignInBody(
+          busy: _busy,
+          onSignIn: _signIn,
+          forgotLabel: l10n.forgotPassword,
+          onForgot: () => context.push(AppRoutes.forgotPassword),
+          fields: [
+            // The fields say the same, so on a small phone it gives way.
+            if (MediaQuery.sizeOf(context).height >= 760)
+              Text(l10n.useEmployeeCredentials, style: text.bodyMedium),
             TextFormField(
               controller: _id,
               onChanged: (_) => _clearError(),
@@ -128,26 +130,6 @@ class _StaffSignInState extends ConsumerState<StaffSignIn> {
                 message: _error!,
                 icon: Icons.error_outline_rounded,
               ),
-            Column(
-              children: [
-                ShinePrimaryButton(
-                  label: l10n.signIn,
-                  isLoading: _busy,
-                  onPressed: _signIn,
-                ),
-                SlowOperationNotice(
-                  active: _busy,
-                  message: l10n.stillConnecting,
-                ),
-              ],
-            ),
-            Center(
-              child: TextButton(
-                onPressed:
-                    _busy ? null : () => context.push(AppRoutes.forgotPassword),
-                child: Text(l10n.forgotPassword),
-              ),
-            ),
             if (AppConfig.showDemoCredentials)
               Text(
                 l10n.demoCredentials,

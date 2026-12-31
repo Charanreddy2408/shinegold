@@ -64,9 +64,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         header: PageHeader(
           title: l10n.forgotPasswordTitle,
           leading: BackButton(
-            onPressed: () => context.canPop()
-                ? context.pop()
-                : context.go(AppRoutes.login),
+            onPressed: () =>
+                context.canPop() ? context.pop() : context.go(AppRoutes.login),
           ),
         ),
         child: SingleChildScrollView(

@@ -5,15 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/network/api_exception.dart';
-import '../../core/theme/app_spacing.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/utils/l10n_ext.dart';
 import '../../shared/utils/mobile_number.dart';
-import '../../shared/widgets/animated_loading.dart';
-import '../../shared/widgets/shine_buttons.dart';
 import '../../shared/widgets/shine_sheet.dart';
 import '../../shared/widgets/ux_components.dart';
 import '../account/pin_field.dart';
+import 'sign_in_body.dart';
 
 /// Farmers: a mobile number and a PIN, both on the number pad.
 class FarmerSignIn extends ConsumerStatefulWidget {
@@ -104,11 +102,15 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
     return Form(
       key: _form,
       child: AutofillGroup(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.lg,
-          children: [
-            Text(l10n.farmerSignInHelp, style: text.bodyLarge),
+        child: SignInBody(
+          busy: _busy,
+          onSignIn: _signIn,
+          forgotLabel: l10n.forgotPin,
+          onForgot: _forgot,
+          fields: [
+            // The fields say the same, so on a small phone it gives way.
+            if (MediaQuery.sizeOf(context).height >= 760)
+              Text(l10n.farmerSignInHelp, style: text.bodyMedium),
             TextFormField(
               controller: _mobile,
               keyboardType: TextInputType.phone,
@@ -152,25 +154,6 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
                 message: _error!,
                 icon: Icons.error_outline_rounded,
               ),
-            Column(
-              children: [
-                ShinePrimaryButton(
-                  label: l10n.signIn,
-                  isLoading: _busy,
-                  onPressed: _signIn,
-                ),
-                SlowOperationNotice(
-                  active: _busy,
-                  message: l10n.stillConnecting,
-                ),
-              ],
-            ),
-            Center(
-              child: TextButton(
-                onPressed: _busy ? null : _forgot,
-                child: Text(l10n.forgotPin),
-              ),
-            ),
           ],
         ),
       ),
