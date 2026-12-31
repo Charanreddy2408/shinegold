@@ -6,9 +6,11 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../utils/l10n_ext.dart';
 import '../utils/open_maps.dart';
+import 'map_base.dart';
 
 /// Where the farm is, with its land drawn in. A still picture, so scrolling the
-/// page never gets stuck in it. Tapping it opens directions.
+/// page never gets stuck in it. Tapping it opens directions, unless [onTap] says
+/// otherwise.
 class FarmMapPreview extends StatelessWidget {
   const FarmMapPreview({
     super.key,
@@ -16,6 +18,8 @@ class FarmMapPreview extends StatelessWidget {
     required this.longitude,
     this.boundary = const [],
     this.height = 180,
+    this.label,
+    this.onTap,
   });
 
   final double latitude;
@@ -25,16 +29,22 @@ class FarmMapPreview extends StatelessWidget {
   final List<(double, double)> boundary;
   final double height;
 
+  /// What a tap does, for screen readers.
+  final String? label;
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
     final corners = [for (final (lat, lng) in boundary) LatLng(lat, lng)];
     final hasLand = corners.length >= 3;
     final center = LatLng(latitude, longitude);
+    final open =
+        onTap ?? () => openDirections(context, latitude, longitude);
     return Semantics(
       button: true,
-      label: context.l10n.openInGoogleMaps,
+      label: label ?? context.l10n.openInGoogleMaps,
       excludeSemantics: true,
-      onTap: () => openDirections(context, latitude, longitude),
+      onTap: open,
       child: ClipRSuperellipse(
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         child: SizedBox(
@@ -59,12 +69,7 @@ class FarmMapPreview extends StatelessWidget {
                       const InteractionOptions(flags: InteractiveFlag.none),
                 ),
                 children: [
-                  TileLayer(
-                    urlTemplate:
-                        'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-                    subdomains: const ['a', 'b', 'c', 'd'],
-                    userAgentPackageName: 'com.shinegold.shine_gold',
-                  ),
+                  const MapTiles(),
                   if (hasLand)
                     PolygonLayer(
                       polygons: [
@@ -96,12 +101,12 @@ class FarmMapPreview extends StatelessWidget {
               ),
               const Align(
                 alignment: AlignmentDirectional.bottomEnd,
-                child: _Credit(),
+                child: MapCredit(),
               ),
               Material(
                 type: MaterialType.transparency,
                 child: InkWell(
-                  onTap: () => openDirections(context, latitude, longitude),
+                  onTap: open,
                 ),
               ),
             ],
@@ -110,25 +115,4 @@ class FarmMapPreview extends StatelessWidget {
       ),
     );
   }
-}
-
-/// The map data is free to use as long as its makers are named.
-class _Credit extends StatelessWidget {
-  const _Credit();
-
-  @override
-  Widget build(BuildContext context) => ColoredBox(
-        color: Colors.white.withValues(alpha: 0.8),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-          child: Text(
-            '© OpenStreetMap, © CARTO',
-            textScaler: TextScaler.noScaling,
-            style: Theme.of(context)
-                .textTheme
-                .labelSmall
-                ?.copyWith(color: AppColors.textSecondary),
-          ),
-        ),
-      );
 }
