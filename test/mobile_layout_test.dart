@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shine_gold/data/models/enums.dart';
+import 'package:shine_gold/shared/widgets/app_background.dart';
 import 'package:shine_gold/shared/widgets/info_metric_tile.dart';
 import 'package:shine_gold/shared/widgets/shine_buttons.dart';
 import 'package:shine_gold/shared/widgets/status_chip.dart';
@@ -46,6 +47,20 @@ Future<void> _pumpNarrow(
 }
 
 void main() {
+  testWidgets('header action sits at the right edge', (tester) async {
+    await _pumpNarrow(
+      tester,
+      const GradientHeader(
+        title: 'R. DHARSHAN',
+        trailing: SizedBox(key: Key('action'), width: 40, height: 40),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    final header = tester.getRect(find.byType(GradientHeader));
+    final action = tester.getRect(find.byKey(const Key('action')));
+    expect(header.right - action.right, lessThan(32));
+  });
+
   group('narrow screen, enlarged text', () {
     testWidgets('ConditionSelector fits with the longest label', (tester) async {
       await _pumpNarrow(

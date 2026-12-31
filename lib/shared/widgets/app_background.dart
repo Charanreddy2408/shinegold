@@ -114,7 +114,13 @@ class GradientHeader extends StatelessWidget {
               ),
             ),
             if (trailing != null)
-              Flexible(child: trailing!)
+              // Takes only the width it needs, leaving the rest to the title.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width / 2,
+                ),
+                child: trailing!,
+              )
             else if (brandLogoSize != null || compact)
               ShineLogo(size: brandLogoSize ?? 32),
           ],
