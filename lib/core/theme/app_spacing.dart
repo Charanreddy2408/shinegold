@@ -1,4 +1,5 @@
-/// Consistent spacing & radius tokens across the app.
+/// Spacing steps by 4. Within a group use [sm] or [md]; between groups use at
+/// least twice that.
 class AppSpacing {
   AppSpacing._();
 
@@ -10,11 +11,17 @@ class AppSpacing {
   static const double xxl = 24;
   static const double xxxl = 32;
 
-  static const double radiusSm = 10;
-  static const double radiusMd = 14;
+  // Corners: small tile, control, card, sheet. For something nested use
+  // [inner], never a new number.
+  static const double radiusSm = 8;
+  static const double radiusMd = 12;
   static const double radiusLg = 16;
-  static const double radiusXl = 20;
+  static const double radiusXl = 24;
   static const double radiusHeader = 24;
+
+  /// Radius for a shape sitting [padding] inside one with radius [outer].
+  static double inner(double outer, double padding) =>
+      (outer - padding).clamp(4, outer).toDouble();
 
   static const double touchTarget = 48;
   static const double buttonHeight = 52;
