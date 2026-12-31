@@ -65,3 +65,15 @@ Lists, tabs and search results do not animate in. Everything checks `AppMotion.r
 - Maps: `MapTiles` with `MapCredit`. Small maps are still pictures; editing happens full screen.
 - Content is at most 760 wide. `isCramped` (text above 1.15x or under 340 wide) stacks what sits side by side.
 - Tabs fade through in 120 ms. Headers are light. Hints are blue, never red.
+
+## The farmer side
+
+- **Farmer**, on a basic phone, maybe reading very little, checking what they owe, what is coming to them and what the soil report said. View only.
+- Feel: the passbook and khata they already keep. Large, plain, nothing to work out.
+
+1. **A full sun means all paid.** On the balance card the ring's rays fill with the share of bills paid. The amount is the largest thing on the page.
+2. **Money is a passbook.** Dated entries, newest first, by month. Arrow up and out for money paid, arrow down and in for money received, always with the word.
+3. **Sign in** with a mobile number and a 6-digit PIN on the number pad. No typing on a letter keyboard anywhere on the farmer side.
+4. Five places: Home, Shop, Money, My farm, Profile. No search, no filters that hide things.
+5. Body text is `bodyLarge` (17). Amounts are `displaySmall`, `titleLarge` or `titleMedium`, never smaller.
+6. Ordering is a typed WhatsApp message to the executive. Only paying needs a decision, and it ends in a page that says plainly: received, not received, or still waiting (do not pay again).
