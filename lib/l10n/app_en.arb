@@ -742,6 +742,297 @@
   "pageNotFound": "This page does not exist",
   "pageNotFoundHelp": "The link may be old or typed wrong.",
   "goHome": "Go to home",
+  "shineGoldStaff": "Shine Gold staff",
+  "farmerSignInHelp": "Use the mobile number and PIN your Shine Gold executive gave you.",
+  "pinSixDigits": "6-digit PIN",
+  "enterWholePin": "Enter all 6 numbers of your PIN",
+  "showPin": "Show PIN",
+  "hidePin": "Hide PIN",
+  "wrongMobileOrPin": "This number and PIN do not match. Check both and try again.",
+  "tooManyPinTries": "Too many tries. Wait 15 minutes, then try again.",
+  "forgotPin": "Forgot your PIN?",
+  "forgotPinHelp": "Ask your Shine Gold executive for a new PIN. They set it on their own phone.",
+  "navShop": "Shop",
+  "navMoney": "Money",
+  "navMyFarm": "My farm",
+  "youNeedToPay": "You need to pay",
+  "allPaid": "All paid",
+  "nothingToPay": "Nothing to pay now",
+  "moneyBeingChecked": "The office is checking {amount} you sent",
+  "@moneyBeingChecked": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payNow": "Pay now",
+  "paidOutOf": "{paid} paid out of {total}",
+  "@paidOutOf": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "shineGoldWillPayYou": "Shine Gold will pay you",
+  "forKgSold": "For {kg} kg you sold",
+  "@forKgSold": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "yourExecutive": "Your Shine Gold executive",
+  "shineGoldOffice": "Shine Gold office",
+  "latestLabel": "Latest",
+  "shopHelp": "Order on WhatsApp. Your executive confirms it.",
+  "fertilizers": "Fertilizers",
+  "bioPesticides": "Bio-pesticides",
+  "otherProducts": "Other products",
+  "notAvailableNow": "Not available now",
+  "pointsOffNextOrder": "{amount} off your next order",
+  "@pointsOffNextOrder": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noProducts": "No products yet",
+  "noProductsHelp": "Products show here when Shine Gold adds them.",
+  "aboutProduct": "What it does",
+  "howToUse": "How to use it",
+  "howMany": "How many?",
+  "oneLess": "One less",
+  "oneMore": "One more",
+  "orderOnWhatsApp": "Order on WhatsApp",
+  "orderOnWhatsAppHelp": "WhatsApp opens with your order typed. Press send, and your executive confirms it.",
+  "orderMessage": "Hello, I am {name}, {mobile}. I want to order {product} ({pack}). How many: {count}.",
+  "@orderMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "mobile": {
+        "type": "String"
+      },
+      "product": {
+        "type": "String"
+      },
+      "pack": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noNumberToOrder": "There is no number to order on yet. Ask your executive when you meet.",
+  "ordersAndBills": "Orders and bills",
+  "soldToShineGold": "Sold to Shine Gold",
+  "amountToCome": "{amount} to come to you",
+  "@amountToCome": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "passbook": "Passbook",
+  "youPaid": "You paid",
+  "shineGoldPaidYou": "Shine Gold paid you",
+  "paidOnline": "Online",
+  "paidAtBank": "Bank deposit",
+  "beingChecked": "Being checked",
+  "notReceived": "Not received",
+  "noPassbook": "No payments yet",
+  "noPassbookHelp": "What you pay and what Shine Gold pays you shows here.",
+  "orderNumber": "Order {number}",
+  "@orderNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "noOrders": "No orders yet",
+  "noOrdersHelp": "Choose something in the shop. Your executive then adds the order.",
+  "openShop": "Open the shop",
+  "orderPlaced": "Ordered",
+  "orderDelivered": "Delivered",
+  "amountToPay": "{amount} to pay",
+  "@amountToPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paidLabel": "Paid",
+  "whatYouOrdered": "What you ordered",
+  "billLabel": "Bill",
+  "priceOfItems": "Price",
+  "discountLabel": "Discount",
+  "pointsUsed": "{count, plural, one{1 point used} other{{count} points used}}",
+  "@pointsUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stillToPay": "Still to pay",
+  "openBill": "Open the bill",
+  "fileNotOpened": "This did not open. Check your signal and try again.",
+  "notHereAnyMore": "This is not here any more",
+  "payShineGold": "Pay Shine Gold",
+  "howMuchToPay": "How much do you want to pay?",
+  "payEverything": "Everything",
+  "payAnotherAmount": "Another amount",
+  "amountInRupees": "Amount in rupees",
+  "enterAmountAtLeast": "Enter {amount} or more",
+  "@enterAmountAtLeast": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "enterAmountAtMost": "You only need to pay {amount}. Enter that or less.",
+  "@enterAmountAtMost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payAmount": "Pay {amount}",
+  "@payAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payPageHelp": "The Razorpay page opens. Pay there, then come back here.",
+  "waitingForPayment": "Waiting for your payment",
+  "waitingForPaymentHelp": "If you have paid, wait here a little. Do not pay again.",
+  "openPaymentPage": "Open the payment page",
+  "paymentReceived": "Payment received",
+  "paymentCheckedHelp": "The office is checking it. Do not pay again.",
+  "paymentNotReceived": "Payment not received",
+  "paymentNotReceivedHelp": "If money left your bank, call Shine Gold before you pay again.",
+  "referenceNumber": "Reference {number}",
+  "@referenceNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "soldSoFar": "Sold",
+  "youEarned": "You earned",
+  "paidToYou": "Paid to you",
+  "stillToCome": "Still to come",
+  "rateToday": "Today’s rate: {amount} for 1 kg",
+  "@rateToday": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kgAt": "{kg} kg at {amount}",
+  "@kgAt": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kgAmount": "{kg} kg",
+  "@kgAmount": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "whatYouSold": "What you sold",
+  "noSales": "Nothing sold yet",
+  "noSalesHelp": "When Shine Gold buys your crop, the weight and the money show here.",
+  "pointsLabel": "Points",
+  "pointsCount": "{count, plural, one{1 point} other{{count} points}}",
+  "@pointsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "referralHelp": "Tell another farmer about Shine Gold. When they join with your mobile number, points come to you.",
+  "farmerJoined": "{name} joined",
+  "@farmerJoined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aFarmerJoined": "A farmer joined",
+  "usedOnOrder": "Used on an order",
+  "changedByOffice": "Changed by the office",
+  "soilReport": "Soil report",
+  "waterReport": "Water report",
+  "soilAndWaterReports": "Soil and water reports",
+  "noReports": "No reports yet",
+  "noReportsHelp": "Your executive adds soil and water test results here.",
+  "whatItMeans": "What it means",
+  "openReport": "Open the report",
+  "harvestDateNotSet": "Harvest date not set yet",
+  "noFarmHere": "Your farm is not here yet",
+  "noFarmHereHelp": "Ask your executive to add it.",
+  "photosAndVideos": "Photos and videos",
+  "photosAndVideosHelp": "Other farms, and how to do things",
+  "playVideo": "Play video",
+  "videosLabel": "Videos",
+  "noMedia": "No photos or videos yet",
+  "noMediaHelp": "Shine Gold adds farm photos and videos here.",
+  "pinLabel": "PIN",
+  "changePin": "Change PIN",
+  "currentPin": "The PIN you use now",
+  "newPin": "New PIN",
+  "newPinHelp": "Choose 6 numbers only you know.",
+  "pinTooEasy": "This PIN is easy to guess. Choose another one.",
+  "pinChanged": "PIN changed",
+  "logoutNeedsPin": "To sign in again you need signal and your PIN.",
+  "farmerAppLogin": "Farmer app login",
+  "farmerAppLoginHelp": "Set a PIN with the farmer. They sign in with {mobile} and this PIN.",
+  "@farmerAppLoginHelp": {
+    "placeholders": {
+      "mobile": {
+        "type": "String"
+      }
+    }
+  },
+  "farmerAppLoginLine": "Give a login, or set a new PIN",
+  "savePin": "Save PIN",
+  "farmerCanSignIn": "{name} can sign in now",
+  "@farmerCanSignIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "languageLabel": "Language",
   "appSettings": "App",
   "changePhoto": "Change photo",

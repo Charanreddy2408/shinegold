@@ -1492,6 +1492,477 @@ class AppLocalizationsTe extends AppLocalizations {
   String get goHome => 'హోమ్‌కు వెళ్లండి';
 
   @override
+  String get shineGoldStaff => 'షైన్ గోల్డ్ సిబ్బంది';
+
+  @override
+  String get farmerSignInHelp =>
+      'మీ షైన్ గోల్డ్ ఎగ్జిక్యూటివ్ ఇచ్చిన మొబైల్ నంబర్, పిన్ వాడండి.';
+
+  @override
+  String get pinSixDigits => '6 అంకెల పిన్';
+
+  @override
+  String get enterWholePin => 'మీ పిన్‌లోని 6 అంకెలూ నమోదు చేయండి';
+
+  @override
+  String get showPin => 'పిన్ చూపించండి';
+
+  @override
+  String get hidePin => 'పిన్ దాచండి';
+
+  @override
+  String get wrongMobileOrPin =>
+      'ఈ నంబర్, పిన్ సరిపోలలేదు. రెండూ చూసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get tooManyPinTries =>
+      'చాలాసార్లు ప్రయత్నించారు. 15 నిమిషాలు ఆగి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get forgotPin => 'పిన్ మర్చిపోయారా?';
+
+  @override
+  String get forgotPinHelp =>
+      'కొత్త పిన్ కోసం మీ షైన్ గోల్డ్ ఎగ్జిక్యూటివ్‌ను అడగండి. వారు తమ ఫోన్‌లోనే సెట్ చేస్తారు.';
+
+  @override
+  String get navShop => 'దుకాణం';
+
+  @override
+  String get navMoney => 'డబ్బు';
+
+  @override
+  String get navMyFarm => 'నా ఫారమ్';
+
+  @override
+  String get youNeedToPay => 'మీరు చెల్లించాల్సింది';
+
+  @override
+  String get allPaid => 'అంతా చెల్లించారు';
+
+  @override
+  String get nothingToPay => 'ఇప్పుడు చెల్లించాల్సింది ఏమీ లేదు';
+
+  @override
+  String moneyBeingChecked(String amount) {
+    return 'మీరు పంపిన $amountను ఆఫీస్ పరిశీలిస్తోంది';
+  }
+
+  @override
+  String get payNow => 'ఇప్పుడే చెల్లించండి';
+
+  @override
+  String paidOutOf(String paid, String total) {
+    return '$totalలో $paid చెల్లించారు';
+  }
+
+  @override
+  String get shineGoldWillPayYou => 'షైన్ గోల్డ్ మీకు చెల్లిస్తుంది';
+
+  @override
+  String forKgSold(String kg) {
+    return 'మీరు అమ్మిన $kg కిలోలకు';
+  }
+
+  @override
+  String get yourExecutive => 'మీ షైన్ గోల్డ్ ఎగ్జిక్యూటివ్';
+
+  @override
+  String get shineGoldOffice => 'షైన్ గోల్డ్ ఆఫీస్';
+
+  @override
+  String get latestLabel => 'తాజావి';
+
+  @override
+  String get shopHelp =>
+      'వాట్సాప్‌లో ఆర్డర్ చేయండి. మీ ఎగ్జిక్యూటివ్ నిర్ధారిస్తారు.';
+
+  @override
+  String get fertilizers => 'ఎరువులు';
+
+  @override
+  String get bioPesticides => 'జీవ పురుగుమందులు';
+
+  @override
+  String get otherProducts => 'ఇతర ఉత్పత్తులు';
+
+  @override
+  String get notAvailableNow => 'ఇప్పుడు అందుబాటులో లేదు';
+
+  @override
+  String pointsOffNextOrder(String amount) {
+    return 'మీ తదుపరి ఆర్డర్‌పై $amount తగ్గింపు';
+  }
+
+  @override
+  String get noProducts => 'ఇంకా ఉత్పత్తులు లేవు';
+
+  @override
+  String get noProductsHelp =>
+      'షైన్ గోల్డ్ జోడించినప్పుడు ఉత్పత్తులు ఇక్కడ కనిపిస్తాయి.';
+
+  @override
+  String get aboutProduct => 'ఇది ఏం చేస్తుంది';
+
+  @override
+  String get howToUse => 'ఎలా వాడాలి';
+
+  @override
+  String get howMany => 'ఎన్ని కావాలి?';
+
+  @override
+  String get oneLess => 'ఒకటి తగ్గించండి';
+
+  @override
+  String get oneMore => 'ఒకటి పెంచండి';
+
+  @override
+  String get orderOnWhatsApp => 'వాట్సాప్‌లో ఆర్డర్ చేయండి';
+
+  @override
+  String get orderOnWhatsAppHelp =>
+      'మీ ఆర్డర్ టైప్ చేసి వాట్సాప్ తెరుచుకుంటుంది. పంపండి, మీ ఎగ్జిక్యూటివ్ నిర్ధారిస్తారు.';
+
+  @override
+  String orderMessage(
+      String name, String mobile, String product, String pack, int count) {
+    return 'నమస్తే, నేను $name, $mobile. నాకు $product ($pack) ఆర్డర్ చేయాలి. ఎన్ని: $count.';
+  }
+
+  @override
+  String get noNumberToOrder =>
+      'ఆర్డర్ చేయడానికి ఇంకా నంబర్ లేదు. కలిసినప్పుడు మీ ఎగ్జిక్యూటివ్‌ను అడగండి.';
+
+  @override
+  String get ordersAndBills => 'ఆర్డర్‌లు, బిల్లులు';
+
+  @override
+  String get soldToShineGold => 'షైన్ గోల్డ్‌కు అమ్మినవి';
+
+  @override
+  String amountToCome(String amount) {
+    return 'మీకు $amount రావాలి';
+  }
+
+  @override
+  String get passbook => 'పాస్‌బుక్';
+
+  @override
+  String get youPaid => 'మీరు చెల్లించారు';
+
+  @override
+  String get shineGoldPaidYou => 'షైన్ గోల్డ్ మీకు చెల్లించింది';
+
+  @override
+  String get paidOnline => 'ఆన్‌లైన్';
+
+  @override
+  String get paidAtBank => 'బ్యాంక్ డిపాజిట్';
+
+  @override
+  String get beingChecked => 'పరిశీలనలో ఉంది';
+
+  @override
+  String get notReceived => 'అందలేదు';
+
+  @override
+  String get noPassbook => 'ఇంకా చెల్లింపులు లేవు';
+
+  @override
+  String get noPassbookHelp =>
+      'మీరు చెల్లించినవి, షైన్ గోల్డ్ మీకు చెల్లించినవి ఇక్కడ కనిపిస్తాయి.';
+
+  @override
+  String orderNumber(String number) {
+    return 'ఆర్డర్ $number';
+  }
+
+  @override
+  String get noOrders => 'ఇంకా ఆర్డర్‌లు లేవు';
+
+  @override
+  String get noOrdersHelp =>
+      'దుకాణంలో ఏదైనా ఎంచుకోండి. తర్వాత మీ ఎగ్జిక్యూటివ్ ఆర్డర్ జోడిస్తారు.';
+
+  @override
+  String get openShop => 'దుకాణం తెరవండి';
+
+  @override
+  String get orderPlaced => 'ఆర్డర్ చేశారు';
+
+  @override
+  String get orderDelivered => 'అందింది';
+
+  @override
+  String amountToPay(String amount) {
+    return '$amount చెల్లించాలి';
+  }
+
+  @override
+  String get paidLabel => 'చెల్లించారు';
+
+  @override
+  String get whatYouOrdered => 'మీరు ఆర్డర్ చేసినవి';
+
+  @override
+  String get billLabel => 'బిల్లు';
+
+  @override
+  String get priceOfItems => 'ధర';
+
+  @override
+  String get discountLabel => 'తగ్గింపు';
+
+  @override
+  String pointsUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count పాయింట్లు వాడారు',
+      one: '1 పాయింట్ వాడారు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stillToPay => 'ఇంకా చెల్లించాల్సింది';
+
+  @override
+  String get openBill => 'బిల్లు తెరవండి';
+
+  @override
+  String get fileNotOpened =>
+      'ఇది తెరుచుకోలేదు. సిగ్నల్ చూసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get notHereAnyMore => 'ఇది ఇప్పుడు ఇక్కడ లేదు';
+
+  @override
+  String get payShineGold => 'షైన్ గోల్డ్‌కు చెల్లించండి';
+
+  @override
+  String get howMuchToPay => 'ఎంత చెల్లిస్తారు?';
+
+  @override
+  String get payEverything => 'అంతా';
+
+  @override
+  String get payAnotherAmount => 'కొంత మాత్రమే';
+
+  @override
+  String get amountInRupees => 'ఎన్ని రూపాయలు';
+
+  @override
+  String enterAmountAtLeast(String amount) {
+    return '$amount లేదా ఎక్కువ నమోదు చేయండి';
+  }
+
+  @override
+  String enterAmountAtMost(String amount) {
+    return 'మీరు చెల్లించాల్సింది $amount మాత్రమే. అంత లేదా తక్కువ నమోదు చేయండి.';
+  }
+
+  @override
+  String payAmount(String amount) {
+    return '$amount చెల్లించండి';
+  }
+
+  @override
+  String get payPageHelp =>
+      'Razorpay పేజీ తెరుచుకుంటుంది. అక్కడ చెల్లించి, తిరిగి ఇక్కడికి రండి.';
+
+  @override
+  String get waitingForPayment => 'మీ చెల్లింపు కోసం చూస్తున్నాము';
+
+  @override
+  String get waitingForPaymentHelp =>
+      'మీరు చెల్లించి ఉంటే, కాసేపు ఇక్కడే ఉండండి. మళ్లీ చెల్లించవద్దు.';
+
+  @override
+  String get openPaymentPage => 'చెల్లింపు పేజీ తెరవండి';
+
+  @override
+  String get paymentReceived => 'చెల్లింపు అందింది';
+
+  @override
+  String get paymentCheckedHelp => 'ఆఫీస్ పరిశీలిస్తోంది. మళ్లీ చెల్లించవద్దు.';
+
+  @override
+  String get paymentNotReceived => 'చెల్లింపు అందలేదు';
+
+  @override
+  String get paymentNotReceivedHelp =>
+      'మీ బ్యాంకు నుంచి డబ్బు వెళ్లి ఉంటే, మళ్లీ చెల్లించే ముందు షైన్ గోల్డ్‌కు కాల్ చేయండి.';
+
+  @override
+  String referenceNumber(String number) {
+    return 'రిఫరెన్స్ $number';
+  }
+
+  @override
+  String get soldSoFar => 'అమ్మినది';
+
+  @override
+  String get youEarned => 'మీరు సంపాదించింది';
+
+  @override
+  String get paidToYou => 'మీకు చెల్లించింది';
+
+  @override
+  String get stillToCome => 'ఇంకా రావాల్సింది';
+
+  @override
+  String rateToday(String amount) {
+    return 'ఈ రోజు ధర: 1 కిలోకు $amount';
+  }
+
+  @override
+  String kgAt(String kg, String amount) {
+    return '$kg కిలోలు, కిలో $amount';
+  }
+
+  @override
+  String kgAmount(String kg) {
+    return '$kg కిలోలు';
+  }
+
+  @override
+  String get whatYouSold => 'మీరు అమ్మినవి';
+
+  @override
+  String get noSales => 'ఇంకా ఏమీ అమ్మలేదు';
+
+  @override
+  String get noSalesHelp =>
+      'షైన్ గోల్డ్ మీ పంట కొన్నప్పుడు, బరువు, డబ్బు ఇక్కడ కనిపిస్తాయి.';
+
+  @override
+  String get pointsLabel => 'పాయింట్లు';
+
+  @override
+  String pointsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count పాయింట్లు',
+      one: '1 పాయింట్',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get referralHelp =>
+      'మరో రైతుకు షైన్ గోల్డ్ గురించి చెప్పండి. వారు మీ మొబైల్ నంబర్‌తో చేరినప్పుడు, పాయింట్లు మీకు వస్తాయి.';
+
+  @override
+  String farmerJoined(String name) {
+    return '$name చేరారు';
+  }
+
+  @override
+  String get aFarmerJoined => 'ఒక రైతు చేరారు';
+
+  @override
+  String get usedOnOrder => 'ఆర్డర్‌పై వాడారు';
+
+  @override
+  String get changedByOffice => 'ఆఫీస్ మార్చింది';
+
+  @override
+  String get soilReport => 'మట్టి నివేదిక';
+
+  @override
+  String get waterReport => 'నీటి నివేదిక';
+
+  @override
+  String get soilAndWaterReports => 'మట్టి, నీటి నివేదికలు';
+
+  @override
+  String get noReports => 'ఇంకా నివేదికలు లేవు';
+
+  @override
+  String get noReportsHelp =>
+      'మీ ఎగ్జిక్యూటివ్ మట్టి, నీటి పరీక్ష ఫలితాలను ఇక్కడ జోడిస్తారు.';
+
+  @override
+  String get whatItMeans => 'దీని అర్థం';
+
+  @override
+  String get openReport => 'నివేదిక తెరవండి';
+
+  @override
+  String get harvestDateNotSet => 'కోత తేదీ ఇంకా పెట్టలేదు';
+
+  @override
+  String get noFarmHere => 'మీ ఫారమ్ ఇంకా ఇక్కడ లేదు';
+
+  @override
+  String get noFarmHereHelp => 'దాన్ని జోడించమని మీ ఎగ్జిక్యూటివ్‌ను అడగండి.';
+
+  @override
+  String get photosAndVideos => 'ఫోటోలు, వీడియోలు';
+
+  @override
+  String get photosAndVideosHelp => 'ఇతర ఫారమ్‌లు, పనులు ఎలా చేయాలో';
+
+  @override
+  String get playVideo => 'వీడియో ప్లే చేయండి';
+
+  @override
+  String get videosLabel => 'వీడియోలు';
+
+  @override
+  String get noMedia => 'ఇంకా ఫోటోలు, వీడియోలు లేవు';
+
+  @override
+  String get noMediaHelp =>
+      'షైన్ గోల్డ్ ఫారమ్ ఫోటోలు, వీడియోలను ఇక్కడ జోడిస్తుంది.';
+
+  @override
+  String get pinLabel => 'పిన్';
+
+  @override
+  String get changePin => 'పిన్ మార్చండి';
+
+  @override
+  String get currentPin => 'మీరు ఇప్పుడు వాడే పిన్';
+
+  @override
+  String get newPin => 'కొత్త పిన్';
+
+  @override
+  String get newPinHelp => 'మీకు మాత్రమే తెలిసిన 6 అంకెలు ఎంచుకోండి.';
+
+  @override
+  String get pinTooEasy => 'ఈ పిన్ ఊహించడం సులభం. వేరేది ఎంచుకోండి.';
+
+  @override
+  String get pinChanged => 'పిన్ మారింది';
+
+  @override
+  String get logoutNeedsPin =>
+      'మళ్లీ సైన్ ఇన్ చేయడానికి సిగ్నల్, మీ పిన్ కావాలి.';
+
+  @override
+  String get farmerAppLogin => 'రైతు యాప్ లాగిన్';
+
+  @override
+  String farmerAppLoginHelp(String mobile) {
+    return 'రైతుతో కలిసి పిన్ పెట్టండి. వారు $mobile, ఈ పిన్‌తో సైన్ ఇన్ చేస్తారు.';
+  }
+
+  @override
+  String get farmerAppLoginLine => 'లాగిన్ ఇవ్వండి, లేదా కొత్త పిన్ పెట్టండి';
+
+  @override
+  String get savePin => 'పిన్ సేవ్ చేయండి';
+
+  @override
+  String farmerCanSignIn(String name) {
+    return '$name ఇప్పుడు సైన్ ఇన్ చేయవచ్చు';
+  }
+
+  @override
   String get languageLabel => 'భాష';
 
   @override

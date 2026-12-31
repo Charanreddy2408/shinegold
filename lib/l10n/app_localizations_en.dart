@@ -1486,6 +1486,474 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goHome => 'Go to home';
 
   @override
+  String get shineGoldStaff => 'Shine Gold staff';
+
+  @override
+  String get farmerSignInHelp =>
+      'Use the mobile number and PIN your Shine Gold executive gave you.';
+
+  @override
+  String get pinSixDigits => '6-digit PIN';
+
+  @override
+  String get enterWholePin => 'Enter all 6 numbers of your PIN';
+
+  @override
+  String get showPin => 'Show PIN';
+
+  @override
+  String get hidePin => 'Hide PIN';
+
+  @override
+  String get wrongMobileOrPin =>
+      'This number and PIN do not match. Check both and try again.';
+
+  @override
+  String get tooManyPinTries =>
+      'Too many tries. Wait 15 minutes, then try again.';
+
+  @override
+  String get forgotPin => 'Forgot your PIN?';
+
+  @override
+  String get forgotPinHelp =>
+      'Ask your Shine Gold executive for a new PIN. They set it on their own phone.';
+
+  @override
+  String get navShop => 'Shop';
+
+  @override
+  String get navMoney => 'Money';
+
+  @override
+  String get navMyFarm => 'My farm';
+
+  @override
+  String get youNeedToPay => 'You need to pay';
+
+  @override
+  String get allPaid => 'All paid';
+
+  @override
+  String get nothingToPay => 'Nothing to pay now';
+
+  @override
+  String moneyBeingChecked(String amount) {
+    return 'The office is checking $amount you sent';
+  }
+
+  @override
+  String get payNow => 'Pay now';
+
+  @override
+  String paidOutOf(String paid, String total) {
+    return '$paid paid out of $total';
+  }
+
+  @override
+  String get shineGoldWillPayYou => 'Shine Gold will pay you';
+
+  @override
+  String forKgSold(String kg) {
+    return 'For $kg kg you sold';
+  }
+
+  @override
+  String get yourExecutive => 'Your Shine Gold executive';
+
+  @override
+  String get shineGoldOffice => 'Shine Gold office';
+
+  @override
+  String get latestLabel => 'Latest';
+
+  @override
+  String get shopHelp => 'Order on WhatsApp. Your executive confirms it.';
+
+  @override
+  String get fertilizers => 'Fertilizers';
+
+  @override
+  String get bioPesticides => 'Bio-pesticides';
+
+  @override
+  String get otherProducts => 'Other products';
+
+  @override
+  String get notAvailableNow => 'Not available now';
+
+  @override
+  String pointsOffNextOrder(String amount) {
+    return '$amount off your next order';
+  }
+
+  @override
+  String get noProducts => 'No products yet';
+
+  @override
+  String get noProductsHelp => 'Products show here when Shine Gold adds them.';
+
+  @override
+  String get aboutProduct => 'What it does';
+
+  @override
+  String get howToUse => 'How to use it';
+
+  @override
+  String get howMany => 'How many?';
+
+  @override
+  String get oneLess => 'One less';
+
+  @override
+  String get oneMore => 'One more';
+
+  @override
+  String get orderOnWhatsApp => 'Order on WhatsApp';
+
+  @override
+  String get orderOnWhatsAppHelp =>
+      'WhatsApp opens with your order typed. Press send, and your executive confirms it.';
+
+  @override
+  String orderMessage(
+      String name, String mobile, String product, String pack, int count) {
+    return 'Hello, I am $name, $mobile. I want to order $product ($pack). How many: $count.';
+  }
+
+  @override
+  String get noNumberToOrder =>
+      'There is no number to order on yet. Ask your executive when you meet.';
+
+  @override
+  String get ordersAndBills => 'Orders and bills';
+
+  @override
+  String get soldToShineGold => 'Sold to Shine Gold';
+
+  @override
+  String amountToCome(String amount) {
+    return '$amount to come to you';
+  }
+
+  @override
+  String get passbook => 'Passbook';
+
+  @override
+  String get youPaid => 'You paid';
+
+  @override
+  String get shineGoldPaidYou => 'Shine Gold paid you';
+
+  @override
+  String get paidOnline => 'Online';
+
+  @override
+  String get paidAtBank => 'Bank deposit';
+
+  @override
+  String get beingChecked => 'Being checked';
+
+  @override
+  String get notReceived => 'Not received';
+
+  @override
+  String get noPassbook => 'No payments yet';
+
+  @override
+  String get noPassbookHelp =>
+      'What you pay and what Shine Gold pays you shows here.';
+
+  @override
+  String orderNumber(String number) {
+    return 'Order $number';
+  }
+
+  @override
+  String get noOrders => 'No orders yet';
+
+  @override
+  String get noOrdersHelp =>
+      'Choose something in the shop. Your executive then adds the order.';
+
+  @override
+  String get openShop => 'Open the shop';
+
+  @override
+  String get orderPlaced => 'Ordered';
+
+  @override
+  String get orderDelivered => 'Delivered';
+
+  @override
+  String amountToPay(String amount) {
+    return '$amount to pay';
+  }
+
+  @override
+  String get paidLabel => 'Paid';
+
+  @override
+  String get whatYouOrdered => 'What you ordered';
+
+  @override
+  String get billLabel => 'Bill';
+
+  @override
+  String get priceOfItems => 'Price';
+
+  @override
+  String get discountLabel => 'Discount';
+
+  @override
+  String pointsUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count points used',
+      one: '1 point used',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stillToPay => 'Still to pay';
+
+  @override
+  String get openBill => 'Open the bill';
+
+  @override
+  String get fileNotOpened =>
+      'This did not open. Check your signal and try again.';
+
+  @override
+  String get notHereAnyMore => 'This is not here any more';
+
+  @override
+  String get payShineGold => 'Pay Shine Gold';
+
+  @override
+  String get howMuchToPay => 'How much do you want to pay?';
+
+  @override
+  String get payEverything => 'Everything';
+
+  @override
+  String get payAnotherAmount => 'Another amount';
+
+  @override
+  String get amountInRupees => 'Amount in rupees';
+
+  @override
+  String enterAmountAtLeast(String amount) {
+    return 'Enter $amount or more';
+  }
+
+  @override
+  String enterAmountAtMost(String amount) {
+    return 'You only need to pay $amount. Enter that or less.';
+  }
+
+  @override
+  String payAmount(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String get payPageHelp =>
+      'The Razorpay page opens. Pay there, then come back here.';
+
+  @override
+  String get waitingForPayment => 'Waiting for your payment';
+
+  @override
+  String get waitingForPaymentHelp =>
+      'If you have paid, wait here a little. Do not pay again.';
+
+  @override
+  String get openPaymentPage => 'Open the payment page';
+
+  @override
+  String get paymentReceived => 'Payment received';
+
+  @override
+  String get paymentCheckedHelp =>
+      'The office is checking it. Do not pay again.';
+
+  @override
+  String get paymentNotReceived => 'Payment not received';
+
+  @override
+  String get paymentNotReceivedHelp =>
+      'If money left your bank, call Shine Gold before you pay again.';
+
+  @override
+  String referenceNumber(String number) {
+    return 'Reference $number';
+  }
+
+  @override
+  String get soldSoFar => 'Sold';
+
+  @override
+  String get youEarned => 'You earned';
+
+  @override
+  String get paidToYou => 'Paid to you';
+
+  @override
+  String get stillToCome => 'Still to come';
+
+  @override
+  String rateToday(String amount) {
+    return 'Today’s rate: $amount for 1 kg';
+  }
+
+  @override
+  String kgAt(String kg, String amount) {
+    return '$kg kg at $amount';
+  }
+
+  @override
+  String kgAmount(String kg) {
+    return '$kg kg';
+  }
+
+  @override
+  String get whatYouSold => 'What you sold';
+
+  @override
+  String get noSales => 'Nothing sold yet';
+
+  @override
+  String get noSalesHelp =>
+      'When Shine Gold buys your crop, the weight and the money show here.';
+
+  @override
+  String get pointsLabel => 'Points';
+
+  @override
+  String pointsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count points',
+      one: '1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get referralHelp =>
+      'Tell another farmer about Shine Gold. When they join with your mobile number, points come to you.';
+
+  @override
+  String farmerJoined(String name) {
+    return '$name joined';
+  }
+
+  @override
+  String get aFarmerJoined => 'A farmer joined';
+
+  @override
+  String get usedOnOrder => 'Used on an order';
+
+  @override
+  String get changedByOffice => 'Changed by the office';
+
+  @override
+  String get soilReport => 'Soil report';
+
+  @override
+  String get waterReport => 'Water report';
+
+  @override
+  String get soilAndWaterReports => 'Soil and water reports';
+
+  @override
+  String get noReports => 'No reports yet';
+
+  @override
+  String get noReportsHelp =>
+      'Your executive adds soil and water test results here.';
+
+  @override
+  String get whatItMeans => 'What it means';
+
+  @override
+  String get openReport => 'Open the report';
+
+  @override
+  String get harvestDateNotSet => 'Harvest date not set yet';
+
+  @override
+  String get noFarmHere => 'Your farm is not here yet';
+
+  @override
+  String get noFarmHereHelp => 'Ask your executive to add it.';
+
+  @override
+  String get photosAndVideos => 'Photos and videos';
+
+  @override
+  String get photosAndVideosHelp => 'Other farms, and how to do things';
+
+  @override
+  String get playVideo => 'Play video';
+
+  @override
+  String get videosLabel => 'Videos';
+
+  @override
+  String get noMedia => 'No photos or videos yet';
+
+  @override
+  String get noMediaHelp => 'Shine Gold adds farm photos and videos here.';
+
+  @override
+  String get pinLabel => 'PIN';
+
+  @override
+  String get changePin => 'Change PIN';
+
+  @override
+  String get currentPin => 'The PIN you use now';
+
+  @override
+  String get newPin => 'New PIN';
+
+  @override
+  String get newPinHelp => 'Choose 6 numbers only you know.';
+
+  @override
+  String get pinTooEasy => 'This PIN is easy to guess. Choose another one.';
+
+  @override
+  String get pinChanged => 'PIN changed';
+
+  @override
+  String get logoutNeedsPin => 'To sign in again you need signal and your PIN.';
+
+  @override
+  String get farmerAppLogin => 'Farmer app login';
+
+  @override
+  String farmerAppLoginHelp(String mobile) {
+    return 'Set a PIN with the farmer. They sign in with $mobile and this PIN.';
+  }
+
+  @override
+  String get farmerAppLoginLine => 'Give a login, or set a new PIN';
+
+  @override
+  String get savePin => 'Save PIN';
+
+  @override
+  String farmerCanSignIn(String name) {
+    return '$name can sign in now';
+  }
+
+  @override
   String get languageLabel => 'Language';
 
   @override

@@ -2674,6 +2674,805 @@ abstract class AppLocalizations {
   /// **'Go to home'**
   String get goHome;
 
+  /// No description provided for @shineGoldStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Shine Gold staff'**
+  String get shineGoldStaff;
+
+  /// No description provided for @farmerSignInHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the mobile number and PIN your Shine Gold executive gave you.'**
+  String get farmerSignInHelp;
+
+  /// No description provided for @pinSixDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit PIN'**
+  String get pinSixDigits;
+
+  /// No description provided for @enterWholePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter all 6 numbers of your PIN'**
+  String get enterWholePin;
+
+  /// No description provided for @showPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Show PIN'**
+  String get showPin;
+
+  /// No description provided for @hidePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide PIN'**
+  String get hidePin;
+
+  /// No description provided for @wrongMobileOrPin.
+  ///
+  /// In en, this message translates to:
+  /// **'This number and PIN do not match. Check both and try again.'**
+  String get wrongMobileOrPin;
+
+  /// No description provided for @tooManyPinTries.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait 15 minutes, then try again.'**
+  String get tooManyPinTries;
+
+  /// No description provided for @forgotPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your PIN?'**
+  String get forgotPin;
+
+  /// No description provided for @forgotPinHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your Shine Gold executive for a new PIN. They set it on their own phone.'**
+  String get forgotPinHelp;
+
+  /// No description provided for @navShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get navShop;
+
+  /// No description provided for @navMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get navMoney;
+
+  /// No description provided for @navMyFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'My farm'**
+  String get navMyFarm;
+
+  /// No description provided for @youNeedToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to pay'**
+  String get youNeedToPay;
+
+  /// No description provided for @allPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'All paid'**
+  String get allPaid;
+
+  /// No description provided for @nothingToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay now'**
+  String get nothingToPay;
+
+  /// No description provided for @moneyBeingChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'The office is checking {amount} you sent'**
+  String moneyBeingChecked(String amount);
+
+  /// No description provided for @payNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay now'**
+  String get payNow;
+
+  /// No description provided for @paidOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} paid out of {total}'**
+  String paidOutOf(String paid, String total);
+
+  /// No description provided for @shineGoldWillPayYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Shine Gold will pay you'**
+  String get shineGoldWillPayYou;
+
+  /// No description provided for @forKgSold.
+  ///
+  /// In en, this message translates to:
+  /// **'For {kg} kg you sold'**
+  String forKgSold(String kg);
+
+  /// No description provided for @yourExecutive.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Shine Gold executive'**
+  String get yourExecutive;
+
+  /// No description provided for @shineGoldOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Shine Gold office'**
+  String get shineGoldOffice;
+
+  /// No description provided for @latestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get latestLabel;
+
+  /// No description provided for @shopHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Order on WhatsApp. Your executive confirms it.'**
+  String get shopHelp;
+
+  /// No description provided for @fertilizers.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertilizers'**
+  String get fertilizers;
+
+  /// No description provided for @bioPesticides.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio-pesticides'**
+  String get bioPesticides;
+
+  /// No description provided for @otherProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Other products'**
+  String get otherProducts;
+
+  /// No description provided for @notAvailableNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available now'**
+  String get notAvailableNow;
+
+  /// No description provided for @pointsOffNextOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} off your next order'**
+  String pointsOffNextOrder(String amount);
+
+  /// No description provided for @noProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'No products yet'**
+  String get noProducts;
+
+  /// No description provided for @noProductsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Products show here when Shine Gold adds them.'**
+  String get noProductsHelp;
+
+  /// No description provided for @aboutProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'What it does'**
+  String get aboutProduct;
+
+  /// No description provided for @howToUse.
+  ///
+  /// In en, this message translates to:
+  /// **'How to use it'**
+  String get howToUse;
+
+  /// No description provided for @howMany.
+  ///
+  /// In en, this message translates to:
+  /// **'How many?'**
+  String get howMany;
+
+  /// No description provided for @oneLess.
+  ///
+  /// In en, this message translates to:
+  /// **'One less'**
+  String get oneLess;
+
+  /// No description provided for @oneMore.
+  ///
+  /// In en, this message translates to:
+  /// **'One more'**
+  String get oneMore;
+
+  /// No description provided for @orderOnWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Order on WhatsApp'**
+  String get orderOnWhatsApp;
+
+  /// No description provided for @orderOnWhatsAppHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp opens with your order typed. Press send, and your executive confirms it.'**
+  String get orderOnWhatsAppHelp;
+
+  /// No description provided for @orderMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, I am {name}, {mobile}. I want to order {product} ({pack}). How many: {count}.'**
+  String orderMessage(
+      String name, String mobile, String product, String pack, int count);
+
+  /// No description provided for @noNumberToOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no number to order on yet. Ask your executive when you meet.'**
+  String get noNumberToOrder;
+
+  /// No description provided for @ordersAndBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders and bills'**
+  String get ordersAndBills;
+
+  /// No description provided for @soldToShineGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold to Shine Gold'**
+  String get soldToShineGold;
+
+  /// No description provided for @amountToCome.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to come to you'**
+  String amountToCome(String amount);
+
+  /// No description provided for @passbook.
+  ///
+  /// In en, this message translates to:
+  /// **'Passbook'**
+  String get passbook;
+
+  /// No description provided for @youPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid'**
+  String get youPaid;
+
+  /// No description provided for @shineGoldPaidYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Shine Gold paid you'**
+  String get shineGoldPaidYou;
+
+  /// No description provided for @paidOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get paidOnline;
+
+  /// No description provided for @paidAtBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank deposit'**
+  String get paidAtBank;
+
+  /// No description provided for @beingChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Being checked'**
+  String get beingChecked;
+
+  /// No description provided for @notReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Not received'**
+  String get notReceived;
+
+  /// No description provided for @noPassbook.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet'**
+  String get noPassbook;
+
+  /// No description provided for @noPassbookHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'What you pay and what Shine Gold pays you shows here.'**
+  String get noPassbookHelp;
+
+  /// No description provided for @orderNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}'**
+  String orderNumber(String number);
+
+  /// No description provided for @noOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders yet'**
+  String get noOrders;
+
+  /// No description provided for @noOrdersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose something in the shop. Your executive then adds the order.'**
+  String get noOrdersHelp;
+
+  /// No description provided for @openShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the shop'**
+  String get openShop;
+
+  /// No description provided for @orderPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered'**
+  String get orderPlaced;
+
+  /// No description provided for @orderDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get orderDelivered;
+
+  /// No description provided for @amountToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to pay'**
+  String amountToPay(String amount);
+
+  /// No description provided for @paidLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get paidLabel;
+
+  /// No description provided for @whatYouOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'What you ordered'**
+  String get whatYouOrdered;
+
+  /// No description provided for @billLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get billLabel;
+
+  /// No description provided for @priceOfItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get priceOfItems;
+
+  /// No description provided for @discountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discountLabel;
+
+  /// No description provided for @pointsUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 point used} other{{count} points used}}'**
+  String pointsUsed(int count);
+
+  /// No description provided for @stillToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay'**
+  String get stillToPay;
+
+  /// No description provided for @openBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the bill'**
+  String get openBill;
+
+  /// No description provided for @fileNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'This did not open. Check your signal and try again.'**
+  String get fileNotOpened;
+
+  /// No description provided for @notHereAnyMore.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not here any more'**
+  String get notHereAnyMore;
+
+  /// No description provided for @payShineGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay Shine Gold'**
+  String get payShineGold;
+
+  /// No description provided for @howMuchToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'How much do you want to pay?'**
+  String get howMuchToPay;
+
+  /// No description provided for @payEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get payEverything;
+
+  /// No description provided for @payAnotherAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Another amount'**
+  String get payAnotherAmount;
+
+  /// No description provided for @amountInRupees.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount in rupees'**
+  String get amountInRupees;
+
+  /// No description provided for @enterAmountAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {amount} or more'**
+  String enterAmountAtLeast(String amount);
+
+  /// No description provided for @enterAmountAtMost.
+  ///
+  /// In en, this message translates to:
+  /// **'You only need to pay {amount}. Enter that or less.'**
+  String enterAmountAtMost(String amount);
+
+  /// No description provided for @payAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String payAmount(String amount);
+
+  /// No description provided for @payPageHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The Razorpay page opens. Pay there, then come back here.'**
+  String get payPageHelp;
+
+  /// No description provided for @waitingForPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your payment'**
+  String get waitingForPayment;
+
+  /// No description provided for @waitingForPaymentHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have paid, wait here a little. Do not pay again.'**
+  String get waitingForPaymentHelp;
+
+  /// No description provided for @openPaymentPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the payment page'**
+  String get openPaymentPage;
+
+  /// No description provided for @paymentReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received'**
+  String get paymentReceived;
+
+  /// No description provided for @paymentCheckedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The office is checking it. Do not pay again.'**
+  String get paymentCheckedHelp;
+
+  /// No description provided for @paymentNotReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment not received'**
+  String get paymentNotReceived;
+
+  /// No description provided for @paymentNotReceivedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'If money left your bank, call Shine Gold before you pay again.'**
+  String get paymentNotReceivedHelp;
+
+  /// No description provided for @referenceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference {number}'**
+  String referenceNumber(String number);
+
+  /// No description provided for @soldSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get soldSoFar;
+
+  /// No description provided for @youEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'You earned'**
+  String get youEarned;
+
+  /// No description provided for @paidToYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to you'**
+  String get paidToYou;
+
+  /// No description provided for @stillToCome.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to come'**
+  String get stillToCome;
+
+  /// No description provided for @rateToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s rate: {amount} for 1 kg'**
+  String rateToday(String amount);
+
+  /// No description provided for @kgAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} kg at {amount}'**
+  String kgAt(String kg, String amount);
+
+  /// No description provided for @kgAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} kg'**
+  String kgAmount(String kg);
+
+  /// No description provided for @whatYouSold.
+  ///
+  /// In en, this message translates to:
+  /// **'What you sold'**
+  String get whatYouSold;
+
+  /// No description provided for @noSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing sold yet'**
+  String get noSales;
+
+  /// No description provided for @noSalesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'When Shine Gold buys your crop, the weight and the money show here.'**
+  String get noSalesHelp;
+
+  /// No description provided for @pointsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get pointsLabel;
+
+  /// No description provided for @pointsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 point} other{{count} points}}'**
+  String pointsCount(int count);
+
+  /// No description provided for @referralHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell another farmer about Shine Gold. When they join with your mobile number, points come to you.'**
+  String get referralHelp;
+
+  /// No description provided for @farmerJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joined'**
+  String farmerJoined(String name);
+
+  /// No description provided for @aFarmerJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'A farmer joined'**
+  String get aFarmerJoined;
+
+  /// No description provided for @usedOnOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Used on an order'**
+  String get usedOnOrder;
+
+  /// No description provided for @changedByOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed by the office'**
+  String get changedByOffice;
+
+  /// No description provided for @soilReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil report'**
+  String get soilReport;
+
+  /// No description provided for @waterReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Water report'**
+  String get waterReport;
+
+  /// No description provided for @soilAndWaterReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil and water reports'**
+  String get soilAndWaterReports;
+
+  /// No description provided for @noReports.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports yet'**
+  String get noReports;
+
+  /// No description provided for @noReportsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your executive adds soil and water test results here.'**
+  String get noReportsHelp;
+
+  /// No description provided for @whatItMeans.
+  ///
+  /// In en, this message translates to:
+  /// **'What it means'**
+  String get whatItMeans;
+
+  /// No description provided for @openReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the report'**
+  String get openReport;
+
+  /// No description provided for @harvestDateNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest date not set yet'**
+  String get harvestDateNotSet;
+
+  /// No description provided for @noFarmHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your farm is not here yet'**
+  String get noFarmHere;
+
+  /// No description provided for @noFarmHereHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your executive to add it.'**
+  String get noFarmHereHelp;
+
+  /// No description provided for @photosAndVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and videos'**
+  String get photosAndVideos;
+
+  /// No description provided for @photosAndVideosHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Other farms, and how to do things'**
+  String get photosAndVideosHelp;
+
+  /// No description provided for @playVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Play video'**
+  String get playVideo;
+
+  /// No description provided for @videosLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos'**
+  String get videosLabel;
+
+  /// No description provided for @noMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos or videos yet'**
+  String get noMedia;
+
+  /// No description provided for @noMediaHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shine Gold adds farm photos and videos here.'**
+  String get noMediaHelp;
+
+  /// No description provided for @pinLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN'**
+  String get pinLabel;
+
+  /// No description provided for @changePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get changePin;
+
+  /// No description provided for @currentPin.
+  ///
+  /// In en, this message translates to:
+  /// **'The PIN you use now'**
+  String get currentPin;
+
+  /// No description provided for @newPin.
+  ///
+  /// In en, this message translates to:
+  /// **'New PIN'**
+  String get newPin;
+
+  /// No description provided for @newPinHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose 6 numbers only you know.'**
+  String get newPinHelp;
+
+  /// No description provided for @pinTooEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'This PIN is easy to guess. Choose another one.'**
+  String get pinTooEasy;
+
+  /// No description provided for @pinChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN changed'**
+  String get pinChanged;
+
+  /// No description provided for @logoutNeedsPin.
+  ///
+  /// In en, this message translates to:
+  /// **'To sign in again you need signal and your PIN.'**
+  String get logoutNeedsPin;
+
+  /// No description provided for @farmerAppLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer app login'**
+  String get farmerAppLogin;
+
+  /// No description provided for @farmerAppLoginHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a PIN with the farmer. They sign in with {mobile} and this PIN.'**
+  String farmerAppLoginHelp(String mobile);
+
+  /// No description provided for @farmerAppLoginLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a login, or set a new PIN'**
+  String get farmerAppLoginLine;
+
+  /// No description provided for @savePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Save PIN'**
+  String get savePin;
+
+  /// No description provided for @farmerCanSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can sign in now'**
+  String farmerCanSignIn(String name);
+
   /// No description provided for @languageLabel.
   ///
   /// In en, this message translates to:
