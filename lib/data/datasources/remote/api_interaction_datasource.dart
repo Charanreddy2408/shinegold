@@ -15,17 +15,22 @@ class ApiInteractionDataSource implements InteractionDataSource {
   Future<List<FarmerInteraction>> listMine({
     String? search,
     InteractionStatus? status,
-  }) async {
-    final response = await _client.dio.get(
-      ApiEndpoints.myInteractions,
-      queryParameters: queryParams({
-        'search': search,
-        'status': status == null ? null : interactionStatusToApi(status),
-        'page_size': 100,
-      }),
-    );
-    return parseList(response.data, FarmerInteraction.fromJson);
-  }
+  }) =>
+      fetchAllPages(
+        (page) async {
+          final response = await _client.dio.get(
+            ApiEndpoints.myInteractions,
+            queryParameters: queryParams({
+              'search': search,
+              'status': status == null ? null : interactionStatusToApi(status),
+              'page': page,
+              'page_size': maxApiPageSize,
+            }),
+          );
+          return parsePaginated(response.data, FarmerInteraction.fromJson);
+        },
+        idOf: (lead) => lead.id,
+      );
 
   @override
   Future<FarmerInteraction> create(

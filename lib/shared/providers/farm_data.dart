@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/models/executive.dart';
 import '../../data/models/farm.dart';
 import '../../data/models/harvest_date_change.dart';
+import '../../data/models/interaction.dart';
 import '../../data/models/pending_visit.dart';
 import '../../data/models/visit.dart';
 import '../../data/models/visit_form.dart';
@@ -126,6 +127,15 @@ final visitFormProvider = StateNotifierProvider.family<
   (ref, id) => _saved(
     ref,
     (_) => ref.read(visitRepositoryProvider).getVisitFormContext(id),
+  ),
+);
+
+/// Farmers this person hopes to bring in.
+final SavedProvider<List<FarmerInteraction>> leadsProvider =
+    StateNotifierProvider(
+  (ref) => _saved(
+    ref,
+    (_) => ref.read(interactionRepositoryProvider).listMine(),
   ),
 );
 
