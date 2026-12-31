@@ -870,7 +870,7 @@
   "farmsForToday": "Farms for today",
   "tapToViewDetails": "Tap to view details",
   "harvest": "Harvest",
-  "assignedFarmsCount": "{count} assigned farms",
+  "assignedFarmsCount": "{count, plural, one{1 farm} other{{count} farms}}",
   "@assignedFarmsCount": {
     "placeholders": {
       "count": {
@@ -885,11 +885,11 @@
   "nearbyFirst": "Nearby first",
   "farthestFirst": "Farthest first",
   "nameAZ": "Name A-Z",
-  "searchFarmFarmerMobile": "Search farm, farmer, mobile...",
+  "searchFarmFarmerMobile": "Search farm, farmer or mobile",
   "tryAdjustingFilters": "Try adjusting your search or filters",
-  "clearFilters": "Clear Filters",
+  "clearFilters": "Clear filters",
   "nearbyFarmsTitle": "Nearby Farms",
-  "unassignedFarmsWithinKm": "{count} unassigned farms within 70 km",
+  "unassignedFarmsWithinKm": "{count, plural, one{1 farm within 70 km} other{{count} farms within 70 km}}",
   "@unassignedFarmsWithinKm": {
     "placeholders": {
       "count": {
@@ -897,7 +897,7 @@
       }
     }
   },
-  "noNearbyInvitations": "No nearby invitations",
+  "noNearbyInvitations": "No farms waiting nearby",
   "unassignedFarmsDescription": "Unassigned farms within 70 km of your home location will appear here. Set your home location in Profile if needed.",
   "farmerPrefix": "Farmer: {name}",
   "@farmerPrefix": {
@@ -915,7 +915,7 @@
       }
     }
   },
-  "acceptAssignment": "Accept Assignment",
+  "acceptAssignment": "Accept farm",
   "farmAddedToYourFarms": "{farmName} added to your farms",
   "@farmAddedToYourFarms": {
     "placeholders": {
@@ -1267,6 +1267,28 @@
   "min3Pins": "Min 3 pins",
   "undoLabel": "Undo",
   "clearLabel": "Clear",
+  "turnOnLabel": "Turn on",
+  "filterToVisit": "To visit",
+  "kmShort": "{km} km",
+  "@kmShort": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "turnOnLocationForNearest": "Turn on location to see the nearest farms first.",
+  "farmNotAccepted": "{farm} was not accepted. {reason}",
+  "@farmNotAccepted": {
+    "placeholders": {
+      "farm": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "farmsToVisitCount": "{count, plural, one{1 farm to visit} other{{count} farms to visit}}",
   "@farmsToVisitCount": {
     "placeholders": {

@@ -1624,7 +1624,13 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String assignedFarmsCount(int count) {
-    return '$count కేటాయించిన ఫారమ్‌లు';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ఫారమ్‌లు',
+      one: '1 ఫారమ్',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1649,7 +1655,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get nameAZ => 'పేరు A–Z';
 
   @override
-  String get searchFarmFarmerMobile => 'ఫారమ్, రైతు, మొబైల్ వెతకండి...';
+  String get searchFarmFarmerMobile => 'ఫారమ్, రైతు, మొబైల్ వెతకండి';
 
   @override
   String get tryAdjustingFilters => 'మీ శోధన లేదా ఫిల్టర్‌లను సర్దుబాటు చేయండి';
@@ -1662,11 +1668,17 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String unassignedFarmsWithinKm(int count) {
-    return '70 కి.మీ లోపల $count కేటాయించని ఫారమ్‌లు';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '70 కి.మీ లోపల $count ఫారమ్‌లు',
+      one: '70 కి.మీ లోపల 1 ఫారమ్',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get noNearbyInvitations => 'సమీపంలో ఆహ్వానాలు లేవు';
+  String get noNearbyInvitations => 'సమీపంలో ఎదురుచూస్తున్న ఫారమ్‌లు లేవు';
 
   @override
   String get unassignedFarmsDescription =>
@@ -1683,7 +1695,7 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get acceptAssignment => 'అసైన్‌మెంట్ అంగీకరించు';
+  String get acceptAssignment => 'ఫారమ్ అంగీకరించండి';
 
   @override
   String farmAddedToYourFarms(String farmName) {
@@ -2260,6 +2272,26 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get clearLabel => 'క్లియర్';
+
+  @override
+  String get turnOnLabel => 'ఆన్ చేయండి';
+
+  @override
+  String get filterToVisit => 'చూడాలి';
+
+  @override
+  String kmShort(String km) {
+    return '$km కి.మీ';
+  }
+
+  @override
+  String get turnOnLocationForNearest =>
+      'దగ్గరి ఫారమ్‌లు ముందు కనిపించాలంటే లొకేషన్ ఆన్ చేయండి.';
+
+  @override
+  String farmNotAccepted(String farm, String reason) {
+    return '$farm అంగీకరించబడలేదు. $reason';
+  }
 
   @override
   String farmsToVisitCount(int count) {

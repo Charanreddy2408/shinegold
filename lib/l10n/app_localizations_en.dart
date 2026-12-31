@@ -1618,7 +1618,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String assignedFarmsCount(int count) {
-    return '$count assigned farms';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farms',
+      one: '1 farm',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1643,24 +1649,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nameAZ => 'Name A-Z';
 
   @override
-  String get searchFarmFarmerMobile => 'Search farm, farmer, mobile...';
+  String get searchFarmFarmerMobile => 'Search farm, farmer or mobile';
 
   @override
   String get tryAdjustingFilters => 'Try adjusting your search or filters';
 
   @override
-  String get clearFilters => 'Clear Filters';
+  String get clearFilters => 'Clear filters';
 
   @override
   String get nearbyFarmsTitle => 'Nearby Farms';
 
   @override
   String unassignedFarmsWithinKm(int count) {
-    return '$count unassigned farms within 70 km';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farms within 70 km',
+      one: '1 farm within 70 km',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get noNearbyInvitations => 'No nearby invitations';
+  String get noNearbyInvitations => 'No farms waiting nearby';
 
   @override
   String get unassignedFarmsDescription =>
@@ -1677,7 +1689,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get acceptAssignment => 'Accept Assignment';
+  String get acceptAssignment => 'Accept farm';
 
   @override
   String farmAddedToYourFarms(String farmName) {
@@ -2246,6 +2258,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearLabel => 'Clear';
+
+  @override
+  String get turnOnLabel => 'Turn on';
+
+  @override
+  String get filterToVisit => 'To visit';
+
+  @override
+  String kmShort(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get turnOnLocationForNearest =>
+      'Turn on location to see the nearest farms first.';
+
+  @override
+  String farmNotAccepted(String farm, String reason) {
+    return '$farm was not accepted. $reason';
+  }
 
   @override
   String farmsToVisitCount(int count) {

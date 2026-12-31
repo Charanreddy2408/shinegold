@@ -1622,7 +1622,13 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String assignedFarmsCount(int count) {
-    return '$count ನಿಯೋಜಿತ ಫಾರ್ಮ್‌ಗಳು';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಫಾರ್ಮ್‌ಗಳು',
+      one: '1 ಫಾರ್ಮ್',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1647,7 +1653,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get nameAZ => 'ಹೆಸರು A-Z';
 
   @override
-  String get searchFarmFarmerMobile => 'ಫಾರ್ಮ್, ರೈತ, ಮೊಬೈಲ್ ಹುಡುಕಿ...';
+  String get searchFarmFarmerMobile => 'ಫಾರ್ಮ್, ರೈತ, ಮೊಬೈಲ್ ಹುಡುಕಿ';
 
   @override
   String get tryAdjustingFilters =>
@@ -1661,11 +1667,17 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String unassignedFarmsWithinKm(int count) {
-    return '70 ಕಿ.ಮೀ ಒಳಗೆ $count ನಿಯೋಜಿಸದ ಫಾರ್ಮ್‌ಗಳು';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '70 ಕಿ.ಮೀ ಒಳಗೆ $count ಫಾರ್ಮ್‌ಗಳು',
+      one: '70 ಕಿ.ಮೀ ಒಳಗೆ 1 ಫಾರ್ಮ್',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get noNearbyInvitations => 'ಹತ್ತಿರದಲ್ಲಿ ಆಮಂತ್ರಣಗಳಿಲ್ಲ';
+  String get noNearbyInvitations => 'ಹತ್ತಿರದಲ್ಲಿ ಕಾಯುತ್ತಿರುವ ಫಾರ್ಮ್‌ಗಳಿಲ್ಲ';
 
   @override
   String get unassignedFarmsDescription =>
@@ -1682,7 +1694,7 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get acceptAssignment => 'ನಿಯೋಜನೆ ಸ್ವೀಕರಿಸಿ';
+  String get acceptAssignment => 'ಫಾರ್ಮ್ ಸ್ವೀಕರಿಸಿ';
 
   @override
   String farmAddedToYourFarms(String farmName) {
@@ -2254,6 +2266,26 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get clearLabel => 'ತೆರವುಗೊಳಿಸಿ';
+
+  @override
+  String get turnOnLabel => 'ಆನ್ ಮಾಡಿ';
+
+  @override
+  String get filterToVisit => 'ನೋಡಬೇಕು';
+
+  @override
+  String kmShort(String km) {
+    return '$km ಕಿ.ಮೀ';
+  }
+
+  @override
+  String get turnOnLocationForNearest =>
+      'ಹತ್ತಿರದ ಫಾರ್ಮ್‌ಗಳು ಮೊದಲು ಕಾಣಲು ಲೊಕೇಶನ್ ಆನ್ ಮಾಡಿ.';
+
+  @override
+  String farmNotAccepted(String farm, String reason) {
+    return '$farm ಸ್ವೀಕರಿಸಲಾಗಿಲ್ಲ. $reason';
+  }
 
   @override
   String farmsToVisitCount(int count) {

@@ -3025,7 +3025,7 @@ abstract class AppLocalizations {
   /// No description provided for @assignedFarmsCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} assigned farms'**
+  /// **'{count, plural, one{1 farm} other{{count} farms}}'**
   String assignedFarmsCount(int count);
 
   /// No description provided for @nearbyUnassignedFarms.
@@ -3073,7 +3073,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchFarmFarmerMobile.
   ///
   /// In en, this message translates to:
-  /// **'Search farm, farmer, mobile...'**
+  /// **'Search farm, farmer or mobile'**
   String get searchFarmFarmerMobile;
 
   /// No description provided for @tryAdjustingFilters.
@@ -3085,7 +3085,7 @@ abstract class AppLocalizations {
   /// No description provided for @clearFilters.
   ///
   /// In en, this message translates to:
-  /// **'Clear Filters'**
+  /// **'Clear filters'**
   String get clearFilters;
 
   /// No description provided for @nearbyFarmsTitle.
@@ -3097,13 +3097,13 @@ abstract class AppLocalizations {
   /// No description provided for @unassignedFarmsWithinKm.
   ///
   /// In en, this message translates to:
-  /// **'{count} unassigned farms within 70 km'**
+  /// **'{count, plural, one{1 farm within 70 km} other{{count} farms within 70 km}}'**
   String unassignedFarmsWithinKm(int count);
 
   /// No description provided for @noNearbyInvitations.
   ///
   /// In en, this message translates to:
-  /// **'No nearby invitations'**
+  /// **'No farms waiting nearby'**
   String get noNearbyInvitations;
 
   /// No description provided for @unassignedFarmsDescription.
@@ -3127,7 +3127,7 @@ abstract class AppLocalizations {
   /// No description provided for @acceptAssignment.
   ///
   /// In en, this message translates to:
-  /// **'Accept Assignment'**
+  /// **'Accept farm'**
   String get acceptAssignment;
 
   /// No description provided for @farmAddedToYourFarms.
@@ -4113,6 +4113,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get clearLabel;
+
+  /// No description provided for @turnOnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get turnOnLabel;
+
+  /// No description provided for @filterToVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'To visit'**
+  String get filterToVisit;
+
+  /// No description provided for @kmShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String kmShort(String km);
+
+  /// No description provided for @turnOnLocationForNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location to see the nearest farms first.'**
+  String get turnOnLocationForNearest;
+
+  /// No description provided for @farmNotAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{farm} was not accepted. {reason}'**
+  String farmNotAccepted(String farm, String reason);
 
   /// No description provided for @farmsToVisitCount.
   ///
