@@ -20,7 +20,7 @@ class ShineShell extends StatefulWidget {
     required this.onTap,
     required this.items,
     required this.tabs,
-    required this.onSearch,
+    this.onSearch,
     this.busy,
   });
 
@@ -41,7 +41,9 @@ class ShineShell extends StatefulWidget {
 
   /// Thin line across the top while something syncs.
   final Widget? busy;
-  final Future<void> Function() onSearch;
+
+  /// Left out where there is little enough to see at a glance.
+  final Future<void> Function()? onSearch;
 
   @override
   State<ShineShell> createState() => _ShineShellState();
@@ -70,10 +72,11 @@ class _ShineShellState extends State<ShineShell> {
   }
 
   Future<void> _search() async {
-    if (_searching) return;
+    final search = widget.onSearch;
+    if (_searching || search == null) return;
     _searching = true;
     try {
-      await widget.onSearch();
+      await search();
     } finally {
       _searching = false;
     }
@@ -88,7 +91,7 @@ class _ShineShellState extends State<ShineShell> {
       children: [
         Positioned.fill(
           child: _SearchScope(
-            onSearch: wide ? null : _search,
+            onSearch: wide || widget.onSearch == null ? null : _search,
             child: _TabStack(index: currentIndex, children: tabs),
           ),
         ),
@@ -128,8 +131,10 @@ class _ShineShellState extends State<ShineShell> {
                       child: Column(
                         children: [
                           const SizedBox(height: AppSpacing.lg),
-                          _RailSearch(onTap: _search),
-                          const SizedBox(height: AppSpacing.sm),
+                          if (widget.onSearch != null) ...[
+                            _RailSearch(onTap: _search),
+                            const SizedBox(height: AppSpacing.sm),
+                          ],
                           for (final button in buttons)
                             SizedBox(height: 72, child: button),
                         ],
