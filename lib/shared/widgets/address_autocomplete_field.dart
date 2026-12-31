@@ -102,6 +102,7 @@ class _AddressAutocompleteFieldState
             labelText: widget.label ?? l10n.address,
             hintText: l10n.searchVillageDistrict,
             errorMaxLines: 3,
+            prefixIcon: const Icon(Icons.place_outlined),
           ),
         ),
         if (_places != null)
