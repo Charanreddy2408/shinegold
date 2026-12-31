@@ -12,11 +12,16 @@ class ApiFarmerDataSource implements FarmerDataSource {
 
   @override
   Future<List<FarmerWithFarms>> list() async {
-    final response = await _client.dio.get(
-      ApiEndpoints.farmers,
-      queryParameters: {'page_size': 100},
+    return fetchAllPages(
+      (page) async {
+        final response = await _client.dio.get(
+          ApiEndpoints.farmers,
+          queryParameters: {'page': page, 'page_size': maxApiPageSize},
+        );
+        return parsePaginated(response.data, _fromListItem);
+      },
+      idOf: (item) => item.farmer.id,
     );
-    return parseList(response.data, _fromListItem);
   }
 
   @override

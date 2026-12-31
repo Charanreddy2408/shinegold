@@ -14,7 +14,6 @@ import '../../data/datasources/remote/api_dashboard_datasource.dart';
 import '../../data/datasources/remote/api_executive_datasource.dart';
 import '../../data/datasources/remote/api_farm_datasource.dart';
 import '../../data/datasources/remote/api_farmer_datasource.dart';
-import '../../data/datasources/remote/api_harvest_datasource.dart';
 import '../../data/datasources/remote/api_interaction_datasource.dart';
 import '../../data/datasources/remote/api_visit_datasource.dart';
 import '../../data/datasources/mock/mock_interaction_datasource.dart';
@@ -24,7 +23,6 @@ import '../../data/repositories/dashboard_repository.dart';
 import '../../data/repositories/executive_repository.dart';
 import '../../data/repositories/farm_repository.dart';
 import '../../data/repositories/farmer_repository.dart';
-import '../../data/repositories/harvest_repository.dart';
 import '../../data/repositories/interaction_repository.dart';
 import '../../data/repositories/visit_repository.dart';
 
@@ -67,11 +65,6 @@ final farmerDataSourceProvider = Provider<FarmerDataSource>((ref) {
   return ApiFarmerDataSource(ref.watch(dioClientProvider));
 });
 
-final harvestDataSourceProvider = Provider<HarvestDataSource>((ref) {
-  if (AppConfig.useMockData) return MockHarvestDataSource();
-  return ApiHarvestDataSource(ref.watch(dioClientProvider));
-});
-
 final interactionDataSourceProvider = Provider<InteractionDataSource>((ref) {
   if (AppConfig.useMockData) return MockInteractionDataSource();
   return ApiInteractionDataSource(ref.watch(dioClientProvider));
@@ -110,10 +103,6 @@ final executiveRepositoryProvider = Provider<ExecutiveRepository>((ref) {
 
 final farmerRepositoryProvider = Provider<FarmerRepository>((ref) {
   return FarmerRepository(ref.watch(farmerDataSourceProvider));
-});
-
-final harvestRepositoryProvider = Provider<HarvestRepository>((ref) {
-  return HarvestRepository(ref.watch(harvestDataSourceProvider));
 });
 
 final interactionRepositoryProvider = Provider<InteractionRepository>((ref) {

@@ -204,6 +204,16 @@ class MockFarmDataSource implements FarmDataSource {
     String mode = 'replace',
   }) async {
     await Future<void>.delayed(AppConfig.mockNetworkDelay);
+    final index = _farms.indexWhere((f) => f.id == farmId);
+    if (index >= 0) {
+      _farms[index] = _farms[index].copyWith(
+        assignedExecutives: [
+          for (final e in MockSeedData.executives)
+            if (executiveIds.contains(e.id))
+              AssignedExecutive(id: e.id, name: e.name),
+        ],
+      );
+    }
     return executiveIds;
   }
 

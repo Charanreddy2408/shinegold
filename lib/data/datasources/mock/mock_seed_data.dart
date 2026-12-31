@@ -358,20 +358,6 @@ class MockSeedData {
         ),
       ];
 
-  static List<Harvest> get harvests => farms
-      .map(
-        (f) => Harvest(
-          id: 'harvest-${f.id}',
-          farmId: f.id,
-          farmName: f.name,
-          crop: f.crop,
-          harvestDate: f.harvestDate,
-          harvestType: f.harvestType,
-          status: f.harvestStatus,
-        ),
-      )
-      .toList();
-
   static const mcqQuestions = [
     McqQuestion(
       id: 'q1',

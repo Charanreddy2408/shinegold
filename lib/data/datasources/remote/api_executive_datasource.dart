@@ -1,9 +1,7 @@
 import '../../../core/network/api_endpoints.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/network/json_helpers.dart';
-import '../../models/enums.dart';
 import '../../models/executive.dart';
-import '../../models/farm.dart';
 import '../contracts.dart';
 
 class ApiExecutiveDataSource implements ExecutiveDataSource {
@@ -13,11 +11,16 @@ class ApiExecutiveDataSource implements ExecutiveDataSource {
 
   @override
   Future<List<Executive>> list() async {
-    final response = await _client.dio.get(
-      ApiEndpoints.users,
-      queryParameters: {'page_size': 100},
+    return fetchAllPages(
+      (page) async {
+        final response = await _client.dio.get(
+          ApiEndpoints.users,
+          queryParameters: {'page': page, 'page_size': maxApiPageSize},
+        );
+        return parsePaginated(response.data, Executive.fromJson);
+      },
+      idOf: (executive) => executive.id,
     );
-    return parseList(response.data, Executive.fromJson);
   }
 
   @override
@@ -50,36 +53,9 @@ class ApiExecutiveDataSource implements ExecutiveDataSource {
   }
 
   @override
-  Future<Executive> toggleBlock(String id) async {
-    final detail = await _client.dio.get(ApiEndpoints.userById(id));
-    final isBlocked =
-        (detail.data as Map<String, dynamic>)['is_blocked'] as bool? ?? false;
-
-    await _client.dio.patch(
-      ApiEndpoints.blockUser(id),
-      data: {'is_blocked': !isBlocked},
-    );
-
-    final executives = await list();
-    return executives.firstWhere(
-      (e) => e.id == id,
-      orElse: () => Executive(
-        id: id,
-        employeeId: '',
-        name: '',
-        mobile: '',
-        status: !isBlocked ? ExecutiveStatus.blocked : ExecutiveStatus.active,
-      ),
-    );
-  }
-
-  @override
-  Future<List<Farm>> getVisitHistoryFarms(String executiveId) async {
-    final response = await _client.dio.get(ApiEndpoints.userById(executiveId));
-    final data = response.data as Map<String, dynamic>;
-    final farms = data['assigned_farms'] as List<dynamic>? ?? [];
-    return farms
-        .map((e) => Farm.fromSummaryJson(e as Map<String, dynamic>))
-        .toList();
-  }
+  Future<void> setBlocked(String id, {required bool blocked}) =>
+      _client.dio.patch(
+        ApiEndpoints.blockUser(id),
+        data: {'is_blocked': blocked},
+      );
 }

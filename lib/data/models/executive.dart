@@ -83,47 +83,6 @@ class FarmerWithFarms {
   final List<Farm> farms;
 }
 
-class Harvest {
-  const Harvest({
-    required this.id,
-    required this.farmId,
-    required this.farmName,
-    required this.crop,
-    required this.harvestDate,
-    required this.harvestType,
-    required this.status,
-  });
-
-  final String id;
-  final String farmId;
-  final String farmName;
-  final String crop;
-  final DateTime harvestDate;
-  final String harvestType;
-  final HarvestStatus status;
-
-  factory Harvest.fromJson(Map<String, dynamic> json) => Harvest(
-        id: json['id'] as String? ?? json['farm_id'] as String,
-        farmId: json['farm_id'] as String,
-        farmName: json['farm_name'] as String,
-        crop: json['crop'] as String,
-        harvestDate: DateTime.parse(json['harvest_date'] as String),
-        harvestType: json['harvest_type'] as String? ?? '',
-        status: json['status'] is String
-            ? _parseHarvestStatus(json['status'] as String)
-            : HarvestStatus.upcoming,
-      );
-
-  static HarvestStatus _parseHarvestStatus(String value) {
-    switch (value) {
-      case 'in_progress':
-        return HarvestStatus.inProgress;
-      default:
-        return HarvestStatus.values.byName(value);
-    }
-  }
-}
-
 class DashboardStats {
   const DashboardStats({
     required this.totalFarms,

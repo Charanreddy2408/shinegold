@@ -1,6 +1,5 @@
 import '../datasources/contracts.dart';
 import '../models/executive.dart';
-import '../models/farm.dart';
 
 class ExecutiveRepository {
   ExecutiveRepository(this._dataSource);
@@ -14,8 +13,7 @@ class ExecutiveRepository {
   Future<Executive> create(CreateExecutiveRequest request) =>
       _dataSource.create(request);
 
-  Future<Executive> toggleBlock(String id) => _dataSource.toggleBlock(id);
-
-  Future<List<Farm>> getVisitHistoryFarms(String executiveId) =>
-      _dataSource.getVisitHistoryFarms(executiveId);
+  /// A blocked executive is signed out and cannot sign in again.
+  Future<void> setBlocked(String id, {required bool blocked}) =>
+      _dataSource.setBlocked(id, blocked: blocked);
 }

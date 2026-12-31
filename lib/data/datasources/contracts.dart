@@ -154,18 +154,12 @@ abstract class ExecutiveDataSource {
   Future<List<Executive>> list();
   Future<Executive> getById(String id);
   Future<Executive> create(CreateExecutiveRequest request);
-  Future<Executive> toggleBlock(String id);
-  Future<List<Farm>> getVisitHistoryFarms(String executiveId);
+  Future<void> setBlocked(String id, {required bool blocked});
 }
 
 abstract class FarmerDataSource {
   Future<List<FarmerWithFarms>> list();
   Future<FarmerWithFarms?> getById(String id);
-}
-
-abstract class HarvestDataSource {
-  Future<List<Harvest>> getByMonth(DateTime month);
-  Future<List<Harvest>> getAll();
 }
 
 abstract class InteractionDataSource {

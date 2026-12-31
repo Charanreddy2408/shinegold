@@ -9,7 +9,24 @@ class MockAuthDataSource implements AuthDataSource {
   bool _passwordResetApproved = false;
   User _signedIn = MockSeedData.executiveUser;
   String? _pendingResetEmployeeId;
-  final List<PasswordResetRequestItem> _resetRequests = [];
+  final List<PasswordResetRequestItem> _resetRequests = [
+    PasswordResetRequestItem(
+      id: 'mock-reset-a',
+      userId: MockSeedData.executives[1].id,
+      employeeId: MockSeedData.executives[1].employeeId,
+      userName: MockSeedData.executives[1].name,
+      status: 'pending',
+      requestedAt: DateTime.now().subtract(const Duration(hours: 3)),
+    ),
+    PasswordResetRequestItem(
+      id: 'mock-reset-b',
+      userId: MockSeedData.executives[0].id,
+      employeeId: MockSeedData.executives[0].employeeId,
+      userName: MockSeedData.executives[0].name,
+      status: 'completed',
+      requestedAt: DateTime.now().subtract(const Duration(days: 9)),
+    ),
+  ];
 
   @override
   Future<AuthSession> login(String employeeId, String password) async {

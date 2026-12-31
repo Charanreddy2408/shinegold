@@ -17,6 +17,22 @@ class PasswordResetRequestItem {
 
   bool get isPending => status == 'pending';
 
+  bool get isApproved => status == 'approved';
+
+  bool get isRejected => status == 'rejected';
+
+  /// The new password has been set.
+  bool get isCompleted => status == 'completed';
+
+  PasswordResetRequestItem approvedNow() => PasswordResetRequestItem(
+        id: id,
+        userId: userId,
+        employeeId: employeeId,
+        userName: userName,
+        status: 'approved',
+        requestedAt: requestedAt,
+      );
+
   factory PasswordResetRequestItem.fromJson(Map<String, dynamic> json) {
     final user = json['user'] as Map<String, dynamic>? ?? {};
     return PasswordResetRequestItem(

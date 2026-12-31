@@ -47,27 +47,13 @@ class MockExecutiveDataSource implements ExecutiveDataSource {
   }
 
   @override
-  Future<Executive> toggleBlock(String id) async {
+  Future<void> setBlocked(String id, {required bool blocked}) async {
     await Future<void>.delayed(AppConfig.mockNetworkDelay);
     final index = _executives.indexWhere((e) => e.id == id);
     if (index < 0) throw Exception('Executive not found');
-
-    final exec = _executives[index];
-    final updated = exec.copyWith(
-      status: exec.status == ExecutiveStatus.active
-          ? ExecutiveStatus.blocked
-          : ExecutiveStatus.active,
+    _executives[index] = _executives[index].copyWith(
+      status: blocked ? ExecutiveStatus.blocked : ExecutiveStatus.active,
     );
-    _executives[index] = updated;
-    return updated;
-  }
-
-  @override
-  Future<List<Farm>> getVisitHistoryFarms(String executiveId) async {
-    await Future<void>.delayed(AppConfig.mockNetworkDelay);
-    return MockSeedData.farms
-        .where((f) => f.assignedExecutiveId == executiveId)
-        .toList();
   }
 
   int get totalExecutives => _executives.length;
@@ -108,26 +94,6 @@ class MockFarmerDataSource implements FarmerDataSource {
   }
 }
 
-class MockHarvestDataSource implements HarvestDataSource {
-  @override
-  Future<List<Harvest>> getByMonth(DateTime month) async {
-    await Future<void>.delayed(AppConfig.mockNetworkDelay);
-    return MockSeedData.harvests
-        .where(
-          (h) =>
-              h.harvestDate.year == month.year &&
-              h.harvestDate.month == month.month,
-        )
-        .toList();
-  }
-
-  @override
-  Future<List<Harvest>> getAll() async {
-    await Future<void>.delayed(AppConfig.mockNetworkDelay);
-    return MockSeedData.harvests;
-  }
-}
-
 class MockDashboardDataSource implements DashboardDataSource {
   MockDashboardDataSource({
     required this.farmCount,
@@ -150,6 +116,7 @@ class MockDashboardDataSource implements DashboardDataSource {
       totalExecutives: executiveCount(),
       totalVisits: visitCount(),
       farmersOnboarded: onboardedCount(),
+      totalAcres: MockSeedData.farms.fold(0, (sum, f) => sum + f.totalAcres),
     );
   }
 
