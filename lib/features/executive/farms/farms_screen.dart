@@ -1,8 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../shared/utils/enum_l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
@@ -10,20 +11,22 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/enums.dart';
 import '../../../data/models/farm.dart';
 import '../../../shared/providers/app_remote_config_provider.dart';
-import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
+import '../../../shared/providers/executive_tab_provider.dart';
+import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/location_provider.dart';
-import '../../../shared/providers/repository_providers.dart';
-import '../../../shared/utils/async_ui.dart';
+import '../../../shared/utils/enum_l10n.dart';
+import '../../../shared/utils/farm_filters.dart';
+import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/location_coords.dart';
-import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
+import '../../../shared/widgets/choice_row.dart';
 import '../../../shared/widgets/farm_card.dart';
+import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_sheet.dart';
 import '../../../shared/widgets/ux_components.dart';
-import '../../../shared/utils/l10n_ext.dart';
 
 class FarmsScreen extends ConsumerStatefulWidget {
   const FarmsScreen({super.key});
@@ -33,95 +36,42 @@ class FarmsScreen extends ConsumerStatefulWidget {
 }
 
 class _FarmsScreenState extends ConsumerState<FarmsScreen> {
-  final _searchController = TextEditingController();
-  final _searchDebounce = Debouncer();
-  final _loadGen = LoadGeneration();
-  FarmFilter _filter = const FarmFilter();
-  List<Farm> _farms = [];
-  bool _initialLoading = true;
-  bool _refreshing = false;
-  String? _error;
+  final _search = TextEditingController();
+  final _scroll = ScrollController();
+  QuickFarmFilter _filter = QuickFarmFilter.all;
+  SortOrder _order = SortOrder.nearbyToFarthest;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await ref.read(locationProvider.notifier).requestLocation();
-      if (mounted) _loadFarms(isRefresh: false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(ref.read(farmsProvider.notifier).ensure());
     });
-    _searchController.addListener(_onSearchChanged);
-  }
-
-  void _onSearchChanged() {
-    _searchDebounce.run(() => _loadFarms(isRefresh: _farms.isNotEmpty));
   }
 
   @override
   void dispose() {
-    _searchController.removeListener(_onSearchChanged);
-    _searchDebounce.dispose();
-    _searchController.dispose();
+    _search.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
-  Future<void> _loadFarms({bool isRefresh = true}) async {
-    final gen = _loadGen.next();
-    if (mounted) {
-      setState(() {
-        if (_farms.isEmpty) {
-          _initialLoading = true;
-        } else {
-          _refreshing = true;
-        }
-        _error = null;
-      });
-    }
-    try {
-      final loc = ref.read(locationProvider);
-      final user = ref.read(currentUserProvider);
-      final coords = resolveLocationCoords(
-        devicePosition: loc.position,
-        user: user,
-      );
-      final filter = _filter.copyWith(search: _searchController.text);
-      final farms = await ref.read(farmRepositoryProvider).getFarms(
-            filter,
-            userLat: coords.latitude,
-            userLng: coords.longitude,
-            recentVisitWindowDays:
-                ref.read(appRemoteConfigProvider).farmVisitCooldownDays,
-          );
-      if (!mounted || !_loadGen.isCurrent(gen)) return;
-      setState(() {
-        _farms = farms;
-        _initialLoading = false;
-        _refreshing = false;
-      });
-    } catch (e) {
-      if (!mounted || !_loadGen.isCurrent(gen)) return;
-      setState(() {
-        _initialLoading = false;
-        _refreshing = false;
-        _error = _formatError(e);
-      });
-    }
+  Future<void> _refresh() => ref.read(farmsProvider.notifier).refresh();
+
+  /// New results start from the top.
+  void _narrow(VoidCallback change) {
+    setState(change);
+    if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  String _formatError(Object e) => formatApiError(e);
+  void _clear() => _narrow(() {
+        _search.clear();
+        _filter = QuickFarmFilter.all;
+      });
 
-  void _setQuickFilter(QuickFarmFilter? filter) {
-    setState(() {
-      _filter = _filter.copyWith(
-        quickFilter: filter,
-        clearQuickFilter: filter == null,
-      );
-    });
-    _loadFarms(isRefresh: _farms.isNotEmpty);
-  }
-
-  Future<void> _showFilters() async {
+  Future<void> _chooseOrder() async {
     // Chosen in the sheet and applied only by its button.
-    var order = _filter.sortOrder;
+    var order = _order;
     final applied = await showShineSheet<bool>(
       context: context,
       title: context.l10n.filters,
@@ -135,7 +85,7 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
                 RadioListTile<SortOrder>(
                   value: option,
                   contentPadding: EdgeInsets.zero,
-                  title: Text(_sortLabel(context, option)),
+                  title: Text(_orderLabel(option)),
                 ),
             ],
           ),
@@ -146,149 +96,225 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
         onPressed: () => Navigator.pop(sheet, true),
       ),
     );
-    if (applied != true || !mounted || order == _filter.sortOrder) return;
-    setState(() => _filter = _filter.copyWith(sortOrder: order));
-    await _loadFarms(isRefresh: _farms.isNotEmpty);
+    if (applied != true || !mounted || order == _order) return;
+    _narrow(() => _order = order);
   }
 
-  String _sortLabel(BuildContext context, SortOrder s) {
-    switch (s) {
-      case SortOrder.nearbyToFarthest:
-        return context.l10n.sortNearby;
-      case SortOrder.farthestToNearby:
-        return context.l10n.sortFarthest;
-      case SortOrder.nameAsc:
-        return context.l10n.sortName;
-    }
-  }
+  String _orderLabel(SortOrder order) => switch (order) {
+        SortOrder.nearbyToFarthest => context.l10n.sortNearby,
+        SortOrder.farthestToNearby => context.l10n.sortFarthest,
+        SortOrder.nameAsc => context.l10n.sortName,
+      };
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<int>(appRefreshProvider, (previous, next) {
-      if (previous != null && previous != next) {
-        _loadFarms(isRefresh: true);
-      }
-    });
-
-    final loc = ref.watch(locationProvider);
-    final user = ref.watch(currentUserProvider);
-    final coords = resolveLocationCoords(
-      devicePosition: loc.position,
-      user: user,
+    final l10n = context.l10n;
+    final saved = ref.watch(farmsProvider);
+    final all = saved.data ?? const <Farm>[];
+    final query = FarmListQuery(
+      text: _search.text,
+      filter: _filter,
+      order: _order,
+      queued: {for (final v in ref.watch(queuedVisitsProvider)) v.farmId},
+      recentDays: ref.watch(
+        appRemoteConfigProvider.select((c) => c.farmVisitCooldownDays),
+      ),
+      now: DateTime.now(),
     );
-    final showLocationBanner =
-        !loc.loading && loc.error != null && !coords.hasCoords;
 
     return AppBackground(
       header: PageHeader(
-        title: context.l10n.navFarms,
-        subtitle: _initialLoading
-            ? context.l10n.loading
-            : context.l10n.assignedFarmsCount(_farms.length),
+        title: l10n.navFarms,
+        subtitle: saved.isFirstLoad
+            ? l10n.loading
+            : l10n.assignedFarmsCount(all.length),
         trailing: IconButton(
-          tooltip: context.l10n.nearbyUnassignedFarms,
-          onPressed: () => context.push(AppRoutes.farmInvitations),
+          tooltip: l10n.nearbyUnassignedFarms,
+          onPressed: () => unawaited(context.push(AppRoutes.farmInvitations)),
           icon: const Icon(Icons.explore_outlined),
         ),
       ),
+      child: RefreshIndicator(
+        onRefresh: _refresh,
+        child: CustomScrollView(
+          controller: _scroll,
+          physics: const AlwaysScrollableScrollPhysics(),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          slivers: [
+            SliverToBoxAdapter(
+              child: SavedNotice(saved: saved, onRetry: _refresh),
+            ),
+            // Leaves with the list and comes back on the first scroll up.
+            if (saved.isFirstLoad || all.isNotEmpty)
+              SliverFloatingHeader(child: _controls(all, query)),
+            ..._body(saved.isFirstLoad, saved.error, all, query),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _controls(List<Farm> all, FarmListQuery query) {
+    return ColoredBox(
+      color: AppColors.canvas,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SoftRefreshBar(visible: _refreshing),
-          if (showLocationBanner)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: FriendlyErrorBanner(
-                message: loc.error!,
-                icon: Icons.location_off_outlined,
-                onRetry: () async {
-                  await ref.read(locationProvider.notifier).requestLocation();
-                  if (mounted) _loadFarms(isRefresh: true);
-                },
-              ),
-            ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.sm,
+              AppSpacing.lg,
+              AppSpacing.sm,
+            ),
             child: ShineSearchBar(
-              controller: _searchController,
+              controller: _search,
               hint: context.l10n.searchFarmFarmerMobile,
-              onFilterTap: _showFilters,
+              onChanged: (_) => _narrow(() {}),
+              onFilterTap: _chooseOrder,
+              filterActive: _order != SortOrder.nearbyToFarthest,
             ),
           ),
-          SizedBox(
-            height: 44,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              children: QuickFarmFilter.values.map((f) {
-                final selected = _filter.quickFilter == f ||
-                    (f == QuickFarmFilter.all && _filter.quickFilter == null);
-                return Padding(
-                  padding: const EdgeInsets.only(right: AppSpacing.sm),
-                  child: FilterChip(
-                    label: Text(f.localized(context.l10n)),
-                    selected: selected,
-                    onSelected: (_) => _setQuickFilter(
-                      f == QuickFarmFilter.all ? null : f,
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
+          ChoiceRow<QuickFarmFilter>(
+            values: QuickFarmFilter.values,
+            selected: _filter,
+            label: (filter) => _chipLabel(filter, all, query),
+            onSelected: (filter) => _narrow(() => _filter = filter),
           ),
-          SizedBox(height: 4),
-          Expanded(
-            child: _initialLoading
-                ? const ListLoadingSkeleton()
-                : _error != null && _farms.isEmpty
-                    ? Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: FriendlyErrorBanner(
-                          message: _error!,
-                          onRetry: () => _loadFarms(isRefresh: false),
-                        ),
-                      )
-                    : _farms.isEmpty
-                        ? ShineEmptyState(
-                            icon: Icons.eco_outlined,
-                            title: context.l10n.noFarmsFound,
-                            subtitle: context.l10n.tryAdjustingFilters,
-                            action: ShineSecondaryButton(
-                              label: context.l10n.clearFilters,
-                              onPressed: () {
-                                _searchController.clear();
-                                setState(() => _filter = const FarmFilter());
-                                _loadFarms(isRefresh: false);
-                              },
-                            ),
-                          )
-                        : RefreshIndicator(
-                            onRefresh: _loadFarms,
-                            color: AppColors.primary,
-                            child: ListView.builder(
-                              padding: const EdgeInsets.all(16),
-                              physics: const AlwaysScrollableScrollPhysics(
-                                parent: BouncingScrollPhysics(),
-                              ),
-                              addRepaintBoundaries: true,
-                              itemCount: _farms.length,
-                              itemBuilder: (context, index) {
-                                return FarmCard(
-                                  farm: _farms[index],
-                                  onTap: () => context.push(
-                                    AppRoutes.farmDetail.replaceFirst(
-                                      ':id',
-                                      _farms[index].id,
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-          ),
+          const SizedBox(height: AppSpacing.sm),
         ],
       ),
     );
+  }
+
+  /// The count says whether a filter is worth opening.
+  String _chipLabel(
+    QuickFarmFilter filter,
+    List<Farm> all,
+    FarmListQuery query,
+  ) {
+    final name = filter.localized(context.l10n);
+    if (filter == QuickFarmFilter.all) return name;
+    final count = all.where((f) => query.matches(f, filter)).length;
+    return count == 0 ? name : '$name $count';
+  }
+
+  List<Widget> _body(
+    bool loading,
+    Object? error,
+    List<Farm> all,
+    FarmListQuery query,
+  ) {
+    final l10n = context.l10n;
+    const padding = EdgeInsets.fromLTRB(
+      AppSpacing.lg,
+      AppSpacing.xs,
+      AppSpacing.lg,
+      AppSpacing.xl,
+    );
+    Widget fill(Widget child) =>
+        SliverFillRemaining(hasScrollBody: false, child: child);
+
+    if (loading) {
+      return [
+        SliverPadding(
+          padding: padding,
+          sliver: SliverList.builder(
+            itemCount: 5,
+            itemBuilder: (_, __) => const FarmCardSkeleton(),
+          ),
+        ),
+      ];
+    }
+    if (all.isEmpty) {
+      return [
+        fill(
+          error != null
+              ? ShineEmptyState.error(
+                  context: context,
+                  message: formatApiError(error),
+                  onRetry: _refresh,
+                )
+              : ShineEmptyState(
+                  icon: Icons.eco_rounded,
+                  title: l10n.noFarmsAssignedYet,
+                  subtitle: l10n.noFarmsAssignedHint,
+                  action: ShinePrimaryButton(
+                    label: l10n.onboardFarm,
+                    icon: Icons.add_location_alt_rounded,
+                    onPressed: () => switchExecutiveTab(ref, 3),
+                  ),
+                ),
+        ),
+      ];
+    }
+
+    final farms = query.run(all);
+    if (farms.isEmpty) {
+      return [
+        fill(
+          ShineEmptyState(
+            icon: Icons.search_off_rounded,
+            title: l10n.noFarmsFound,
+            subtitle: l10n.tryAdjustingFilters,
+            action: ShineSecondaryButton(
+              label: l10n.clearFilters,
+              onPressed: _clear,
+            ),
+          ),
+        ),
+      ];
+    }
+    return [
+      if (_needsLocation())
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.xs,
+              AppSpacing.lg,
+              AppSpacing.md,
+            ),
+            child: FriendlyErrorBanner(
+              message: l10n.turnOnLocationForNearest,
+              icon: Icons.location_off_rounded,
+              actionLabel: l10n.turnOnLabel,
+              isError: false,
+              onRetry: () => unawaited(
+                ref.read(locationProvider.notifier).requestLocation(),
+              ),
+            ),
+          ),
+        ),
+      SliverPadding(
+        padding: padding,
+        sliver: SliverList.builder(
+          itemCount: farms.length,
+          itemBuilder: (context, index) {
+            final farm = farms[index];
+            return FarmCard(
+              key: ValueKey(farm.id),
+              farm: farm,
+              onTouch: () => preloadFarm(ref, farm.id),
+              onTap: () => unawaited(
+                context.push(
+                  AppRoutes.farmDetail.replaceFirst(':id', farm.id),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    ];
+  }
+
+  bool _needsLocation() {
+    final location = ref.watch(locationProvider);
+    return !location.loading &&
+        location.error != null &&
+        !resolveLocationCoords(
+          devicePosition: location.position,
+          user: ref.watch(currentUserProvider),
+        ).hasCoords;
   }
 }

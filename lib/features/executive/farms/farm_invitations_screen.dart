@@ -1,22 +1,28 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/animations/staggered_list.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/visit_form.dart';
+import '../../../shared/providers/app_refresh_provider.dart';
+import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/location_provider.dart';
 import '../../../shared/providers/repository_providers.dart';
-import '../../../shared/widgets/animated_loading.dart';
-import '../../../shared/widgets/app_background.dart';
-import '../../../shared/widgets/shine_buttons.dart';
-import '../../../shared/widgets/shine_empty_state.dart';
-import '../../../shared/widgets/ux_components.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/app_background.dart';
+import '../../../shared/widgets/farm_card.dart';
+import '../../../shared/widgets/farm_mark.dart';
+import '../../../shared/widgets/saved_notice.dart';
+import '../../../shared/widgets/shine_buttons.dart';
+import '../../../shared/widgets/shine_card.dart';
+import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_toast.dart';
 
+/// Farms nearby that no one looks after yet, ready to be taken on.
 class FarmInvitationsScreen extends ConsumerStatefulWidget {
   const FarmInvitationsScreen({super.key});
 
@@ -26,129 +32,122 @@ class FarmInvitationsScreen extends ConsumerStatefulWidget {
 }
 
 class _FarmInvitationsScreenState extends ConsumerState<FarmInvitationsScreen> {
-  List<FarmInvitation> _invitations = [];
-  bool _loading = true;
-  String? _error;
-  String? _acceptingId;
-
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(locationProvider.notifier).requestLocation();
-      _load();
+      if (!mounted) return;
+      unawaited(ref.read(locationProvider.notifier).requestLocation());
+      unawaited(ref.read(farmInvitationsProvider.notifier).ensure());
     });
   }
 
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
+  Future<void> _refresh() =>
+      ref.read(farmInvitationsProvider.notifier).refresh();
+
+  /// The card leaves at once. If the server says no, it comes back and the
+  /// message says why.
+  Future<void> _accept(FarmInvitation farm) async {
+    final l10n = context.l10n;
     try {
-      final loc = ref.read(locationProvider);
-      final items = await ref.read(farmRepositoryProvider).getFarmInvitations(
-            lat: loc.position?.latitude,
-            lng: loc.position?.longitude,
+      await ref.read(farmInvitationsProvider.notifier).change(
+            apply: (all) => [
+              for (final f in all)
+                if (f.id != farm.id) f,
+            ],
+            send: () async {
+              await ref
+                  .read(farmRepositoryProvider)
+                  .acceptFarmInvitation(farm.id);
+              if (!mounted) return;
+              showShineToast(context, l10n.farmAddedToYours(farm.name));
+            },
           );
-      if (mounted) {
-        setState(() {
-          _invitations = items;
-          _loading = false;
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _loading = false;
-          _error = formatApiError(e);
-        });
-      }
-    }
-  }
-
-  Future<void> _accept(FarmInvitation invitation) async {
-    setState(() => _acceptingId = invitation.id);
-    try {
-      await ref
-          .read(farmRepositoryProvider)
-          .acceptFarmInvitation(invitation.id);
-      if (!mounted) return;
-      showShineToast(context, context.l10n.farmAddedToYours(invitation.name));
-      await _load();
+      if (mounted) bumpAppRefresh(ref);
     } catch (e) {
       if (!mounted) return;
-      showShineToast(context, formatApiError(e), isError: true);
-    } finally {
-      if (mounted) setState(() => _acceptingId = null);
+      showShineToast(
+        context,
+        l10n.farmNotAccepted(farm.name, formatApiError(e)),
+        isError: true,
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final saved = ref.watch(farmInvitationsProvider);
+    final farms = saved.data;
+
     return Scaffold(
-      backgroundColor: AppColors.canvasDeep,
       body: AppBackground(
         header: PageHeader(
-          title: context.l10n.nearbyFarms,
-          subtitle: _loading
-              ? context.l10n.loading
-              : context.l10n.unassignedFarmsWithinKm(_invitations.length),
-          leading: IconButton(
-            onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(Icons.arrow_back_rounded),
-          ),
+          title: l10n.nearbyFarms,
+          subtitle: farms == null
+              ? (saved.error == null ? l10n.loading : null)
+              : l10n.unassignedFarmsWithinKm(farms.length),
+          leading: const BackButton(),
         ),
-        child: Column(
-          children: [
-            if (_error != null)
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: FriendlyErrorBanner(message: _error!, onRetry: _load),
+        child: RefreshIndicator(
+          onRefresh: _refresh,
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverToBoxAdapter(
+                child: SavedNotice(saved: saved, onRetry: _refresh),
               ),
-            Expanded(
-              child: _loading
-                  ? const ListLoadingSkeleton()
-                  : _invitations.isEmpty
-                      ? ShineEmptyState(
-                          icon: Icons.explore_off_rounded,
-                          title: context.l10n.noNearbyInvitations,
-                          subtitle: context.l10n.unassignedFarmsDescription,
-                          action: ShineSecondaryButton(
-                            label: context.l10n.refresh,
-                            onPressed: _load,
-                          ),
-                        )
-                      : RefreshIndicator(
-                          onRefresh: _load,
-                          color: AppColors.primary,
-                          child: ListView.builder(
-                            physics: const AlwaysScrollableScrollPhysics(
-                              parent: BouncingScrollPhysics(),
-                            ),
-                            padding: const EdgeInsets.all(16),
-                            itemCount: _invitations.length,
-                            itemBuilder: (context, index) {
-                              final item = _invitations[index];
-                              return StaggeredListItem(
-                                index: index,
-                                child: _InvitationCard(
-                                  invitation: item,
-                                  accepting: _acceptingId == item.id,
-                                  onAccept: () => _accept(item),
-                                  onTap: () => context.push(
-                                    AppRoutes.farmDetail.replaceFirst(
-                                      ':id',
-                                      item.id,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            },
+              if (farms == null && saved.error != null)
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: ShineEmptyState.error(
+                    context: context,
+                    message: formatApiError(saved.error!),
+                    onRetry: _refresh,
+                  ),
+                )
+              else if (farms != null && farms.isEmpty)
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: ShineEmptyState(
+                    icon: Icons.explore_off_rounded,
+                    title: l10n.noNearbyInvitations,
+                    subtitle: l10n.unassignedFarmsDescription,
+                    action: ShineSecondaryButton(
+                      label: l10n.refresh,
+                      onPressed: _refresh,
+                    ),
+                  ),
+                )
+              else
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.lg,
+                    AppSpacing.xs,
+                    AppSpacing.lg,
+                    AppSpacing.xxxl,
+                  ),
+                  sliver: SliverList.builder(
+                    itemCount: farms?.length ?? 4,
+                    itemBuilder: (context, index) {
+                      if (farms == null) return const FarmCardSkeleton();
+                      final farm = farms[index];
+                      return _InvitationCard(
+                        key: ValueKey(farm.id),
+                        farm: farm,
+                        onAccept: () => _accept(farm),
+                        onTouch: () => preloadFarm(ref, farm.id),
+                        onTap: () => unawaited(
+                          context.push(
+                            AppRoutes.farmDetail.replaceFirst(':id', farm.id),
                           ),
                         ),
-            ),
-          ],
+                      );
+                    },
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -157,84 +156,74 @@ class _FarmInvitationsScreenState extends ConsumerState<FarmInvitationsScreen> {
 
 class _InvitationCard extends StatelessWidget {
   const _InvitationCard({
-    required this.invitation,
-    required this.accepting,
+    super.key,
+    required this.farm,
     required this.onAccept,
     required this.onTap,
+    required this.onTouch,
   });
 
-  final FarmInvitation invitation;
-  final bool accepting;
+  final FarmInvitation farm;
   final VoidCallback onAccept;
   final VoidCallback onTap;
+  final VoidCallback onTouch;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: AppColors.cardDecoration(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  invitation.name,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                ),
-                const SizedBox(height: 4),
-                if (invitation.locationAddress != null)
-                  Text(
-                    invitation.locationAddress!,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                if (invitation.farmerName != null) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    context.l10n.farmerLabel(invitation.farmerName!),
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final lines = [
+      farm.farmerName ?? '',
+      farm.locationAddress ?? '',
+      if (farm.distanceKm != null)
+        l10n.kmAway(farm.distanceKm!.toStringAsFixed(1)),
+    ].where((s) => s.trim().isNotEmpty);
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: Listener(
+        onPointerDown: (_) => onTouch(),
+        child: ShineCard(
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  FarmMark(farmId: farm.id, name: farm.name),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          farm.name,
+                          style: text.titleMedium,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
+                        for (final line in lines)
+                          Text(
+                            line,
+                            style: text.bodyMedium,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                      ],
+                    ),
                   ),
                 ],
-                if (invitation.distanceKm != null) ...[
-                  SizedBox(height: 8),
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.near_me_rounded,
-                        size: 14,
-                        color: AppColors.primary,
-                      ),
-                      SizedBox(width: 4),
-                      Text(
-                        '${invitation.distanceKm!.toStringAsFixed(1)} km away',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.primary,
-                            ),
-                      ),
-                    ],
-                  ),
-                ],
-              ],
-            ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              ShineSecondaryButton(
+                label: l10n.acceptAssignment,
+                icon: Icons.check_rounded,
+                onPressed: onAccept,
+              ),
+            ],
           ),
-          SizedBox(height: 12),
-          ShinePrimaryButton(
-            label: context.l10n.acceptAssignment,
-            isLoading: accepting,
-            icon: Icons.check_rounded,
-            onPressed: accepting ? null : onAccept,
-          ),
-        ],
+        ),
       ),
     );
   }
