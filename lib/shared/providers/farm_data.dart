@@ -20,7 +20,8 @@ import 'saved_data.dart';
 
 typedef SavedProvider<T> = StateNotifierProvider<SavedNotifier<T>, Saved<T>>;
 
-SavedNotifier<T> _saved<T>(
+/// Saved data that belongs to the signed-in person and follows app refreshes.
+SavedNotifier<T> savedNotifier<T>(
   StateNotifierProviderRef<SavedNotifier<T>, Saved<T>> ref,
   Future<T> Function(String userId) load,
 ) {
@@ -40,7 +41,7 @@ SavedNotifier<T> _saved<T>(
 /// Every farm this person can see. Lists and search filter it on the phone, so
 /// they work with no signal.
 final SavedProvider<List<Farm>> farmsProvider = StateNotifierProvider((ref) {
-  final notifier = _saved(ref, (_) {
+  final notifier = savedNotifier(ref, (_) {
     final coords = resolveLocationCoords(
       devicePosition: ref.read(locationProvider).position,
       user: ref.read(currentUserProvider),
@@ -63,7 +64,7 @@ final SavedProvider<List<Farm>> farmsProvider = StateNotifierProvider((ref) {
 /// Farms nearby that no one looks after yet.
 final SavedProvider<List<FarmInvitation>> farmInvitationsProvider =
     StateNotifierProvider(
-  (ref) => _saved(ref, (_) {
+  (ref) => savedNotifier(ref, (_) {
     final position = ref.read(locationProvider).position;
     return ref.read(farmRepositoryProvider).getFarmInvitations(
           lat: position?.latitude,
@@ -75,7 +76,7 @@ final SavedProvider<List<FarmInvitation>> farmInvitationsProvider =
 /// One farm in full.
 final farmProvider =
     StateNotifierProvider.family<SavedNotifier<Farm?>, Saved<Farm?>, String>(
-  (ref, id) => _saved(ref, (_) async {
+  (ref, id) => savedNotifier(ref, (_) async {
     final farm = await ref.read(farmRepositoryProvider).getFarmById(id);
     // Check-in reads the name and place from here when there is no signal.
     if (farm != null) {
@@ -97,7 +98,7 @@ final harvestHistoryProvider = StateNotifierProvider.family<
     SavedNotifier<List<HarvestDateChange>>,
     Saved<List<HarvestDateChange>>,
     String>(
-  (ref, id) => _saved(
+  (ref, id) => savedNotifier(
     ref,
     (_) => ref.read(farmRepositoryProvider).getHarvestDateHistory(id),
   ),
@@ -105,7 +106,7 @@ final harvestHistoryProvider = StateNotifierProvider.family<
 
 /// The signed-in executive's own visits.
 final SavedProvider<List<Visit>> myVisitsProvider = StateNotifierProvider(
-  (ref) => _saved(
+  (ref) => savedNotifier(
     ref,
     (userId) => ref
         .read(visitRepositoryProvider)
@@ -117,14 +118,14 @@ final SavedProvider<List<Visit>> myVisitsProvider = StateNotifierProvider(
 final visitProvider =
     StateNotifierProvider.family<SavedNotifier<Visit?>, Saved<Visit?>, String>(
   (ref, id) =>
-      _saved(ref, (_) => ref.read(visitRepositoryProvider).getVisitById(id)),
+      savedNotifier(ref, (_) => ref.read(visitRepositoryProvider).getVisitById(id)),
 );
 
 /// The questions of one visit. The report turns stored answers into words with
 /// them.
 final visitFormProvider = StateNotifierProvider.family<
     SavedNotifier<VisitFormContext>, Saved<VisitFormContext>, String>(
-  (ref, id) => _saved(
+  (ref, id) => savedNotifier(
     ref,
     (_) => ref.read(visitRepositoryProvider).getVisitFormContext(id),
   ),
@@ -133,7 +134,7 @@ final visitFormProvider = StateNotifierProvider.family<
 /// Farmers this person hopes to bring in.
 final SavedProvider<List<FarmerInteraction>> leadsProvider =
     StateNotifierProvider(
-  (ref) => _saved(
+  (ref) => savedNotifier(
     ref,
     (_) => ref.read(interactionRepositoryProvider).listMine(),
   ),
@@ -142,7 +143,7 @@ final SavedProvider<List<FarmerInteraction>> leadsProvider =
 /// The executive's own totals and the farms they brought in.
 final SavedProvider<ExecutiveDashboard> executiveDashboardProvider =
     StateNotifierProvider(
-  (ref) => _saved(
+  (ref) => savedNotifier(
     ref,
     (_) => ref.read(dashboardRepositoryProvider).getExecutiveDashboard(),
   ),
