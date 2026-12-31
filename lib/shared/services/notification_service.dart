@@ -1,9 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../core/l10n/app_text.dart';
 import '../../data/models/harvest_reminder.dart';
 
 /// Local notifications for harvest reminders (5 days before harvest by default).
@@ -16,7 +18,6 @@ class NotificationService {
 
   bool _initialized = false;
   static const _channelId = 'harvest_reminders';
-  static const _channelName = 'Harvest reminders';
   static const _notificationHour = 9;
 
   Future<void> initialize() async {
@@ -49,10 +50,9 @@ class NotificationService {
     final androidPlugin = _plugin.resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>();
     await androidPlugin?.createNotificationChannel(
-      const AndroidNotificationChannel(
+      AndroidNotificationChannel(
         _channelId,
-        _channelName,
-        description: 'Alerts 5 days before farm harvest dates',
+        AppText.now.syncHarvestReminders,
         importance: Importance.high,
       ),
     );
@@ -120,66 +120,36 @@ class NotificationService {
       if (when.isBefore(now)) continue;
 
       final id = reminder.farmId.hashCode & 0x7fffffff;
-      final cropLabel =
-          reminder.crop.trim().isEmpty ? 'crop' : reminder.crop.trim();
+      final text = AppText.now;
+      final harvest = reminder.harvestDate;
+      // Counted from the day it is shown, not the day it is set.
+      final days = DateTime.utc(harvest.year, harvest.month, harvest.day)
+          .difference(DateTime.utc(when.year, when.month, when.day))
+          .inDays;
+      final date = DateFormat.yMMMd(text.localeName).format(harvest);
+      final crop = reminder.crop.trim();
 
-      final daysLeft = reminder.daysUntilHarvest >= 0
-          ? reminder.daysUntilHarvest
-          : reminder.daysBefore;
-      final title = daysLeft == 0
-          ? 'Harvest today'
-          : daysLeft == 1
-              ? 'Harvest tomorrow'
-              : 'Harvest in $daysLeft days';
-
-      try {
-        await _plugin.zonedSchedule(
-          id: id,
-          title: title,
-          body:
-              '${reminder.farmName} ($cropLabel) harvest is on '
-              '${_formatDate(reminder.harvestDate)}',
-          scheduledDate: when,
-          notificationDetails: const NotificationDetails(
-            android: AndroidNotificationDetails(
-              _channelId,
-              _channelName,
-              channelDescription: 'Alerts 5 days before farm harvest dates',
-              importance: Importance.high,
-              priority: Priority.high,
-              icon: '@mipmap/ic_launcher',
-            ),
-            iOS: DarwinNotificationDetails(),
-          ),
-          androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-          payload: reminder.toPayload(),
-        );
-      } catch (e) {
-        // Exact alarms may be denied — fall back to inexact scheduling.
-        try {
-          await _plugin.zonedSchedule(
+      Future<void> schedule(AndroidScheduleMode mode) => _plugin.zonedSchedule(
             id: id,
-            title: title,
-            body:
-                '${reminder.farmName} ($cropLabel) harvest is on '
-                '${_formatDate(reminder.harvestDate)}',
+            title: text.harvestReminderTitle(days < 0 ? 0 : days),
+            body: [
+              reminder.farmName,
+              if (crop.isNotEmpty) crop,
+              date,
+            ].join(' · '),
             scheduledDate: when,
-            notificationDetails: const NotificationDetails(
-              android: AndroidNotificationDetails(
-                _channelId,
-                _channelName,
-                channelDescription: 'Alerts 5 days before farm harvest dates',
-                importance: Importance.high,
-                priority: Priority.high,
-                icon: '@mipmap/ic_launcher',
-              ),
-              iOS: DarwinNotificationDetails(),
-            ),
-            androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+            notificationDetails: _details(),
+            androidScheduleMode: mode,
             payload: reminder.toPayload(),
           );
-        } catch (fallbackError) {
-          debugPrint('Failed to schedule harvest reminder: $fallbackError');
+      try {
+        await schedule(AndroidScheduleMode.exactAllowWhileIdle);
+      } catch (_) {
+        // The phone may not allow exact alarms. A little late is fine.
+        try {
+          await schedule(AndroidScheduleMode.inexactAllowWhileIdle);
+        } catch (e) {
+          debugPrint('Failed to schedule harvest reminder: $e');
         }
       }
     }
@@ -191,60 +161,26 @@ class NotificationService {
     await _plugin.cancelAll();
   }
 
-  /// Shows an immediate notification to verify permissions and channel setup.
-  Future<void> showTestHarvestNotification({HarvestReminder? reminder}) async {
+  /// One message right now, so the person sees that reminders arrive.
+  Future<void> showTest() async {
     await initialize();
-    if (kIsWeb) {
-      debugPrint('Test harvest notification skipped on web');
-      return;
-    }
-
-    final sample = reminder ??
-        HarvestReminder(
-          farmId: 'test-farm',
-          farmName: 'Test Farm',
-          crop: 'Paddy',
-          harvestType: 'Manual',
-          harvestDate: DateTime.now().add(const Duration(days: 5)),
-          remindOn: DateTime.now(),
-          daysUntilHarvest: 5,
-        );
-
-    final cropLabel =
-        sample.crop.trim().isEmpty ? 'crop' : sample.crop.trim();
-
-    final daysLeft = sample.daysUntilHarvest >= 0
-        ? sample.daysUntilHarvest
-        : sample.daysBefore;
-    final title = daysLeft == 0
-        ? 'Test: Harvest today'
-        : daysLeft == 1
-            ? 'Test: Harvest tomorrow'
-            : 'Test: Harvest in $daysLeft days';
-
+    if (kIsWeb) return;
     await _plugin.show(
       id: 0x7ffffffe,
-      title: title,
-      body:
-          '${sample.farmName} ($cropLabel) harvest is on '
-          '${_formatDate(sample.harvestDate)}',
-      notificationDetails: const NotificationDetails(
+      title: AppText.now.reminderTestTitle,
+      body: AppText.now.reminderTestBody,
+      notificationDetails: _details(),
+    );
+  }
+
+  static NotificationDetails _details() => NotificationDetails(
         android: AndroidNotificationDetails(
           _channelId,
-          _channelName,
-          channelDescription: 'Alerts 5 days before farm harvest dates',
+          AppText.now.syncHarvestReminders,
           importance: Importance.high,
           priority: Priority.high,
           icon: '@mipmap/ic_launcher',
         ),
-        iOS: DarwinNotificationDetails(),
-      ),
-      payload: sample.toPayload(),
-    );
-  }
-
-  static String _formatDate(DateTime d) =>
-      '${d.day.toString().padLeft(2, '0')}/'
-      '${d.month.toString().padLeft(2, '0')}/'
-      '${d.year}';
+        iOS: const DarwinNotificationDetails(),
+      );
 }

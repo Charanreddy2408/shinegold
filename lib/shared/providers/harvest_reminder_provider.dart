@@ -17,7 +17,7 @@ class HarvestReminderSync {
 
   final Ref _ref;
 
-  Future<int> sync({bool showTestNotification = false}) async {
+  Future<int> sync() async {
     // Scheduled local notifications are unsupported on Flutter web.
     if (kIsWeb) return 0;
 
@@ -32,11 +32,6 @@ class HarvestReminderSync {
     try {
       final reminders = await _fetchReminders();
       await NotificationService.instance.syncHarvestReminders(reminders);
-      if (showTestNotification && reminders.isNotEmpty) {
-        await NotificationService.instance.showTestHarvestNotification(
-          reminder: reminders.first,
-        );
-      }
       return reminders.length;
     } catch (e) {
       // Non-fatal — permission or network failures shouldn't block the UI.

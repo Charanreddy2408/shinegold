@@ -60,12 +60,8 @@ class _ExecutiveProfileScreenState
   Future<void> _checkReminders() async {
     setState(() => _checkingReminders = true);
     try {
-      final count = await ref
-          .read(harvestReminderSyncProvider)
-          .sync(showTestNotification: true);
-      if (count == 0) {
-        await NotificationService.instance.showTestHarvestNotification();
-      }
+      final count = await ref.read(harvestReminderSyncProvider).sync();
+      if (count >= 0) await NotificationService.instance.showTest();
       if (!mounted) return;
       final l10n = context.l10n;
       showShineToast(
