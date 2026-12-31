@@ -212,7 +212,7 @@ class _AdminExecutiveProfileScreenState
                             SizedBox(width: 8),
                             _StatPill(
                               label: context.l10n.navFarms,
-                              value: '${_executive.farmsAssigned}',
+                              value: '${_assignedFarms.length}',
                               color: AppColors.secondarySoft,
                             ),
                           ],
