@@ -31,7 +31,7 @@ class BrandGreetingHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final day = DateFormat.MMMMEEEEd(
+    final day = DateFormat.MMMEd(
       Localizations.localeOf(context).toLanguageTag(),
     ).format(date ?? DateTime.now());
     final greeting = greetingForTimeOfDay(context);
