@@ -553,6 +553,39 @@
   "waitingForApproval": "Waiting for your approval",
   "needsYou": "Needs you",
   "inNumbers": "In numbers",
+  "weeksCount": "{count, plural, one{1 week} other{{count} weeks}}",
+  "@weeksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthsCount": "{count, plural, one{1 month} other{{count} months}}",
+  "@monthsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekFrom": "Week from {date}",
+  "@weekFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "thisWeek": "This week",
+  "thisMonth": "This month",
+  "farmsRightNow": "Farms right now",
+  "harvestsAhead": "Harvests ahead",
+  "landByCrop": "Land by crop",
+  "farmHealthNow": "Farm health",
+  "notReported": "Not reported",
+  "visitsEachWeek": "Your visits each week",
+  "moneyEachMonth": "Money each month",
   "finishedVisits": "Finished visits",
   "farmsByState": "Farms by state",
   "farmsByStateLabel": "Map of India. {places}",

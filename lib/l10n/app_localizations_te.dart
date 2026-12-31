@@ -1241,6 +1241,60 @@ class AppLocalizationsTe extends AppLocalizations {
   String get inNumbers => 'సంఖ్యల్లో';
 
   @override
+  String weeksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count వారాలు',
+      one: '1 వారం',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monthsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count నెలలు',
+      one: '1 నెల',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weekFrom(String date) {
+    return '$date నుండి వారం';
+  }
+
+  @override
+  String get thisWeek => 'ఈ వారం';
+
+  @override
+  String get thisMonth => 'ఈ నెల';
+
+  @override
+  String get farmsRightNow => 'ఇప్పుడు ఫారమ్‌ల స్థితి';
+
+  @override
+  String get harvestsAhead => 'రాబోయే కోతలు';
+
+  @override
+  String get landByCrop => 'పంటల వారీగా భూమి';
+
+  @override
+  String get farmHealthNow => 'ఫారమ్‌ల ఆరోగ్యం';
+
+  @override
+  String get notReported => 'ఇంకా తెలియదు';
+
+  @override
+  String get visitsEachWeek => 'ప్రతి వారం మీ సందర్శనలు';
+
+  @override
+  String get moneyEachMonth => 'నెలవారీ డబ్బు';
+
+  @override
   String get finishedVisits => 'పూర్తయిన సందర్శనలు';
 
   @override

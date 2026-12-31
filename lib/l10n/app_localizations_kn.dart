@@ -1237,6 +1237,60 @@ class AppLocalizationsKn extends AppLocalizations {
   String get inNumbers => 'ಸಂಖ್ಯೆಗಳಲ್ಲಿ';
 
   @override
+  String weeksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ವಾರಗಳು',
+      one: '1 ವಾರ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monthsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ತಿಂಗಳು',
+      one: '1 ತಿಂಗಳು',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weekFrom(String date) {
+    return '$date ರಿಂದ ವಾರ';
+  }
+
+  @override
+  String get thisWeek => 'ಈ ವಾರ';
+
+  @override
+  String get thisMonth => 'ಈ ತಿಂಗಳು';
+
+  @override
+  String get farmsRightNow => 'ಈಗ ಫಾರ್ಮ್‌ಗಳ ಸ್ಥಿತಿ';
+
+  @override
+  String get harvestsAhead => 'ಮುಂಬರುವ ಕೊಯ್ಲು';
+
+  @override
+  String get landByCrop => 'ಬೆಳೆಗಳ ಪ್ರಕಾರ ಭೂಮಿ';
+
+  @override
+  String get farmHealthNow => 'ಫಾರ್ಮ್‌ಗಳ ಆರೋಗ್ಯ';
+
+  @override
+  String get notReported => 'ಇನ್ನೂ ತಿಳಿದಿಲ್ಲ';
+
+  @override
+  String get visitsEachWeek => 'ಪ್ರತಿ ವಾರ ನಿಮ್ಮ ಭೇಟಿಗಳು';
+
+  @override
+  String get moneyEachMonth => 'ತಿಂಗಳವಾರು ಹಣ';
+
+  @override
   String get finishedVisits => 'ಮುಗಿದ ಭೇಟಿಗಳು';
 
   @override
