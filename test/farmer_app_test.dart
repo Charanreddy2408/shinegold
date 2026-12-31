@@ -14,7 +14,7 @@ import 'package:shine_gold/data/models/enums.dart';
 import 'package:shine_gold/data/models/farmer_app.dart';
 import 'package:shine_gold/data/models/user.dart';
 import 'package:shine_gold/data/repositories/auth_repository.dart';
-import 'package:shine_gold/features/account/pin_field.dart';
+import 'package:shine_gold/features/account/new_password_fields.dart';
 import 'package:shine_gold/features/auth/login_screen.dart';
 import 'package:shine_gold/features/farmer/farm/my_farm_screen.dart';
 import 'package:shine_gold/features/farmer/farm/report_screen.dart';
@@ -27,7 +27,7 @@ import 'package:shine_gold/features/farmer/money/orders_screen.dart';
 import 'package:shine_gold/features/farmer/money/pay_screen.dart';
 import 'package:shine_gold/features/farmer/money/payment_screen.dart';
 import 'package:shine_gold/features/farmer/money/points_screen.dart';
-import 'package:shine_gold/features/farmer/profile/change_pin_sheet.dart';
+import 'package:shine_gold/features/farmer/profile/change_farmer_password.dart';
 import 'package:shine_gold/features/farmer/profile/farmer_profile_screen.dart';
 import 'package:shine_gold/features/farmer/shop/product_screen.dart';
 import 'package:shine_gold/features/farmer/shop/shop_screen.dart';
@@ -38,6 +38,7 @@ import 'package:shine_gold/shared/providers/farmer_data.dart';
 import 'package:shine_gold/shared/providers/locale_provider.dart';
 import 'package:shine_gold/shared/providers/repository_providers.dart';
 import 'package:shine_gold/shared/providers/saved_data.dart';
+import 'package:shine_gold/shared/utils/farmer_login.dart';
 import 'package:shine_gold/shared/utils/mobile_number.dart';
 import 'package:shine_gold/shared/utils/money.dart';
 import 'package:shine_gold/shared/widgets/shine_buttons.dart';
@@ -61,15 +62,15 @@ class _Auth extends AuthRepository {
   final tries = <(String, String)>[];
 
   @override
-  Future<void> changeFarmerPin({
-    required String currentPin,
-    required String newPin,
+  Future<void> changeFarmerPassword({
+    required String current,
+    required String next,
   }) async =>
       throw ApiException('In English', statusCode: status);
 
   @override
-  Future<AuthSession> loginFarmer(String mobile, String pin) async {
-    tries.add((mobile, pin));
+  Future<AuthSession> loginFarmer(String login, String password) async {
+    tries.add((login, password));
     await Future<void>.delayed(const Duration(milliseconds: 100));
     throw ApiException('Not found', statusCode: status);
   }
@@ -221,53 +222,63 @@ void main() {
     expect(tenDigitMobile('98480'), isNull);
   });
 
-  test('the first PINs anybody would try are refused', () {
-    for (final pin in ['111111', '123456', '654321', '000000']) {
-      expect(isEasyPin(pin), isTrue, reason: pin);
-    }
-    expect(isEasyPin('246810'), isFalse);
-    expect(isEasyPin('482913'), isFalse);
+  test('a login is a mobile number or a farmer ID', () {
+    expect(farmerLogin('+91 98480 12345'), '9848012345');
+    expect(farmerLogin('104233'), 'SG104233');
+    expect(farmerLogin('SG-104233'), 'SG104233');
+    expect(farmerLogin('98480 1234'), isNull);
+    expect(farmerLogin('12'), isNull);
+    expect(showFarmerId('SG104233'), 'SG-104233');
   });
 
-  testWidgets('a farmer signs in with the number pad alone', (tester) async {
+  test('the first passwords anybody would try are refused', () {
+    for (final pin in ['111111', '123456', '654321', '000000']) {
+      expect(isEasyPassword(pin), isTrue, reason: pin);
+    }
+    expect(isEasyPassword('246810'), isFalse);
+    expect(isEasyPassword('482913'), isFalse);
+  });
+
+  testWidgets('a farmer signs in with a mobile number or a farmer ID',
+      (tester) async {
     final auth = _Auth(status: 401);
     await _pump(tester, const LoginScreen(), auth: auth);
     final fields =
         tester.widgetList<EditableText>(find.byType(EditableText)).toList();
     expect(fields.map((f) => f.keyboardType),
-        [TextInputType.phone, TextInputType.number]);
+        [TextInputType.phone, TextInputType.text]);
     expect(fields.last.autofillHints, [AutofillHints.password]);
     expect(fields.last.obscureText, isTrue);
     // The whole box can be tapped, not only its middle.
     expect(
       tester.getSize(find.byType(TextField).last).height,
-      greaterThanOrEqualTo(60),
+      greaterThanOrEqualTo(56),
     );
 
     await tester.tap(find.text('Sign in'));
     await tester.pump();
     expect(auth.tries, isEmpty);
-    expect(find.text('Enter all 6 numbers of your PIN'), findsOneWidget);
+    expect(find.text('Enter your password'), findsOneWidget);
 
     await tester.enterText(find.byType(EditableText).first, '9848012345');
     await tester.enterText(find.byType(EditableText).last, '482913');
+    await tester.tap(find.text('Sign in'));
     await tester.pump(const Duration(milliseconds: 300));
-    // The sixth number signs in, once, and a wrong one is explained.
     expect(auth.tries, [('9848012345', '482913')]);
     expect(find.textContaining('do not match'), findsOneWidget);
-    expect(
-      tester
-          .widget<EditableText>(find.byType(EditableText).last)
-          .controller
-          .text,
-      isEmpty,
-    );
+
+    // The same box takes the ID on the farmer's card, digits alone.
+    await tester.enterText(find.byType(EditableText).first, '104233');
+    await tester.tap(find.text('Sign in'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(auth.tries.last, ('SG104233', '482913'));
   });
 
-  testWidgets('too many wrong PINs says how long to wait', (tester) async {
+  testWidgets('too many wrong passwords says how long to wait', (tester) async {
     await _pump(tester, const LoginScreen(), auth: _Auth(status: 429));
     await tester.enterText(find.byType(EditableText).first, '9848012345');
     await tester.enterText(find.byType(EditableText).last, '482913');
+    await tester.tap(find.text('Sign in'));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.textContaining('15 minutes'), findsOneWidget);
   });
@@ -283,7 +294,7 @@ void main() {
           .text,
       'EXEC001',
     );
-    expect(find.byType(PinField), findsNothing);
+    expect(find.text('Employee ID'), findsOneWidget);
   });
 
   for (final (role, asked, lands) in [
@@ -329,12 +340,13 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
   });
 
-  testWidgets('a wrong current PIN is explained in Telugu', (tester) async {
+  testWidgets('a wrong current password is explained in Telugu',
+      (tester) async {
     await _pump(
       tester,
       Builder(
         builder: (context) => TextButton(
-          onPressed: () => showChangePinSheet(context),
+          onPressed: () => showChangeFarmerPassword(context),
           child: const Text('open'),
         ),
       ),

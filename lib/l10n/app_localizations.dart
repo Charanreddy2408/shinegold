@@ -2755,38 +2755,8 @@ abstract class AppLocalizations {
   /// No description provided for @farmerSignInHelp.
   ///
   /// In en, this message translates to:
-  /// **'Use the mobile number and PIN your Shine Gold executive gave you.'**
+  /// **'Use your mobile number or farmer ID, and the password you chose with your Shine Gold executive.'**
   String get farmerSignInHelp;
-
-  /// No description provided for @pinSixDigits.
-  ///
-  /// In en, this message translates to:
-  /// **'6-digit PIN'**
-  String get pinSixDigits;
-
-  /// No description provided for @enterWholePin.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter all 6 numbers of your PIN'**
-  String get enterWholePin;
-
-  /// No description provided for @showPin.
-  ///
-  /// In en, this message translates to:
-  /// **'Show PIN'**
-  String get showPin;
-
-  /// No description provided for @hidePin.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide PIN'**
-  String get hidePin;
-
-  /// No description provided for @wrongMobileOrPin.
-  ///
-  /// In en, this message translates to:
-  /// **'This number and PIN do not match. Check both and try again.'**
-  String get wrongMobileOrPin;
 
   /// No description provided for @tooManyPinTries.
   ///
@@ -2800,29 +2770,11 @@ abstract class AppLocalizations {
   /// **'This login is switched off. Call Shine Gold.'**
   String get farmerLoginOff;
 
-  /// No description provided for @wrongCurrentPin.
-  ///
-  /// In en, this message translates to:
-  /// **'The PIN you use now is not right. Type it again.'**
-  String get wrongCurrentPin;
-
   /// No description provided for @amountChanged.
   ///
   /// In en, this message translates to:
   /// **'The amount you need to pay has changed. Check it and pay again.'**
   String get amountChanged;
-
-  /// No description provided for @forgotPin.
-  ///
-  /// In en, this message translates to:
-  /// **'Forgot your PIN?'**
-  String get forgotPin;
-
-  /// No description provided for @forgotPinHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask your Shine Gold executive for a new PIN. They set it on their own phone.'**
-  String get forgotPinHelp;
 
   /// No description provided for @navShop.
   ///
@@ -3485,54 +3437,6 @@ abstract class AppLocalizations {
   /// **'Shine Gold adds farm photos and videos here.'**
   String get noMediaHelp;
 
-  /// No description provided for @pinLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'PIN'**
-  String get pinLabel;
-
-  /// No description provided for @changePin.
-  ///
-  /// In en, this message translates to:
-  /// **'Change PIN'**
-  String get changePin;
-
-  /// No description provided for @currentPin.
-  ///
-  /// In en, this message translates to:
-  /// **'The PIN you use now'**
-  String get currentPin;
-
-  /// No description provided for @newPin.
-  ///
-  /// In en, this message translates to:
-  /// **'New PIN'**
-  String get newPin;
-
-  /// No description provided for @newPinHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose 6 numbers only you know.'**
-  String get newPinHelp;
-
-  /// No description provided for @pinTooEasy.
-  ///
-  /// In en, this message translates to:
-  /// **'This PIN is easy to guess. Choose another one.'**
-  String get pinTooEasy;
-
-  /// No description provided for @pinChanged.
-  ///
-  /// In en, this message translates to:
-  /// **'PIN changed'**
-  String get pinChanged;
-
-  /// No description provided for @logoutNeedsPin.
-  ///
-  /// In en, this message translates to:
-  /// **'To sign in again you need signal and your PIN.'**
-  String get logoutNeedsPin;
-
   /// No description provided for @farmerAppLogin.
   ///
   /// In en, this message translates to:
@@ -3542,20 +3446,14 @@ abstract class AppLocalizations {
   /// No description provided for @farmerAppLoginHelp.
   ///
   /// In en, this message translates to:
-  /// **'Set a PIN with the farmer. They sign in with {mobile} and this PIN.'**
+  /// **'Choose a password with the farmer. They sign in with {mobile} and this password.'**
   String farmerAppLoginHelp(String mobile);
 
   /// No description provided for @farmerAppLoginLine.
   ///
   /// In en, this message translates to:
-  /// **'Give a login, or set a new PIN'**
+  /// **'Give a login, or set a new password'**
   String get farmerAppLoginLine;
-
-  /// No description provided for @savePin.
-  ///
-  /// In en, this message translates to:
-  /// **'Save PIN'**
-  String get savePin;
 
   /// No description provided for @farmerCanSignIn.
   ///
@@ -4570,6 +4468,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the acres'**
   String get enterTotalAcres;
+
+  /// No description provided for @mobileOrFarmerId.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number or farmer ID'**
+  String get mobileOrFarmerId;
+
+  /// No description provided for @farmerId.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer ID'**
+  String get farmerId;
+
+  /// No description provided for @enterMobileOrFarmerId.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your 10-digit mobile number, or your farmer ID'**
+  String get enterMobileOrFarmerId;
+
+  /// No description provided for @wrongFarmerLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'This number and password do not match. Check both and try again.'**
+  String get wrongFarmerLogin;
+
+  /// No description provided for @forgotPasswordFarmerHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your Shine Gold executive for a new password. They set it on their own phone, with you.'**
+  String get forgotPasswordFarmerHelp;
+
+  /// No description provided for @passwordNow.
+  ///
+  /// In en, this message translates to:
+  /// **'The password you use now'**
+  String get passwordNow;
+
+  /// No description provided for @passwordHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 6 letters or numbers that only you know.'**
+  String get passwordHelp;
+
+  /// No description provided for @passwordTooEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'This password is easy to guess. Choose another one.'**
+  String get passwordTooEasy;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed'**
+  String get passwordChanged;
+
+  /// No description provided for @wrongPasswordNow.
+  ///
+  /// In en, this message translates to:
+  /// **'The password you use now is not right. Type it again.'**
+  String get wrongPasswordNow;
+
+  /// No description provided for @logoutNeedsPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'To sign in again you need signal and your password.'**
+  String get logoutNeedsPassword;
+
+  /// No description provided for @savePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Save password'**
+  String get savePassword;
 }
 
 class _AppLocalizationsDelegate

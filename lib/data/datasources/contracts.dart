@@ -13,11 +13,12 @@ import '../models/visit_form.dart';
 abstract class AuthDataSource {
   Future<AuthSession> login(String employeeId, String password);
 
-  /// Farmers sign in with their mobile number and a 6-digit PIN.
-  Future<AuthSession> loginFarmer(String mobile, String pin);
-  Future<void> changeFarmerPin({
-    required String currentPin,
-    required String newPin,
+  /// Farmers sign in with ten digits of a mobile number, or a farmer ID such
+  /// as `SG104233`.
+  Future<AuthSession> loginFarmer(String login, String password);
+  Future<void> changeFarmerPassword({
+    required String current,
+    required String next,
   });
   Future<void> logout({String? refreshToken});
   Future<AuthSession> refreshSession(String refreshToken);
@@ -100,8 +101,8 @@ abstract class FarmDataSource {
     String mode = 'replace',
   });
 
-  /// Creates the login of the farm's farmer, or replaces their PIN.
-  Future<void> setFarmerPin(String farmId, String pin);
+  /// Creates the login of the farm's farmer, or replaces their password.
+  Future<void> setFarmerPassword(String farmId, String password);
 
   Future<HarvestDateChange> updateHarvestDate(
     String farmId, {

@@ -1550,23 +1550,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get farmerSignInHelp =>
-      'మీ షైన్ గోల్డ్ ఎగ్జిక్యూటివ్ ఇచ్చిన మొబైల్ నంబర్, పిన్ వాడండి.';
-
-  @override
-  String get pinSixDigits => '6 అంకెల పిన్';
-
-  @override
-  String get enterWholePin => 'మీ పిన్‌లోని 6 అంకెలూ నమోదు చేయండి';
-
-  @override
-  String get showPin => 'పిన్ చూపించండి';
-
-  @override
-  String get hidePin => 'పిన్ దాచండి';
-
-  @override
-  String get wrongMobileOrPin =>
-      'ఈ నంబర్, పిన్ సరిపోలలేదు. రెండూ చూసి మళ్లీ ప్రయత్నించండి.';
+      'మీ మొబైల్ నంబర్ లేదా రైతు ID, మీ ఎగ్జిక్యూటివ్‌తో కలిసి పెట్టుకున్న పాస్‌వర్డ్ వాడండి.';
 
   @override
   String get tooManyPinTries =>
@@ -1577,19 +1561,8 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఈ లాగిన్ ఆపివేశారు. షైన్ గోల్డ్‌కు కాల్ చేయండి.';
 
   @override
-  String get wrongCurrentPin =>
-      'మీరు ఇప్పుడు వాడే పిన్ సరిగ్గా లేదు. మళ్లీ టైప్ చేయండి.';
-
-  @override
   String get amountChanged =>
       'మీరు చెల్లించాల్సిన మొత్తం మారింది. చూసి మళ్లీ చెల్లించండి.';
-
-  @override
-  String get forgotPin => 'పిన్ మర్చిపోయారా?';
-
-  @override
-  String get forgotPinHelp =>
-      'కొత్త పిన్ కోసం మీ షైన్ గోల్డ్ ఎగ్జిక్యూటివ్‌ను అడగండి. వారు తమ ఫోన్‌లోనే సెట్ చేస్తారు.';
 
   @override
   String get navShop => 'దుకాణం';
@@ -1985,43 +1958,16 @@ class AppLocalizationsTe extends AppLocalizations {
       'షైన్ గోల్డ్ ఫారమ్ ఫోటోలు, వీడియోలను ఇక్కడ జోడిస్తుంది.';
 
   @override
-  String get pinLabel => 'పిన్';
-
-  @override
-  String get changePin => 'పిన్ మార్చండి';
-
-  @override
-  String get currentPin => 'మీరు ఇప్పుడు వాడే పిన్';
-
-  @override
-  String get newPin => 'కొత్త పిన్';
-
-  @override
-  String get newPinHelp => 'మీకు మాత్రమే తెలిసిన 6 అంకెలు ఎంచుకోండి.';
-
-  @override
-  String get pinTooEasy => 'ఈ పిన్ ఊహించడం సులభం. వేరేది ఎంచుకోండి.';
-
-  @override
-  String get pinChanged => 'పిన్ మారింది';
-
-  @override
-  String get logoutNeedsPin =>
-      'మళ్లీ సైన్ ఇన్ చేయడానికి సిగ్నల్, మీ పిన్ కావాలి.';
-
-  @override
   String get farmerAppLogin => 'రైతు యాప్ లాగిన్';
 
   @override
   String farmerAppLoginHelp(String mobile) {
-    return 'రైతుతో కలిసి పిన్ పెట్టండి. వారు $mobile, ఈ పిన్‌తో సైన్ ఇన్ చేస్తారు.';
+    return 'రైతుతో కలిసి పాస్‌వర్డ్ పెట్టండి. వారు $mobile, ఈ పాస్‌వర్డ్‌తో సైన్ ఇన్ చేస్తారు.';
   }
 
   @override
-  String get farmerAppLoginLine => 'లాగిన్ ఇవ్వండి, లేదా కొత్త పిన్ పెట్టండి';
-
-  @override
-  String get savePin => 'పిన్ సేవ్ చేయండి';
+  String get farmerAppLoginLine =>
+      'లాగిన్ ఇవ్వండి, లేదా కొత్త పాస్‌వర్డ్ పెట్టండి';
 
   @override
   String farmerCanSignIn(String name) {
@@ -2729,4 +2675,47 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get enterTotalAcres => 'ఎకరాలు నమోదు చేయండి';
+
+  @override
+  String get mobileOrFarmerId => 'మొబైల్ నంబర్ లేదా రైతు ID';
+
+  @override
+  String get farmerId => 'రైతు ID';
+
+  @override
+  String get enterMobileOrFarmerId =>
+      'మీ 10 అంకెల మొబైల్ నంబర్ లేదా రైతు ID నమోదు చేయండి';
+
+  @override
+  String get wrongFarmerLogin =>
+      'ఈ నంబర్, పాస్‌వర్డ్ సరిపోలలేదు. రెండూ చూసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get forgotPasswordFarmerHelp =>
+      'కొత్త పాస్‌వర్డ్ కోసం మీ షైన్ గోల్డ్ ఎగ్జిక్యూటివ్‌ను అడగండి. వారు మీతో కలిసి తమ ఫోన్‌లోనే సెట్ చేస్తారు.';
+
+  @override
+  String get passwordNow => 'మీరు ఇప్పుడు వాడే పాస్‌వర్డ్';
+
+  @override
+  String get passwordHelp =>
+      'మీకు మాత్రమే తెలిసిన కనీసం 6 అక్షరాలు లేదా అంకెలు.';
+
+  @override
+  String get passwordTooEasy =>
+      'ఈ పాస్‌వర్డ్ సులభంగా ఊహించవచ్చు. వేరేది ఎంచుకోండి.';
+
+  @override
+  String get passwordChanged => 'పాస్‌వర్డ్ మారింది';
+
+  @override
+  String get wrongPasswordNow =>
+      'మీరు ఇప్పుడు వాడే పాస్‌వర్డ్ సరిగ్గా లేదు. మళ్లీ టైప్ చేయండి.';
+
+  @override
+  String get logoutNeedsPassword =>
+      'మళ్లీ సైన్ ఇన్ చేయడానికి సిగ్నల్, మీ పాస్‌వర్డ్ కావాలి.';
+
+  @override
+  String get savePassword => 'పాస్‌వర్డ్ సేవ్ చేయండి';
 }

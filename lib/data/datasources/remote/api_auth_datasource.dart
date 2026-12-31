@@ -22,10 +22,17 @@ class ApiAuthDataSource implements AuthDataSource {
   }
 
   @override
-  Future<AuthSession> loginFarmer(String mobile, String pin) async {
+  Future<AuthSession> loginFarmer(String login, String password) async {
     final response = await _client.dio.post(
       ApiEndpoints.farmerLogin,
-      data: {'mobile_number': mobile, 'pin': pin},
+      data: {
+        'login': login,
+        'password': password,
+        // What the server understood before farmer IDs and passwords. It
+        // leaves out what it does not know, so both can be sent.
+        if (login.length == 10) 'mobile_number': login,
+        if (_isPin(password)) 'pin': password,
+      },
     );
     return AuthSession.fromLoginResponse(
       response.data as Map<String, dynamic>,
@@ -33,13 +40,18 @@ class ApiAuthDataSource implements AuthDataSource {
   }
 
   @override
-  Future<void> changeFarmerPin({
-    required String currentPin,
-    required String newPin,
+  Future<void> changeFarmerPassword({
+    required String current,
+    required String next,
   }) =>
       _client.dio.put(
         ApiEndpoints.farmerPin,
-        data: {'current_pin': currentPin, 'new_pin': newPin},
+        data: {
+          'current_password': current,
+          'new_password': next,
+          if (_isPin(current)) 'current_pin': current,
+          if (_isPin(next)) 'new_pin': next,
+        },
       );
 
   @override
@@ -211,3 +223,5 @@ class ApiAuthDataSource implements AuthDataSource {
     return User.fromJson(response.data as Map<String, dynamic>);
   }
 }
+
+bool _isPin(String password) => RegExp(r'^\d{6}$').hasMatch(password);

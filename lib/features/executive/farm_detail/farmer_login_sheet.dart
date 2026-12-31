@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_exception.dart';
@@ -11,10 +10,10 @@ import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_sheet.dart';
 import '../../../shared/widgets/shine_toast.dart';
 import '../../../shared/widgets/ux_components.dart';
-import '../../account/pin_field.dart';
+import '../../account/new_password_fields.dart';
 
-/// Gives the farmer a login, or a new PIN when they forgot theirs. Both are
-/// the same step: sit together, and let the farmer choose six numbers.
+/// Gives the farmer a login, or a new password when they forgot theirs. Both
+/// are the same step: sit together, and let the farmer choose.
 Future<void> showFarmerLoginSheet(BuildContext context, Farm farm) async {
   final done = await showShineSheetBody<bool>(
     context: context,
@@ -39,13 +38,13 @@ class _FarmerLoginSheet extends ConsumerStatefulWidget {
 
 class _FarmerLoginSheetState extends ConsumerState<_FarmerLoginSheet> {
   final _form = GlobalKey<FormState>();
-  final _pin = TextEditingController();
+  final _password = TextEditingController();
   bool _busy = false;
   String? _error;
 
   @override
   void dispose() {
-    _pin.dispose();
+    _password.dispose();
     super.dispose();
   }
 
@@ -58,7 +57,7 @@ class _FarmerLoginSheetState extends ConsumerState<_FarmerLoginSheet> {
     try {
       await ref
           .read(farmRepositoryProvider)
-          .setFarmerPin(widget.farm.id, _pin.text);
+          .setFarmerPassword(widget.farm.id, _password.text);
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (!mounted) return;
@@ -76,7 +75,7 @@ class _FarmerLoginSheetState extends ConsumerState<_FarmerLoginSheet> {
       title: l10n.farmerAppLogin,
       subtitle: l10n.farmerAppLoginHelp(widget.farm.farmer.mobile.trim()),
       footer: ShinePrimaryButton(
-        label: l10n.savePin,
+        label: l10n.savePassword,
         isLoading: _busy,
         onPressed: _save,
       ),
@@ -86,13 +85,7 @@ class _FarmerLoginSheetState extends ConsumerState<_FarmerLoginSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.lg,
           children: [
-            PinField(
-              controller: _pin,
-              label: l10n.newPin,
-              hint: AutofillHints.newPassword,
-              hidden: false,
-              validator: (pin) => isEasyPin(pin!) ? l10n.pinTooEasy : null,
-            ),
+            FarmerPasswordField(controller: _password, onSubmitted: _save),
             if (_error != null)
               FriendlyErrorBanner(
                 message: _error!,

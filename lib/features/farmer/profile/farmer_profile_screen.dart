@@ -8,6 +8,7 @@ import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/farmer_data.dart';
 import '../../../shared/providers/locale_provider.dart';
 import '../../../shared/utils/contact_launcher.dart';
+import '../../../shared/utils/farmer_login.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/language_picker.dart';
@@ -16,9 +17,9 @@ import '../../../shared/widgets/setting_row.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/user_avatar.dart';
 import '../../account/log_out.dart';
-import 'change_pin_sheet.dart';
+import 'change_farmer_password.dart';
 
-/// Who is signed in, the language, the PIN, and the office number.
+/// Who is signed in, the language, the password, and the office number.
 class FarmerProfileScreen extends ConsumerWidget {
   const FarmerProfileScreen({super.key});
 
@@ -51,6 +52,13 @@ class FarmerProfileScreen extends ConsumerWidget {
                 title: l10n.mobileNumber,
                 value: user.mobile,
               ),
+              if (user.employeeId.isNotEmpty)
+                SettingRow(
+                  icon: Icons.badge_rounded,
+                  color: AppColors.chart4,
+                  title: l10n.farmerId,
+                  value: showFarmerId(user.employeeId),
+                ),
               SettingRow(
                 icon: Icons.translate_rounded,
                 color: AppColors.chart3,
@@ -61,9 +69,9 @@ class FarmerProfileScreen extends ConsumerWidget {
               SettingRow(
                 icon: Icons.lock_rounded,
                 color: AppColors.chart5,
-                title: l10n.pinLabel,
-                value: l10n.changePin,
-                onTap: () => showChangePinSheet(context),
+                title: l10n.password,
+                value: l10n.changePassword,
+                onTap: () => showChangeFarmerPassword(context),
               ),
             ],
           ),

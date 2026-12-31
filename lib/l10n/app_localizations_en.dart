@@ -1544,23 +1544,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get farmerSignInHelp =>
-      'Use the mobile number and PIN your Shine Gold executive gave you.';
-
-  @override
-  String get pinSixDigits => '6-digit PIN';
-
-  @override
-  String get enterWholePin => 'Enter all 6 numbers of your PIN';
-
-  @override
-  String get showPin => 'Show PIN';
-
-  @override
-  String get hidePin => 'Hide PIN';
-
-  @override
-  String get wrongMobileOrPin =>
-      'This number and PIN do not match. Check both and try again.';
+      'Use your mobile number or farmer ID, and the password you chose with your Shine Gold executive.';
 
   @override
   String get tooManyPinTries =>
@@ -1570,19 +1554,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get farmerLoginOff => 'This login is switched off. Call Shine Gold.';
 
   @override
-  String get wrongCurrentPin =>
-      'The PIN you use now is not right. Type it again.';
-
-  @override
   String get amountChanged =>
       'The amount you need to pay has changed. Check it and pay again.';
-
-  @override
-  String get forgotPin => 'Forgot your PIN?';
-
-  @override
-  String get forgotPinHelp =>
-      'Ask your Shine Gold executive for a new PIN. They set it on their own phone.';
 
   @override
   String get navShop => 'Shop';
@@ -1976,42 +1949,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noMediaHelp => 'Shine Gold adds farm photos and videos here.';
 
   @override
-  String get pinLabel => 'PIN';
-
-  @override
-  String get changePin => 'Change PIN';
-
-  @override
-  String get currentPin => 'The PIN you use now';
-
-  @override
-  String get newPin => 'New PIN';
-
-  @override
-  String get newPinHelp => 'Choose 6 numbers only you know.';
-
-  @override
-  String get pinTooEasy => 'This PIN is easy to guess. Choose another one.';
-
-  @override
-  String get pinChanged => 'PIN changed';
-
-  @override
-  String get logoutNeedsPin => 'To sign in again you need signal and your PIN.';
-
-  @override
   String get farmerAppLogin => 'Farmer app login';
 
   @override
   String farmerAppLoginHelp(String mobile) {
-    return 'Set a PIN with the farmer. They sign in with $mobile and this PIN.';
+    return 'Choose a password with the farmer. They sign in with $mobile and this password.';
   }
 
   @override
-  String get farmerAppLoginLine => 'Give a login, or set a new PIN';
-
-  @override
-  String get savePin => 'Save PIN';
+  String get farmerAppLoginLine => 'Give a login, or set a new password';
 
   @override
   String farmerCanSignIn(String name) {
@@ -2721,4 +2667,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enterTotalAcres => 'Enter the acres';
+
+  @override
+  String get mobileOrFarmerId => 'Mobile number or farmer ID';
+
+  @override
+  String get farmerId => 'Farmer ID';
+
+  @override
+  String get enterMobileOrFarmerId =>
+      'Enter your 10-digit mobile number, or your farmer ID';
+
+  @override
+  String get wrongFarmerLogin =>
+      'This number and password do not match. Check both and try again.';
+
+  @override
+  String get forgotPasswordFarmerHelp =>
+      'Ask your Shine Gold executive for a new password. They set it on their own phone, with you.';
+
+  @override
+  String get passwordNow => 'The password you use now';
+
+  @override
+  String get passwordHelp =>
+      'At least 6 letters or numbers that only you know.';
+
+  @override
+  String get passwordTooEasy =>
+      'This password is easy to guess. Choose another one.';
+
+  @override
+  String get passwordChanged => 'Password changed';
+
+  @override
+  String get wrongPasswordNow =>
+      'The password you use now is not right. Type it again.';
+
+  @override
+  String get logoutNeedsPassword =>
+      'To sign in again you need signal and your password.';
+
+  @override
+  String get savePassword => 'Save password';
 }

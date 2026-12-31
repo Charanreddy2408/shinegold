@@ -11,14 +11,14 @@ class AuthRepository {
   Future<AuthSession> login(String employeeId, String password) =>
       _dataSource.login(employeeId, password);
 
-  Future<AuthSession> loginFarmer(String mobile, String pin) =>
-      _dataSource.loginFarmer(mobile, pin);
+  Future<AuthSession> loginFarmer(String login, String password) =>
+      _dataSource.loginFarmer(login, password);
 
-  Future<void> changeFarmerPin({
-    required String currentPin,
-    required String newPin,
+  Future<void> changeFarmerPassword({
+    required String current,
+    required String next,
   }) =>
-      _dataSource.changeFarmerPin(currentPin: currentPin, newPin: newPin);
+      _dataSource.changeFarmerPassword(current: current, next: next);
 
   Future<void> logout({String? refreshToken}) =>
       _dataSource.logout(refreshToken: refreshToken);

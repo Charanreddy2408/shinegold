@@ -5,15 +5,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/network/api_exception.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_motion.dart';
+import '../../core/theme/app_spacing.dart';
 import '../../shared/providers/auth_provider.dart';
+import '../../shared/widgets/stat_tile.dart';
 import '../../shared/utils/l10n_ext.dart';
+import '../../shared/utils/farmer_login.dart';
 import '../../shared/utils/mobile_number.dart';
 import '../../shared/widgets/shine_sheet.dart';
 import '../../shared/widgets/ux_components.dart';
-import '../account/pin_field.dart';
+import '../account/new_password_fields.dart';
 import 'sign_in_body.dart';
 
-/// Farmers: a mobile number and a PIN, both on the number pad.
+/// Farmers: a mobile number or a farmer ID, both on the number pad, and a
+/// password.
 class FarmerSignIn extends ConsumerStatefulWidget {
   const FarmerSignIn({super.key, required this.onSignedIn});
 
@@ -25,30 +31,30 @@ class FarmerSignIn extends ConsumerStatefulWidget {
 
 class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
   final _form = GlobalKey<FormState>();
-  final _mobile = TextEditingController();
-  final _pin = TextEditingController();
-  final _pinFocus = FocusNode();
+  final _login = TextEditingController();
+  final _password = TextEditingController();
+  final _passwordFocus = FocusNode();
   bool _busy = false;
   String? _error;
 
   @override
   void initState() {
     super.initState();
-    unawaited(_fillLastMobile());
+    unawaited(_fillLastLogin());
   }
 
-  Future<void> _fillLastMobile() async {
-    final mobile = await AuthNotifier.loadLastFarmerMobile();
-    if (mounted && mobile != null && _mobile.text.isEmpty) {
-      _mobile.text = mobile;
+  Future<void> _fillLastLogin() async {
+    final login = await AuthNotifier.loadLastFarmer();
+    if (mounted && login != null && _login.text.isEmpty) {
+      _login.text = login;
     }
   }
 
   @override
   void dispose() {
-    _mobile.dispose();
-    _pin.dispose();
-    _pinFocus.dispose();
+    _login.dispose();
+    _password.dispose();
+    _passwordFocus.dispose();
     super.dispose();
   }
 
@@ -66,16 +72,15 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
     try {
       await ref
           .read(authProvider.notifier)
-          .loginFarmer(tenDigitMobile(_mobile.text)!, _pin.text);
+          .loginFarmer(farmerLogin(_login.text)!, _password.text);
       TextInput.finishAutofillContext();
       await widget.onSignedIn();
     } catch (e) {
       if (!mounted) return;
       final l10n = context.l10n;
-      _pin.clear();
       setState(() {
         _error = switch (errorStatus(e)) {
-          401 => l10n.wrongMobileOrPin,
+          401 || 422 => l10n.wrongFarmerLogin,
           403 => l10n.farmerLoginOff,
           429 => l10n.tooManyPinTries,
           _ => userFacingErrorMessage(e),
@@ -88,9 +93,9 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
 
   void _forgot() => showShineSheet<void>(
         context: context,
-        title: context.l10n.forgotPin,
+        title: context.l10n.forgotPassword,
         builder: (context) => Text(
-          context.l10n.forgotPinHelp,
+          context.l10n.forgotPasswordFarmerHelp,
           style: Theme.of(context).textTheme.bodyLarge,
         ),
       );
@@ -105,14 +110,14 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
         child: SignInBody(
           busy: _busy,
           onSignIn: _signIn,
-          forgotLabel: l10n.forgotPin,
+          forgotLabel: l10n.forgotPassword,
           onForgot: _forgot,
           fields: [
             // The fields say the same, so on a small phone it gives way.
             if (MediaQuery.sizeOf(context).height >= 760)
               Text(l10n.farmerSignInHelp, style: text.bodyMedium),
             TextFormField(
-              controller: _mobile,
+              controller: _login,
               keyboardType: TextInputType.phone,
               textInputAction: TextInputAction.next,
               autofillHints: const [
@@ -120,34 +125,36 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
                 AutofillHints.telephoneNumberNational,
               ],
               inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp('[0-9+ -]')),
+                FilteringTextInputFormatter.allow(RegExp('[0-9+ SG-]')),
               ],
               style: text.titleLarge,
               decoration: InputDecoration(
-                labelText: l10n.mobileNumber,
-                prefixText: '+91 ',
+                labelText: l10n.mobileOrFarmerId,
                 errorMaxLines: 3,
+                suffixIcon: _Understood(_login),
+                suffixIconConstraints: const BoxConstraints(minHeight: 48),
               ),
               onChanged: (typed) {
                 _clearError();
-                // All ten are in: on to the PIN without looking for it.
+                // All ten are in: on to the password without looking for it.
                 if (typed.length == 10 && tenDigitMobile(typed) != null) {
-                  _pinFocus.requestFocus();
+                  _passwordFocus.requestFocus();
                 }
               },
-              onFieldSubmitted: (_) => _pinFocus.requestFocus(),
-              validator: (typed) => tenDigitMobile(typed ?? '') == null
-                  ? l10n.enterValidMobile
+              onFieldSubmitted: (_) => _passwordFocus.requestFocus(),
+              validator: (typed) => farmerLogin(typed ?? '') == null
+                  ? l10n.enterMobileOrFarmerId
                   : null,
             ),
-            PinField(
-              controller: _pin,
-              focusNode: _pinFocus,
-              label: l10n.pinSixDigits,
+            PasswordField(
+              controller: _password,
+              focusNode: _passwordFocus,
+              label: l10n.password,
+              hint: AutofillHints.password,
               onChanged: (_) => _clearError(),
-              onComplete: () {
-                if (tenDigitMobile(_mobile.text) != null) unawaited(_signIn());
-              },
+              onSubmitted: _signIn,
+              validator: (typed) =>
+                  (typed ?? '').isEmpty ? l10n.enterPassword : null,
             ),
             if (_error != null)
               FriendlyErrorBanner(
@@ -159,4 +166,46 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
       ),
     );
   }
+}
+
+/// Says what the typed number was taken for, so nobody wonders whether the
+/// right thing went in the box.
+class _Understood extends StatelessWidget {
+  const _Understood(this.typed);
+
+  final TextEditingController typed;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+        valueListenable: typed,
+        builder: (context, value, _) {
+          final login = farmerLogin(value.text);
+          final (icon, color) = switch (login) {
+            null => (null, AppColors.leaf),
+            final id when id.startsWith('SG') => (
+                Icons.badge_rounded,
+                AppColors.chart3,
+              ),
+            _ => (Icons.phone_android_rounded, AppColors.chart1),
+          };
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            child: AnimatedSwitcher(
+              duration: AppMotion.quick,
+              switchInCurve: AppMotion.easeOut,
+              transitionBuilder: (child, shown) => FadeTransition(
+                opacity: shown,
+                child: ScaleTransition(
+                  scale: Tween(begin: 0.8, end: 1.0).animate(shown),
+                  child: child,
+                ),
+              ),
+              child: icon == null
+                  ? const SizedBox.square(dimension: 32)
+                  : TintIcon(
+                      key: ValueKey(icon), icon: icon, color: color, size: 32),
+            ),
+          );
+        },
+      );
 }

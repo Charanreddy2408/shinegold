@@ -10,7 +10,7 @@ import 'mock_seed_data.dart';
 class MockAuthDataSource implements AuthDataSource {
   bool _passwordResetApproved = false;
   User _signedIn = MockSeedData.executiveUser;
-  String _farmerPin = MockFarmerSeed.pin;
+  String _farmerPassword = MockFarmerSeed.password;
   String? _pendingResetEmployeeId;
   final List<PasswordResetRequestItem> _resetRequests = [
     PasswordResetRequestItem(
@@ -60,10 +60,12 @@ class MockAuthDataSource implements AuthDataSource {
   }
 
   @override
-  Future<AuthSession> loginFarmer(String mobile, String pin) async {
+  Future<AuthSession> loginFarmer(String login, String password) async {
     await Future<void>.delayed(AppConfig.mockNetworkDelay);
-    if (mobile != MockFarmerSeed.user.mobile || pin != _farmerPin) {
-      throw ApiException('Wrong mobile number or PIN', statusCode: 401);
+    final known = login == MockFarmerSeed.user.mobile ||
+        login == MockFarmerSeed.user.employeeId;
+    if (!known || password != _farmerPassword) {
+      throw ApiException('Wrong login or password', statusCode: 401);
     }
     _signedIn = MockFarmerSeed.user;
     return const AuthSession(
@@ -73,15 +75,15 @@ class MockAuthDataSource implements AuthDataSource {
   }
 
   @override
-  Future<void> changeFarmerPin({
-    required String currentPin,
-    required String newPin,
+  Future<void> changeFarmerPassword({
+    required String current,
+    required String next,
   }) async {
     await Future<void>.delayed(AppConfig.mockNetworkDelay);
-    if (currentPin != _farmerPin) {
+    if (current != _farmerPassword) {
       throw ApiException('The current PIN is wrong', statusCode: 400);
     }
-    _farmerPin = newPin;
+    _farmerPassword = next;
   }
 
   @override

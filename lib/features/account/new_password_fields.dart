@@ -4,6 +4,15 @@ import 'package:flutter/services.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../shared/utils/l10n_ext.dart';
 
+/// 111111, 123456 and 654321: the first ones anybody would try.
+bool isEasyPassword(String password) {
+  final steps = {
+    for (var i = 1; i < password.length; i++)
+      password.codeUnitAt(i) - password.codeUnitAt(i - 1),
+  };
+  return steps.length == 1 && steps.first.abs() <= 1;
+}
+
 /// A password that can be shown, for checking it in bright light.
 class PasswordField extends StatefulWidget {
   const PasswordField({
@@ -16,6 +25,7 @@ class PasswordField extends StatefulWidget {
     this.onChanged,
     this.onSubmitted,
     this.action = TextInputAction.done,
+    this.shown = false,
   });
 
   final TextEditingController controller;
@@ -29,12 +39,15 @@ class PasswordField extends StatefulWidget {
   final VoidCallback? onSubmitted;
   final TextInputAction action;
 
+  /// Starts readable: for a new one that two people choose together.
+  final bool shown;
+
   @override
   State<PasswordField> createState() => _PasswordFieldState();
 }
 
 class _PasswordFieldState extends State<PasswordField> {
-  bool _hidden = true;
+  late bool _hidden = !widget.shown;
 
   @override
   Widget build(BuildContext context) => TextFormField(
@@ -106,6 +119,41 @@ class NewPasswordFields extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// One new password for a farmer, readable while it is chosen so it need not
+/// be typed twice.
+class FarmerPasswordField extends StatelessWidget {
+  const FarmerPasswordField({
+    super.key,
+    required this.controller,
+    this.focusNode,
+    required this.onSubmitted,
+  });
+
+  final TextEditingController controller;
+  final FocusNode? focusNode;
+  final VoidCallback onSubmitted;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return PasswordField(
+      controller: controller,
+      focusNode: focusNode,
+      label: l10n.newPassword,
+      hint: AutofillHints.newPassword,
+      shown: true,
+      onSubmitted: onSubmitted,
+      validator: (typed) {
+        final password = typed ?? '';
+        if (password.length < NewPasswordFields.minLength) {
+          return l10n.passwordTooShort;
+        }
+        return isEasyPassword(password) ? l10n.passwordTooEasy : null;
+      },
     );
   }
 }

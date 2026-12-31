@@ -6,11 +6,11 @@ import '../../models/user.dart';
 class MockFarmerSeed {
   MockFarmerSeed._();
 
-  static const pin = '246810';
+  static const password = '246810';
 
   static const user = User(
     id: 'farmer-1',
-    employeeId: '',
+    employeeId: 'SG104233',
     name: 'Boya Narasimhulu',
     role: UserRole.farmer,
     mobile: '9848012345',

@@ -10,26 +10,26 @@ import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_sheet.dart';
 import '../../../shared/widgets/shine_toast.dart';
 import '../../../shared/widgets/ux_components.dart';
-import '../../account/pin_field.dart';
+import '../../account/new_password_fields.dart';
 
-Future<void> showChangePinSheet(BuildContext context) async {
+Future<void> showChangeFarmerPassword(BuildContext context) async {
   final done = await showShineSheetBody<bool>(
     context: context,
-    builder: (_) => const _ChangePinSheet(),
+    builder: (_) => const _ChangePasswordSheet(),
   );
   if (done == true && context.mounted) {
-    showShineToast(context, context.l10n.pinChanged);
+    showShineToast(context, context.l10n.passwordChanged);
   }
 }
 
-class _ChangePinSheet extends ConsumerStatefulWidget {
-  const _ChangePinSheet();
+class _ChangePasswordSheet extends ConsumerStatefulWidget {
+  const _ChangePasswordSheet();
 
   @override
-  ConsumerState<_ChangePinSheet> createState() => _ChangePinSheetState();
+  ConsumerState<_ChangePasswordSheet> createState() => _ChangePasswordSheetState();
 }
 
-class _ChangePinSheetState extends ConsumerState<_ChangePinSheet> {
+class _ChangePasswordSheetState extends ConsumerState<_ChangePasswordSheet> {
   final _form = GlobalKey<FormState>();
   final _current = TextEditingController();
   final _next = TextEditingController();
@@ -52,9 +52,9 @@ class _ChangePinSheetState extends ConsumerState<_ChangePinSheet> {
       _error = null;
     });
     try {
-      await ref.read(authProvider.notifier).changeFarmerPin(
-            currentPin: _current.text,
-            newPin: _next.text,
+      await ref.read(authProvider.notifier).changeFarmerPassword(
+            current: _current.text,
+            next: _next.text,
           );
       TextInput.finishAutofillContext();
       if (mounted) Navigator.of(context).pop(true);
@@ -64,7 +64,7 @@ class _ChangePinSheetState extends ConsumerState<_ChangePinSheet> {
       setState(() {
         _busy = false;
         _error = switch (errorStatus(e)) {
-          400 => l10n.wrongCurrentPin,
+          400 => l10n.wrongPasswordNow,
           429 => l10n.tooManyPinTries,
           _ => formatApiError(e),
         };
@@ -76,10 +76,10 @@ class _ChangePinSheetState extends ConsumerState<_ChangePinSheet> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return ShineSheetBody(
-      title: l10n.changePin,
-      subtitle: l10n.newPinHelp,
+      title: l10n.changePassword,
+      subtitle: l10n.passwordHelp,
       footer: ShinePrimaryButton(
-        label: l10n.savePin,
+        label: l10n.savePassword,
         isLoading: _busy,
         onPressed: _save,
       ),
@@ -90,18 +90,19 @@ class _ChangePinSheetState extends ConsumerState<_ChangePinSheet> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.lg,
             children: [
-              PinField(
+              PasswordField(
                 controller: _current,
-                label: l10n.currentPin,
-                onComplete: _nextFocus.requestFocus,
+                label: l10n.passwordNow,
+                hint: AutofillHints.password,
+                action: TextInputAction.next,
+                onSubmitted: _nextFocus.requestFocus,
+                validator: (typed) =>
+                    (typed ?? '').isEmpty ? l10n.enterPassword : null,
               ),
-              PinField(
+              FarmerPasswordField(
                 controller: _next,
                 focusNode: _nextFocus,
-                label: l10n.newPin,
-                hint: AutofillHints.newPassword,
-                hidden: false,
-                validator: (pin) => isEasyPin(pin!) ? l10n.pinTooEasy : null,
+                onSubmitted: _save,
               ),
               if (_error != null)
                 FriendlyErrorBanner(

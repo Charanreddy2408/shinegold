@@ -38,7 +38,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   Future<void> _recall() async {
-    final farmer = await AuthNotifier.loadLastFarmerMobile() != null ||
+    final farmer = await AuthNotifier.loadLastFarmer() != null ||
         await AuthNotifier.loadLastEmployeeId() == null;
     if (mounted) setState(() => _isFarmer ??= farmer);
   }

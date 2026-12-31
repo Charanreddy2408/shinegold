@@ -51,7 +51,7 @@ class _LogOutSheetState extends ConsumerState<_LogOutSheet> {
         waiting > 0
             ? l10n.visitsOnlyOnPhone(waiting)
             : ref.watch(userRoleProvider) == UserRole.farmer
-                ? l10n.logoutNeedsPin
+                ? l10n.logoutNeedsPassword
                 : l10n.logoutNeedsSignal,
         style: Theme.of(context).textTheme.bodyLarge,
       ),

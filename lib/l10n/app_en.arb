@@ -776,18 +776,10 @@
   "pageNotFoundHelp": "The link may be old or typed wrong.",
   "goHome": "Go to home",
   "shineGoldStaff": "Shine Gold staff",
-  "farmerSignInHelp": "Use the mobile number and PIN your Shine Gold executive gave you.",
-  "pinSixDigits": "6-digit PIN",
-  "enterWholePin": "Enter all 6 numbers of your PIN",
-  "showPin": "Show PIN",
-  "hidePin": "Hide PIN",
-  "wrongMobileOrPin": "This number and PIN do not match. Check both and try again.",
+  "farmerSignInHelp": "Use your mobile number or farmer ID, and the password you chose with your Shine Gold executive.",
   "tooManyPinTries": "Too many tries. Wait 15 minutes, then try again.",
   "farmerLoginOff": "This login is switched off. Call Shine Gold.",
-  "wrongCurrentPin": "The PIN you use now is not right. Type it again.",
   "amountChanged": "The amount you need to pay has changed. Check it and pay again.",
-  "forgotPin": "Forgot your PIN?",
-  "forgotPinHelp": "Ask your Shine Gold executive for a new PIN. They set it on their own phone.",
   "navShop": "Shop",
   "navMoney": "Money",
   "navMyFarm": "My farm",
@@ -1042,16 +1034,8 @@
   "videosLabel": "Videos",
   "noMedia": "No photos or videos yet",
   "noMediaHelp": "Shine Gold adds farm photos and videos here.",
-  "pinLabel": "PIN",
-  "changePin": "Change PIN",
-  "currentPin": "The PIN you use now",
-  "newPin": "New PIN",
-  "newPinHelp": "Choose 6 numbers only you know.",
-  "pinTooEasy": "This PIN is easy to guess. Choose another one.",
-  "pinChanged": "PIN changed",
-  "logoutNeedsPin": "To sign in again you need signal and your PIN.",
   "farmerAppLogin": "Farmer app login",
-  "farmerAppLoginHelp": "Set a PIN with the farmer. They sign in with {mobile} and this PIN.",
+  "farmerAppLoginHelp": "Choose a password with the farmer. They sign in with {mobile} and this password.",
   "@farmerAppLoginHelp": {
     "placeholders": {
       "mobile": {
@@ -1059,8 +1043,7 @@
       }
     }
   },
-  "farmerAppLoginLine": "Give a login, or set a new PIN",
-  "savePin": "Save PIN",
+  "farmerAppLoginLine": "Give a login, or set a new password",
   "farmerCanSignIn": "{name} can sign in now",
   "@farmerCanSignIn": {
     "placeholders": {
@@ -1568,5 +1551,17 @@
       }
     }
   },
-  "enterTotalAcres": "Enter the acres"
+  "enterTotalAcres": "Enter the acres",
+  "mobileOrFarmerId": "Mobile number or farmer ID",
+  "farmerId": "Farmer ID",
+  "enterMobileOrFarmerId": "Enter your 10-digit mobile number, or your farmer ID",
+  "wrongFarmerLogin": "This number and password do not match. Check both and try again.",
+  "forgotPasswordFarmerHelp": "Ask your Shine Gold executive for a new password. They set it on their own phone, with you.",
+  "passwordNow": "The password you use now",
+  "passwordHelp": "At least 6 letters or numbers that only you know.",
+  "passwordTooEasy": "This password is easy to guess. Choose another one.",
+  "passwordChanged": "Password changed",
+  "wrongPasswordNow": "The password you use now is not right. Type it again.",
+  "logoutNeedsPassword": "To sign in again you need signal and your password.",
+  "savePassword": "Save password"
 }

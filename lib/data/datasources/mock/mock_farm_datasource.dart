@@ -218,7 +218,7 @@ class MockFarmDataSource implements FarmDataSource {
   }
 
   @override
-  Future<void> setFarmerPin(String farmId, String pin) =>
+  Future<void> setFarmerPassword(String farmId, String password) =>
       Future<void>.delayed(AppConfig.mockNetworkDelay);
 
   @override
