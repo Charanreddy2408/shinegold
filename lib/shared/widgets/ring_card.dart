@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/theme/app_theme.dart';
 import '../utils/cramped.dart';
 import 'balanced_text.dart';
 import 'day_ring.dart';
 import 'shine_buttons.dart';
 
-/// The one leaf-green card on a home page: what matters now, how far along it
-/// is, and the button that moves it on.
+/// What a home page opens with, straight on the night field: what matters now,
+/// how far along it is, and the button that moves it on.
 class RingCard extends StatelessWidget {
   const RingCard({
     super.key,
@@ -37,83 +35,70 @@ class RingCard extends StatelessWidget {
     final digits = '$done/$total'.length;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
+        AppSpacing.xl,
         AppSpacing.sm,
-        AppSpacing.lg,
-        0,
+        AppSpacing.xl,
+        AppSpacing.xxl,
       ),
-      child: DecoratedBox(
-        decoration: ShapeDecoration(
-          color: AppColors.leaf,
-          shape: AppTheme.shape(AppSpacing.radiusXl),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Semantics(
-                          header: true,
-                          child: BalancedText(
-                            title,
-                            style: text.headlineSmall
-                                ?.copyWith(color: Colors.white),
-                          ),
-                        ),
-                        for (final line in lines)
-                          Padding(
-                            padding: const EdgeInsets.only(top: AppSpacing.xs),
-                            child: Text(
-                              line,
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                              style: text.bodyLarge
-                                  ?.copyWith(color: Colors.white),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (total > 0) ...[
-                    const SizedBox(width: AppSpacing.lg),
-                    DayRing(
-                      done: done,
-                      total: total,
-                      size: large ? 84 : 112,
-                      semanticLabel: ringLabel,
-                      child: Text(
-                        '$done/$total',
-                        textScaler: TextScaler.noScaling,
-                        // Room for a few hundred farms inside the ring.
-                        style: (large || digits > 5
-                                ? digits > 6
-                                    ? text.labelLarge
-                                    : text.titleMedium
-                                : text.titleLarge)
-                            ?.copyWith(color: Colors.white),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: BalancedText(
+                        title,
+                        style: text.headlineMedium,
                       ),
                     ),
+                    for (final line in lines)
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.xs),
+                        child: Text(
+                          line,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: text.bodyLarge,
+                        ),
+                      ),
                   ],
-                ],
+                ),
               ),
-              if (button case (final icon, final label, final onPressed)) ...[
-                const SizedBox(height: AppSpacing.xl),
-                ShinePrimaryButton(
-                  onLeaf: true,
-                  icon: icon,
-                  label: label,
-                  onPressed: onPressed,
+              if (total > 0) ...[
+                const SizedBox(width: AppSpacing.lg),
+                DayRing(
+                  done: done,
+                  total: total,
+                  size: large ? 88 : 124,
+                  semanticLabel: ringLabel,
+                  child: Text(
+                    '$done/$total',
+                    textScaler: TextScaler.noScaling,
+                    // Room for a few hundred farms inside the ring.
+                    style: (large || digits > 5
+                        ? digits > 6
+                            ? text.labelLarge
+                            : text.titleMedium
+                        : text.titleLarge),
+                  ),
                 ),
               ],
             ],
           ),
-        ),
+          if (button case (final icon, final label, final onPressed)) ...[
+            const SizedBox(height: AppSpacing.xl),
+            ShinePrimaryButton(
+              icon: icon,
+              label: label,
+              onPressed: onPressed,
+            ),
+          ],
+        ],
       ),
     );
   }

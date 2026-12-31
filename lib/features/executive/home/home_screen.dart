@@ -3,13 +3,17 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../data/models/enums.dart';
 import '../../../data/models/executive.dart';
 import '../../../data/models/farm.dart';
+import '../../../data/models/visit.dart';
+import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/executive_tab_provider.dart';
@@ -19,11 +23,14 @@ import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
+import '../../../shared/widgets/charts.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/greeting_header.dart';
 import '../../../shared/widgets/link_row.dart';
+import '../../../shared/widgets/night_field.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
+import '../../../shared/widgets/stat_tile.dart';
 import 'day_card.dart';
 import 'today.dart';
 
@@ -86,33 +93,39 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final farms = ref.watch(farmsProvider);
     final name = ref.watch(currentUserProvider.select((u) => u?.name)) ?? '';
 
-    return AppBackground(
-      header: BrandGreetingHeader(name: name),
-      child: farms.isFirstLoad
-          ? const _HomeSkeleton()
-          : farms.data == null
-              ? ShineEmptyState.error(
-                  context: context,
-                  message: formatApiError(farms.error!),
-                  onRetry: _refresh,
-                )
-              : RefreshIndicator(
-                  onRefresh: _refresh,
-                  child: ListView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: AppSpacing.xxxl),
-                    children: _content(farms.data!),
-                  ),
-                ),
+    final header = BrandGreetingHeader(name: name);
+    final all = farms.data;
+    if (all == null && !farms.isFirstLoad) {
+      return AppBackground(
+        header: header,
+        child: ShineEmptyState.error(
+          context: context,
+          message: formatApiError(farms.error!),
+          onRetry: _refresh,
+        ),
+      );
+    }
+    final today = all == null ? null : _today(all);
+    return AppBackground.hero(
+      header: header,
+      onRefresh: _refresh,
+      hero: today == null
+          ? const HeroSkeleton()
+          : DayCard(
+              today: today,
+              hasFarms: all!.isNotEmpty,
+              onStart: () => unawaited(_startVisit(today.toVisit.first)),
+              onAddFarm: () => switchExecutiveTab(ref, 3),
+            ),
+      sheet: today == null ? const [_HomeSkeleton()] : _content(all!, today),
     );
   }
 
   Iterable<Farm> _nextFew(List<Farm> farms) =>
       Today.from(farms: farms, now: DateTime.now()).toVisit.take(3);
 
-  List<Widget> _content(List<Farm> farms) {
+  List<Widget> _content(List<Farm> farms, Today today) {
     final l10n = context.l10n;
-    final today = _today(farms);
     final queued = ref.watch(queuedVisitsProvider).length;
     final dashboard = ref.watch(executiveDashboardProvider).data;
     final listed = {for (final f in today.toVisit.take(_shown)) f.id};
@@ -120,19 +133,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return [
       SavedNotice(saved: ref.watch(farmsProvider), onRetry: _refresh),
-      DayCard(
-        today: today,
-        hasFarms: farms.isNotEmpty,
-        onStart: () => unawaited(_startVisit(today.toVisit.first)),
-        onAddFarm: () => switchExecutiveTab(ref, 3),
-      ),
+      _tiles(farms, dashboard),
       if (queued > 0) ...[
         const SizedBox(height: AppSpacing.lg),
         RowGroup(
           children: [
             LinkRow(
               icon: Icons.cloud_upload_rounded,
-              color: AppColors.warning,
+              color: AppColors.chart4,
               title: l10n.visitsWaitingToSend(queued),
               line: l10n.visitsWaitingHint,
               onTap: () => switchExecutiveTab(ref, 2),
@@ -169,6 +177,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ],
         ),
       ],
+      _weeks(),
       if (today.harvestSoon.isNotEmpty) ...[
         SectionHeader(title: l10n.harvestNextTwoWeeks),
         RowGroup(
@@ -192,6 +201,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         children: [
           LinkRow(
             icon: Icons.forum_rounded,
+            color: AppColors.chart3,
             title: l10n.interactions,
             line: l10n.recordConversations,
             onTap: () => unawaited(context.push(AppRoutes.interactions)),
@@ -201,6 +211,76 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       if (dashboard != null && dashboard.onboardedFarms.isNotEmpty)
         ..._onboarded(dashboard, byId),
     ];
+  }
+
+  Widget _tiles(List<Farm> farms, ExecutiveDashboard? dashboard) {
+    final l10n = context.l10n;
+    final visits = ref.watch(myVisitsProvider).data ?? const [];
+    return StatGrid(
+      children: [
+        StatTile(
+          icon: Icons.eco_rounded,
+          label: l10n.navFarms,
+          value: farms.length.toDouble(),
+          color: AppColors.chart1,
+          onTap: () => switchExecutiveTab(ref, 1),
+        ),
+        StatTile(
+          icon: Icons.landscape_rounded,
+          label: l10n.totalAcres,
+          value: farms.fold(0, (sum, f) => sum + f.totalAcres),
+          write: formatAcres,
+          color: AppColors.chart2,
+        ),
+        StatTile(
+          icon: Icons.directions_walk_rounded,
+          label: l10n.finishedVisits,
+          value: visits
+              .where((v) => v.status == VisitStatus.completed)
+              .length
+              .toDouble(),
+          color: AppColors.chart5,
+          onTap: () => switchExecutiveTab(ref, 2),
+        ),
+        StatTile(
+          icon: Icons.add_location_alt_rounded,
+          label: l10n.onboarded,
+          value: (dashboard?.onboardedFarmsCount ?? 0).toDouble(),
+          color: AppColors.chart3,
+          onTap: () => switchExecutiveTab(ref, 3),
+        ),
+      ],
+    );
+  }
+
+  /// Finished visits, week by week. Left out until there is one to show.
+  Widget _weeks() {
+    final weeks = TrendSpan.weeks.starts(DateTime.now()).skip(2).toList();
+    final counts = List<double>.filled(weeks.length, 0);
+    for (final visit in ref.watch(myVisitsProvider).data ?? const <Visit>[]) {
+      if (visit.status != VisitStatus.completed) continue;
+      final at = (visit.endedAt ?? visit.startedAt).toLocal();
+      final week = weeks.lastIndexWhere((start) => !at.isBefore(start));
+      if (week >= 0) counts[week]++;
+    }
+    if (counts.every((n) => n == 0)) return const SizedBox.shrink();
+    final day =
+        DateFormat.MMMd(Localizations.localeOf(context).toLanguageTag());
+    return ChartCard(
+      title: context.l10n.visitsEachWeek,
+      margin: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.xxl,
+        AppSpacing.lg,
+        0,
+      ),
+      child: ColumnChart(
+        labels: [for (final week in weeks) day.format(week)],
+        series: [counts],
+        colors: const [AppColors.chart5],
+        onTap: (_) => switchExecutiveTab(ref, 2),
+      ),
+    );
   }
 
   List<Widget> _onboarded(
@@ -226,10 +306,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               name: farm.farmName,
               farm: byId[farm.farmId],
               line: farm.crop,
-              trailing:
-                  farm.totalAcres > 0
-                      ? l10n.acresLabel(formatAcres(farm.totalAcres))
-                      : '',
+              trailing: farm.totalAcres > 0
+                  ? l10n.acresLabel(formatAcres(farm.totalAcres))
+                  : '',
               hero: false,
               onTouch: () => preloadFarm(ref, farm.farmId),
               onTap: () => _openFarm(farm.farmId),
@@ -250,23 +329,20 @@ class _HomeSkeleton extends StatelessWidget {
   const _HomeSkeleton();
 
   @override
-  Widget build(BuildContext context) {
-    return ShineShimmer(
-      child: ListView(
-        physics: const NeverScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-        children: const [
-          SizedBox(height: AppSpacing.sm),
-          SkeletonBone(height: 224, radius: AppSpacing.radiusXl),
-          SizedBox(height: AppSpacing.xxl),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: SkeletonBone(width: 140, height: 20),
-          ),
-          SizedBox(height: AppSpacing.lg),
-          SkeletonBone(height: 291, radius: AppSpacing.radiusLg),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ShineShimmer(
+        child: Column(
+          children: [
+            StatGrid(
+              children: [
+                for (var i = 0; i < 4; i++)
+                  const SkeletonBone(height: 152, radius: AppSpacing.radiusLg),
+              ],
+            ),
+            const Padding(
+              padding: EdgeInsets.all(AppSpacing.lg),
+              child: SkeletonBone(height: 291, radius: AppSpacing.radiusLg),
+            ),
+          ],
+        ),
+      );
 }
