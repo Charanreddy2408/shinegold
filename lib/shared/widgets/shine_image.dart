@@ -1,0 +1,69 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_motion.dart';
+import '../../core/theme/app_spacing.dart';
+import '../utils/media_url.dart';
+
+/// A photo from the server: decoded at the size it is shown, resting on a soft
+/// leaf tint until it fades in.
+class ShineImage extends StatelessWidget {
+  const ShineImage({
+    super.key,
+    required this.url,
+    this.width,
+    this.height,
+    this.radius = AppSpacing.radiusMd,
+    this.fit = BoxFit.cover,
+    this.semanticLabel,
+  });
+
+  final String url;
+  final double? width;
+  final double? height;
+  final double radius;
+  final BoxFit fit;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final still = AppMotion.reduced(context);
+    return Semantics(
+      image: true,
+      label: semanticLabel,
+      child: ClipRSuperellipse(
+        borderRadius: BorderRadius.circular(radius),
+        child: ColoredBox(
+          color: AppColors.leafSoft,
+          child: SizedBox(
+            width: width,
+            height: height,
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final ratio = MediaQuery.devicePixelRatioOf(context);
+                final shown = box.maxWidth.isFinite ? box.maxWidth : 400.0;
+                return CachedNetworkImage(
+                  imageUrl: resolveMediaUrl(url),
+                  fit: fit,
+                  width: width ?? box.maxWidth,
+                  height: height,
+                  memCacheWidth: (shown * ratio).round(),
+                  fadeInDuration: still ? Duration.zero : AppMotion.quick,
+                  fadeOutDuration: Duration.zero,
+                  placeholder: (_, __) => const SizedBox.expand(),
+                  errorWidget: (_, __, ___) => const Center(
+                    child: Icon(
+                      Icons.image_not_supported_outlined,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
