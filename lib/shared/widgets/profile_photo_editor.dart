@@ -1,170 +1,111 @@
 import 'dart:typed_data';
 
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../core/network/api_exception.dart';
 import '../../core/theme/app_colors.dart';
 import '../providers/auth_provider.dart';
-import '../utils/photo_picker.dart';
-import 'user_avatar.dart';
 import '../providers/repository_providers.dart';
 import '../utils/l10n_ext.dart';
+import '../utils/photo_picker.dart';
 import 'shine_toast.dart';
+import 'user_avatar.dart';
 
-/// Tappable avatar with camera overlay — uploads and saves profile photo.
+/// Your own photo. Tapping it takes or chooses another, which shows at once
+/// while it is being sent.
 class ProfilePhotoEditor extends ConsumerStatefulWidget {
-  const ProfilePhotoEditor({
-    super.key,
-    required this.photoUrl,
-    required this.fallbackSeed,
-    required this.userName,
-    this.radius = 32,
-    this.showLabel = true,
-  });
+  const ProfilePhotoEditor({super.key, this.radius = 44});
 
-  final String photoUrl;
-  final String fallbackSeed;
-  final String userName;
   final double radius;
-  final bool showLabel;
 
   @override
   ConsumerState<ProfilePhotoEditor> createState() => _ProfilePhotoEditorState();
 }
 
 class _ProfilePhotoEditorState extends ConsumerState<ProfilePhotoEditor> {
-  bool _uploading = false;
-  XFile? _pickedPreview;
+  Uint8List? _sending;
 
-  Future<void> _pickPhoto() async {
-    final image = await PhotoPicker.pick(context, maxWidth: 1200);
-    if (image == null || !mounted) return;
-
-    setState(() {
-      _uploading = true;
-      _pickedPreview = image;
-    });
-
+  Future<void> _change() async {
+    final photo = await PhotoPicker.pick(context, maxWidth: 1200);
+    if (photo == null) return;
+    final bytes = await photo.readAsBytes();
+    if (!mounted) return;
+    setState(() => _sending = bytes);
     try {
-      final url = await ref.read(uploadServiceProvider).uploadXFile(
-            file: image,
-            context: 'profile_photo',
-          );
-      await ref.read(authRepositoryProvider).updateProfile(
-            profilePhotoUrl: url,
-          );
+      final url = await ref
+          .read(uploadServiceProvider)
+          .uploadXFile(file: photo, context: 'profile_photo');
+      await ref
+          .read(authRepositoryProvider)
+          .updateProfile(profilePhotoUrl: url);
       await ref.read(authProvider.notifier).refreshUser();
-      if (!mounted) return;
-      showShineToast(context, context.l10n.profilePhotoUpdated);
+      if (mounted) showShineToast(context, context.l10n.profilePhotoUpdated);
     } catch (e) {
-      if (!mounted) return;
-      showShineToast(context, formatApiError(e), isError: true);
+      if (mounted) showShineToast(context, formatApiError(e), isError: true);
     } finally {
-      if (mounted) {
-        setState(() {
-          _uploading = false;
-          _pickedPreview = null;
-        });
-      }
+      if (mounted) setState(() => _sending = null);
     }
-  }
-
-  Widget _buildAvatar(String displayUrl) {
-    if (_pickedPreview != null) {
-      return FutureBuilder<Uint8List>(
-        future: _pickedPreview!.readAsBytes(),
-        builder: (context, snapshot) {
-          return CircleAvatar(
-            radius: widget.radius,
-            backgroundColor: AppColors.surfaceElevated,
-            backgroundImage:
-                snapshot.hasData ? MemoryImage(snapshot.data!) : null,
-            child: _uploading && !snapshot.hasData
-                ? const Padding(
-                    padding: EdgeInsets.all(12),
-                    child: CircularProgressIndicator(strokeWidth: 2.5),
-                  )
-                : null,
-          );
-        },
-      );
-    }
-
-    if (displayUrl.isNotEmpty) {
-      return CircleAvatar(
-        radius: widget.radius,
-        backgroundColor: AppColors.surfaceElevated,
-        backgroundImage: CachedNetworkImageProvider(displayUrl),
-        child: _uploading
-            ? const Padding(
-                padding: EdgeInsets.all(12),
-                child: CircularProgressIndicator(strokeWidth: 2.5),
-              )
-            : null,
-      );
-    }
-
-    return UserAvatar(
-      name: widget.userName,
-      radius: widget.radius,
-    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final displayUrl = widget.photoUrl;
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        GestureDetector(
-          onTap: _uploading ? null : _pickPhoto,
-          child: Stack(
-            alignment: Alignment.bottomRight,
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.5),
-                    width: 2.5,
-                  ),
-                ),
-                child: _buildAvatar(displayUrl),
+    final user = ref.watch(currentUserProvider);
+    final radius = widget.radius;
+    final sending = _sending;
+    return Semantics(
+      button: true,
+      label: context.l10n.changePhoto,
+      excludeSemantics: true,
+      onTap: sending == null ? _change : null,
+      child: Stack(
+        alignment: Alignment.bottomRight,
+        children: [
+          if (sending == null)
+            UserAvatar(
+              name: user?.name ?? '',
+              photoUrl: user?.profilePhotoUrl,
+              radius: radius,
+            )
+          else
+            CircleAvatar(
+              radius: radius,
+              backgroundImage: MemoryImage(sending),
+            ),
+          DecoratedBox(
+            decoration: const ShapeDecoration(
+              color: AppColors.leaf,
+              shape: CircleBorder(
+                side: BorderSide(color: AppColors.canvas, width: 3),
               ),
-              Container(
-                padding: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 2),
-                ),
-                child: Icon(
-                  _uploading
-                      ? Icons.hourglass_top_rounded
-                      : Icons.camera_alt_rounded,
-                  color: Colors.white,
-                  size: widget.radius * 0.38,
-                ),
-              ),
-            ],
+            ),
+            child: SizedBox.square(
+              dimension: 34,
+              child: sending == null
+                  ? const Icon(
+                      Icons.photo_camera_rounded,
+                      color: Colors.white,
+                      size: 18,
+                    )
+                  : const Padding(
+                      padding: EdgeInsets.all(9),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    ),
+            ),
           ),
-        ),
-        if (widget.showLabel) ...[
-          const SizedBox(height: 8),
-          Text(
-            context.l10n.tapToUpdatePhoto,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: Colors.white.withValues(alpha: 0.85),
-                  fontWeight: FontWeight.w600,
-                ),
+          Positioned.fill(
+            child: Material(
+              type: MaterialType.transparency,
+              shape: const CircleBorder(),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(onTap: sending == null ? _change : null),
+            ),
           ),
         ],
-      ],
+      ),
     );
   }
 }
