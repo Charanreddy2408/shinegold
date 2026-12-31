@@ -65,7 +65,7 @@ class _EditLeadScreenState extends ConsumerState<EditLeadScreen> {
           leading: const BackButton(),
         ),
         child: saved.isFirstLoad || saved.refreshing
-            ? const ListLoadingSkeleton(showAvatar: false)
+            ? const _FormSkeleton()
             : saved.error != null
                 ? ShineEmptyState.error(
                     context: context,
@@ -422,6 +422,25 @@ class _InteractionFormScreenState extends ConsumerState<InteractionFormScreen> {
           hintText: hint,
           errorText: _errorOf(field),
           errorMaxLines: 3,
+        ),
+      );
+}
+
+class _FormSkeleton extends StatelessWidget {
+  const _FormSkeleton();
+
+  @override
+  Widget build(BuildContext context) => ShineShimmer(
+        child: ListView(
+          physics: const NeverScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          children: [
+            for (var i = 0; i < 5; i++)
+              const Padding(
+                padding: EdgeInsets.only(bottom: AppSpacing.lg),
+                child: SkeletonBone(height: 56, radius: AppSpacing.radiusMd),
+              ),
+          ],
         ),
       );
 }
