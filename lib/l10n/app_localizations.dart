@@ -2722,6 +2722,24 @@ abstract class AppLocalizations {
   /// **'Too many tries. Wait 15 minutes, then try again.'**
   String get tooManyPinTries;
 
+  /// No description provided for @farmerLoginOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This login is switched off. Call Shine Gold.'**
+  String get farmerLoginOff;
+
+  /// No description provided for @wrongCurrentPin.
+  ///
+  /// In en, this message translates to:
+  /// **'The PIN you use now is not right. Type it again.'**
+  String get wrongCurrentPin;
+
+  /// No description provided for @amountChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount you need to pay has changed. Check it and pay again.'**
+  String get amountChanged;
+
   /// No description provided for @forgotPin.
   ///
   /// In en, this message translates to:

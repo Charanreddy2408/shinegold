@@ -1515,6 +1515,18 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಹಲವು ಬಾರಿ ಪ್ರಯತ್ನಿಸಿದ್ದೀರಿ. 15 ನಿಮಿಷ ಕಾದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 
   @override
+  String get farmerLoginOff =>
+      'ಈ ಲಾಗಿನ್ ಅನ್ನು ನಿಲ್ಲಿಸಲಾಗಿದೆ. ಶೈನ್ ಗೋಲ್ಡ್‌ಗೆ ಕರೆ ಮಾಡಿ.';
+
+  @override
+  String get wrongCurrentPin =>
+      'ನೀವು ಈಗ ಬಳಸುವ ಪಿನ್ ಸರಿಯಾಗಿಲ್ಲ. ಮತ್ತೆ ಟೈಪ್ ಮಾಡಿ.';
+
+  @override
+  String get amountChanged =>
+      'ನೀವು ಪಾವತಿಸಬೇಕಾದ ಮೊತ್ತ ಬದಲಾಗಿದೆ. ನೋಡಿ ಮತ್ತೆ ಪಾವತಿಸಿ.';
+
+  @override
   String get forgotPin => 'ಪಿನ್ ಮರೆತಿರಾ?';
 
   @override

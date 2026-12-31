@@ -78,6 +78,7 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
       setState(() {
         _error = switch (errorStatus(e)) {
           401 => l10n.wrongMobileOrPin,
+          403 => l10n.farmerLoginOff,
           429 => l10n.tooManyPinTries,
           _ => userFacingErrorMessage(e),
         };

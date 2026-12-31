@@ -1519,6 +1519,18 @@ class AppLocalizationsTe extends AppLocalizations {
       'చాలాసార్లు ప్రయత్నించారు. 15 నిమిషాలు ఆగి మళ్లీ ప్రయత్నించండి.';
 
   @override
+  String get farmerLoginOff =>
+      'ఈ లాగిన్ ఆపివేశారు. షైన్ గోల్డ్‌కు కాల్ చేయండి.';
+
+  @override
+  String get wrongCurrentPin =>
+      'మీరు ఇప్పుడు వాడే పిన్ సరిగ్గా లేదు. మళ్లీ టైప్ చేయండి.';
+
+  @override
+  String get amountChanged =>
+      'మీరు చెల్లించాల్సిన మొత్తం మారింది. చూసి మళ్లీ చెల్లించండి.';
+
+  @override
   String get forgotPin => 'పిన్ మర్చిపోయారా?';
 
   @override

@@ -26,6 +26,7 @@ import 'package:shine_gold/features/farmer/money/orders_screen.dart';
 import 'package:shine_gold/features/farmer/money/pay_screen.dart';
 import 'package:shine_gold/features/farmer/money/payment_screen.dart';
 import 'package:shine_gold/features/farmer/money/points_screen.dart';
+import 'package:shine_gold/features/farmer/profile/change_pin_sheet.dart';
 import 'package:shine_gold/features/farmer/shop/product_screen.dart';
 import 'package:shine_gold/features/farmer/shop/shop_screen.dart';
 import 'package:shine_gold/features/farmer/widgets/balance_card.dart';
@@ -37,6 +38,7 @@ import 'package:shine_gold/shared/providers/repository_providers.dart';
 import 'package:shine_gold/shared/providers/saved_data.dart';
 import 'package:shine_gold/shared/utils/mobile_number.dart';
 import 'package:shine_gold/shared/utils/money.dart';
+import 'package:shine_gold/shared/widgets/shine_buttons.dart';
 
 const _long = 'Venkata Satyanarayana Reddy Gopavarapu Chinnappagari';
 
@@ -57,6 +59,13 @@ class _Auth extends AuthRepository {
   final tries = <(String, String)>[];
 
   @override
+  Future<void> changeFarmerPin({
+    required String currentPin,
+    required String newPin,
+  }) async =>
+      throw ApiException('In English', statusCode: status);
+
+  @override
   Future<AuthSession> loginFarmer(String mobile, String pin) async {
     tries.add((mobile, pin));
     await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -71,6 +80,7 @@ class _App extends MockFarmerAppDataSource {
   PaymentStatus? answer;
   final keys = <String>[];
   int failures = 0;
+  int? refusal;
 
   Future<T> _or<T>(Future<T> Function() full, T nothing) async {
     if (offline) throw ApiException('No internet connection');
@@ -108,6 +118,7 @@ class _App extends MockFarmerAppDataSource {
   }) async {
     keys.add(actionKey);
     if (failures-- > 0) throw ApiException('No internet connection');
+    if (refusal != null) throw ApiException('In English', statusCode: refusal);
     return super.startPayment(amount, actionKey: actionKey);
   }
 
@@ -304,6 +315,38 @@ void main() {
     expect(app.keys.toSet(), hasLength(1));
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('a balance that changed meanwhile is explained', (tester) async {
+    await _pump(tester, const PayScreen(), app: _App()..refusal = 400);
+    await tester.tap(find.text('Pay ₹3,900'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.textContaining('has changed'), findsOneWidget);
+    expect(find.text('In English'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('a wrong current PIN is explained in Telugu', (tester) async {
+    await _pump(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          onPressed: () => showChangePinSheet(context),
+          child: const Text('open'),
+        ),
+      ),
+      auth: _Auth(status: 400),
+      locale: const Locale('te'),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(EditableText).first, '246810');
+    await tester.enterText(find.byType(EditableText).last, '482913');
+    await tester.pump();
+    await tester.tap(find.byType(ShinePrimaryButton));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.textContaining('సరిగ్గా లేదు'), findsOneWidget);
   });
 
   testWidgets('only an amount that is owed can be paid', (tester) async {

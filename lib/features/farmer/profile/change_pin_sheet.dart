@@ -60,9 +60,14 @@ class _ChangePinSheetState extends ConsumerState<_ChangePinSheet> {
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (!mounted) return;
+      final l10n = context.l10n;
       setState(() {
         _busy = false;
-        _error = formatApiError(e);
+        _error = switch (errorStatus(e)) {
+          400 => l10n.wrongCurrentPin,
+          429 => l10n.tooManyPinTries,
+          _ => formatApiError(e),
+        };
       });
     }
   }

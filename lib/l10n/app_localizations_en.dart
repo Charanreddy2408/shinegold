@@ -1513,6 +1513,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Too many tries. Wait 15 minutes, then try again.';
 
   @override
+  String get farmerLoginOff => 'This login is switched off. Call Shine Gold.';
+
+  @override
+  String get wrongCurrentPin =>
+      'The PIN you use now is not right. Type it again.';
+
+  @override
+  String get amountChanged =>
+      'The amount you need to pay has changed. Check it and pay again.';
+
+  @override
   String get forgotPin => 'Forgot your PIN?';
 
   @override

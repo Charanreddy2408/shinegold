@@ -7,6 +7,7 @@ import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/farmer_app.dart';
+import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/farmer_data.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/money.dart';
@@ -72,7 +73,13 @@ class _PayScreenState extends ConsumerState<PayScreen> {
       if (!mounted) return;
       context.pushReplacement(AppRoutes.farmerPayment(payment.id));
     } catch (e) {
-      if (mounted) setState(() => _error = formatApiError(e));
+      if (!mounted) return;
+      // Something was paid or ordered since this page was opened.
+      final changed = errorStatus(e) == 400;
+      if (changed) bumpAppRefresh(ref);
+      setState(
+        () => _error = changed ? context.l10n.amountChanged : formatApiError(e),
+      );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
