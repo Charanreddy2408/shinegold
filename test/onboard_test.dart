@@ -51,6 +51,12 @@ void main() {
     tester.view.physicalSize = const Size(360, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    // Map pictures cannot be fetched in a test. Everything else must be clean.
+    final report = FlutterError.onError!;
+    FlutterError.onError = (details) {
+      if (!'${details.exception}'.contains('basemaps')) report(details);
+    };
+    addTearDown(() => FlutterError.onError = report);
     SharedPreferences.setMockInitialValues({});
     final draft = AnswersDraft.newFarm(userId: 'e1');
     await draft.save({
@@ -123,5 +129,6 @@ void main() {
     expect(await draft.load(), isEmpty);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
+    FlutterError.onError = report;
   });
 }
