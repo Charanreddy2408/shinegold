@@ -85,6 +85,7 @@ class ShineChoice extends StatelessWidget {
                 widthFactor: 1,
                 child: Text(
                   label,
+                  textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
                         color:
                             selected ? Colors.white : AppColors.textSecondary,
