@@ -36,32 +36,36 @@ class LanguageSelectionScreen extends ConsumerWidget {
       // Nothing to go back to: the choice has to be made to move on.
       canPop: false,
       child: Scaffold(
-        body: SafeArea(
-          child: AppBackground(
-            maxWidth: 440,
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: ShineLogo(size: 104),
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-                  Semantics(
+        body: AppBackground(
+          maxWidth: 440,
+          header: PageHeader(
+            titleWidget: Row(
+              spacing: AppSpacing.md,
+              children: [
+                const ShineLogo(size: 64),
+                Expanded(
+                  child: Semantics(
                     header: true,
-                    child: BalancedText(
-                      l10n.chooseLanguage,
-                      style: text.displaySmall,
+                    child: Builder(
+                      builder: (context) => BalancedText(
+                        l10n.chooseLanguage,
+                        style: Theme.of(context).textTheme.headlineMedium,
+                      ),
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(l10n.changeLanguageLaterHint, style: text.bodyMedium),
-                  const SizedBox(height: AppSpacing.xxl),
-                  const LanguageList(),
-                ],
-              ),
+                ),
+              ],
+            ),
+          ),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.lg,
+              children: [
+                Text(l10n.changeLanguageLaterHint, style: text.bodyLarge),
+                const LanguageList(),
+              ],
             ),
           ),
         ),

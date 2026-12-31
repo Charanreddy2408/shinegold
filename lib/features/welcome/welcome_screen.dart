@@ -12,6 +12,7 @@ import '../../shared/providers/auth_provider.dart';
 import '../../shared/providers/locale_provider.dart';
 import '../../shared/utils/l10n_ext.dart';
 import '../../shared/widgets/animated_loading.dart';
+import '../../shared/widgets/night_field.dart';
 import '../../shared/widgets/shine_logo.dart';
 
 /// The logo, for as long as it takes to know who is signed in and no longer.
@@ -78,45 +79,52 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     final text = Theme.of(context).textTheme;
     final still = AppMotion.reduced(context);
     return Scaffold(
-      body: SafeArea(
-        child: SizedBox(
-          width: double.infinity,
-          child: Column(
-            children: [
-              const Spacer(flex: 2),
-              ScaleTransition(
-                scale: still
-                    ? const AlwaysStoppedAnimation(1)
-                    : Tween<double>(begin: 0.96, end: 1).animate(_shown),
-                child: const Hero(tag: ShineLogo, child: ShineLogo(size: 184)),
-              ),
-              const SizedBox(height: AppSpacing.xxl),
-              FadeTransition(
-                opacity: _shown,
-                child: Text(
-                  'ORGANIC AGRO INVENTION',
-                  textAlign: TextAlign.center,
-                  style: text.titleMedium?.copyWith(color: AppColors.leaf),
-                ),
-              ),
-              const Spacer(flex: 3),
-              Padding(
-                padding: const EdgeInsets.all(AppSpacing.xxl),
-                child: Column(
-                  children: [
-                    Text(
-                      waiting ? context.l10n.checkingSession : '',
+      body: NightField(
+        horizon: MediaQuery.sizeOf(context).height * 0.5,
+        child: OnNight(
+          child: SafeArea(
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(
+                children: [
+                  const Spacer(flex: 2),
+                  ScaleTransition(
+                    scale: still
+                        ? const AlwaysStoppedAnimation(1)
+                        : Tween<double>(begin: 0.96, end: 1).animate(_shown),
+                    child:
+                        const Hero(tag: ShineLogo, child: ShineLogo(size: 184)),
+                  ),
+                  const SizedBox(height: AppSpacing.xxl),
+                  FadeTransition(
+                    opacity: _shown,
+                    child: Text(
+                      'ORGANIC AGRO INVENTION',
                       textAlign: TextAlign.center,
-                      style: text.bodyMedium,
+                      style: text.titleMedium?.copyWith(color: AppColors.sun),
                     ),
-                    SlowOperationNotice(
-                      active: waiting,
-                      message: context.l10n.stillConnecting,
+                  ),
+                  const Spacer(flex: 3),
+                  Padding(
+                    padding: const EdgeInsets.all(AppSpacing.xxl),
+                    child: Column(
+                      children: [
+                        Text(
+                          waiting ? context.l10n.checkingSession : '',
+                          textAlign: TextAlign.center,
+                          style: text.bodyMedium
+                              ?.copyWith(color: AppColors.onNightSoft),
+                        ),
+                        SlowOperationNotice(
+                          active: waiting,
+                          message: context.l10n.stillConnecting,
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
