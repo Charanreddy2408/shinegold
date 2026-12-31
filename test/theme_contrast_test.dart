@@ -14,9 +14,9 @@ void main() {
   const text = <String, (Color, Color)>{
     'main button': (AppColors.ink, AppColors.sunDeep),
     'main button, light end': (AppColors.ink, AppColors.sunLight),
-    'text on field': (AppColors.onNight, AppColors.nightLow),
-    'quiet text on field': (AppColors.onNightSoft, AppColors.nightLow),
-    'gold on field': (AppColors.sun, AppColors.nightMid),
+    'text on the hills': (AppColors.onSky, AppColors.hillNear),
+    'quiet text on the hills': (AppColors.onSkySoft, AppColors.hillNear),
+    'green on the hills': (AppColors.leafDeep, AppColors.hillNear),
     'body on canvas': (AppColors.ink, AppColors.canvas),
     'secondary on canvas': (AppColors.textSecondary, AppColors.canvas),
     'muted on canvas': (AppColors.textMuted, AppColors.canvas),
@@ -32,7 +32,7 @@ void main() {
   const shapes = <String, (Color, Color)>{
     'input edge on white': (AppColors.field, AppColors.surfaceCard),
     'input edge on canvas': (AppColors.field, AppColors.canvas),
-    'day ring on header': (AppColors.sun, AppColors.leaf),
+    'day ring rays, by their rim': (AppColors.sunRim, AppColors.surfaceCard),
   };
 
   text.forEach((name, pair) {
@@ -40,6 +40,15 @@ void main() {
       expect(_ratio(pair.$1, pair.$2), greaterThanOrEqualTo(4.5));
     });
   });
+  for (final sky in SkyMoment.values) {
+    test('text reads on the ${sky.name} sky', () {
+      for (final color in sky.colors) {
+        expect(_ratio(AppColors.onSky, color), greaterThanOrEqualTo(7));
+        expect(_ratio(AppColors.onSkySoft, color), greaterThanOrEqualTo(4.5));
+        expect(_ratio(AppColors.leaf, color), greaterThanOrEqualTo(4.5));
+      }
+    });
+  }
   shapes.forEach((name, pair) {
     test('$name is visible at 3:1', () {
       expect(_ratio(pair.$1, pair.$2), greaterThanOrEqualTo(3));

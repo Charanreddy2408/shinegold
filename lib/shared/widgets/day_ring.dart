@@ -6,7 +6,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 
 /// The logo's crescent and rays as today's progress: one ray for each farm due
-/// today, lit when its visit is finished. Sits on the night field.
+/// today, lit when its visit is finished. Sits on the sky.
 class DayRing extends StatelessWidget {
   const DayRing({
     super.key,
@@ -60,7 +60,7 @@ class _DayRingPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
     final outer = size.shortestSide / 2;
-    final unlit = Colors.white.withValues(alpha: 0.55);
+    final unlit = AppColors.leaf.withValues(alpha: 0.55);
     const top = -math.pi / 2;
 
     // The crescent: thick at the lower left, tapering, as in the logo.
@@ -76,7 +76,12 @@ class _DayRingPainter extends CustomPainter {
             radius: outer * 0.665,
           ),
         ),
-      Paint()..color = Colors.white,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.bottomLeft,
+          end: Alignment.topRight,
+          colors: [AppColors.leaf, Color(0xFF62B738), AppColors.sun],
+        ).createShader(Rect.fromCircle(center: center, radius: outer * 0.74)),
     );
 
     if (total <= 0) return;
@@ -84,16 +89,17 @@ class _DayRingPainter extends CustomPainter {
     if (total > DayRing.maxRays) {
       final rect = Rect.fromCircle(center: center, radius: outer * 0.9);
       final line = Paint()
+        ..strokeCap = StrokeCap.round
         ..style = PaintingStyle.stroke
         ..strokeWidth = outer * 0.1;
       canvas
-        ..drawArc(rect, 0, math.pi * 2, false, line..color = unlit)
+        ..drawArc(rect, 0, math.pi * 2, false, line..color = AppColors.leaf.withValues(alpha: 0.18))
         ..drawArc(
           rect,
           top,
           math.pi * 2 * lit / total,
           false,
-          line..color = AppColors.sun,
+          line..color = AppColors.sunDeep,
         );
       return;
     }
@@ -113,10 +119,19 @@ class _DayRingPainter extends CustomPainter {
             at(outer * 0.81, angle + half).dy)
         ..close();
       if (fill > 0) {
-        canvas.drawPath(
-          ray,
-          Paint()..color = Color.lerp(unlit, AppColors.sun, fill)!,
-        );
+        canvas
+          ..drawPath(
+            ray,
+            Paint()..color = AppColors.sun.withValues(alpha: fill),
+          )
+          ..drawPath(
+            ray,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 1.5
+              ..strokeJoin = StrokeJoin.round
+              ..color = Color.lerp(unlit, AppColors.sunRim, fill)!,
+          );
       } else {
         // An outline, so finished and waiting differ by shape and not only
         // by colour.

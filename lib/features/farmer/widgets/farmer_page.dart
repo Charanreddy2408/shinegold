@@ -11,7 +11,7 @@ import '../../../shared/providers/saved_data.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_row.dart';
-import '../../../shared/widgets/night_field.dart';
+import '../../../shared/widgets/sky_field.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 
@@ -48,7 +48,7 @@ class FarmerPage<T> extends ConsumerStatefulWidget {
   final List<SavedProvider<Object?>> also;
   final List<Widget> Function(BuildContext context, T data) children;
 
-  /// What the page opens with, on the night field above the sheet.
+  /// What the page opens with, on the sky above the sheet.
   final Widget Function(BuildContext context, T data)? hero;
 
   /// What to show instead of [children] when there is nothing in the data.

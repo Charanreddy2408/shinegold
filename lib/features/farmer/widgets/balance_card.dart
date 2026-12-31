@@ -57,7 +57,7 @@ class BalanceCard extends StatelessWidget {
   }
 }
 
-/// One large amount on the night field, with the logo's sun beside it.
+/// One large amount on the sky, with the logo's sun beside it.
 class SunCard extends StatelessWidget {
   const SunCard({
     super.key,
@@ -135,7 +135,7 @@ class SunCard extends StatelessWidget {
                 total: totalRays,
                 size: ring,
                 semanticLabel: ringLabel,
-                child: Icon(icon, color: AppColors.sun, size: ring * 0.36),
+                child: Icon(icon, color: AppColors.leaf, size: ring * 0.36),
               ),
             ],
           ),

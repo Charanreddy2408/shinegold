@@ -8,6 +8,9 @@ class AppMotion {
   static const Duration quick = Duration(milliseconds: 200);
   static const Duration sheet = Duration(milliseconds: 300);
 
+  /// The gold pill on its way to another choice.
+  static const Duration glide = Duration(milliseconds: 280);
+
   /// A graph or a big number drawing itself the first time it is seen.
   static const Duration reveal = Duration(milliseconds: 700);
 

@@ -67,11 +67,11 @@ class _Language extends StatelessWidget {
         selected: selected,
         inMutuallyExclusiveGroup: true,
         child: Material(
-          color: selected ? AppColors.leafSoft : AppColors.surfaceCard,
+          color: selected ? AppColors.sunSoft : AppColors.surfaceCard,
           shape: AppTheme.shape(
             AppSpacing.radiusMd,
             side: BorderSide(
-              color: selected ? AppColors.leaf : AppColors.field,
+              color: selected ? AppColors.sunDeep : AppColors.field,
               width: selected ? 2 : 1,
             ),
           ),

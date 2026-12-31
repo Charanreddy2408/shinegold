@@ -6,14 +6,14 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../utils/l10n_ext.dart';
 import 'balanced_text.dart';
-import 'night_field.dart';
+import 'sky_field.dart';
 import 'shine_bottom_nav.dart';
 
-/// Every page: a [header] on the night field, and under it the content on a
-/// light sheet with round corners.
+/// Every page: a [header] on the sky, and under it, in front of the hills, the
+/// content on a light sheet with round corners.
 ///
-/// With a [hero] the page opens on the field itself, and the sheet slides up
-/// over it as the person scrolls.
+/// With a [hero] the page opens on the sky itself, and the sheet slides up as
+/// the person scrolls.
 class AppBackground extends StatelessWidget {
   const AppBackground({
     super.key,
@@ -54,23 +54,32 @@ class AppBackground extends StatelessWidget {
         ),
       );
 
+  Widget _header() => SizedBox(width: double.infinity, child: _column(header!));
+
   @override
   Widget build(BuildContext context) {
     if (header == null) {
       return ColoredBox(color: AppColors.canvas, child: _column(child));
     }
-    return NightField(
+    return SkyField(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          OnNight(child: _column(header!)),
+          if (hero == null)
+            OverHills(height: 16, child: OnSky(child: _header()))
+          else
+            OnSky(child: _header()),
           Expanded(
             child: hero == null
                 ? ClipRRect(
                     borderRadius: _corners,
                     child: ColoredBox(
                       color: AppColors.canvas,
-                      child: _column(child),
+                      // Clear of the round corners.
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.sm),
+                        child: _column(child),
+                      ),
                     ),
                   )
                 : _slidingSheet(),
@@ -97,8 +106,14 @@ class AppBackground extends StatelessWidget {
       onRefresh: onRefresh!,
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
+        // The page lies over the foot of the hills.
+        paintOrder: SliverPaintOrder.lastIsTop,
         slivers: [
-          SliverToBoxAdapter(child: OnNight(child: _column(hero!))),
+          SliverToBoxAdapter(
+            child: OverHills(
+              child: OnSky(child: _column(hero!)),
+            ),
+          ),
           // At least down to the bottom of the screen, however little is on it.
           SliverLayoutBuilder(
             builder: (_, box) => SliverToBoxAdapter(
@@ -123,7 +138,7 @@ class AppBackground extends StatelessWidget {
   }
 }
 
-/// Page title on the field, with room for a back button and actions.
+/// Page title on the sky, with room for a back button and actions.
 class PageHeader extends StatelessWidget {
   const PageHeader({
     super.key,
@@ -156,7 +171,7 @@ class PageHeader extends StatelessWidget {
           leading == null ? AppSpacing.lg : AppSpacing.xs,
           AppSpacing.md,
           trailing == null && search == null ? AppSpacing.lg : AppSpacing.sm,
-          AppSpacing.md,
+          AppSpacing.xs,
         ),
         child: Row(
           children: [

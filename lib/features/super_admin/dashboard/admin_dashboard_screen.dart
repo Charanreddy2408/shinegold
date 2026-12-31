@@ -26,7 +26,7 @@ import '../../../shared/widgets/charts.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/greeting_header.dart';
 import '../../../shared/widgets/link_row.dart';
-import '../../../shared/widgets/night_field.dart';
+import '../../../shared/widgets/sky_field.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
@@ -291,9 +291,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       ),
       child: ClipRSuperellipse(
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        child: NightField(
-          horizon: 260,
-          child: OnNight(
+        child: SkyField(
+          child: OnSky(
             child: Material(
               type: MaterialType.transparency,
               child: InkWell(
@@ -318,7 +317,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                             : IndiaFarmMap(
                                 map: map,
                                 groups: groups,
-                                onNight: true,
+                                onSky: true,
                               ),
                       ),
                       for (final (state, list)

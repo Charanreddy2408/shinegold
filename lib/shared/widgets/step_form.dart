@@ -34,10 +34,12 @@ class StepProgress extends StatelessWidget {
                 Expanded(
                   child: DecoratedBox(
                     decoration: ShapeDecoration(
-                      color: i <= step ? AppColors.leaf : AppColors.hairline,
+                      color: i <= step
+                          ? AppColors.leaf
+                          : Colors.white.withValues(alpha: 0.75),
                       shape: const StadiumBorder(),
                     ),
-                    child: const SizedBox(height: AppSpacing.xs),
+                    child: const SizedBox(height: 6),
                   ),
                 ),
             ],

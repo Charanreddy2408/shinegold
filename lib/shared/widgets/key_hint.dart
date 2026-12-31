@@ -50,6 +50,17 @@ bool isCommand(KeyEvent event, LogicalKeyboardKey key) {
       !keyboard.isShiftPressed;
 }
 
+/// Whether a key means a shortcut: nobody is typing and nothing is held down.
+bool isPlainKey() {
+  final keyboard = HardwareKeyboard.instance;
+  return !keyboard.isAltPressed &&
+      !keyboard.isMetaPressed &&
+      !keyboard.isControlPressed &&
+      FocusManager.instance.primaryFocus?.context
+              ?.findAncestorWidgetOfExactType<EditableText>() ==
+          null;
+}
+
 /// Small keycaps beside an action. Takes no room without a real keyboard.
 class KeyHint extends StatelessWidget {
   const KeyHint(this.keys, {super.key});

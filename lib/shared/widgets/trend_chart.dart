@@ -8,7 +8,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 
-/// How a count changed over time, as a gold line on the night field. Touch or
+/// How a count changed over time, as a green line on the sky. Touch or
 /// slide along it to read any point.
 class TrendChart extends StatelessWidget {
   const TrendChart({
@@ -36,7 +36,7 @@ class TrendChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = Theme.of(context).textTheme.labelSmall!.copyWith(
           fontSize: 12,
-          color: AppColors.onNightSoft,
+          color: AppColors.onSkySoft,
         );
     return Semantics(
       label: semanticLabel,
@@ -160,7 +160,7 @@ class _TrendPainter extends CustomPainter {
 
     final grid = Paint()
       ..strokeWidth = 1
-      ..color = AppColors.onNight.withValues(alpha: 0.12);
+      ..color = AppColors.leaf.withValues(alpha: 0.14);
     for (final share in const [0.0, 0.5, 1.0]) {
       final y = _top + (ground - _top) * share;
       canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
@@ -178,8 +178,8 @@ class _TrendPainter extends CustomPainter {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              AppColors.sun.withValues(alpha: 0.42),
-              AppColors.sun.withValues(alpha: 0),
+              AppColors.chart1.withValues(alpha: 0.34),
+              AppColors.chart1.withValues(alpha: 0.02),
             ],
           ).createShader(Rect.fromLTRB(0, _top, size.width, ground)),
       )
@@ -190,16 +190,16 @@ class _TrendPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 8
           ..strokeCap = StrokeCap.round
-          ..color = AppColors.sun.withValues(alpha: 0.18),
+          ..color = Colors.white.withValues(alpha: 0.55),
       )
       ..drawPath(
         line,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.5
+          ..strokeWidth = 3
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round
-          ..color = AppColors.sun,
+          ..color = AppColors.chart1,
       );
 
     final at = points[selected.clamp(0, points.length - 1)];
@@ -209,12 +209,12 @@ class _TrendPainter extends CustomPainter {
         Offset(at.dx, ground),
         Paint()
           ..strokeWidth = 1.5
-          ..color = AppColors.sunLight.withValues(alpha: 0.7),
+          ..color = AppColors.chart1.withValues(alpha: 0.5),
       )
       ..drawCircle(
-          at, 11, Paint()..color = AppColors.sun.withValues(alpha: 0.28))
-      ..drawCircle(at, 6.5, Paint()..color = AppColors.nightMid)
-      ..drawCircle(at, 4.5, Paint()..color = AppColors.sunLight);
+          at, 11, Paint()..color = AppColors.sun.withValues(alpha: 0.45))
+      ..drawCircle(at, 7.5, Paint()..color = AppColors.leaf)
+      ..drawCircle(at, 5, Paint()..color = AppColors.sun);
 
     // The chosen label first, then the rest where there is room.
     final taken = <Rect>[];
@@ -241,7 +241,10 @@ class _TrendPainter extends CustomPainter {
         word
           ..text = TextSpan(
             text: labels[i],
-            style: style.copyWith(color: AppColors.sun),
+            style: style.copyWith(
+              color: AppColors.ink,
+              fontWeight: FontWeight.w700,
+            ),
           )
           ..layout();
       }

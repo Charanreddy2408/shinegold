@@ -12,7 +12,7 @@ import '../../../shared/providers/admin_data.dart';
 import '../../../shared/utils/acres_format.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/animated_loading.dart';
-import '../../../shared/widgets/night_tabs.dart';
+import '../../../shared/widgets/sky_tabs.dart';
 import '../../../shared/widgets/stat_tile.dart';
 import '../../../shared/widgets/trend_chart.dart';
 
@@ -88,7 +88,7 @@ class _GrowthHeroState extends ConsumerState<GrowthHero> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          NightTabs<_Reading>(
+          SkyTabs<_Reading>(
             values: _Reading.values,
             selected: _reading,
             label: (r) => r.name(l10n),
@@ -154,7 +154,7 @@ class _GrowthHeroState extends ConsumerState<GrowthHero> {
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-          NightTabs<TrendSpan>(
+          SkyTabs<TrendSpan>(
             values: TrendSpan.values,
             selected: _span,
             quiet: true,
@@ -200,7 +200,7 @@ class _GrowthHeroState extends ConsumerState<GrowthHero> {
         children: [
           Text(
             '+${_reading.write(_reading.of(points[i].added))}',
-            style: text.headlineMedium?.copyWith(color: AppColors.sun),
+            style: text.headlineMedium?.copyWith(color: AppColors.leaf),
           ),
           Text(when, textAlign: TextAlign.end, style: text.bodyMedium),
         ],
@@ -233,7 +233,7 @@ class _LineSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Opacity(
-        opacity: 0.16,
+        opacity: 0.55,
         child: SkeletonBone(height: 132, radius: AppSpacing.radiusMd),
       );
 }

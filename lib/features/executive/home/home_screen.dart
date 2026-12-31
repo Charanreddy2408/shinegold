@@ -27,7 +27,7 @@ import '../../../shared/widgets/charts.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/greeting_header.dart';
 import '../../../shared/widgets/link_row.dart';
-import '../../../shared/widgets/night_field.dart';
+import '../../../shared/widgets/sky_field.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/stat_tile.dart';

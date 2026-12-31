@@ -6,7 +6,7 @@ import 'balanced_text.dart';
 import 'day_ring.dart';
 import 'shine_buttons.dart';
 
-/// What a home page opens with, straight on the night field: what matters now,
+/// What a home page opens with, straight on the sky: what matters now,
 /// how far along it is, and the button that moves it on.
 class RingCard extends StatelessWidget {
   const RingCard({

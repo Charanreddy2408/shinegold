@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -18,48 +19,30 @@ class AppTheme {
       const {'te', 'kn'}.contains(locale.languageCode) ? _tall : _latin;
 
   static OutlinedBorder shape(double radius, {BorderSide side = BorderSide.none}) =>
-      RoundedSuperellipseBorder(
-        borderRadius: BorderRadius.circular(radius),
-        side: side,
-      );
+      kIsWeb
+          ? _WebShape(borderRadius: BorderRadius.circular(radius), side: side)
+          : RoundedSuperellipseBorder(
+              borderRadius: BorderRadius.circular(radius),
+              side: side,
+            );
 
-  /// The same theme for anything that sits on the night field.
-  static ThemeData onNight(ThemeData theme) {
+  /// The same theme for anything that sits on the sky: a touch darker where
+  /// text is quiet, because the sky has more colour than the page.
+  static ThemeData onSky(ThemeData theme) {
     final text = theme.textTheme;
-    final white = text.apply(
-      bodyColor: AppColors.onNight,
-      displayColor: AppColors.onNight,
-    );
     TextStyle? soft(TextStyle? style) =>
-        style?.copyWith(color: AppColors.onNightSoft);
+        style?.copyWith(color: AppColors.onSkySoft);
     return theme.copyWith(
-      brightness: Brightness.dark,
-      textTheme: white.copyWith(
+      textTheme: text.copyWith(
         bodyMedium: soft(text.bodyMedium),
         bodySmall: soft(text.bodySmall),
         labelMedium: soft(text.labelMedium),
         labelSmall: soft(text.labelSmall),
       ),
-      iconTheme: const IconThemeData(color: AppColors.onNight),
-      focusColor: AppColors.sun.withValues(alpha: 0.3),
-      iconButtonTheme: IconButtonThemeData(
-        style: IconButton.styleFrom(
-          foregroundColor: AppColors.onNight,
-          disabledForegroundColor: AppColors.onNightSoft,
-          minimumSize: const Size.square(AppSpacing.touchTarget),
-        ),
-      ),
-      textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(
-          foregroundColor: AppColors.sun,
-          minimumSize: const Size.square(AppSpacing.touchTarget),
-          shape: shape(AppSpacing.radiusMd),
-          textStyle: text.titleSmall,
-        ),
-      ),
+      iconTheme: const IconThemeData(color: AppColors.onSky),
       progressIndicatorTheme: ProgressIndicatorThemeData(
-        color: AppColors.sun,
-        linearTrackColor: AppColors.onNight.withValues(alpha: 0.18),
+        color: AppColors.leaf,
+        linearTrackColor: Colors.white.withValues(alpha: 0.6),
       ),
     );
   }
@@ -159,16 +142,16 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surfaceCard,
-        selectedColor: AppColors.leaf,
+        selectedColor: AppColors.sun,
         disabledColor: AppColors.surfaceSunken,
         labelStyle: text.labelMedium?.copyWith(
           color: WidgetStateColor.resolveWith(
             (states) => states.contains(WidgetState.selected)
-                ? Colors.white
+                ? AppColors.ink
                 : AppColors.textSecondary,
           ),
         ),
-        secondaryLabelStyle: text.labelMedium?.copyWith(color: Colors.white),
+        secondaryLabelStyle: text.labelMedium?.copyWith(color: AppColors.ink),
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.xs,
           vertical: AppSpacing.sm,
@@ -182,12 +165,12 @@ class AppTheme {
           textStyle: WidgetStatePropertyAll(text.labelMedium),
           backgroundColor: WidgetStateProperty.resolveWith(
             (states) => states.contains(WidgetState.selected)
-                ? AppColors.leaf
+                ? AppColors.sun
                 : AppColors.surfaceCard,
           ),
           foregroundColor: WidgetStateProperty.resolveWith(
             (states) => states.contains(WidgetState.selected)
-                ? Colors.white
+                ? AppColors.ink
                 : AppColors.textSecondary,
           ),
           side: const WidgetStatePropertyAll(hairline),
@@ -285,11 +268,12 @@ class AppTheme {
         linearTrackColor: AppColors.leafSoft,
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: AppColors.ink,
-        contentTextStyle: text.bodyMedium?.copyWith(color: Colors.white),
-        actionTextColor: AppColors.sun,
+        backgroundColor: AppColors.surfaceCard,
+        contentTextStyle: text.titleSmall,
+        actionTextColor: AppColors.leaf,
         behavior: SnackBarBehavior.floating,
-        shape: control,
+        elevation: 8,
+        shape: shape(AppSpacing.radiusLg),
       ),
       tooltipTheme: TooltipThemeData(
         textStyle: text.bodySmall?.copyWith(color: Colors.white),
@@ -302,4 +286,36 @@ class AppTheme {
       splashFactory: InkRipple.splashFactory,
     );
   }
+}
+
+/// Flutter on the web paints a gradient on this shape in the wrong place, so
+/// there it fills a path instead of asking for the shape itself.
+class _WebShape extends RoundedSuperellipseBorder {
+  const _WebShape({super.side, super.borderRadius});
+
+  _WebShape._of(RoundedSuperellipseBorder shape)
+      : super(side: shape.side, borderRadius: shape.borderRadius);
+
+  @override
+  bool get preferPaintInterior => false;
+
+  static ShapeBorder? _same(ShapeBorder? shape) =>
+      shape is RoundedSuperellipseBorder ? _WebShape._of(shape) : shape;
+
+  @override
+  ShapeBorder? lerpFrom(ShapeBorder? a, double t) =>
+      _same(super.lerpFrom(a, t));
+
+  @override
+  ShapeBorder? lerpTo(ShapeBorder? b, double t) => _same(super.lerpTo(b, t));
+
+  @override
+  RoundedSuperellipseBorder copyWith({
+    BorderSide? side,
+    BorderRadiusGeometry? borderRadius,
+  }) =>
+      _WebShape(
+        side: side ?? this.side,
+        borderRadius: borderRadius ?? this.borderRadius,
+      );
 }
