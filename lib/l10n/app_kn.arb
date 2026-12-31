@@ -592,6 +592,7 @@
   "harvestTypeVegetableAndFruit": "ತರಕಾರಿ ಮತ್ತು ಹಣ್ಣು",
   "selectHarvestType": "ಕೊಯ್ಲು ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
   "harvestDateInput": "ಬೆಳೆ ಕೊಯ್ಲು ದಿನಾಂಕ",
+  "selectHarvestDate": "ಕೊಯ್ಲು ದಿನಾಂಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
   "totalAcresInput": "ಒಟ್ಟು ಎಕರೆಗಳು",
   "numberOfPlantsInput": "ಸಸಿಗಳ ಸಂಖ್ಯೆ",
   "totalPlantsOnFarm": "ಈ ಫಾರ್ಮ್‌ನಲ್ಲಿರುವ ಒಟ್ಟು ಸಸಿಗಳು",

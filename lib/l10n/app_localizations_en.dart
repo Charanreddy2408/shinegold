@@ -1976,6 +1976,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get harvestDateInput => 'Harvest Date';
 
   @override
+  String get selectHarvestDate => 'Select the harvest date';
+
+  @override
   String get totalAcresInput => 'Total Acres';
 
   @override

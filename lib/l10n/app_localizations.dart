@@ -3652,6 +3652,12 @@ abstract class AppLocalizations {
   /// **'Harvest Date'**
   String get harvestDateInput;
 
+  /// No description provided for @selectHarvestDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the harvest date'**
+  String get selectHarvestDate;
+
   /// No description provided for @totalAcresInput.
   ///
   /// In en, this message translates to:

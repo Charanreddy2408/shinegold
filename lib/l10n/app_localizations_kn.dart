@@ -1981,6 +1981,9 @@ class AppLocalizationsKn extends AppLocalizations {
   String get harvestDateInput => 'ಬೆಳೆ ಕೊಯ್ಲು ದಿನಾಂಕ';
 
   @override
+  String get selectHarvestDate => 'ಕೊಯ್ಲು ದಿನಾಂಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ';
+
+  @override
   String get totalAcresInput => 'ಒಟ್ಟು ಎಕರೆಗಳು';
 
   @override

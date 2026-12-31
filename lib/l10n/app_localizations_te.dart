@@ -1985,6 +1985,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get harvestDateInput => 'పంట తేదీ';
 
   @override
+  String get selectHarvestDate => 'కోత తేదీని ఎంచుకోండి';
+
+  @override
   String get totalAcresInput => 'మొత్తం ఎకరాలు';
 
   @override

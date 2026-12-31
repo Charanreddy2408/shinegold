@@ -7,6 +7,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../../core/network/api_exception.dart';
@@ -56,7 +57,8 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
   final _farmerAge = TextEditingController();
   final _farmerAadhar = TextEditingController();
   final _plantCount = TextEditingController();
-  DateTime _harvestDate = DateTime.now().add(const Duration(days: 90));
+  /// Starts empty so a made-up default is never saved as the real date.
+  DateTime? _harvestDate;
   HarvestType? _harvestType;
   Gender? _gender;
   final List<XFile> _farmPhotos = [];
@@ -126,6 +128,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
     _location.clear();
     _crop.clear();
     _harvestType = null;
+    _harvestDate = null;
     _acres.clear();
     _farmerName.clear();
     _farmerMobile.clear();
@@ -243,6 +246,10 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
     }
     if (_harvestType == null) {
       _showError(context.l10n.selectHarvestType);
+      return false;
+    }
+    if (_harvestDate == null) {
+      _showError(context.l10n.selectHarvestDate);
       return false;
     }
     final acres = double.tryParse(_acres.text.trim());
@@ -370,7 +377,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
         latitude: boundary.latitude,
         longitude: boundary.longitude,
         crop: _crop.text.trim(),
-        harvestDate: _harvestDate,
+        harvestDate: _harvestDate!,
         harvestType: _harvestType!.apiValue,
         totalAcres: double.parse(_acres.text.trim()),
         plantCount: int.parse(_plantCount.text.trim()),
@@ -667,13 +674,15 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen> {
           contentPadding: EdgeInsets.zero,
           title: Text(context.l10n.harvestDateInput),
           subtitle: Text(
-            '${_harvestDate.day}/${_harvestDate.month}/${_harvestDate.year}',
+            _harvestDate == null
+                ? context.l10n.selectHarvestDate
+                : DateFormat('dd MMM yyyy').format(_harvestDate!),
           ),
           trailing: const Icon(Icons.calendar_today),
           onTap: () async {
             final picked = await showDatePicker(
               context: context,
-              initialDate: _harvestDate,
+              initialDate: _harvestDate ?? DateTime.now(),
               firstDate: DateTime.now(),
               lastDate: DateTime.now().add(const Duration(days: 365 * 3)),
             );

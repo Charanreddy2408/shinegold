@@ -1093,6 +1093,7 @@
   "harvestTypeVegetableAndFruit": "Vegetable & Fruit",
   "selectHarvestType": "Select a harvest type",
   "harvestDateInput": "Harvest Date",
+  "selectHarvestDate": "Select the harvest date",
   "totalAcresInput": "Total Acres",
   "numberOfPlantsInput": "Number of Plants",
   "totalPlantsOnFarm": "Total plants on this farm",
