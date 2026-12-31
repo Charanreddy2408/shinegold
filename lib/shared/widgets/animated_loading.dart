@@ -132,50 +132,6 @@ class _BonePainter extends CustomPainter {
       old.pulse != pulse || old.radius != radius;
 }
 
-/// Dashboard / home overview shimmer.
-class DashboardLoadingSkeleton extends StatelessWidget {
-  const DashboardLoadingSkeleton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ShineShimmer(
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-        physics: const NeverScrollableScrollPhysics(),
-        children: const [
-          SkeletonBone(height: 96, radius: AppSpacing.radiusLg),
-          SizedBox(height: 14),
-          Row(
-            children: [
-              Expanded(child: SkeletonBone(height: 78, radius: AppSpacing.radiusLg)),
-              SizedBox(width: 10),
-              Expanded(child: SkeletonBone(height: 78, radius: AppSpacing.radiusLg)),
-            ],
-          ),
-          SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(child: SkeletonBone(height: 78, radius: AppSpacing.radiusLg)),
-              SizedBox(width: 10),
-              Expanded(child: SkeletonBone(height: 78, radius: AppSpacing.radiusLg)),
-            ],
-          ),
-          SizedBox(height: 16),
-          SkeletonBone(height: 18, width: 140, radius: AppSpacing.radiusSm),
-          SizedBox(height: 10),
-          SkeletonBone(height: 200, radius: AppSpacing.radiusLg),
-          SizedBox(height: 16),
-          SkeletonBone(height: 18, width: 120, radius: AppSpacing.radiusSm),
-          SizedBox(height: 10),
-          _CardSkeleton(),
-          SizedBox(height: 10),
-          _CardSkeleton(),
-        ],
-      ),
-    );
-  }
-}
-
 /// Generic list shimmer (farms, executives, visits, harvests).
 class ListLoadingSkeleton extends StatelessWidget {
   const ListLoadingSkeleton({
