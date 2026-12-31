@@ -1,29 +1,31 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../data/models/enums.dart';
 import '../../../data/models/executive.dart';
 import '../../../data/models/farm.dart';
 import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
+import '../../../shared/providers/executive_tab_provider.dart';
+import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/location_provider.dart';
-import '../../../shared/providers/repository_providers.dart';
-import '../../../shared/utils/location_coords.dart';
+import '../../../shared/utils/acres_format.dart';
+import '../../../shared/utils/date_text.dart';
+import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
-import '../../../shared/widgets/dashboard_overview.dart';
+import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/greeting_header.dart';
+import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
-import '../../../shared/widgets/status_chip.dart';
-import '../../../shared/widgets/ux_components.dart';
-import '../../../shared/utils/acres_format.dart';
-import '../../../shared/utils/l10n_ext.dart';
+import 'day_card.dart';
+import 'today.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -33,410 +35,273 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
-  List<Farm> _todayFarms = [];
-  List<OnboardedFarmSummary> _onboardedFarms = [];
-  int _total = 0;
-  int _visited = 0;
-  int _pending = 0;
-  int _upcoming = 0;
-  int _onboardedCount = 0;
-  double _onboardedAcres = 0;
-  bool _loading = true;
-  String? _error;
-  String _displayName = '';
-  DateTime _dashboardDate = DateTime.now();
+  static const _shown = 4;
+
+  bool _allOnboarded = false;
 
   @override
   void initState() {
     super.initState();
-    _displayName = ref.read(currentUserProvider)?.name ?? '';
-    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
-  }
-
-  Future<void> _load() async {
-    if (!mounted) return;
-    setState(() {
-      _loading = true;
-      _error = null;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(ref.read(farmsProvider.notifier).ensure());
+      unawaited(ref.read(myVisitsProvider.notifier).ensure());
+      unawaited(ref.read(executiveDashboardProvider.notifier).ensure());
     });
-    try {
-      final dashboard =
-          await ref.read(dashboardRepositoryProvider).getExecutiveDashboard();
-      final user = ref.read(currentUserProvider);
-      var priorityFarms = dashboard.priorityFarms;
-      if (priorityFarms.isEmpty && user != null) {
-        try {
-          final coords = resolveLocationCoords(
-            devicePosition: ref.read(locationProvider).position,
-            user: user,
-          );
-          priorityFarms = (await ref.read(farmRepositoryProvider).getFarms(
-                const FarmFilter(
-                  quickFilter: QuickFarmFilter.pending,
-                  sortOrder: SortOrder.nameAsc,
-                ),
-                userLat: coords.latitude,
-                userLng: coords.longitude,
-              ))
-              .take(3)
-              .toList();
-        } catch (_) {
-          // Dashboard loaded; priority farms are optional.
-        }
-      }
-      if (!mounted) return;
-      final greeting = dashboard.greetingName.isNotEmpty
-          ? dashboard.greetingName
-          : user?.name ?? '';
-      setState(() {
-        _displayName = greeting;
-        _dashboardDate = dashboard.dashboardDate;
-        _total = dashboard.totalFarms;
-        _visited = dashboard.visitedCount;
-        _pending = dashboard.pendingCount;
-        _upcoming = dashboard.harvestSoonCount;
-        _onboardedCount = dashboard.onboardedFarmsCount;
-        _onboardedAcres = dashboard.onboardedAcresTotal;
-        _onboardedFarms = dashboard.onboardedFarms;
-        _todayFarms = priorityFarms;
-        _loading = false;
-        _error = null;
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _loading = false;
-        _error = formatApiError(e);
-      });
-    }
   }
 
-  String _formatAcres(double acres) => formatAcres(acres);
+  Future<void> _refresh() => Future.wait([
+        ref.read(farmsProvider.notifier).refresh(),
+        ref.read(myVisitsProvider.notifier).refresh(),
+        ref.read(executiveDashboardProvider.notifier).refresh(),
+      ]);
+
+  void _openFarm(String id) =>
+      unawaited(context.push(AppRoutes.farmDetail.replaceFirst(':id', id)));
+
+  Future<void> _startVisit(Farm farm) async {
+    final done = await context.push<bool>(
+      AppRoutes.checkin.replaceFirst(':farmId', farm.id),
+    );
+    if (done == true && mounted) bumpAppRefresh(ref);
+  }
+
+  Today _today(List<Farm> farms) => Today.from(
+        farms: farms,
+        visits: ref.watch(myVisitsProvider).data ?? const [],
+        queued: ref.watch(queuedVisitsProvider),
+        now: DateTime.now(),
+      );
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<int>(appRefreshProvider, (previous, next) {
-      if (previous != null && previous != next) _load();
+    // The first position turns "to visit" into "nearest first".
+    ref.listen(locationProvider.select((l) => l.position != null), (had, has) {
+      if (has && had != true) {
+        unawaited(ref.read(farmsProvider.notifier).refresh());
+      }
+    });
+    // The next few farms are ready before they are tapped.
+    ref.listen(farmsProvider.select((s) => s.data), (_, farms) {
+      if (farms == null) return;
+      for (final farm in _nextFew(farms)) {
+        preloadFarm(ref, farm.id);
+      }
     });
 
+    final farms = ref.watch(farmsProvider);
+    final name = ref.watch(currentUserProvider.select((u) => u?.name)) ?? '';
+
     return AppBackground(
-      header: BrandGreetingHeader(
-        name: _displayName,
-        date: _dashboardDate,
-      ),
-      child: _loading
-          ? const DashboardLoadingSkeleton()
-          : _error != null
-              ? Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: FriendlyErrorBanner(message: _error!, onRetry: _load),
+      header: BrandGreetingHeader(name: name),
+      child: farms.isFirstLoad
+          ? const _HomeSkeleton()
+          : farms.data == null
+              ? ShineEmptyState.error(
+                  context: context,
+                  message: formatApiError(farms.error!),
+                  onRetry: _refresh,
                 )
               : RefreshIndicator(
-                  onRefresh: _load,
-                  color: AppColors.primary,
+                  onRefresh: _refresh,
                   child: ListView(
-                    physics: const AlwaysScrollableScrollPhysics(
-                      parent: BouncingScrollPhysics(),
-                    ),
-                    padding: const EdgeInsets.only(bottom: 24),
-                    children: [
-                      DashboardOverviewCard(
-                        onboardedCount: _onboardedCount,
-                        onboardedAcres: _onboardedAcres,
-                        pendingVisits: _pending,
-                        completedVisits: _visited,
-                        harvestSoon: _upcoming,
-                        assignedFarms: _total,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          AppSpacing.lg,
-                          AppSpacing.md,
-                          AppSpacing.lg,
-                          0,
-                        ),
-                        child: Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () =>
-                                context.push(AppRoutes.interactions),
-                            borderRadius:
-                                BorderRadius.circular(AppColors.cardRadius),
-                            child: Ink(
-                              decoration: AppColors.cardDecoration(),
-                              child: Padding(
-                                padding: const EdgeInsets.all(AppSpacing.lg),
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      width: 44,
-                                      height: 44,
-                                      decoration: BoxDecoration(
-                                        color: AppColors.primarySoft,
-                                        borderRadius: BorderRadius.circular(
-                                          AppSpacing.radiusMd,
-                                        ),
-                                      ),
-                                      child: const Icon(
-                                        Icons.forum_rounded,
-                                        color: AppColors.primaryDark,
-                                      ),
-                                    ),
-                                    SizedBox(width: AppSpacing.md),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(context.l10n.interactions,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleMedium,
-                                          ),
-                                          SizedBox(height: 2),
-                                          Text(context.l10n.recordConversations,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall
-                                                ?.copyWith(
-                                                  color: AppColors.textMuted,
-                                                ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    const Icon(
-                                      Icons.chevron_right_rounded,
-                                      color: AppColors.textMuted,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      SectionHeader(
-                        title: context.l10n.farmsYouOnboarded,
-                        trailing: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.sm,
-                            vertical: AppSpacing.xs,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.secondaryMuted,
-                            borderRadius:
-                                BorderRadius.circular(AppSpacing.radiusXl),
-                          ),
-                          child: Text(
-                            '$_onboardedCount · ${_formatAcres(_onboardedAcres)} ac',
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelSmall
-                                ?.copyWith(
-                                  color: AppColors.secondary,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                          ),
-                        ),
-                      ),
-                      if (_onboardedFarms.isEmpty)
-                        Padding(
-                          padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-                          child: ShineEmptyState(
-                            icon: Icons.add_business_outlined,
-                            title: context.l10n.noFarmsOnboardedYet,
-                            subtitle: context.l10n.farmsFromOnboardTab,
-                          ),
-                        )
-                      else ...[
-                        const OnboardedFarmsTableHeader(),
-                        ..._onboardedFarms.take(8).map(
-                              (farm) => OnboardedFarmTableRow(
-                                farmName: farm.farmName,
-                                acres: farm.totalAcres,
-                                crop: farm.crop,
-                                onTap: () => context.push(
-                                  AppRoutes.farmDetail.replaceFirst(
-                                    ':id',
-                                    farm.farmId,
-                                  ),
-                                ),
-                              ),
-                            ),
-                        if (_onboardedCount > 8)
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                            child: Text(
-                              context.l10n.moreOnboardedFarms(_onboardedCount - 8),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(color: AppColors.textMuted),
-                            ),
-                          ),
-                      ],
-                      if (_todayFarms.isEmpty)
-                        Padding(
-                          padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
-                          child: ShineEmptyState(
-                            icon: Icons.eco_outlined,
-                            title: context.l10n.noPriorityFarms,
-                            subtitle: context.l10n.pendingVisitsToday,
-                          ),
-                        )
-                      else ...[
-                        SectionHeader(
-                          title: context.l10n.farmsForToday,
-                          trailing: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.sm,
-                              vertical: AppSpacing.xs,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.primarySoft,
-                              borderRadius:
-                                  BorderRadius.circular(AppSpacing.radiusXl),
-                            ),
-                            child: Text(
-                              '${_todayFarms.length}',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelSmall
-                                  ?.copyWith(
-                                    color: AppColors.primaryDark,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                            ),
-                          ),
-                        ),
-                        ..._todayFarms.map(_farmTile),
-                      ],
-                    ],
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.only(bottom: AppSpacing.xxxl),
+                    children: _content(farms.data!),
                   ),
                 ),
     );
   }
 
-  Widget _farmTile(Farm farm) {
-    final accent = _brandAccent(farm.status);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        0,
-        AppSpacing.lg,
-        AppSpacing.sm,
+  Iterable<Farm> _nextFew(List<Farm> farms) =>
+      Today.from(farms: farms, now: DateTime.now()).toVisit.take(3);
+
+  List<Widget> _content(List<Farm> farms) {
+    final l10n = context.l10n;
+    final today = _today(farms);
+    final queued = ref.watch(queuedVisitsProvider).length;
+    final dashboard = ref.watch(executiveDashboardProvider).data;
+    final listed = {for (final f in today.toVisit.take(_shown)) f.id};
+    final byId = {for (final f in farms) f.id: f};
+
+    return [
+      SavedNotice(saved: ref.watch(farmsProvider), onRetry: _refresh),
+      DayCard(
+        today: today,
+        hasFarms: farms.isNotEmpty,
+        onStart: () => unawaited(_startVisit(today.toVisit.first)),
+        onAddFarm: () => switchExecutiveTab(ref, 3),
       ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () => context.push(
-            AppRoutes.farmDetail.replaceFirst(':id', farm.id),
-          ),
-          borderRadius: BorderRadius.circular(AppColors.cardRadius),
-          child: Ink(
-            decoration: AppColors.cardDecoration(),
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Container(
-                    width: 4,
-                    decoration: BoxDecoration(
-                      color: accent,
-                      borderRadius: const BorderRadius.horizontal(
-                        left: Radius.circular(AppColors.cardRadius),
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.lg),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: accent.withValues(alpha: 0.1),
-                              borderRadius:
-                                  BorderRadius.circular(AppSpacing.radiusMd),
-                            ),
-                            child: Icon(Icons.eco_rounded, color: accent, size: 20),
-                          ),
-                          const SizedBox(width: AppSpacing.md),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  farm.name,
-                                  style: Theme.of(context).textTheme.titleMedium,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                const SizedBox(height: AppSpacing.xs),
-                                Text(
-                                  farm.crop.isNotEmpty
-                                      ? '${farm.crop} · ${farm.location}'
-                                      : farm.location.isNotEmpty
-                                          ? farm.location
-                                          : context.l10n.tapToViewDetails,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(fontSize: 13),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                if (farm.hasHarvestDate) ...[
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    'Harvest ${DateFormat('dd MMM yyyy').format(farm.harvestDate)}',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelSmall
-                                        ?.copyWith(
-                                          color: AppColors.primaryDark,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                  ),
-                                ],
-                                const SizedBox(height: AppSpacing.sm),
-                                StatusChip(status: farm.status),
-                              ],
-                            ),
-                          ),
-                          const Icon(
-                            Icons.chevron_right_rounded,
-                            color: AppColors.textMuted,
-                            size: 20,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+      if (queued > 0) ...[
+        const SizedBox(height: AppSpacing.lg),
+        RowGroup(
+          children: [
+            _LinkRow(
+              icon: Icons.cloud_upload_rounded,
+              color: AppColors.warning,
+              title: l10n.visitsWaitingToSend(queued),
+              line: l10n.visitsWaitingHint,
+              onTap: () => switchExecutiveTab(ref, 2),
             ),
-          ),
+          ],
         ),
+      ],
+      if (today.toVisit.isNotEmpty) ...[
+        SectionHeader(
+          title: l10n.farmsToVisit,
+          trailing: today.toVisit.length > _shown
+              ? TextButton(
+                  onPressed: () => switchExecutiveTab(ref, 1),
+                  child: Text(l10n.seeAll),
+                )
+              : null,
+        ),
+        RowGroup(
+          children: [
+            for (final farm in today.toVisit.take(_shown))
+              FarmRow(
+                id: farm.id,
+                name: farm.name,
+                farm: farm,
+                line: farm.lastVisited == null
+                    ? l10n.notVisitedYet
+                    : l10n.lastVisitDate(shortDay(context, farm.lastVisited!)),
+                trailing: farm.distanceKm == null
+                    ? ''
+                    : '${farm.distanceKm!.toStringAsFixed(1)} km',
+                onTouch: () => preloadFarm(ref, farm.id),
+                onTap: () => _openFarm(farm.id),
+              ),
+          ],
+        ),
+      ],
+      if (today.harvestSoon.isNotEmpty) ...[
+        SectionHeader(title: l10n.harvestNextTwoWeeks),
+        RowGroup(
+          children: [
+            for (final farm in today.harvestSoon.take(_shown))
+              FarmRow(
+                id: farm.id,
+                name: farm.name,
+                farm: farm,
+                line: farm.crop,
+                trailing: shortDay(context, farm.harvestDate),
+                hero: !listed.contains(farm.id),
+                onTouch: () => preloadFarm(ref, farm.id),
+                onTap: () => _openFarm(farm.id),
+              ),
+          ],
+        ),
+      ],
+      const SizedBox(height: AppSpacing.xxl),
+      RowGroup(
+        children: [
+          _LinkRow(
+            icon: Icons.forum_rounded,
+            title: l10n.interactions,
+            line: l10n.recordConversations,
+            onTap: () => unawaited(context.push(AppRoutes.interactions)),
+          ),
+        ],
       ),
-    );
+      if (dashboard != null && dashboard.onboardedFarms.isNotEmpty)
+        ..._onboarded(dashboard, byId),
+    ];
   }
 
-  Color _brandAccent(FarmVisitStatus status) {
-    switch (status) {
-      case FarmVisitStatus.pending:
-        return AppColors.primary;
-      case FarmVisitStatus.ongoing:
-        return AppColors.secondarySoft;
-      case FarmVisitStatus.visited:
-        return AppColors.secondary;
-      case FarmVisitStatus.harvested:
-        return AppColors.fieldGreen;
-      case FarmVisitStatus.blocked:
-        return AppColors.primaryDark;
-    }
+  List<Widget> _onboarded(
+    ExecutiveDashboard dashboard,
+    Map<String, Farm> byId,
+  ) {
+    final l10n = context.l10n;
+    final all = dashboard.onboardedFarms;
+    final shown = _allOnboarded ? all : all.take(3).toList();
+    return [
+      SectionHeader(
+        title: l10n.farmsYouOnboarded,
+        subtitle: l10n.farmsAndAcres(
+          dashboard.onboardedFarmsCount,
+          formatAcres(dashboard.onboardedAcresTotal),
+        ),
+      ),
+      RowGroup(
+        children: [
+          for (final farm in shown)
+            FarmRow(
+              id: farm.farmId,
+              name: farm.farmName,
+              farm: byId[farm.farmId],
+              line: farm.crop,
+              trailing:
+                  farm.totalAcres > 0 ? formatAcresShort(farm.totalAcres) : '',
+              hero: false,
+              onTouch: () => preloadFarm(ref, farm.farmId),
+              onTap: () => _openFarm(farm.farmId),
+            ),
+          if (all.length > shown.length)
+            TextButton(
+              onPressed: () => setState(() => _allOnboarded = true),
+              child: Text(l10n.showAllCount(all.length)),
+            ),
+        ],
+      ),
+    ];
+  }
+}
+
+class _LinkRow extends StatelessWidget {
+  const _LinkRow({
+    required this.icon,
+    required this.title,
+    required this.line,
+    required this.onTap,
+    this.color = AppColors.leaf,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String title;
+  final String line;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+        minTileHeight: 72,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.sm,
+        ),
+        leading: SizedBox.square(dimension: 48, child: Icon(icon, color: color)),
+        horizontalTitleGap: AppSpacing.md,
+        title: Text(title, style: Theme.of(context).textTheme.titleMedium),
+        subtitle: Text(line),
+        trailing: const Icon(Icons.chevron_right_rounded),
+        onTap: onTap,
+      );
+}
+
+/// Same shapes and heights as the loaded page, so nothing moves.
+class _HomeSkeleton extends StatelessWidget {
+  const _HomeSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    return ShineShimmer(
+      child: ListView(
+        physics: const NeverScrollableScrollPhysics(),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+        children: const [
+          SizedBox(height: AppSpacing.sm),
+          SkeletonBone(height: 224, radius: AppSpacing.radiusXl),
+          SizedBox(height: AppSpacing.xxl),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: SkeletonBone(width: 140, height: 20),
+          ),
+          SizedBox(height: AppSpacing.lg),
+          SkeletonBone(height: 291, radius: AppSpacing.radiusLg),
+        ],
+      ),
+    );
   }
 }

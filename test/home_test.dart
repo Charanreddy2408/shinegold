@@ -1,0 +1,247 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shine_gold/core/network/saved_replies.dart';
+import 'package:shine_gold/core/theme/app_theme.dart';
+import 'package:shine_gold/data/models/enums.dart';
+import 'package:shine_gold/data/models/executive.dart';
+import 'package:shine_gold/data/models/farm.dart';
+import 'package:shine_gold/data/models/pending_visit.dart';
+import 'package:shine_gold/data/models/visit.dart';
+import 'package:shine_gold/features/executive/home/home_screen.dart';
+import 'package:shine_gold/features/executive/home/today.dart';
+import 'package:shine_gold/l10n/app_localizations.dart';
+import 'package:shine_gold/shared/providers/auth_provider.dart';
+import 'package:shine_gold/shared/providers/farm_data.dart';
+import 'package:shine_gold/shared/providers/saved_data.dart';
+
+final _now = DateTime.now();
+
+Farm _farm(
+  String id, {
+  String? name,
+  FarmVisitStatus status = FarmVisitStatus.pending,
+  double? km,
+  DateTime? last,
+  DateTime? next,
+  DateTime? harvest,
+}) =>
+    Farm(
+      id: id,
+      name: name ?? 'Farm $id',
+      location: 'Nashik',
+      latitude: 0,
+      longitude: 0,
+      crop: 'Jackfruit',
+      harvestDate: harvest ?? Farm.unsetHarvestDate,
+      harvestType: '',
+      totalAcres: 2,
+      assignedExecutiveId: 'e',
+      assignedExecutiveName: 'E',
+      farmer: const Farmer(id: 'f', name: 'Ravi', mobile: '9988776655'),
+      status: status,
+      distanceKm: km,
+      lastVisited: last,
+      nextVisitAvailableAt: next,
+    );
+
+Visit _visit(String farmId, DateTime ended, [VisitStatus? status]) => Visit(
+      id: 'v-$farmId',
+      farmId: farmId,
+      farmName: farmId,
+      executiveId: 'e',
+      executiveName: 'E',
+      startedAt: ended.subtract(const Duration(minutes: 20)),
+      endedAt: ended,
+      status: status ?? VisitStatus.completed,
+    );
+
+PendingVisit _queued(String farmId, DateTime at) => PendingVisit(
+      localId: 'q-$farmId',
+      farmId: farmId,
+      farmName: farmId,
+      checkinLat: 0,
+      checkinLng: 0,
+      checkinAt: at,
+      checkoutLat: 0,
+      checkoutLng: 0,
+      checkoutAt: at,
+    );
+
+void main() {
+  group('today', () {
+    final noon = DateTime(2026, 6, 10, 12);
+
+    test('counts only visits finished today, once per farm', () {
+      final today = Today.from(
+        farms: [_farm('a'), _farm('b'), _farm('c')],
+        visits: [
+          _visit('a', noon),
+          _visit('a', noon.subtract(const Duration(hours: 1))),
+          _visit('b', noon.subtract(const Duration(days: 1))),
+          _visit('c', noon, VisitStatus.cancelled),
+        ],
+        now: noon,
+      );
+      expect(today.done, 1);
+      expect(today.toVisit.map((f) => f.id), ['b', 'c']);
+      expect(today.total, 3);
+    });
+
+    test('a visit waiting on the phone counts and is not asked for again', () {
+      final today = Today.from(
+        farms: [_farm('a'), _farm('b')],
+        queued: [
+          _queued('a', noon),
+          _queued('b', noon.subtract(const Duration(days: 1))),
+        ],
+        now: noon,
+      );
+      expect(today.done, 1);
+      expect(today.toVisit, isEmpty);
+    });
+
+    test('started first, then nearest, then the longest wait', () {
+      final past = _now.subtract(const Duration(days: 60));
+      final today = Today.from(
+        farms: [
+          _farm('old', last: past, status: FarmVisitStatus.visited, next: past),
+          _farm('never'),
+          _farm('far', km: 9),
+          _farm('near', km: 1),
+          _farm('open', km: 20, status: FarmVisitStatus.ongoing),
+          _farm(
+            'waiting',
+            status: FarmVisitStatus.visited,
+            next: _now.add(const Duration(days: 3)),
+          ),
+          _farm('gone', status: FarmVisitStatus.harvested),
+        ],
+        now: _now,
+      );
+      expect(
+        today.toVisit.map((f) => f.id),
+        ['open', 'near', 'far', 'never', 'old'],
+      );
+    });
+
+    test('harvest list holds the next 14 days only', () {
+      final today = Today.from(
+        farms: [
+          _farm('past', harvest: noon.subtract(const Duration(days: 2))),
+          _farm('late', harvest: noon.add(const Duration(days: 20))),
+          _farm('second', harvest: noon.add(const Duration(days: 5))),
+          _farm('today', harvest: DateTime(2026, 6, 10)),
+          _farm('unset'),
+        ],
+        now: noon,
+      );
+      expect(today.harvestSoon.map((f) => f.id), ['today', 'second']);
+    });
+  });
+
+  group('screen', () {
+    const longName =
+        'శ్రీ వెంకటేశ్వర స్వామి సేంద్రియ పనస తోట మరియు వ్యవసాయ క్షేత్రం';
+
+    Future<void> pump(
+      WidgetTester tester, {
+      required Future<List<Farm>> Function() load,
+      String locale = 'en',
+      double width = 320,
+    }) async {
+      final replies = SavedReplies(folder: () async => null);
+      tester.view.physicalSize = Size(width, 2400);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await tester.pumpWidget(
+        ProviderScope(
+          key: UniqueKey(),
+          overrides: [
+            currentUserProvider.overrideWithValue(null),
+            farmsProvider.overrideWith((_) => SavedNotifier(replies, load)),
+            myVisitsProvider.overrideWith(
+              (_) => SavedNotifier(replies, () async => <Visit>[]),
+            ),
+            farmProvider.overrideWith(
+              (_, id) => SavedNotifier(replies, () async => null),
+            ),
+            executiveDashboardProvider.overrideWith(
+              (_) => SavedNotifier(
+                replies,
+                () async => ExecutiveDashboard(
+                  greetingName: '',
+                  dashboardDate: _now,
+                  totalFarms: 0,
+                  visitedCount: 0,
+                  pendingCount: 0,
+                  harvestSoonCount: 0,
+                  onboardedFarmsCount: 5,
+                  onboardedAcresTotal: 1234567.89,
+                  onboardedFarms: [
+                    for (var i = 0; i < 5; i++)
+                      OnboardedFarmSummary(
+                        farmId: 'o$i',
+                        farmName: i == 0 ? longName : 'O$i',
+                        crop: '',
+                        totalAcres: 12345.67,
+                        status: '',
+                        harvestDate: _now,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.forLocale(Locale(locale)),
+            locale: Locale(locale),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const Scaffold(body: HomeScreen()),
+          ),
+        ),
+      );
+    }
+
+    for (final locale in ['en', 'te', 'kn']) {
+      testWidgets('long names and big numbers fit, $locale', (tester) async {
+        await pump(
+          tester,
+          locale: locale,
+          load: () async => [
+            _farm('a', name: longName, km: 1234.5),
+            for (var i = 0; i < 40; i++)
+              _farm('$i', harvest: _now.add(const Duration(days: 2))),
+          ],
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(longName), findsWidgets);
+        expect(find.text('0/41'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('no farms says what to do next', (tester) async {
+      await pump(tester, load: () async => []);
+      await tester.pumpAndSettle();
+      expect(find.text('No farms yet'), findsOneWidget);
+      expect(find.text('Onboard farm'), findsOneWidget);
+      expect(find.byType(FilledButton), findsOneWidget);
+    });
+
+    testWidgets('first load failing offers another try', (tester) async {
+      var tries = 0;
+      await pump(
+        tester,
+        load: () async => tries++ == 0 ? throw Exception('x') : [_farm('a')],
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+      expect(find.text('Start visit'), findsOneWidget);
+    });
+  });
+}
