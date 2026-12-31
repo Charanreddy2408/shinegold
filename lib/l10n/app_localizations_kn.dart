@@ -1816,7 +1816,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get offlineAnswersStayOnDevice =>
-      'ಆಫ್‌ಲೈನ್ — ಉತ್ತರಗಳು ಮತ್ತು ಮೀಡಿಯಾ ಸಿಂಕ್‌ವರೆಗೆ ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ';
+      'ಸಿಗ್ನಲ್ ಇಲ್ಲ. ಎಲ್ಲವೂ ಈ ಫೋನ್‌ನಲ್ಲಿ ಸೇವ್ ಆಗುತ್ತದೆ, ನಂತರ ಹೋಗುತ್ತದೆ.';
 
   @override
   String get startVisitButton => 'ಭೇಟಿ ಪ್ರಾರಂಭಿಸಿ';
@@ -1826,20 +1826,20 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಚೆಕ್-ಇನ್ ನಿಮ್ಮ ಸಮಯ ಮತ್ತು ಸ್ಥಳವನ್ನು ದಾಖಲಿಸುತ್ತದೆ. ನಂತರ ನೀವು ಕ್ಷೇತ್ರ ಭೇಟಿ ವರದಿ ಪೂರ್ಣಗೊಳಿಸುತ್ತೀರಿ.';
 
   @override
-  String get continueToMedia => 'ಮೀಡಿಯಾಗೆ ಮುಂದುವರಿಸಿ';
+  String get continueToMedia => 'ಮುಂದೆ: ಫೋಟೋಗಳು';
 
   @override
-  String get photosAndVoice => 'ಫೋಟೋಗಳು ಮತ್ತು ಧ್ವನಿ';
+  String get photosAndVoice => 'ಫೋಟೋಗಳು, ಧ್ವನಿ';
 
   @override
   String get optionalPhotosVoice =>
-      'ಐಚ್ಛಿಕ — ಗರಿಷ್ಠ 5 ಜಿಯೋಟ್ಯಾಗ್ ಫೋಟೋಗಳು ಮತ್ತು ಧ್ವನಿ ನೋಟ್ (ಗರಿಷ್ಠ 2:30)';
+      'ಎರಡೂ ಐಚ್ಛಿಕ. 5 ಫೋಟೋಗಳವರೆಗೆ, ಒಂದು ಧ್ವನಿ ಟಿಪ್ಪಣಿ.';
 
   @override
-  String get reviewAndSubmit => 'ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಸಲ್ಲಿಸಿ';
+  String get reviewAndSubmit => 'ಮುಂದೆ: ನೋಡಿ ಕಳುಹಿಸಿ';
 
   @override
-  String get reviewVisit => 'ಭೇಟಿ ಪರಿಶೀಲಿಸಿ';
+  String get reviewVisit => 'ನೋಡಿ ಕಳುಹಿಸಿ';
 
   @override
   String get reportFields => 'ವರದಿ ಕ್ಷೇತ್ರಗಳು';
@@ -1864,7 +1864,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get skipped => 'ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ';
 
   @override
-  String get submitVisit => 'ಭೇಟಿ ಸಲ್ಲಿಸಿ';
+  String get submitVisit => 'ಭೇಟಿ ಕಳುಹಿಸಿ';
 
   @override
   String get requiredFieldNeedsAnswer => '1 ಅಗತ್ಯ ಕ್ಷೇತ್ರಕ್ಕೆ ಇನ್ನೂ ಉತ್ತರ ಬೇಕು';
@@ -1887,7 +1887,8 @@ class AppLocalizationsKn extends AppLocalizations {
   String get voiceNoteMarked => 'ಧ್ವನಿ ನೋಟ್ ಗುರುತಿಸಲಾಗಿದೆ';
 
   @override
-  String get voiceNoteAutoSaved => '2:30 ಮಿತಿಯಲ್ಲಿ ಧ್ವನಿ ನೋಟ್ ಸ್ವಯಂ-ಉಳಿಸಲಾಗಿದೆ';
+  String get voiceNoteAutoSaved =>
+      'ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಸೇವ್ ಆಗಿದೆ. 2:30 ಮಿತಿ ತಲುಪಿದೆ.';
 
   @override
   String get offlineModeSyncLater =>
@@ -1895,11 +1896,11 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get noInternetFarmNotCached =>
-      'ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ ಮತ್ತು ಈ ಫಾರ್ಮ್ ಇನ್ನೂ ಕ್ಯಾಶ್ ಆಗಿಲ್ಲ. ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಒಮ್ಮೆ ಫಾರ್ಮ್ ತೆರೆಯಿರಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+      'ಸಿಗ್ನಲ್ ಇಲ್ಲ, ಈ ಫಾರ್ಮ್ ಇನ್ನೂ ಫೋನ್‌ನಲ್ಲಿ ಸೇವ್ ಆಗಿಲ್ಲ. ಸಿಗ್ನಲ್ ಇದ್ದಾಗ ಫಾರ್ಮ್ ಅನ್ನು ಒಮ್ಮೆ ತೆರೆಯಿರಿ.';
 
   @override
   String get noInternetNoFormCached =>
-      'ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ ಮತ್ತು ಉಳಿಸಿದ ಭೇಟಿ ಫಾರ್ಮ್ ಇಲ್ಲ. ಫಾರ್ಮ್ ಕ್ಯಾಶ್ ಆಗಲು ಮೊದಲು ಒಂದು ಆನ್‌ಲೈನ್ ಭೇಟಿ ಪೂರ್ಣಗೊಳಿಸಿ.';
+      'ಸಿಗ್ನಲ್ ಇಲ್ಲ, ಭೇಟಿ ನಮೂನೆ ಇನ್ನೂ ಈ ಫೋನ್‌ನಲ್ಲಿ ಇಲ್ಲ. ಮೊದಲು ಸಿಗ್ನಲ್ ಇದ್ದಾಗ ಒಂದು ಭೇಟಿ ಮಾಡಿ.';
 
   @override
   String couldNotCancelVisit(String error) {
@@ -1908,7 +1909,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get microphonePermissionRequired =>
-      'ರೆಕಾರ್ಡ್ ಮಾಡಲು ಮೈಕ್ರೋಫೋನ್ ಅನುಮತಿ ಬೇಕು';
+      'ರೆಕಾರ್ಡ್ ಮಾಡಲು ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಶೈನ್ ಗೋಲ್ಡ್‌ಗೆ ಮೈಕ್ರೊಫೋನ್ ಆನ್ ಮಾಡಿ.';
 
   @override
   String couldNotStartRecording(String error) {
@@ -1922,7 +1923,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get voiceSavedLocallyWillUpload =>
-      'ಧ್ವನಿ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲಾಗಿದೆ — ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತದೆ';
+      'ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಈ ಫೋನ್‌ನಲ್ಲಿ ಸೇವ್ ಆಗಿದೆ. ಸಿಗ್ನಲ್ ಬಂದಾಗ ಹೋಗುತ್ತದೆ.';
 
   @override
   String voiceUploadFailed(String error) {
@@ -1933,11 +1934,11 @@ class AppLocalizationsKn extends AppLocalizations {
   String get maximum5PhotosAllowed => 'ಗರಿಷ್ಠ 5 ಫೋಟೋಗಳು ಅನುಮತಿಸಲಾಗಿದೆ';
 
   @override
-  String get visitSubmittedSuccessfully => 'ಭೇಟಿ ಯಶಸ್ವಿಯಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ';
+  String get visitSubmittedSuccessfully => 'ಭೇಟಿ ಕಳುಹಿಸಲಾಗಿದೆ';
 
   @override
   String get visitSavedOfflineSyncLater =>
-      'ಭೇಟಿ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ. ಇಂಟರ್ನೆಟ್ ಬಂದಾಗ ಸ್ವಯಂ ಸಿಂಕ್ ಆಗುತ್ತದೆ.';
+      'ಭೇಟಿ ಈ ಫೋನ್‌ನಲ್ಲಿ ಸೇವ್ ಆಗಿದೆ. ಸಿಗ್ನಲ್ ಬಂದಾಗ ಹೋಗುತ್ತದೆ.';
 
   @override
   String get myVisitsTitle => 'ನನ್ನ ಭೇಟಿಗಳು';
@@ -2266,6 +2267,61 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get clearLabel => 'ತೆರವುಗೊಳಿಸಿ';
+
+  @override
+  String get recordingNow => 'ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ';
+
+  @override
+  String voiceSavedLength(String length) {
+    return 'ಸೇವ್ ಆಗಿದೆ, $length. ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಲು ಒತ್ತಿ.';
+  }
+
+  @override
+  String visitStartedAt(String time) {
+    return 'ಶುರುವಾದ ಸಮಯ $time';
+  }
+
+  @override
+  String get noPhotos => 'ಫೋಟೋಗಳಿಲ್ಲ';
+
+  @override
+  String get noVoiceNote => 'ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಇಲ್ಲ';
+
+  @override
+  String get notAnswered => 'ಉತ್ತರಿಸಿಲ್ಲ';
+
+  @override
+  String get answerThisQuestion => 'ಈ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿ';
+
+  @override
+  String get optionalQuestion => 'ಐಚ್ಛಿಕ';
+
+  @override
+  String stepOf(int step, int total, String name) {
+    return '$totalರಲ್ಲಿ $stepನೇ ಹಂತ · $name';
+  }
+
+  @override
+  String get startingVisit => 'ಭೇಟಿ ಶುರುವಾಗುತ್ತಿದೆ…';
+
+  @override
+  String get earlierAnswersBack => 'ನಿಮ್ಮ ಹಿಂದಿನ ಉತ್ತರಗಳು ಮರಳಿ ಬಂದಿವೆ.';
+
+  @override
+  String get photoRemoved => 'ಫೋಟೋ ತೆಗೆಯಲಾಗಿದೆ';
+
+  @override
+  String get leaveVisitTitle => 'ಈ ಭೇಟಿಯನ್ನು ಬಿಡಬೇಕೇ?';
+
+  @override
+  String get leaveVisitBody =>
+      'ನಿಮ್ಮ ಉತ್ತರಗಳು, ಫೋಟೋಗಳು, ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಅಳಿಸಿಹೋಗುತ್ತವೆ.';
+
+  @override
+  String get keepGoing => 'ಮುಂದುವರಿಸಿ';
+
+  @override
+  String get leaveAndDelete => 'ಬಿಟ್ಟು ಅಳಿಸಿ';
 
   @override
   String get directions => 'ದಾರಿ';

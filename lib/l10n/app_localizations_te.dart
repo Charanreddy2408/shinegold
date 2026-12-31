@@ -1818,7 +1818,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get offlineAnswersStayOnDevice =>
-      'ఆఫ్‌లైన్ — సమాధానాలు & మీడియా సింక్ వరకు ఈ పరికరంలో ఉంటాయి';
+      'సిగ్నల్ లేదు. అన్నీ ఈ ఫోన్‌లో సేవ్ అవుతాయి, తర్వాత వెళ్తాయి.';
 
   @override
   String get startVisitButton => 'సందర్శన ప్రారంభించండి';
@@ -1828,20 +1828,20 @@ class AppLocalizationsTe extends AppLocalizations {
       'చెక్-ఇన్ మీ సమయం మరియు స్థానాన్ని రికార్డ్ చేస్తుంది. తర్వాత మీరు ఫీల్డ్ సందర్శన నివేదికను పూర్తి చేస్తారు.';
 
   @override
-  String get continueToMedia => 'మీడియాకు కొనసాగించండి';
+  String get continueToMedia => 'తర్వాత: ఫోటోలు';
 
   @override
-  String get photosAndVoice => 'ఫోటోలు & వాయిస్';
+  String get photosAndVoice => 'ఫోటోలు, వాయిస్';
 
   @override
   String get optionalPhotosVoice =>
-      'ఐచ్ఛికం — 5 వరకు జియోట్యాగ్ చేసిన ఫోటోలు మరియు వాయిస్ నోట్ (గరిష్టం 2:30)';
+      'రెండూ ఐచ్ఛికం. 5 ఫోటోల వరకు, ఒక వాయిస్ నోట్.';
 
   @override
-  String get reviewAndSubmit => 'సమీక్షించండి & సబ్మిట్';
+  String get reviewAndSubmit => 'తర్వాత: చూసి పంపండి';
 
   @override
-  String get reviewVisit => 'సందర్శన సమీక్షించండి';
+  String get reviewVisit => 'చూసి పంపండి';
 
   @override
   String get reportFields => 'నివేదిక ఫీల్డ్‌లు';
@@ -1866,7 +1866,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get skipped => 'దాటవేయబడింది';
 
   @override
-  String get submitVisit => 'సందర్శన సబ్మిట్';
+  String get submitVisit => 'సందర్శన పంపండి';
 
   @override
   String get requiredFieldNeedsAnswer =>
@@ -1891,7 +1891,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get voiceNoteAutoSaved =>
-      '2:30 పరిమితి వద్ద వాయిస్ నోట్ ఆటో-సేవ్ చేయబడింది';
+      'వాయిస్ నోట్ సేవ్ అయింది. 2:30 పరిమితి చేరింది.';
 
   @override
   String get offlineModeSyncLater =>
@@ -1899,11 +1899,11 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get noInternetFarmNotCached =>
-      'ఇంటర్నెట్ లేదు మరియు ఈ ఫారమ్ ఇంకా కాష్ చేయబడలేదు. ఒకసారి ఆన్‌లైన్‌లో ఉన్నప్పుడు ఫారమ్ తెరవండి, తర్వాత మళ్లీ ప్రయత్నించండి.';
+      'సిగ్నల్ లేదు, ఈ ఫారమ్ ఇంకా ఫోన్‌లో సేవ్ కాలేదు. సిగ్నల్ ఉన్నప్పుడు ఫారమ్‌ను ఒకసారి తెరవండి.';
 
   @override
   String get noInternetNoFormCached =>
-      'ఇంటర్నెట్ లేదు మరియు ఇంకా సేవ్ చేసిన సందర్శన ఫారమ్ లేదు. మొదట ఒక ఆన్‌లైన్ సందర్శన పూర్తి చేయండి తద్వారా ఫారమ్ కాష్ చేయవచ్చు.';
+      'సిగ్నల్ లేదు, సందర్శన ఫారమ్ ఇంకా ఈ ఫోన్‌లో లేదు. ముందు సిగ్నల్ ఉన్నప్పుడు ఒక సందర్శన చేయండి.';
 
   @override
   String couldNotCancelVisit(String error) {
@@ -1912,7 +1912,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get microphonePermissionRequired =>
-      'రికార్డ్ చేయడానికి మైక్రోఫోన్ అనుమతి అవసరం';
+      'రికార్డ్ చేయడానికి సెట్టింగ్‌లలో షైన్ గోల్డ్‌కు మైక్రోఫోన్ ఆన్ చేయండి.';
 
   @override
   String couldNotStartRecording(String error) {
@@ -1926,7 +1926,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get voiceSavedLocallyWillUpload =>
-      'వాయిస్ స్థానికంగా సేవ్ చేయబడింది — ఆన్‌లైన్‌లో ఉన్నప్పుడు అప్‌లోడ్ అవుతుంది';
+      'వాయిస్ నోట్ ఈ ఫోన్‌లో సేవ్ అయింది. సిగ్నల్ వచ్చినప్పుడు వెళ్తుంది.';
 
   @override
   String voiceUploadFailed(String error) {
@@ -1937,12 +1937,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get maximum5PhotosAllowed => 'గరిష్టంగా 5 ఫోటోలు అనుమతించబడతాయి';
 
   @override
-  String get visitSubmittedSuccessfully =>
-      'సందర్శన విజయవంతంగా సబ్మిట్ చేయబడింది';
+  String get visitSubmittedSuccessfully => 'సందర్శన పంపబడింది';
 
   @override
   String get visitSavedOfflineSyncLater =>
-      'సందర్శన ఆఫ్‌లైన్‌లో సేవ్ చేయబడింది. ఇంటర్నెట్ తిరిగి వచ్చినప్పుడు ఇది స్వయంచాలకంగా సింక్ అవుతుంది.';
+      'సందర్శన ఈ ఫోన్‌లో సేవ్ అయింది. సిగ్నల్ వచ్చినప్పుడు వెళ్తుంది.';
 
   @override
   String get myVisitsTitle => 'నా సందర్శనలు';
@@ -2272,6 +2271,60 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get clearLabel => 'క్లియర్';
+
+  @override
+  String get recordingNow => 'రికార్డ్ అవుతోంది';
+
+  @override
+  String voiceSavedLength(String length) {
+    return 'సేవ్ అయింది, $length. మళ్లీ రికార్డ్ చేయడానికి నొక్కండి.';
+  }
+
+  @override
+  String visitStartedAt(String time) {
+    return 'మొదలైన సమయం $time';
+  }
+
+  @override
+  String get noPhotos => 'ఫోటోలు లేవు';
+
+  @override
+  String get noVoiceNote => 'వాయిస్ నోట్ లేదు';
+
+  @override
+  String get notAnswered => 'సమాధానం ఇవ్వలేదు';
+
+  @override
+  String get answerThisQuestion => 'ఈ ప్రశ్నకు సమాధానం ఇవ్వండి';
+
+  @override
+  String get optionalQuestion => 'ఐచ్ఛికం';
+
+  @override
+  String stepOf(int step, int total, String name) {
+    return '$totalలో $stepవ దశ · $name';
+  }
+
+  @override
+  String get startingVisit => 'సందర్శన మొదలవుతోంది…';
+
+  @override
+  String get earlierAnswersBack => 'మీ ముందు సమాధానాలు తిరిగి వచ్చాయి.';
+
+  @override
+  String get photoRemoved => 'ఫోటో తీసివేయబడింది';
+
+  @override
+  String get leaveVisitTitle => 'ఈ సందర్శన వదిలేయాలా?';
+
+  @override
+  String get leaveVisitBody => 'మీ సమాధానాలు, ఫోటోలు, వాయిస్ నోట్ తొలగిపోతాయి.';
+
+  @override
+  String get keepGoing => 'కొనసాగించండి';
+
+  @override
+  String get leaveAndDelete => 'వదిలేసి తొలగించండి';
 
   @override
   String get directions => 'దారి';

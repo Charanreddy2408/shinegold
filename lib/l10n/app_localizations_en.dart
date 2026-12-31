@@ -1812,7 +1812,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineAnswersStayOnDevice =>
-      'Offline — answers & media stay on this device until sync';
+      'No signal. Everything is saved on this phone and goes later.';
 
   @override
   String get startVisitButton => 'Start visit';
@@ -1822,20 +1822,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check-in records your time and location. You will then complete the field visit report.';
 
   @override
-  String get continueToMedia => 'Continue to Media';
+  String get continueToMedia => 'Next: photos';
 
   @override
-  String get photosAndVoice => 'Photos & Voice';
+  String get photosAndVoice => 'Photos and voice';
 
   @override
   String get optionalPhotosVoice =>
-      'Optional — up to 5 geotagged photos and a voice note (max 2:30)';
+      'Both are optional. Up to 5 photos and one voice note.';
 
   @override
-  String get reviewAndSubmit => 'Review & Submit';
+  String get reviewAndSubmit => 'Next: check and send';
 
   @override
-  String get reviewVisit => 'Review Visit';
+  String get reviewVisit => 'Check and send';
 
   @override
   String get reportFields => 'Report fields';
@@ -1860,7 +1860,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skipped => 'Skipped';
 
   @override
-  String get submitVisit => 'Submit Visit';
+  String get submitVisit => 'Send visit';
 
   @override
   String get requiredFieldNeedsAnswer =>
@@ -1884,7 +1884,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voiceNoteMarked => 'Voice note marked';
 
   @override
-  String get voiceNoteAutoSaved => 'Voice note auto-saved at the 2:30 limit';
+  String get voiceNoteAutoSaved =>
+      'Voice note saved. It reached the 2:30 limit.';
 
   @override
   String get offlineModeSyncLater =>
@@ -1892,11 +1893,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noInternetFarmNotCached =>
-      'No internet and this farm is not cached yet. Open the farm once while online, then try again.';
+      'No signal, and this farm is not saved on the phone yet. Open the farm once when you have signal.';
 
   @override
   String get noInternetNoFormCached =>
-      'No internet and no saved visit form yet. Complete one online visit first so the form can be cached.';
+      'No signal, and the visit form is not on this phone yet. Do one visit with signal first.';
 
   @override
   String couldNotCancelVisit(String error) {
@@ -1905,7 +1906,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get microphonePermissionRequired =>
-      'Microphone permission is required to record';
+      'Turn on the microphone for Shine Gold in Settings to record.';
 
   @override
   String couldNotStartRecording(String error) {
@@ -1919,7 +1920,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voiceSavedLocallyWillUpload =>
-      'Voice saved locally — will upload when online';
+      'Voice note saved on this phone. It goes when you have signal.';
 
   @override
   String voiceUploadFailed(String error) {
@@ -1930,11 +1931,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maximum5PhotosAllowed => 'Maximum 5 photos allowed';
 
   @override
-  String get visitSubmittedSuccessfully => 'Visit submitted successfully';
+  String get visitSubmittedSuccessfully => 'Visit sent';
 
   @override
   String get visitSavedOfflineSyncLater =>
-      'Visit saved offline. It will sync automatically when internet returns.';
+      'Visit saved on this phone. It goes when you have signal.';
 
   @override
   String get myVisitsTitle => 'My Visits';
@@ -2258,6 +2259,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearLabel => 'Clear';
+
+  @override
+  String get recordingNow => 'Recording';
+
+  @override
+  String voiceSavedLength(String length) {
+    return 'Saved, $length. Tap to record again.';
+  }
+
+  @override
+  String visitStartedAt(String time) {
+    return 'Started $time';
+  }
+
+  @override
+  String get noPhotos => 'No photos';
+
+  @override
+  String get noVoiceNote => 'No voice note';
+
+  @override
+  String get notAnswered => 'Not answered';
+
+  @override
+  String get answerThisQuestion => 'Answer this question';
+
+  @override
+  String get optionalQuestion => 'Optional';
+
+  @override
+  String stepOf(int step, int total, String name) {
+    return 'Step $step of $total · $name';
+  }
+
+  @override
+  String get startingVisit => 'Starting the visit…';
+
+  @override
+  String get earlierAnswersBack => 'Your earlier answers are back.';
+
+  @override
+  String get photoRemoved => 'Photo removed';
+
+  @override
+  String get leaveVisitTitle => 'Leave this visit?';
+
+  @override
+  String get leaveVisitBody =>
+      'Your answers, photos and voice note will be deleted.';
+
+  @override
+  String get keepGoing => 'Keep going';
+
+  @override
+  String get leaveAndDelete => 'Leave and delete';
 
   @override
   String get directions => 'Directions';

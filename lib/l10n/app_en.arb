@@ -987,14 +987,14 @@
   "startLabel": "Start",
   "reportLabel": "Report",
   "mediaLabel": "Media",
-  "offlineAnswersStayOnDevice": "Offline — answers & media stay on this device until sync",
+  "offlineAnswersStayOnDevice": "No signal. Everything is saved on this phone and goes later.",
   "startVisitButton": "Start visit",
   "checkinRecordsTimeLocation": "Check-in records your time and location. You will then complete the field visit report.",
-  "continueToMedia": "Continue to Media",
-  "photosAndVoice": "Photos & Voice",
-  "optionalPhotosVoice": "Optional — up to 5 geotagged photos and a voice note (max 2:30)",
-  "reviewAndSubmit": "Review & Submit",
-  "reviewVisit": "Review Visit",
+  "continueToMedia": "Next: photos",
+  "photosAndVoice": "Photos and voice",
+  "optionalPhotosVoice": "Both are optional. Up to 5 photos and one voice note.",
+  "reviewAndSubmit": "Next: check and send",
+  "reviewVisit": "Check and send",
   "reportFields": "Report fields",
   "requiredFieldsCount": "{answered} / {required} required",
   "@requiredFieldsCount": {
@@ -1018,7 +1018,7 @@
   "voiceNote": "Voice note",
   "marked": "Marked",
   "skipped": "Skipped",
-  "submitVisit": "Submit Visit",
+  "submitVisit": "Send visit",
   "requiredFieldNeedsAnswer": "1 required field still needs your answer",
   "requiredFieldsNeedAnswers": "{count} required fields still need your answers",
   "@requiredFieldsNeedAnswers": {
@@ -1038,10 +1038,10 @@
     }
   },
   "voiceNoteMarked": "Voice note marked",
-  "voiceNoteAutoSaved": "Voice note auto-saved at the 2:30 limit",
+  "voiceNoteAutoSaved": "Voice note saved. It reached the 2:30 limit.",
   "offlineModeSyncLater": "Offline mode — visit will sync when internet returns",
-  "noInternetFarmNotCached": "No internet and this farm is not cached yet. Open the farm once while online, then try again.",
-  "noInternetNoFormCached": "No internet and no saved visit form yet. Complete one online visit first so the form can be cached.",
+  "noInternetFarmNotCached": "No signal, and this farm is not saved on the phone yet. Open the farm once when you have signal.",
+  "noInternetNoFormCached": "No signal, and the visit form is not on this phone yet. Do one visit with signal first.",
   "couldNotCancelVisit": "Could not cancel visit: {error}",
   "@couldNotCancelVisit": {
     "placeholders": {
@@ -1050,7 +1050,7 @@
       }
     }
   },
-  "microphonePermissionRequired": "Microphone permission is required to record",
+  "microphonePermissionRequired": "Turn on the microphone for Shine Gold in Settings to record.",
   "couldNotStartRecording": "Could not start recording: {error}",
   "@couldNotStartRecording": {
     "placeholders": {
@@ -1067,7 +1067,7 @@
       }
     }
   },
-  "voiceSavedLocallyWillUpload": "Voice saved locally — will upload when online",
+  "voiceSavedLocallyWillUpload": "Voice note saved on this phone. It goes when you have signal.",
   "voiceUploadFailed": "Voice upload failed: {error}",
   "@voiceUploadFailed": {
     "placeholders": {
@@ -1077,8 +1077,8 @@
     }
   },
   "maximum5PhotosAllowed": "Maximum 5 photos allowed",
-  "visitSubmittedSuccessfully": "Visit submitted successfully",
-  "visitSavedOfflineSyncLater": "Visit saved offline. It will sync automatically when internet returns.",
+  "visitSubmittedSuccessfully": "Visit sent",
+  "visitSavedOfflineSyncLater": "Visit saved on this phone. It goes when you have signal.",
   "myVisitsTitle": "My Visits",
   "visitRecordsCount": "{count} visit records",
   "@visitRecordsCount": {
@@ -1267,6 +1267,49 @@
   "min3Pins": "Min 3 pins",
   "undoLabel": "Undo",
   "clearLabel": "Clear",
+  "recordingNow": "Recording",
+  "voiceSavedLength": "Saved, {length}. Tap to record again.",
+  "@voiceSavedLength": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "visitStartedAt": "Started {time}",
+  "@visitStartedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noPhotos": "No photos",
+  "noVoiceNote": "No voice note",
+  "notAnswered": "Not answered",
+  "answerThisQuestion": "Answer this question",
+  "optionalQuestion": "Optional",
+  "stepOf": "Step {step} of {total} · {name}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "startingVisit": "Starting the visit…",
+  "earlierAnswersBack": "Your earlier answers are back.",
+  "photoRemoved": "Photo removed",
+  "leaveVisitTitle": "Leave this visit?",
+  "leaveVisitBody": "Your answers, photos and voice note will be deleted.",
+  "keepGoing": "Keep going",
+  "leaveAndDelete": "Leave and delete",
   "directions": "Directions",
   "harvestInDays": "{count, plural, =0{Today} =1{Tomorrow} other{In {count} days}}",
   "@harvestInDays": {

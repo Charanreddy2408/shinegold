@@ -3349,7 +3349,7 @@ abstract class AppLocalizations {
   /// No description provided for @offlineAnswersStayOnDevice.
   ///
   /// In en, this message translates to:
-  /// **'Offline — answers & media stay on this device until sync'**
+  /// **'No signal. Everything is saved on this phone and goes later.'**
   String get offlineAnswersStayOnDevice;
 
   /// No description provided for @startVisitButton.
@@ -3367,31 +3367,31 @@ abstract class AppLocalizations {
   /// No description provided for @continueToMedia.
   ///
   /// In en, this message translates to:
-  /// **'Continue to Media'**
+  /// **'Next: photos'**
   String get continueToMedia;
 
   /// No description provided for @photosAndVoice.
   ///
   /// In en, this message translates to:
-  /// **'Photos & Voice'**
+  /// **'Photos and voice'**
   String get photosAndVoice;
 
   /// No description provided for @optionalPhotosVoice.
   ///
   /// In en, this message translates to:
-  /// **'Optional — up to 5 geotagged photos and a voice note (max 2:30)'**
+  /// **'Both are optional. Up to 5 photos and one voice note.'**
   String get optionalPhotosVoice;
 
   /// No description provided for @reviewAndSubmit.
   ///
   /// In en, this message translates to:
-  /// **'Review & Submit'**
+  /// **'Next: check and send'**
   String get reviewAndSubmit;
 
   /// No description provided for @reviewVisit.
   ///
   /// In en, this message translates to:
-  /// **'Review Visit'**
+  /// **'Check and send'**
   String get reviewVisit;
 
   /// No description provided for @reportFields.
@@ -3433,7 +3433,7 @@ abstract class AppLocalizations {
   /// No description provided for @submitVisit.
   ///
   /// In en, this message translates to:
-  /// **'Submit Visit'**
+  /// **'Send visit'**
   String get submitVisit;
 
   /// No description provided for @requiredFieldNeedsAnswer.
@@ -3469,7 +3469,7 @@ abstract class AppLocalizations {
   /// No description provided for @voiceNoteAutoSaved.
   ///
   /// In en, this message translates to:
-  /// **'Voice note auto-saved at the 2:30 limit'**
+  /// **'Voice note saved. It reached the 2:30 limit.'**
   String get voiceNoteAutoSaved;
 
   /// No description provided for @offlineModeSyncLater.
@@ -3481,13 +3481,13 @@ abstract class AppLocalizations {
   /// No description provided for @noInternetFarmNotCached.
   ///
   /// In en, this message translates to:
-  /// **'No internet and this farm is not cached yet. Open the farm once while online, then try again.'**
+  /// **'No signal, and this farm is not saved on the phone yet. Open the farm once when you have signal.'**
   String get noInternetFarmNotCached;
 
   /// No description provided for @noInternetNoFormCached.
   ///
   /// In en, this message translates to:
-  /// **'No internet and no saved visit form yet. Complete one online visit first so the form can be cached.'**
+  /// **'No signal, and the visit form is not on this phone yet. Do one visit with signal first.'**
   String get noInternetNoFormCached;
 
   /// No description provided for @couldNotCancelVisit.
@@ -3499,7 +3499,7 @@ abstract class AppLocalizations {
   /// No description provided for @microphonePermissionRequired.
   ///
   /// In en, this message translates to:
-  /// **'Microphone permission is required to record'**
+  /// **'Turn on the microphone for Shine Gold in Settings to record.'**
   String get microphonePermissionRequired;
 
   /// No description provided for @couldNotStartRecording.
@@ -3517,7 +3517,7 @@ abstract class AppLocalizations {
   /// No description provided for @voiceSavedLocallyWillUpload.
   ///
   /// In en, this message translates to:
-  /// **'Voice saved locally — will upload when online'**
+  /// **'Voice note saved on this phone. It goes when you have signal.'**
   String get voiceSavedLocallyWillUpload;
 
   /// No description provided for @voiceUploadFailed.
@@ -3535,13 +3535,13 @@ abstract class AppLocalizations {
   /// No description provided for @visitSubmittedSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Visit submitted successfully'**
+  /// **'Visit sent'**
   String get visitSubmittedSuccessfully;
 
   /// No description provided for @visitSavedOfflineSyncLater.
   ///
   /// In en, this message translates to:
-  /// **'Visit saved offline. It will sync automatically when internet returns.'**
+  /// **'Visit saved on this phone. It goes when you have signal.'**
   String get visitSavedOfflineSyncLater;
 
   /// No description provided for @myVisitsTitle.
@@ -4113,6 +4113,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get clearLabel;
+
+  /// No description provided for @recordingNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get recordingNow;
+
+  /// No description provided for @voiceSavedLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, {length}. Tap to record again.'**
+  String voiceSavedLength(String length);
+
+  /// No description provided for @visitStartedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Started {time}'**
+  String visitStartedAt(String time);
+
+  /// No description provided for @noPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos'**
+  String get noPhotos;
+
+  /// No description provided for @noVoiceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No voice note'**
+  String get noVoiceNote;
+
+  /// No description provided for @notAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered'**
+  String get notAnswered;
+
+  /// No description provided for @answerThisQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer this question'**
+  String get answerThisQuestion;
+
+  /// No description provided for @optionalQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get optionalQuestion;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total} · {name}'**
+  String stepOf(int step, int total, String name);
+
+  /// No description provided for @startingVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the visit…'**
+  String get startingVisit;
+
+  /// No description provided for @earlierAnswersBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Your earlier answers are back.'**
+  String get earlierAnswersBack;
+
+  /// No description provided for @photoRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo removed'**
+  String get photoRemoved;
+
+  /// No description provided for @leaveVisitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this visit?'**
+  String get leaveVisitTitle;
+
+  /// No description provided for @leaveVisitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers, photos and voice note will be deleted.'**
+  String get leaveVisitBody;
+
+  /// No description provided for @keepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get keepGoing;
+
+  /// No description provided for @leaveAndDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave and delete'**
+  String get leaveAndDelete;
 
   /// No description provided for @directions.
   ///
