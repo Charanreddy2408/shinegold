@@ -18,6 +18,7 @@ import '../../../shared/utils/india_map_bounds.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/bottom_action.dart';
 import '../../../shared/widgets/map_base.dart';
+import '../../../shared/widgets/place_results.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_toast.dart';
@@ -305,7 +306,7 @@ class _FarmBoundaryPickerScreenState
                       ),
                       if (_places != null)
                         Flexible(
-                          child: _Places(places: _places!, onChosen: _goTo),
+                          child: PlaceResults(places: _places!, onChosen: _goTo),
                         ),
                     ],
                   ),
@@ -549,60 +550,4 @@ class _MapButton extends StatelessWidget {
               )
             : Icon(icon),
       );
-}
-
-/// What the search found, or why it found nothing.
-class _Places extends StatelessWidget {
-  const _Places({required this.places, required this.onChosen});
-
-  final Future<List<GeocodingResult>> places;
-  final ValueChanged<GeocodingResult> onChosen;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Material(
-      color: AppColors.surfaceCard,
-      shape: AppTheme.shape(
-        AppSpacing.radiusLg,
-        side: const BorderSide(color: AppColors.hairline),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: FutureBuilder(
-        future: places,
-        builder: (context, found) {
-          if (found.connectionState != ConnectionState.done) {
-            return const LinearProgressIndicator();
-          }
-          final list = found.data ?? const [];
-          if (list.isEmpty) {
-            return Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Semantics(
-                liveRegion: true,
-                child: Text(
-                  found.hasError ? l10n.locationSearchFailed : l10n.noPlaceFound,
-                ),
-              ),
-            );
-          }
-          return ListView.separated(
-            shrinkWrap: true,
-            padding: EdgeInsets.zero,
-            itemCount: list.length,
-            separatorBuilder: (_, __) => const Divider(),
-            itemBuilder: (_, i) {
-              final [name, ...rest] = list[i].displayName.split(', ');
-              return ListTile(
-                minTileHeight: 56,
-                title: Text(name),
-                subtitle: rest.isEmpty ? null : Text(rest.join(', ')),
-                onTap: () => onChosen(list[i]),
-              );
-            },
-          );
-        },
-      ),
-    );
-  }
 }

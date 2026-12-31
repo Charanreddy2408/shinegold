@@ -127,7 +127,6 @@ class _ExecutivesScreenState extends ConsumerState<ExecutivesScreen> {
           controller: address,
           pincodeController: pincode,
           label: context.l10n.address,
-          hint: context.l10n.startTypingToSearch,
           validator: (v) {
             final addressText = v?.trim() ?? '';
             if (addressText.isEmpty) return context.l10n.addressRequired;
