@@ -21,6 +21,7 @@ import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/greeting_header.dart';
+import '../../../shared/widgets/link_row.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import 'day_card.dart';
@@ -129,7 +130,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         const SizedBox(height: AppSpacing.lg),
         RowGroup(
           children: [
-            _LinkRow(
+            LinkRow(
               icon: Icons.cloud_upload_rounded,
               color: AppColors.warning,
               title: l10n.visitsWaitingToSend(queued),
@@ -189,7 +190,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       const SizedBox(height: AppSpacing.xxl),
       RowGroup(
         children: [
-          _LinkRow(
+          LinkRow(
             icon: Icons.forum_rounded,
             title: l10n.interactions,
             line: l10n.recordConversations,
@@ -242,37 +243,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
     ];
   }
-}
-
-class _LinkRow extends StatelessWidget {
-  const _LinkRow({
-    required this.icon,
-    required this.title,
-    required this.line,
-    required this.onTap,
-    this.color = AppColors.leaf,
-  });
-
-  final IconData icon;
-  final Color color;
-  final String title;
-  final String line;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => ListTile(
-        minTileHeight: 72,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.lg,
-          vertical: AppSpacing.sm,
-        ),
-        leading: SizedBox.square(dimension: 48, child: Icon(icon, color: color)),
-        horizontalTitleGap: AppSpacing.md,
-        title: Text(title, style: Theme.of(context).textTheme.titleMedium),
-        subtitle: Text(line),
-        trailing: const Icon(Icons.chevron_right_rounded),
-        onTap: onTap,
-      );
 }
 
 /// Same shapes and heights as the loaded page, so nothing moves.

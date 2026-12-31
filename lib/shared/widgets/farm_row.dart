@@ -106,17 +106,25 @@ class FarmRow extends StatelessWidget {
 
 /// Rows that belong together, in one card with hairlines between them.
 class RowGroup extends StatelessWidget {
-  const RowGroup({super.key, required this.children, this.indent = 76});
+  const RowGroup({
+    super.key,
+    required this.children,
+    this.indent = 76,
+    this.margin = const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+  });
 
   final List<Widget> children;
 
   /// Where the hairlines start, so they line up with the text.
   final double indent;
 
+  /// The page edge. None inside a sheet, which has its own.
+  final EdgeInsets margin;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+      padding: margin,
       child: ShineCard(
         padding: EdgeInsets.zero,
         child: Column(
