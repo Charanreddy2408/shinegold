@@ -18,13 +18,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get chooseLanguage => 'ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ';
 
   @override
-  String get chooseLanguageSubtitle => 'ಮೆನುವಿನಿಂದ ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಾಯಿಸಬಹುದು.';
-
-  @override
-  String get chooseLanguageScreenSubtitle =>
-      'ಆ್ಯಪ್‌ನಲ್ಲಿ ನೀವು ಬಳಸಲು ಬಯಸುವ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.';
-
-  @override
   String get changeLanguageLaterHint =>
       'ಇದನ್ನು ನಂತರ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಿಂದ ಬದಲಾಯಿಸಬಹುದು.';
 
@@ -95,12 +88,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get submit => 'ಸಲ್ಲಿಸಿ';
 
   @override
-  String get confirm => 'ದೃಢೀಕರಿಸಿ';
-
-  @override
-  String get yes => 'ಹೌದು';
-
-  @override
   String get no => 'ಇಲ್ಲ';
 
   @override
@@ -114,18 +101,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get settings => 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು';
-
-  @override
-  String get errorGeneric => 'ಏನೋ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
-
-  @override
-  String get noData => 'ಇನ್ನೂ ಏನೂ ಇಲ್ಲ';
-
-  @override
-  String get viewAll => 'ಎಲ್ಲಾ ನೋಡಿ';
-
-  @override
-  String get requiredField => 'ಅಗತ್ಯ';
 
   @override
   String get navHome => 'ಹೋಮ್';
@@ -153,9 +128,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get navMore => 'ಇನ್ನಷ್ಟು';
-
-  @override
-  String get welcomeBack => 'ಮತ್ತೆ ಸ್ವಾಗತ';
 
   @override
   String get signInToShineGold => 'ಶೈನ್ ಗೋಲ್ಡ್‌ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ';
@@ -195,26 +167,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get forgotPasswordTitle => 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದೆ';
 
   @override
-  String get forgotPasswordSubtitle =>
-      'ಅಡ್ಮಿನ್‌ನಿಂದ ಪಾಸ್‌ವರ್ಡ್ ರೀಸೆಟ್ ವಿನಂತಿಸಿ';
-
-  @override
-  String get requestReset => 'ರೀಸೆಟ್ ವಿನಂತಿಸಿ';
-
-  @override
-  String get resetRequested => 'ರೀಸೆಟ್ ವಿನಂತಿ ಸಲ್ಲಿಸಲಾಗಿದೆ';
-
-  @override
   String get moreOptions => 'ಹೆಚ್ಚಿನ ಆಯ್ಕೆಗಳು';
 
   @override
-  String get manageAdminWorkspace => 'ನಿಮ್ಮ ಅಡ್ಮಿನ್ ವರ್ಕ್‌ಸ್ಪೇಸ್ ನಿರ್ವಹಿಸಿ';
-
-  @override
   String get nearbyFarms => 'ನಿಮ್ಮ ಹತ್ತಿರದ ಫಾರ್ಮ್‌ಗಳು';
-
-  @override
-  String get nearbyFarmsSubtitle => 'ಪ್ರಯಾಣದಲ್ಲಿ ನಿಮಗೆ ಹತ್ತಿರದ ಫಾರ್ಮ್‌ಗಳು';
 
   @override
   String get farmers => 'ರೈತರು';
@@ -244,15 +200,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get onboarded => 'ಆನ್‌ಬೋರ್ಡ್ ಮಾಡಿದ ಫಾರ್ಮ್‌ಗಳು';
 
   @override
-  String get sendTestNotification => 'ಟೆಸ್ಟ್ ನೋಟಿಫಿಕೇಶನ್ ಕಳುಹಿಸಿ';
-
-  @override
-  String get testingNotification => 'ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…';
-
-  @override
-  String get testNotificationSent => 'ಟೆಸ್ಟ್ ನೋಟಿಫಿಕೇಶನ್ ಕಳುಹಿಸಲಾಗಿದೆ';
-
-  @override
   String get homeLocationUpdated => 'ಮನೆಯ ಸ್ಥಳ ಉಳಿಸಲಾಗಿದೆ';
 
   @override
@@ -263,12 +210,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get address => 'ವಿಳಾಸ';
-
-  @override
-  String get updateLocation => 'ಲೊಕೇಶನ್ ಅಪ್‌ಡೇಟ್';
-
-  @override
-  String get setHomeLocation => 'ಹೋಮ್ ಲೊಕೇಶನ್ ಹೊಂದಿಸಿ';
 
   @override
   String get usedForNearbyFarms =>
@@ -294,22 +235,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get refreshing => 'ರಿಫ್ರೆಶ್ ಆಗುತ್ತಿದೆ…';
 
   @override
-  String get requesting => 'ವಿನಂತಿಸಲಾಗುತ್ತಿದೆ…';
-
-  @override
-  String get enterManually => 'ಹಸ್ತಚಾಲಿತವಾಗಿ ನಮೂದಿಸಿ';
-
-  @override
   String get currentLocation => 'ಪ್ರಸ್ತುತ ಲೊಕೇಶನ್';
-
-  @override
-  String get pinCodeOptional => 'ಪಿನ್ ಕೋಡ್ (ಐಚ್ಛಿಕ)';
-
-  @override
-  String get pinCodeHint => 'ಸಾಧ್ಯವಾದರೆ ಸಲಹೆಯಿಂದ ಸ್ವಯಂ-ತುಂಬುವಿಕೆ';
-
-  @override
-  String get locateFromAddress => 'ವಿಳಾಸದಿಂದ ಹುಡುಕಿ';
 
   @override
   String get locating => 'ಹುಡುಕಲಾಗುತ್ತಿದೆ…';
@@ -318,14 +244,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get fetchCurrentLocation => 'ನಾನು ಈಗ ಇರುವ ಸ್ಥಳ ಬಳಸಿ';
 
   @override
-  String get fetching => 'ಪಡೆಯಲಾಗುತ್ತಿದೆ…';
-
-  @override
   String get saveLocation => 'ಲೊಕೇಶನ್ ಉಳಿಸಿ';
-
-  @override
-  String get chooseHomeLocation =>
-      'ಹತ್ತಿರದ ಫಾರ್ಮ್‌ಗಳಿಗೆ ಬಳಸುವ ಪಿನ್ ಹೇಗೆ ಹೊಂದಿಸುವುದು ಎಂದು ಆಯ್ಕೆಮಾಡಿ.';
 
   @override
   String get dashboard => 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್';
@@ -349,65 +268,9 @@ class AppLocalizationsKn extends AppLocalizations {
   String get totalAcres => 'ಒಟ್ಟು ಎಕರೆಗಳು';
 
   @override
-  String get activeVisits => 'ಸಕ್ರಿಯ ಭೇಟಿಗಳು';
-
-  @override
-  String get pendingApprovals => 'ಬಾಕಿ';
-
-  @override
-  String get farmsNearYou => 'ನಿಮಗೆ ಹತ್ತಿರದ ಫಾರ್ಮ್‌ಗಳು';
-
-  @override
-  String withinKmUpdates(String km) {
-    return '$km ಕಿ.ಮೀ ಒಳಗೆ · ಪ್ರತಿ 3 ನಿಮಿ ಅಪ್‌ಡೇಟ್';
-  }
-
-  @override
-  String get noFarmsNearby => 'ಹತ್ತಿರದಲ್ಲಿ ಫಾರ್ಮ್‌ಗಳಿಲ್ಲ';
-
-  @override
-  String noFarmsWithinKm(String km) {
-    return 'ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಲೊಕೇಶನ್‌ನಿಂದ $km ಕಿ.ಮೀ ಒಳಗೆ ಫಾರ್ಮ್‌ಗಳಿಲ್ಲ.';
-  }
-
-  @override
-  String closestFarmAway(String km) {
-    return 'ಹತ್ತಿರದ ಫಾರ್ಮ್ $km ಕಿ.ಮೀ ದೂರದಲ್ಲಿದೆ.';
-  }
-
-  @override
-  String viewAllNearbyFarms(int count) {
-    return 'ಹತ್ತಿರದ $count ಫಾರ್ಮ್‌ಗಳನ್ನೂ ನೋಡಿ';
-  }
-
-  @override
-  String get refreshNearby => 'ಹತ್ತಿರದವು ರಿಫ್ರೆಶ್';
-
-  @override
   String withinKmRadius(String km) {
     return '$km ಕಿ.ಮೀ ವ್ಯಾಸಾರ್ಧದಲ್ಲಿ';
   }
-
-  @override
-  String get turnOnLocationNearby =>
-      'ಪ್ರಯಾಣದಲ್ಲಿ ಹತ್ತಿರದ ಫಾರ್ಮ್‌ಗಳನ್ನು ನೋಡಲು ಲೊಕೇಶನ್ ಆನ್ ಮಾಡಿ.';
-
-  @override
-  String get usingHomeLocation => 'ಹೋಮ್ ಲೊಕೇಶನ್ ಬಳಸಲಾಗುತ್ತಿದೆ';
-
-  @override
-  String lastUpdated(String time) {
-    return 'ಅಪ್‌ಡೇಟ್: $time';
-  }
-
-  @override
-  String get myFarms => 'ನನ್ನ ಫಾರ್ಮ್‌ಗಳು';
-
-  @override
-  String get allFarms => 'ಎಲ್ಲಾ ಫಾರ್ಮ್‌ಗಳು';
-
-  @override
-  String get searchFarms => 'ಫಾರ್ಮ್‌ಗಳನ್ನು ಹುಡುಕಿ';
 
   @override
   String get noFarmsFound => 'ಫಾರ್ಮ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ';
@@ -446,28 +309,13 @@ class AppLocalizationsKn extends AppLocalizations {
   String get whatsapp => 'ವಾಟ್ಸಾಪ್';
 
   @override
-  String get checkIn => 'ಚೆಕ್ ಇನ್';
-
-  @override
   String get startVisit => 'ಭೇಟಿ ಪ್ರಾರಂಭಿಸಿ';
 
   @override
   String get visitReport => 'ಭೇಟಿ ವರದಿ';
 
   @override
-  String get downloadPdf => 'PDF ಡೌನ್‌ಲೋಡ್';
-
-  @override
   String get sharePdf => 'PDF ಹಂಚಿಕೊಳ್ಳಿ';
-
-  @override
-  String get lastVisit => 'ಕೊನೆಯ ಭೇಟಿ';
-
-  @override
-  String get neverVisited => 'ಇನ್ನೂ ಭೇಟಿ ನೀಡಿಲ್ಲ';
-
-  @override
-  String get assignedTo => 'ನಿಯೋಜಿತ';
 
   @override
   String get unassigned => 'ನಿಯೋಜಿಸಿಲ್ಲ';
@@ -502,16 +350,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get visitCompleted => 'ಪೂರ್ಣಗೊಂಡಿದೆ';
 
   @override
-  String offlineVisitSynced(int count) {
-    return '$count ಆಫ್‌ಲೈನ್ ಭೇಟಿ ಸಿಂಕ್ ಆಯಿತು';
-  }
-
-  @override
-  String offlineVisitsSynced(int count) {
-    return '$count ಆಫ್‌ಲೈನ್ ಭೇಟಿಗಳು ಸಿಂಕ್ ಆದವು';
-  }
-
-  @override
   String harvestReminderScheduled(int count) {
     return '$count ಬೆಳೆ ರಿಮೈಂಡರ್ ಶೆಡ್ಯೂಲ್ ಆಯಿತು';
   }
@@ -525,76 +363,16 @@ class AppLocalizationsKn extends AppLocalizations {
   String get onboardFarm => 'ಫಾರ್ಮ್ ಆನ್‌ಬೋರ್ಡ್';
 
   @override
-  String get onboardNewFarm => 'ಹೊಸ ಫಾರ್ಮ್ ಆನ್‌ಬೋರ್ಡ್ ಮಾಡಿ';
-
-  @override
   String get farmerName => 'ರೈತರ ಹೆಸರು';
 
   @override
-  String get farmerPhone => 'ಫೋನ್ ಸಂಖ್ಯೆ';
-
-  @override
   String get farmName => 'ಫಾರ್ಮ್ ಹೆಸರು';
-
-  @override
-  String get village => 'ಗ್ರಾಮ';
-
-  @override
-  String get district => 'ಜಿಲ್ಲೆ';
 
   @override
   String get state => 'ರಾಜ್ಯ';
 
   @override
   String get pincode => 'ಪಿನ್ ಕೋಡ್';
-
-  @override
-  String get drawBoundary => 'ಗಡಿ ಚಿತ್ರಿಸಿ';
-
-  @override
-  String get editBoundary => 'ಗಡಿ ಸಂಪಾದಿಸಿ';
-
-  @override
-  String get boundarySaved => 'ಗಡಿ ಉಳಿಸಲಾಗಿದೆ';
-
-  @override
-  String get submitFarm => 'ಫಾರ್ಮ್ ಸಲ್ಲಿಸಿ';
-
-  @override
-  String get farmSubmitted => 'ಫಾರ್ಮ್ ಯಶಸ್ವಿಯಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ';
-
-  @override
-  String get selectLocationOnMap => 'ನಕ್ಷೆಯಲ್ಲಿ ಸ್ಥಳ ಆಯ್ಕೆಮಾಡಿ';
-
-  @override
-  String get tapToAddPoint => 'ಪಾಯಿಂಟ್‌ಗಳನ್ನು ಸೇರಿಸಲು ನಕ್ಷೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ';
-
-  @override
-  String get clearPoints => 'ಪಾಯಿಂಟ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ';
-
-  @override
-  String get undoPoint => 'ರದ್ದುಮಾಡಿ';
-
-  @override
-  String get confirmBoundary => 'ಗಡಿ ದೃಢೀಕರಿಸಿ';
-
-  @override
-  String get checkInTitle => 'ಚೆಕ್ ಇನ್';
-
-  @override
-  String get checkInSubtitle => 'ನೀವು ಫಾರ್ಮ್‌ನಲ್ಲಿದ್ದೀರಿ ಎಂದು ದೃಢೀಕರಿಸಿ';
-
-  @override
-  String get youAreHere => 'ನೀವು ಇಲ್ಲಿದ್ದೀರಿ';
-
-  @override
-  String get tooFarFromFarm => 'ನೀವು ಈ ಫಾರ್ಮ್‌ನಿಂದ ದೂರದಲ್ಲಿರುವಂತೆ ಕಾಣುತ್ತಿದೆ';
-
-  @override
-  String get confirmCheckIn => 'ಚೆಕ್-ಇನ್ ದೃಢೀಕರಿಸಿ';
-
-  @override
-  String get checkedIn => 'ಚೆಕ್ ಇನ್ ಆಗಿದೆ';
 
   @override
   String get interactions => 'ಲೀಡ್‌ಗಳು';
@@ -606,28 +384,16 @@ class AppLocalizationsKn extends AppLocalizations {
   String get noInteractions => 'ಇನ್ನೂ ಲೀಡ್‌ಗಳಿಲ್ಲ';
 
   @override
-  String get interactionNotes => 'ಟಿಪ್ಪಣಿಗಳು';
-
-  @override
   String get saveInteraction => 'ಲೀಡ್ ಉಳಿಸಿ';
 
   @override
   String get farmInvitations => 'ಫಾರ್ಮ್ ಆಮಂತ್ರಣಗಳು';
 
   @override
-  String get noInvitations => 'ಆಮಂತ್ರಣಗಳಿಲ್ಲ';
-
-  @override
   String get accept => 'ಸ್ವೀಕರಿಸಿ';
 
   @override
-  String get decline => 'ನಿರಾಕರಿಸಿ';
-
-  @override
   String get passwordResetRequests => 'ಪಾಸ್‌ವರ್ಡ್ ರೀಸೆಟ್ ವಿನಂತಿಗಳು';
-
-  @override
-  String get noPendingResets => 'ಬಾಕಿ ವಿನಂತಿಗಳಿಲ್ಲ';
 
   @override
   String get approve => 'ಅನುಮೋದಿಸಿ';
@@ -642,28 +408,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get rejected => 'ನಿರಾಕರಿಸಲಾಗಿದೆ';
 
   @override
-  String get indiaMap => 'ಭಾರತ ನಕ್ಷೆ';
-
-  @override
-  String get fullscreenMap => 'ಪೂರ್ಣಪರದೆ ನಕ್ಷೆ';
-
-  @override
   String get zoomIn => 'ಝೂಮ್ ಇನ್';
 
   @override
   String get zoomOut => 'ಝೂಮ್ ಔಟ್';
-
-  @override
-  String get welcomeSplash => 'ಶೈನ್ ಗೋಲ್ಡ್';
-
-  @override
-  String get welcomeTagline => 'ಆರ್ಗಾನಿಕ್ ಅಗ್ರೋ ಇನ್ವೆನ್ಷನ್';
-
-  @override
-  String get getStarted => 'ಪ್ರಾರಂಭಿಸಿ';
-
-  @override
-  String get formRequired => 'ಅಗತ್ಯವಾದ ಕ್ಷೇತ್ರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ';
 
   @override
   String get photo => 'ಫೋಟೋ';
@@ -684,13 +432,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get stopRecording => 'ರೆಕಾರ್ಡಿಂಗ್ ನಿಲ್ಲಿಸಿ';
 
   @override
-  String get playAudio => 'ಪ್ಲೇ';
-
-  @override
   String get notes => 'ಟಿಪ್ಪಣಿಗಳು';
-
-  @override
-  String get remarks => 'ಟಿಪ್ಪಣಿ';
 
   @override
   String get date => 'ದಿನಾಂಕ';
@@ -705,19 +447,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get yesterday => 'ನಿನ್ನೆ';
 
   @override
-  String get thisWeek => 'ಈ ವಾರ';
-
-  @override
-  String get thisMonth => 'ಈ ತಿಂಗಳು';
-
-  @override
   String get name => 'ಹೆಸರು';
 
   @override
   String get phone => 'ಫೋನ್';
-
-  @override
-  String get email => 'ಇಮೇಲ್';
 
   @override
   String get role => 'ಪಾತ್ರ';
@@ -732,22 +465,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get details => 'ವಿವರಗಳು';
 
   @override
-  String get overview => 'ಅವಲೋಕನ';
-
-  @override
   String get history => 'ಇತಿಹಾಸ';
 
   @override
   String get actions => 'ಕ್ರಿಯೆಗಳು';
-
-  @override
-  String get permissionDenied => 'ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ';
-
-  @override
-  String get locationPermissionNeeded => 'ಲೊಕೇಶನ್ ಅನುಮತಿ ಬೇಕು';
-
-  @override
-  String get openSettings => 'ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ';
 
   @override
   String get offline => 'ಆಫ್‌ಲೈನ್';
@@ -812,9 +533,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get healthUrgentVisit => 'ತಕ್ಷಣ ಭೇಟಿ ನೀಡಿ';
 
   @override
-  String get filterNearby => 'ಹತ್ತಿರದಲ್ಲಿ';
-
-  @override
   String get filterRecentlyVisited => 'ಇತ್ತೀಚೆಗೆ ಭೇಟಿ ನೀಡಿದವು';
 
   @override
@@ -843,19 +561,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get seeAll => 'ಎಲ್ಲಾ ನೋಡಿ';
 
   @override
-  String get emptyStateHint => 'ರಿಫ್ರೆಶ್ ಮಾಡಿ ಅಥವಾ ನಂತರ ಪ್ರಯತ್ನಿಸಿ';
-
-  @override
-  String get adminProfile => 'ಅಡ್ಮಿನ್ ಪ್ರೊಫೈಲ್';
-
-  @override
-  String get executiveProfile => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಪ್ರೊಫೈಲ್';
-
-  @override
   String get account => 'ಖಾತೆ';
-
-  @override
-  String get security => 'ಭದ್ರತೆ';
 
   @override
   String get notifications => 'ನೋಟಿಫಿಕೇಶನ್‌ಗಳು';
@@ -873,100 +579,30 @@ class AppLocalizationsKn extends AppLocalizations {
   String get passwordTooShort => 'ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳನ್ನು ಬಳಸಿ';
 
   @override
-  String get selectLanguage => 'ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ';
-
-  @override
-  String get languageUpdated => 'ಭಾಷೆ ಅಪ್‌ಡೇಟ್ ಆಯಿತು';
-
-  @override
-  String withinRadiusEmptyClosest(String radius, String km) {
-    return '$radius ಕಿ.ಮೀ ಒಳಗೆ ಫಾರ್ಮ್‌ಗಳಿಲ್ಲ. ಹತ್ತಿರದ ಫಾರ್ಮ್ $km ಕಿ.ಮೀ ದೂರದಲ್ಲಿದೆ.';
-  }
-
-  @override
   String get nearbyFarmsWithinKm => 'ಪ್ರಯಾಣದಲ್ಲಿ 25 ಕಿ.ಮೀ ಒಳಗಿನ ಫಾರ್ಮ್‌ಗಳು';
-
-  @override
-  String get tapPhotoToUpdate =>
-      'ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ಮೇಲಿನ ನಿಮ್ಮ ಫೋಟೋವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ';
 
   @override
   String get contactDetails => 'ನಿಮ್ಮ ವಿವರಗಳು';
 
   @override
-  String get employeeIdLabel => 'ಉದ್ಯೋಗಿ ID';
-
-  @override
   String get adminApprovesPassword => 'ಅಡ್ಮಿನ್ ಅನುಮೋದಿಸುತ್ತಾರೆ';
-
-  @override
-  String get resetApprovedSetPassword =>
-      'ನಿಮ್ಮ ರೀಸೆಟ್ ಅನುಮೋದಿಸಲಾಗಿದೆ. ಕೆಳಗೆ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಿ.';
 
   @override
   String get waitingAdminApproval =>
       'ನಿಮ್ಮ ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ. ಆ್ಯಪ್ ಮುಚ್ಚಬಹುದು, ಅಡ್ಮಿನ್ ಅನುಮೋದಿಸಿದ ಮೇಲೆ ಇಲ್ಲಿಗೆ ಮರಳಿ ಬನ್ನಿ.';
 
   @override
-  String get requestResetSteps =>
-      '1. ಪಾಸ್‌ವರ್ಡ್ ರೀಸೆಟ್ ವಿನಂತಿಸಿ\n2. ಸೂಪರ್ ಅಡ್ಮಿನ್ ಅನುಮೋದಿಸುತ್ತಾರೆ (ತಾತ್ಕಾಲಿಕ ಪಾಸ್‌ವರ್ಡ್ ಬೇಡ)\n3. ಇಲ್ಲಿ ನಿಮ್ಮ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಿ';
-
-  @override
   String get sending => 'ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…';
-
-  @override
-  String get requestAlreadyPending => 'ವಿನಂತಿ ಈಗಾಗಲೇ ಬಾಕಿ ಇದೆ';
 
   @override
   String get requestPasswordReset => 'ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಕೇಳಿ';
 
   @override
-  String get enterNewPassword => 'ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ';
-
-  @override
-  String get confirmYourPassword => 'ನಿಮ್ಮ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ';
-
-  @override
-  String get requestSentToAdmin =>
-      'ಅಡ್ಮಿನ್‌ಗೆ ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ. ಅವರು ಅನುಮೋದಿಸಿದ ನಂತರ, ನೀವು ಇಲ್ಲಿ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಬಹುದು.';
-
-  @override
-  String get adminMustApprove =>
-      'ಅಡ್ಮಿನ್ ನಿಮ್ಮ ರೀಸೆಟ್ ವಿನಂತಿಯನ್ನು ಮೊದಲು ಅನುಮೋದಿಸಬೇಕು.';
-
-  @override
   String get updateHomeLocation => 'ಹೋಮ್ ಲೊಕೇಶನ್ ಅಪ್‌ಡೇಟ್';
-
-  @override
-  String get pinReady => 'ಪಿನ್ ಸಿದ್ಧವಾಗಿದೆ — ಉಳಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ';
-
-  @override
-  String get addressNotFound =>
-      'ಆ ವಿಳಾಸ ಕಂಡುಬಂದಿಲ್ಲ. ನಗರ ಅಥವಾ ಪಿನ್ ಸೇರಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
-
-  @override
-  String get gettingCurrentLocation => 'ಪ್ರಸ್ತುತ ಲೊಕೇಶನ್ ಪಡೆಯಲಾಗುತ್ತಿದೆ…';
 
   @override
   String get couldNotGetLocation =>
       'ನೀವು ಎಲ್ಲಿದ್ದೀರಿ ಎಂದು ತಿಳಿಯಲಿಲ್ಲ. ಲೊಕೇಶನ್ ಆನ್ ಮಾಡಿ, ಅಥವಾ ಸ್ಥಳವನ್ನು ಹುಡುಕಿ.';
-
-  @override
-  String get currentLocationReady =>
-      'ಪ್ರಸ್ತುತ ಲೊಕೇಶನ್ ಸಿದ್ಧವಾಗಿದೆ — ಉಳಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ';
-
-  @override
-  String get locateBeforeSaving =>
-      'ಉಳಿಸುವ ಮೊದಲು ಲೊಕೇಶನ್ ಹುಡುಕಿ ಅಥವಾ ಪ್ರಸ್ತುತ ಲೊಕೇಶನ್ ಪಡೆಯಿರಿ';
-
-  @override
-  String pinLabel(String lat, String lng) {
-    return 'ಪಿನ್ · $lat, $lng';
-  }
-
-  @override
-  String get weUseGps =>
-      'ನಾವು ನಿಮ್ಮ ಫೋನ್ GPS ಬಳಸುತ್ತೇವೆ ಮತ್ತು ವಿಳಾಸವನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತುಂಬಿಸುತ್ತೇವೆ.';
 
   @override
   String get syncHarvestReminders => 'ಕೊಯ್ಲು ಜ್ಞಾಪನೆಗಳು';
@@ -977,9 +613,6 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get couldNotSyncReminders =>
       'ಜ್ಞಾಪನೆಗಳು ಬರಲಿಲ್ಲ. ಸಿಗ್ನಲ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
-
-  @override
-  String get noUpcomingHarvests => 'ಮುಂದಿನ 90 ದಿನಗಳಲ್ಲಿ ಬೆಳೆಗಳಿಲ್ಲ.';
 
   @override
   String harvestRemindersScheduledTest(int count) {
@@ -994,17 +627,7 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get oneHarvestReminderTest =>
-      '1 ಬೆಳೆ ರಿಮೈಂಡರ್ ಶೆಡ್ಯೂಲ್ ಆಯಿತು. ಟೆಸ್ಟ್ ನೋಟಿಫಿಕೇಶನ್ ಕಳುಹಿಸಲಾಗಿದೆ.';
-
-  @override
-  String get welcomeFieldIntelligence => 'ಹಸಿರು ಬೆಳೆಗಾಗಿ ಫೀಲ್ಡ್ ಇಂಟೆಲಿಜೆನ್ಸ್';
-
-  @override
   String get checkingSession => 'ನಿಮ್ಮ ಖಾತೆ ತೆರೆಯುತ್ತಿದ್ದೇವೆ…';
-
-  @override
-  String get tapToContinue => 'ಮುಂದುವರಿಸಲು ಎಲ್ಲಿಯಾದರೂ ಟ್ಯಾಪ್ ಮಾಡಿ';
 
   @override
   String get stillConnecting => 'ಸಿಗ್ನಲ್ ದುರ್ಬಲವಾಗಿದೆ. ಒಂದು ನಿಮಿಷ ಬೇಕಾಗಬಹುದು.';
@@ -1014,112 +637,30 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಇದು ಯಾರ ಪಾಸ್‌ವರ್ಡ್? ಬದಲಾವಣೆಯನ್ನು ನಿಮ್ಮ ಅಡ್ಮಿನ್ ಅನುಮೋದಿಸಬೇಕು.';
 
   @override
-  String get requestAdminApproval =>
-      'ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ರೀಸೆಟ್ ಮಾಡಲು ಅಡ್ಮಿನ್ ಅನುಮೋದನೆ ವಿನಂತಿಸಿ.';
-
-  @override
-  String get requestWithAdmin => 'ನಿಮ್ಮ ವಿನಂತಿ ಸೂಪರ್ ಅಡ್ಮಿನ್‌ನೊಂದಿಗಿದೆ.';
-
-  @override
-  String get adminApprovedChoose =>
-      'ಅಡ್ಮಿನ್ ನಿಮ್ಮ ರೀಸೆಟ್ ಅನುಮೋದಿಸಿದ್ದಾರೆ. ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ.';
-
-  @override
-  String get continueButton => 'ಮುಂದುವರಿಸಿ';
-
-  @override
   String get change => 'ಬದಲಾಯಿಸಿ';
-
-  @override
-  String get statusPendingApproval => 'ಸ್ಥಿತಿ: ಅನುಮೋದನೆ ಬಾಕಿ';
 
   @override
   String get adminNotApprovedYet =>
       'ಇನ್ನೂ ಅನುಮೋದಿಸಿಲ್ಲ. ತುರ್ತಾಗಿದ್ದರೆ ನಿಮ್ಮ ಅಡ್ಮಿನ್‌ಗೆ ಕರೆ ಮಾಡಿ.';
 
   @override
-  String get statusApproved => 'ಸ್ಥಿತಿ: ಅನುಮೋದಿಸಲಾಗಿದೆ';
-
-  @override
-  String get setNewPasswordNoLogin =>
-      'ನೀವು ಈಗ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಬಹುದು. ಲಾಗಿನ್ ಅಥವಾ ತಾತ್ಕಾಲಿಕ ಪಾಸ್‌ವರ್ಡ್ ಬೇಡ.';
-
-  @override
   String get requestPasswordResetButton => 'ಅಡ್ಮಿನ್‌ಗೆ ಕೇಳಿ';
-
-  @override
-  String get refreshStatusButton => 'ಸ್ಥಿತಿ ರಿಫ್ರೆಶ್';
 
   @override
   String get passwordUpdatedSignIn =>
       'ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಗಿದೆ. ಹೊಸದರಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ.';
 
   @override
-  String get enterYourEmployeeId => 'ನಿಮ್ಮ ಉದ್ಯೋಗಿ ID ನಮೂದಿಸಿ.';
-
-  @override
-  String get shineGoldOverview => 'ಶೈನ್ ಗೋಲ್ಡ್ ಅವಲೋಕನ';
-
-  @override
   String get operations => 'ಕಾರ್ಯಾಚರಣೆಗಳು';
-
-  @override
-  String get registeredFarms => 'ನೋಂದಾಯಿತ ಫಾರ್ಮ್‌ಗಳು';
-
-  @override
-  String get activeFarmsInNetwork => 'ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಸಕ್ರಿಯ ಫಾರ್ಮ್‌ಗಳು';
-
-  @override
-  String get fieldExecutives => 'ಫೀಲ್ಡ್ ಎಕ್ಸಿಕ್ಯೂಟಿವ್‌ಗಳು';
-
-  @override
-  String get teamMembersOnGround => 'ಮೈದಾನದಲ್ಲಿ ತಂಡದ ಸದಸ್ಯರು';
-
-  @override
-  String get visitsLogged => 'ನೋಂದಾಯಿತ ಭೇಟಿಗಳು';
-
-  @override
-  String get completedAndOngoingVisits => 'ಪೂರ್ಣಗೊಂಡ & ನಡೆಯುತ್ತಿರುವ ಭೇಟಿಗಳು';
-
-  @override
-  String get combinedFarmAcreage => 'ಒಟ್ಟು ಫಾರ್ಮ್ ಎಕರೆಗಳು';
-
-  @override
-  String get farmersOnboardedLabel => 'ಆನ್‌ಬೋರ್ಡ್ ಮಾಡಿದ ರೈತರು';
-
-  @override
-  String get newFarmersThisSeason => 'ಈ ಋತುವಿನಲ್ಲಿ ಹೊಸ ರೈತರು';
 
   @override
   String get fieldTeam => 'ಫೀಲ್ಡ್ ತಂಡ';
 
   @override
-  String xMembers(int count) {
-    return '$count ಸದಸ್ಯರು';
-  }
-
-  @override
-  String xVisits(int count) {
-    return '$count ಭೇಟಿಗಳು';
-  }
-
-  @override
   String get createFarm => 'ಫಾರ್ಮ್ ರಚಿಸಿ';
 
   @override
-  String xFarmsTotal(int count) {
-    return 'ಒಟ್ಟು $count ಫಾರ್ಮ್‌ಗಳು';
-  }
-
-  @override
-  String get searchFarmsEllipsis => 'ಫಾರ್ಮ್‌ಗಳನ್ನು ಹುಡುಕಿ...';
-
-  @override
   String get addExecutive => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಸೇರಿಸಿ';
-
-  @override
-  String get addressPinLocateInfo =>
-      'ವಿಳಾಸ + ಪಿನ್ ಯಶಸ್ವಿಯಾಗಿ ಪತ್ತೆಹಚ್ಚಬೇಕು ಆದ್ದರಿಂದ ಹೋಮ್ GPS ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ.';
 
   @override
   String get createExecutive => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ರಚಿಸಿ';
@@ -1144,9 +685,6 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಮಾನ್ಯವಾದ 10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ';
 
   @override
-  String get startTypingToSearch => 'ವಿಳಾಸ ಹುಡುಕಲು ಟೈಪ್ ಮಾಡಲು ಪ್ರಾರಂಭಿಸಿ';
-
-  @override
   String get addressRequired => 'ವಿಳಾಸ ಅಗತ್ಯ';
 
   @override
@@ -1156,12 +694,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get includeLocalityCity => 'ಪ್ರದೇಶ ಮತ್ತು ನಗರವನ್ನು ಸೇರಿಸಿ';
 
   @override
-  String get pinCode => 'ಪಿನ್ ಕೋಡ್';
-
-  @override
-  String get autoFilledFromSuggestion => 'ಸಾಧ್ಯವಾದರೆ ಸಲಹೆಯಿಂದ ಸ್ವಯಂ-ತುಂಬುವಿಕೆ';
-
-  @override
   String get pinCodeRequired => 'ಪಿನ್ ಕೋಡ್ ಅಗತ್ಯ';
 
   @override
@@ -1169,22 +701,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get enterValidIndianPin => 'ಮಾನ್ಯವಾದ ಭಾರತೀಯ ಪಿನ್ ಕೋಡ್ ನಮೂದಿಸಿ';
-
-  @override
-  String get homeGpsPinRequired => 'ಹೋಮ್ GPS ಪಿನ್ (ಅಗತ್ಯ)';
-
-  @override
-  String get tapLocateAfterAddress =>
-      'ವಿಳಾಸ + ಪಿನ್ ನಮೂದಿಸಿದ ನಂತರ ಲೊಕೇಟ್ ಟ್ಯಾಪ್ ಮಾಡಿ. ಪಿನ್ ದೃಢೀಕರಿಸುವವರೆಗೆ ರಚನೆ ನಿರ್ಬಂಧಿಸಲಾಗುತ್ತದೆ.';
-
-  @override
-  String get locateAndVerifyAddress => 'ವಿಳಾಸವನ್ನು ಪತ್ತೆಹಚ್ಚಿ & ದೃಢೀಕರಿಸಿ';
-
-  @override
-  String get reVerifyAddress => 'ವಿಳಾಸವನ್ನು ಮರುದೃಢೀಕರಿಸಿ';
-
-  @override
-  String get verified => 'ದೃಢೀಕರಿಸಲಾಗಿದೆ';
 
   @override
   String get atLeast6Characters => 'ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು';
@@ -1197,16 +713,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get executiveCreated => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಯಶಸ್ವಿಯಾಗಿ ರಚಿಸಲಾಗಿದೆ';
-
-  @override
-  String executiveCreatedWithId(String id) {
-    return 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ರಚಿಸಲಾಗಿದೆ — ID: $id';
-  }
-
-  @override
-  String xOfYExecutives(int filtered, int total) {
-    return '$total ರಲ್ಲಿ $filtered ಎಕ್ಸಿಕ್ಯೂಟಿವ್‌ಗಳು';
-  }
 
   @override
   String get searchByNameIdMobile => 'ಹೆಸರು, ID ಅಥವಾ ಮೊಬೈಲ್ ಮೂಲಕ ಹುಡುಕಿ...';
@@ -1224,52 +730,13 @@ class AppLocalizationsKn extends AppLocalizations {
   String get tryDifferentSearch => 'ವಿಭಿನ್ನ ಹುಡುಕಾಟ ಪದವನ್ನು ಪ್ರಯತ್ನಿಸಿ';
 
   @override
-  String get addressCouldNotVerify =>
-      'ನಕ್ಷೆಯಲ್ಲಿ ವಿಳಾಸವನ್ನು ದೃಢೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ವಿಳಾಸ/ಪಿನ್ ಸುಧಾರಿಸಿ, ಲೊಕೇಟ್ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ ಮತ್ತೆ ರಚಿಸಿ.';
-
-  @override
-  String get couldNotVerifyAddress =>
-      'ಈ ವಿಳಾಸವನ್ನು ದೃಢೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸ್ಪಷ್ಟ ಪ್ರದೇಶ/ನಗರ + ಸರಿಯಾದ ಪಿನ್ ಸೇರಿಸಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
-
-  @override
-  String get locateBeforeCreating =>
-      'ರಚಿಸುವ ಮೊದಲು ವಿಳಾಸವನ್ನು ಪತ್ತೆಹಚ್ಚಿ & ದೃಢೀಕರಿಸಿ';
-
-  @override
-  String get enterAddressFirst => 'ಮೊದಲು ವಿಳಾಸ ನಮೂದಿಸಿ';
-
-  @override
-  String get enterPinFirst => 'ಮೊದಲು 6-ಅಂಕಿಯ ಪಿನ್ ಕೋಡ್ ನಮೂದಿಸಿ';
-
-  @override
-  String get pinMustBe6Digits => 'ಪಿನ್ ಕೋಡ್ 6-ಅಂಕಿಯ ಸಂಖ್ಯೆ ಇರಬೇಕು';
-
-  @override
-  String fieldExecutiveId(String id) {
-    return 'ಫೀಲ್ಡ್ ಎಕ್ಸಿಕ್ಯೂಟಿವ್ · $id';
-  }
-
-  @override
   String get assignedFarms => 'ನಿಯೋಜಿತ ಫಾರ್ಮ್‌ಗಳು';
-
-  @override
-  String xFarms(int count) {
-    return '$count ಫಾರ್ಮ್‌ಗಳು';
-  }
 
   @override
   String get noFarmsAssigned => 'ಇನ್ನೂ ಫಾರ್ಮ್‌ಗಳನ್ನು ನಿಯೋಜಿಸಲಾಗಿಲ್ಲ';
 
   @override
   String get visitHistory => 'ಭೇಟಿ ಇತಿಹಾಸ';
-
-  @override
-  String xRecords(int count) {
-    return '$count ದಾಖಲೆಗಳು';
-  }
-
-  @override
-  String get searchVisitsByFarm => 'ಫಾರ್ಮ್ ಹೆಸರಿನಿಂದ ಭೇಟಿಗಳನ್ನು ಹುಡುಕಿ...';
 
   @override
   String get all => 'ಎಲ್ಲಾ';
@@ -1284,9 +751,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get executiveHasNoVisits => 'ಈ ಎಕ್ಸಿಕ್ಯೂಟಿವ್‌ಗೆ ಭೇಟಿ ದಾಖಲೆಗಳಿಲ್ಲ';
 
   @override
-  String get tryDifferentFarmName => 'ವಿಭಿನ್ನ ಫಾರ್ಮ್ ಹೆಸರನ್ನು ಪ್ರಯತ್ನಿಸಿ';
-
-  @override
   String get unblockExecutive => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಅನ್‌ಬ್ಲಾಕ್ ಮಾಡಿ';
 
   @override
@@ -1294,24 +758,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get total => 'ಒಟ್ಟು';
-
-  @override
-  String get onboardingCoverage => 'ಆನ್‌ಬೋರ್ಡಿಂಗ್ ಕವರೇಜ್';
-
-  @override
-  String oneFarmOnboarded(String acres) {
-    return '1 ಫಾರ್ಮ್ ಆನ್‌ಬೋರ್ಡ್ ಆಯಿತು · $acres ಎಕರೆಗಳು';
-  }
-
-  @override
-  String xFarmsOnboarded(int count, String acres) {
-    return '$count ಫಾರ್ಮ್‌ಗಳು ಆನ್‌ಬೋರ್ಡ್ ಆದವು · $acres ಎಕರೆಗಳು';
-  }
-
-  @override
-  String xMinOnSite(int minutes) {
-    return 'ಸ್ಥಳದಲ್ಲಿ $minutes ನಿಮಿ';
-  }
 
   @override
   String get male => 'ಪುರುಷ';
@@ -1334,31 +780,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get notVisitedYet => 'ಇನ್ನೂ ಭೇಟಿ ನೀಡಿಲ್ಲ';
 
   @override
-  String xScheduled(int count) {
-    return '$count ಶೆಡ್ಯೂಲ್ ಆದವು';
-  }
-
-  @override
-  String get searchHarvestsByCrop =>
-      'ಫಾರ್ಮ್ ಅಥವಾ ಬೆಳೆಯ ಮೂಲಕ ಬೆಳೆಗಳನ್ನು ಹುಡುಕಿ...';
-
-  @override
-  String harvestsOnDate(int day, int month, int year) {
-    return '$day/$month/$yearರಂದು ಬೆಳೆಗಳು';
-  }
-
-  @override
-  String get noHarvests => 'ಬೆಳೆಗಳಿಲ್ಲ';
-
-  @override
-  String get nothingScheduledDate => 'ಈ ದಿನಾಂಕಕ್ಕೆ ಏನೂ ಶೆಡ್ಯೂಲ್ ಮಾಡಿಲ್ಲ';
-
-  @override
-  String xOfYFarmers(int filtered, int total) {
-    return '$total ರಲ್ಲಿ $filtered ರೈತರು';
-  }
-
-  @override
   String get searchFarmersFarms => 'ರೈತರು, ಫಾರ್ಮ್‌ಗಳು ಅಥವಾ ಸ್ಥಳ ಹುಡುಕಿ...';
 
   @override
@@ -1375,65 +796,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get age => 'ವಯಸ್ಸು';
 
   @override
-  String xYears(int age) {
-    return '$age ವರ್ಷಗಳು';
-  }
-
-  @override
-  String get linkedFarms => 'ಸಂಯೋಜಿತ ಫಾರ್ಮ್‌ಗಳು';
-
-  @override
-  String get noFarmLinked => 'ಈ ರೈತನಿಗೆ ಇನ್ನೂ ಯಾವುದೇ ಫಾರ್ಮ್ ಸಂಯೋಜಿತವಾಗಿಲ್ಲ.';
-
-  @override
-  String cropLabel(String crop) {
-    return 'ಬೆಳೆ: $crop';
-  }
-
-  @override
-  String get cropNotSet => 'ಬೆಳೆ ಹೊಂದಿಸಿಲ್ಲ';
-
-  @override
-  String get oneFarm => '1 ಫಾರ್ಮ್';
-
-  @override
-  String get farmsNearYouLabel => 'ನಿಮಗೆ ಹತ್ತಿರದ ಫಾರ್ಮ್‌ಗಳು';
-
-  @override
-  String withinKmUpdates3min(String km) {
-    return '$km ಕಿ.ಮೀ ಒಳಗೆ · ಪ್ರತಿ 3 ನಿಮಿ ಅಪ್‌ಡೇಟ್';
-  }
-
-  @override
-  String get refreshNow => 'ಈಗ ರಿಫ್ರೆಶ್';
-
-  @override
-  String get locationActive => 'ಲೊಕೇಶನ್ ಸಕ್ರಿಯ';
-
-  @override
-  String get usingYourHomeLocation => 'ನಿಮ್ಮ ಹೋಮ್ ಲೊಕೇಶನ್ ಬಳಸಲಾಗುತ್ತಿದೆ';
-
-  @override
-  String get gettingLocation => 'ಲೊಕೇಶನ್ ಪಡೆಯಲಾಗುತ್ತಿದೆ…';
-
-  @override
-  String get waitingForGpsFix => 'GPS ಫಿಕ್ಸ್‌ಗಾಗಿ ಕಾಯುತ್ತಿದೆ';
-
-  @override
-  String get locationNeeded => 'ಲೊಕೇಶನ್ ಬೇಕು';
-
-  @override
   String get live => 'ಲೈವ್';
-
-  @override
-  String updatedTime(String time) {
-    return 'ಅಪ್‌ಡೇಟ್: $time';
-  }
-
-  @override
-  String latLngLabel(String lat, String lng) {
-    return 'ಅಕ್ಷಾಂಶ $lat, ರೇಖಾಂಶ $lng';
-  }
 
   @override
   String noFarmsWithinKmLocation(String km) {
@@ -1446,83 +809,21 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String viewAllXNearbyFarms(int count) {
-    return 'ಹತ್ತಿರದ $count ಫಾರ್ಮ್‌ಗಳನ್ನೂ ನೋಡಿ';
-  }
-
-  @override
-  String get openFullMapList => 'ಪೂರ್ಣ ನಕ್ಷೆ ಪಟ್ಟಿ ತೆರೆಯಿರಿ';
-
-  @override
   String get noFarmsNearbyTitle => 'ಹತ್ತಿರದಲ್ಲಿ ಫಾರ್ಮ್‌ಗಳಿಲ್ಲ';
-
-  @override
-  String get noFarmsFoundNearPosition =>
-      'ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಾನದ ಸಮೀಪದಲ್ಲಿ ಫಾರ್ಮ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ.';
-
-  @override
-  String closestFarmOutsideRadius(String km, String radius) {
-    return 'ಹತ್ತಿರದ ಫಾರ್ಮ್ $km ಕಿ.ಮೀ ದೂರದಲ್ಲಿದೆ ($radius ಕಿ.ಮೀ ವ್ಯಾಸಾರ್ಧದ ಹೊರಗೆ).';
-  }
-
-  @override
-  String get reviewPasswordResetRequests =>
-      'ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಪಾಸ್‌ವರ್ಡ್ ರೀಸೆಟ್ ವಿನಂತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. ಅವರು ಸ್ವತಃ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸುವಂತೆ ಅನುಮೋದಿಸಿ.';
 
   @override
   String get pending => 'ಬಾಕಿ';
 
   @override
-  String get allRequests => 'ಎಲ್ಲಾ';
-
-  @override
-  String get couldNotLoadRequests => 'ವಿನಂತಿಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ';
-
-  @override
   String get noPendingRequests => 'ಬಾಕಿ ವಿನಂತಿಗಳಿಲ್ಲ';
-
-  @override
-  String get noResetRequestsYet => 'ಇನ್ನೂ ರೀಸೆಟ್ ವಿನಂತಿಗಳಿಲ್ಲ';
-
-  @override
-  String get requestsAppearHere =>
-      'ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರುವ ಪರದೆಯಿಂದ ವಿನಂತಿಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.';
-
-  @override
-  String get approvedPendingShow =>
-      'ಅನುಮೋದಿತ ಮತ್ತು ಬಾಕಿ ವಿನಂತಿಗಳು ಈ ಪಟ್ಟಿಯಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ.';
 
   @override
   String get approvePasswordResetQuestion => 'ಪಾಸ್‌ವರ್ಡ್ ರೀಸೆಟ್ ಅನುಮೋದಿಸುವುದೇ?';
 
   @override
-  String allowUserSetPassword(String name, String id) {
-    return '$name ($id)ಗೆ ಅವರ ಪ್ರೊಫೈಲ್‌ನಿಂದ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಲು ಅನುಮತಿಸಿ. ನೀವು ತಾತ್ಕಾಲಿಕ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸುವುದಿಲ್ಲ.';
-  }
-
-  @override
-  String approvedUserCanSet(String id) {
-    return 'ಅನುಮೋದಿಸಲಾಗಿದೆ — $id ಈಗ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಬಹುದು';
-  }
-
-  @override
-  String requestedDate(String date) {
-    return 'ವಿನಂತಿಸಲಾಗಿದೆ $date';
-  }
-
-  @override
   String superAdminId(String id) {
     return 'ಸೂಪರ್ ಅಡ್ಮಿನ್ · $id';
   }
-
-  @override
-  String get tapPhotoToUpdateIt => 'ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ನಿಮ್ಮ ಫೋಟೋವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ';
-
-  @override
-  String get editMobileNumber => 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಸಂಪಾದಿಸಿ';
-
-  @override
-  String get updateContactNumber => 'ನಿಮ್ಮ ಸಂಪರ್ಕ ಸಂಖ್ಯೆ ಅಪ್‌ಡೇಟ್';
 
   @override
   String get saveMobileNumber => 'ಸಂಖ್ಯೆ ಉಳಿಸಿ';
@@ -1535,12 +836,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get mobileNumberUpdated => 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಪ್‌ಡೇಟ್ ಆಯಿತು';
-
-  @override
-  String get editOfficeAddress => 'ಕಚೇರಿ ವಿಳಾಸ ಸಂಪಾದಿಸಿ';
-
-  @override
-  String get updateAdminAddress => 'ನಿಮ್ಮ ನಿರ್ವಾಹಕ ವಿಳಾಸ ಅಪ್‌ಡೇಟ್';
 
   @override
   String get saveAddress => 'ವಿಳಾಸ ಉಳಿಸಿ';
@@ -1558,25 +853,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get chooseNewPassword => 'ನಿಮ್ಮ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಆರಿಸಿ';
 
   @override
-  String get passwordMustBe6CharsLong => 'ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳಿರಬೇಕು';
-
-  @override
-  String get confirmNewPasswordPrompt => 'ನಿಮ್ಮ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ';
-
-  @override
-  String get passwordsDoNotMatchError => 'ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ';
-
-  @override
-  String get passwordChangedSuccessfully =>
-      'ಪಾಸ್‌ವರ್ಡ್ ಯಶಸ್ವಿಯಾಗಿ ಬದಲಾಯಿಸಲಾಗಿದೆ';
-
-  @override
-  String get superAdministrator => 'ಸೂಪರ್ ಅಡ್ಮಿನಿಸ್ಟ್ರೇಟರ್';
-
-  @override
-  String get managingShineGold => 'ಶೈನ್ ಗೋಲ್ಡ್ ಕಾರ್ಯಾಚರಣೆಗಳನ್ನು ನಿರ್ವಹಿಸುವುದು';
-
-  @override
   String get goodMorning => 'ಶುಭೋದಯ';
 
   @override
@@ -1586,39 +862,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get goodEvening => 'ಶುಭ ಸಂಜೆ';
 
   @override
-  String hiName(String name) {
-    return 'ನಮಸ್ಕಾರ, $name';
-  }
-
-  @override
   String get recordConversations => 'ಸೇರಬಹುದಾದ ರೈತರು, ಅವರಿಗೆ ಯಾವಾಗ ಕರೆ ಮಾಡಬೇಕು';
 
   @override
   String get farmsYouOnboarded => 'ನೀವು ಆನ್‌ಬೋರ್ಡ್ ಮಾಡಿದ ಫಾರ್ಮ್‌ಗಳು';
-
-  @override
-  String get noFarmsOnboardedYet => 'ಇನ್ನೂ ಯಾವುದೇ ಫಾರ್ಮ್ ಆನ್‌ಬೋರ್ಡ್ ಆಗಿಲ್ಲ';
-
-  @override
-  String get farmsFromOnboardTab =>
-      'ಆನ್‌ಬೋರ್ಡ್ ಟ್ಯಾಬ್‌ನಿಂದ ನೀವು ಸೇರಿಸುವ ಫಾರ್ಮ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ';
-
-  @override
-  String moreOnboardedFarms(int count) {
-    return '+$count ಹೆಚ್ಚು ಆನ್‌ಬೋರ್ಡ್ ಫಾರ್ಮ್‌ಗಳು';
-  }
-
-  @override
-  String get noPriorityFarms => 'ಆದ್ಯತೆಯ ಫಾರ್ಮ್‌ಗಳಿಲ್ಲ';
-
-  @override
-  String get pendingVisitsToday => 'ಇಂದಿನ ಬಾಕಿ ಭೇಟಿಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ';
-
-  @override
-  String get farmsForToday => 'ಇಂದಿನ ಫಾರ್ಮ್‌ಗಳು';
-
-  @override
-  String get tapToViewDetails => 'ವಿವರಗಳನ್ನು ನೋಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ';
 
   @override
   String get harvest => 'ಬೆಳೆ ಕೊಯ್ಲು';
@@ -1647,15 +894,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get apply => 'ಅನ್ವಯಿಸಿ';
 
   @override
-  String get nearbyFirst => 'ಹತ್ತಿರದವು ಮೊದಲು';
-
-  @override
-  String get farthestFirst => 'ದೂರದವು ಮೊದಲು';
-
-  @override
-  String get nameAZ => 'ಹೆಸರು A-Z';
-
-  @override
   String get searchFarmFarmerMobile => 'ಫಾರ್ಮ್, ರೈತ, ಮೊಬೈಲ್ ಹುಡುಕಿ';
 
   @override
@@ -1664,9 +902,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get clearFilters => 'ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ';
-
-  @override
-  String get nearbyFarmsTitle => 'ಹತ್ತಿರದ ಫಾರ್ಮ್‌ಗಳು';
 
   @override
   String unassignedFarmsWithinKm(int count) {
@@ -1687,28 +922,7 @@ class AppLocalizationsKn extends AppLocalizations {
       'ನಿಮ್ಮ ಹೋಮ್ ಲೊಕೇಶನ್‌ನಿಂದ 70 ಕಿ.ಮೀ ಒಳಗಿನ ನಿಯೋಜಿಸದ ಫಾರ್ಮ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ. ಅಗತ್ಯವಿದ್ದರೆ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಹೋಮ್ ಲೊಕೇಶನ್ ಹೊಂದಿಸಿ.';
 
   @override
-  String farmerPrefix(String name) {
-    return 'ರೈತ: $name';
-  }
-
-  @override
-  String kmAwayLabel(String km) {
-    return '$km ಕಿ.ಮೀ ದೂರ';
-  }
-
-  @override
   String get acceptAssignment => 'ಫಾರ್ಮ್ ಸ್ವೀಕರಿಸಿ';
-
-  @override
-  String farmAddedToYourFarms(String farmName) {
-    return '$farmName ನಿಮ್ಮ ಫಾರ್ಮ್‌ಗಳಿಗೆ ಸೇರಿಸಲಾಗಿದೆ';
-  }
-
-  @override
-  String get farmSummary => 'ಫಾರ್ಮ್ ಸಾರಾಂಶ';
-
-  @override
-  String get harvestInformation => 'ಬೆಳೆ ಕೊಯ್ಲು ಮಾಹಿತಿ';
 
   @override
   String get setHarvestDate => 'ಬೆಳೆ ಕೊಯ್ಲು ದಿನಾಂಕ ಹೊಂದಿಸಿ';
@@ -1717,34 +931,16 @@ class AppLocalizationsKn extends AppLocalizations {
   String get type => 'ಪ್ರಕಾರ';
 
   @override
-  String get harvestStatusLabel => 'ಬೆಳೆ ಕೊಯ್ಲು ಸ್ಥಿತಿ';
-
-  @override
   String get updateHarvestDate => 'ಬೆಳೆ ಕೊಯ್ಲು ದಿನಾಂಕ ಅಪ್‌ಡೇಟ್';
 
   @override
-  String get updating => 'ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತಿದೆ…';
-
-  @override
-  String get harvestDateHistory => 'ಬೆಳೆ ಕೊಯ್ಲು ದಿನಾಂಕ ಇತಿಹಾಸ';
-
-  @override
-  String get byLabel => 'ಮೂಲಕ';
-
-  @override
   String get mapLabel => 'ನಕ್ಷೆ';
-
-  @override
-  String get farmPhotosLabel => 'ಫಾರ್ಮ್ ಫೋಟೋಗಳು';
 
   @override
   String get noVisitsRecordedYet => 'ಇನ್ನೂ ಯಾವುದೇ ಭೇಟಿ ದಾಖಲಾಗಿಲ್ಲ';
 
   @override
   String get continueVisit => 'ಭೇಟಿ ಮುಂದುವರಿಸಿ';
-
-  @override
-  String get updateHarvestDateTitle => 'ಬೆಳೆ ಕೊಯ್ಲು ದಿನಾಂಕ ಅಪ್‌ಡೇಟ್';
 
   @override
   String currentHarvestDate(String date) {
@@ -1779,11 +975,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get noMobileNumber => 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಇಲ್ಲ';
 
   @override
-  String aadharPrefix(String number) {
-    return 'ಆಧಾರ್: $number';
-  }
-
-  @override
   String get assignExecutives => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್‌ಗಳನ್ನು ನಿಯೋಜಿಸಿ';
 
   @override
@@ -1803,19 +994,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get executivesLabel => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್‌ಗಳು';
 
   @override
-  String get executiveLabel => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್';
-
-  @override
   String get farmVisit => 'ಫಾರ್ಮ್ ಭೇಟಿ';
 
   @override
-  String get startLabel => 'ಪ್ರಾರಂಭ';
-
-  @override
   String get reportLabel => 'ವರದಿ';
-
-  @override
-  String get mediaLabel => 'ಮೀಡಿಯಾ';
 
   @override
   String get offlineAnswersStayOnDevice =>
@@ -1823,10 +1005,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get startVisitButton => 'ಭೇಟಿ ಪ್ರಾರಂಭಿಸಿ';
-
-  @override
-  String get checkinRecordsTimeLocation =>
-      'ಚೆಕ್-ಇನ್ ನಿಮ್ಮ ಸಮಯ ಮತ್ತು ಸ್ಥಳವನ್ನು ದಾಖಲಿಸುತ್ತದೆ. ನಂತರ ನೀವು ಕ್ಷೇತ್ರ ಭೇಟಿ ವರದಿ ಪೂರ್ಣಗೊಳಿಸುತ್ತೀರಿ.';
 
   @override
   String get continueToMedia => 'ಮುಂದೆ: ಫೋಟೋಗಳು';
@@ -1845,19 +1023,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get reviewVisit => 'ನೋಡಿ ಕಳುಹಿಸಿ';
 
   @override
-  String get reportFields => 'ವರದಿ ಕ್ಷೇತ್ರಗಳು';
-
-  @override
-  String requiredFieldsCount(int answered, int required) {
-    return '$answered / $required ಅಗತ್ಯ';
-  }
-
-  @override
-  String photosAttachedCount(int count) {
-    return '$count ಲಗತ್ತಿಸಲಾಗಿದೆ';
-  }
-
-  @override
   String get voiceNote => 'ಧ್ವನಿ ನೋಟ್';
 
   @override
@@ -1870,32 +1035,8 @@ class AppLocalizationsKn extends AppLocalizations {
   String get submitVisit => 'ಭೇಟಿ ಕಳುಹಿಸಿ';
 
   @override
-  String get requiredFieldNeedsAnswer => '1 ಅಗತ್ಯ ಕ್ಷೇತ್ರಕ್ಕೆ ಇನ್ನೂ ಉತ್ತರ ಬೇಕು';
-
-  @override
-  String requiredFieldsNeedAnswers(int count) {
-    return '$count ಅಗತ್ಯ ಕ್ಷೇತ್ರಗಳಿಗೆ ಇನ್ನೂ ಉತ್ತರಗಳು ಬೇಕು';
-  }
-
-  @override
-  String get requiredFieldNeedAnswerBelow =>
-      'ಕೆಳಗೆ 1 ಅಗತ್ಯ ಕ್ಷೇತ್ರಕ್ಕೆ ಉತ್ತರ ಬೇಕು';
-
-  @override
-  String requiredFieldsNeedAnswersBelow(int count) {
-    return 'ಕೆಳಗೆ $count ಅಗತ್ಯ ಕ್ಷೇತ್ರಗಳಿಗೆ ಉತ್ತರಗಳು ಬೇಕು';
-  }
-
-  @override
-  String get voiceNoteMarked => 'ಧ್ವನಿ ನೋಟ್ ಗುರುತಿಸಲಾಗಿದೆ';
-
-  @override
   String get voiceNoteAutoSaved =>
       'ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಸೇವ್ ಆಗಿದೆ. 2:30 ಮಿತಿ ತಲುಪಿದೆ.';
-
-  @override
-  String get offlineModeSyncLater =>
-      'ಆಫ್‌ಲೈನ್ ಮೋಡ್ — ಇಂಟರ್ನೆಟ್ ಬಂದಾಗ ಭೇಟಿ ಸಿಂಕ್ ಆಗುತ್ತದೆ';
 
   @override
   String get noInternetFarmNotCached =>
@@ -1906,35 +1047,12 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಸಿಗ್ನಲ್ ಇಲ್ಲ, ಭೇಟಿ ನಮೂನೆ ಇನ್ನೂ ಈ ಫೋನ್‌ನಲ್ಲಿ ಇಲ್ಲ. ಮೊದಲು ಸಿಗ್ನಲ್ ಇದ್ದಾಗ ಒಂದು ಭೇಟಿ ಮಾಡಿ.';
 
   @override
-  String couldNotCancelVisit(String error) {
-    return 'ಭೇಟಿ ರದ್ದುಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: $error';
-  }
-
-  @override
   String get microphonePermissionRequired =>
       'ರೆಕಾರ್ಡ್ ಮಾಡಲು ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಶೈನ್ ಗೋಲ್ಡ್‌ಗೆ ಮೈಕ್ರೊಫೋನ್ ಆನ್ ಮಾಡಿ.';
 
   @override
-  String couldNotStartRecording(String error) {
-    return 'ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: $error';
-  }
-
-  @override
-  String couldNotStopRecording(String error) {
-    return 'ರೆಕಾರ್ಡಿಂಗ್ ನಿಲ್ಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: $error';
-  }
-
-  @override
   String get voiceSavedLocallyWillUpload =>
       'ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಈ ಫೋನ್‌ನಲ್ಲಿ ಸೇವ್ ಆಗಿದೆ. ಸಿಗ್ನಲ್ ಬಂದಾಗ ಹೋಗುತ್ತದೆ.';
-
-  @override
-  String voiceUploadFailed(String error) {
-    return 'ಧ್ವನಿ ಅಪ್‌ಲೋಡ್ ವಿಫಲ: $error';
-  }
-
-  @override
-  String get maximum5PhotosAllowed => 'ಗರಿಷ್ಠ 5 ಫೋಟೋಗಳು ಅನುಮತಿಸಲಾಗಿದೆ';
 
   @override
   String get visitSubmittedSuccessfully => 'ಭೇಟಿ ಕಳುಹಿಸಲಾಗಿದೆ';
@@ -1944,27 +1062,7 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಭೇಟಿ ಈ ಫೋನ್‌ನಲ್ಲಿ ಸೇವ್ ಆಗಿದೆ. ಸಿಗ್ನಲ್ ಬಂದಾಗ ಹೋಗುತ್ತದೆ.';
 
   @override
-  String get myVisitsTitle => 'ನನ್ನ ಭೇಟಿಗಳು';
-
-  @override
-  String visitRecordsCount(int count) {
-    return '$count ಭೇಟಿ ದಾಖಲೆಗಳು';
-  }
-
-  @override
-  String visitsWaitingToSync(int count, int pending) {
-    return '$count ಭೇಟಿಗಳು · $pending ಸಿಂಕ್‌ಗಾಗಿ ಕಾಯುತ್ತಿವೆ';
-  }
-
-  @override
-  String get syncingOfflineVisits =>
-      'ಆಫ್‌ಲೈನ್ ಭೇಟಿಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ — ನಿಧಾನ ಸಂಪರ್ಕದಲ್ಲಿ ಕೆಲವು ನಿಮಿಷಗಳು ಬೇಕಾಗಬಹುದು…';
-
-  @override
   String get searchByFarmName => 'ಫಾರ್ಮ್ ಹೆಸರಿನಿಂದ ಹುಡುಕಿ';
-
-  @override
-  String get allLabel => 'ಎಲ್ಲಾ';
 
   @override
   String get ongoingLabel => 'ನಡೆಯುತ್ತಿದೆ';
@@ -1977,38 +1075,8 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಫಾರ್ಮ್ ತೆರೆದು ಭೇಟಿ ಪ್ರಾರಂಭಿಸಿ. ನಿಮ್ಮ ಭೇಟಿಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.';
 
   @override
-  String get offlineVisitSyncedSingular => '1 ಆಫ್‌ಲೈನ್ ಭೇಟಿ ಸಿಂಕ್ ಆಯಿತು';
-
-  @override
-  String offlineVisitsSyncedPlural(int count) {
-    return '$count ಆಫ್‌ಲೈನ್ ಭೇಟಿಗಳು ಸಿಂಕ್ ಆದವು';
-  }
-
-  @override
   String get stillOfflineSyncRetryLater =>
       'ಇನ್ನೂ ಸಿಗ್ನಲ್ ಇಲ್ಲ. ಭೇಟಿಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ, ನಂತರ ಹೋಗುತ್ತವೆ.';
-
-  @override
-  String get nothingWaitingToSync => 'ಸಿಂಕ್‌ಗಾಗಿ ಏನೂ ಕಾಯುತ್ತಿಲ್ಲ';
-
-  @override
-  String get savedOnDeviceTapToSync =>
-      'ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ · ಈಗ ಸಿಂಕ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ';
-
-  @override
-  String get onboardFarmTitle => 'ಫಾರ್ಮ್ ಆನ್‌ಬೋರ್ಡ್';
-
-  @override
-  String get farmCreated => 'ಫಾರ್ಮ್ ರಚಿಸಲಾಗಿದೆ!';
-
-  @override
-  String get farmOnboardedExclaim => 'ಫಾರ್ಮ್ ಆನ್‌ಬೋರ್ಡ್ ಆಯಿತು!';
-
-  @override
-  String get farmAddedSuccessfully => 'ಫಾರ್ಮ್ ಯಶಸ್ವಿಯಾಗಿ ಸೇರಿಸಲಾಗಿದೆ.';
-
-  @override
-  String get viewDashboard => 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ನೋಡಿ';
 
   @override
   String get onboardAnother => 'ಮತ್ತೊಂದು ಫಾರ್ಮ್ ಆನ್‌ಬೋರ್ಡ್ ಮಾಡಿ';
@@ -2024,14 +1092,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get markFarmBoundaryOnMap => 'ನಕ್ಷೆಯಲ್ಲಿ ಜಮೀನನ್ನು ಗುರುತಿಸಿ';
-
-  @override
-  String get yourCurrentGpsShown =>
-      'ನಿಮ್ಮ ಪ್ರಸ್ತುತ GPS ನಕ್ಷೆಯಲ್ಲಿ ತೋರಿಸಲಾಗಿದೆ — ಗಡಿ ಪಿನ್‌ಗಳನ್ನು ಗುರುತಿಸಲು ಬಟನ್ ಟ್ಯಾಪ್ ಮಾಡಿ';
-
-  @override
-  String get waitingForGpsEnableLocation =>
-      'GPSಗಾಗಿ ಕಾಯುತ್ತಿದೆ… ನಕ್ಷೆಯನ್ನು ನಿಮ್ಮ ಮೇಲೆ ಕೇಂದ್ರೀಕರಿಸಲು ಲೊಕೇಶನ್ ಸಕ್ರಿಯಗೊಳಿಸಿ';
 
   @override
   String get locationAddressOptional => 'ವಿಳಾಸ (ಐಚ್ಛಿಕ)';
@@ -2083,40 +1143,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get numberOfPlantsInput => 'ಸಸಿಗಳ ಸಂಖ್ಯೆ';
 
   @override
-  String get totalPlantsOnFarm => 'ಈ ಫಾರ್ಮ್‌ನಲ್ಲಿರುವ ಒಟ್ಟು ಸಸಿಗಳು';
-
-  @override
-  String get farmPhotosSectionLabel => 'ಫಾರ್ಮ್ ಫೋಟೋಗಳು';
-
-  @override
-  String get addPhotoLabel => 'ಫೋಟೋ ಸೇರಿಸಿ';
-
-  @override
-  String get tapPhotoToReplace =>
-      'ಬದಲಾಯಿಸಲು ಫೋಟೋ ಟ್ಯಾಪ್ ಮಾಡಿ, ಅಥವಾ ತೆಗೆದುಹಾಕಿ ಬಳಸಿ.';
-
-  @override
-  String optionalAddPhotos(int max) {
-    return 'ಐಚ್ಛಿಕ — ಗರಿಷ್ಠ $max ಫೋಟೋಗಳನ್ನು ಸೇರಿಸಿ (ಕ್ಯಾಮೆರಾ ಅಥವಾ ಗ್ಯಾಲರಿ)';
-  }
-
-  @override
-  String get farmerNameInput => 'ರೈತರ ಹೆಸರು';
-
-  @override
-  String get mobileNumberInput => 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ';
-
-  @override
   String get aadharNumberInput => 'ಆಧಾರ್ ಸಂಖ್ಯೆ';
-
-  @override
-  String get aadharHint => '12-ಅಂಕಿಯ ಆಧಾರ್';
-
-  @override
-  String get genderInput => 'ಲಿಂಗ';
-
-  @override
-  String get ageInput => 'ವಯಸ್ಸು';
 
   @override
   String get enterFarmName => 'ಫಾರ್ಮ್ ಹೆಸರು ನಮೂದಿಸಿ';
@@ -2134,9 +1161,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get enterFarmerName => 'ರೈತರ ಹೆಸರು ನಮೂದಿಸಿ';
 
   @override
-  String get enterFarmerMobile => 'ರೈತರ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ';
-
-  @override
   String get enterValid12DigitAadhar => 'ಆಧಾರ್ ಸಂಖ್ಯೆಯ 12 ಅಂಕಿಗಳನ್ನು ನಮೂದಿಸಿ';
 
   @override
@@ -2146,121 +1170,20 @@ class AppLocalizationsKn extends AppLocalizations {
   String get enterValidFarmerAge => 'ರೈತರ ವಯಸ್ಸು ನಮೂದಿಸಿ';
 
   @override
-  String get enterHarvestTypeOnFarmDetails =>
-      'ಫಾರ್ಮ್ ವಿವರಗಳ ಹಂತದಲ್ಲಿ ಬೆಳೆ ಕೊಯ್ಲು ಪ್ರಕಾರ ನಮೂದಿಸಿ';
-
-  @override
-  String get farmBoundaryRequiredGoBack =>
-      'ಫಾರ್ಮ್ ಗಡಿ ಅಗತ್ಯ. ಹಿಂದೆ ಹೋಗಿ ಗಡಿ ಗುರುತಿಸಿ.';
-
-  @override
   String get farmCreatedSuccessfully => 'ಫಾರ್ಮ್ ಸೇರಿಸಲಾಗಿದೆ';
-
-  @override
-  String maximumPhotosAllowed(int max) {
-    return 'ಗರಿಷ್ಠ $max ಫೋಟೋಗಳು ಅನುಮತಿಸಲಾಗಿದೆ';
-  }
-
-  @override
-  String get removeLabel => 'ತೆಗೆದುಹಾಕಿ';
 
   @override
   String get youMustBeSignedInToOnboard =>
       'ಫಾರ್ಮ್ ಆನ್‌ಬೋರ್ಡ್ ಮಾಡಲು ನೀವು ಸೈನ್ ಇನ್ ಆಗಿರಬೇಕು.';
 
   @override
-  String get selectFarmBoundary => 'ಫಾರ್ಮ್ ಗಡಿ ಆಯ್ಕೆಮಾಡಿ';
-
-  @override
   String get recenterOnMyLocation => 'ನಾನಿರುವ ಸ್ಥಳಕ್ಕೆ ಹೋಗಿ';
-
-  @override
-  String get showIndia => 'ಭಾರತ ತೋರಿಸಿ';
 
   @override
   String get searchVillageDistrict => 'ಗ್ರಾಮ ಅಥವಾ ಪಟ್ಟಣ ಹುಡುಕಿ';
 
   @override
-  String get farmBoundaryStatus => 'ಫಾರ್ಮ್ ಗಡಿ — ಸ್ಥಿತಿ';
-
-  @override
-  String get tapMapToDropBoundary =>
-      'ಗಡಿ ಮೂಲೆಗಳನ್ನು ಹಾಕಲು ನಕ್ಷೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ';
-
-  @override
-  String get boundaryPinsLabel => 'ಗಡಿ ಪಿನ್‌ಗಳು';
-
-  @override
-  String pinsPlaced(int pins, String acres) {
-    return '$pins ಪಿನ್‌ಗಳು · $acres ಎಕರೆಗಳು';
-  }
-
-  @override
-  String minPinsRequired(int pins) {
-    return 'ಕನಿಷ್ಠ 3ರಲ್ಲಿ $pins ಪಿನ್‌ಗಳು ಹಾಕಲಾಗಿದೆ';
-  }
-
-  @override
   String get tapMapAtEachCorner => 'ಜಮೀನಿನ ಪ್ರತಿ ಮೂಲೆಯಲ್ಲಿ ಒತ್ತಿ.';
-
-  @override
-  String get gpsLocationLabel => 'GPS ಸ್ಥಳ';
-
-  @override
-  String get gettingFix => 'ಫಿಕ್ಸ್ ಪಡೆಯಲಾಗುತ್ತಿದೆ…';
-
-  @override
-  String get noGpsFixYet => 'ಇನ್ನೂ GPS ಫಿಕ್ಸ್ ಇಲ್ಲ.';
-
-  @override
-  String fixOutsideIndia(String lat, String lng) {
-    return 'ಫಿಕ್ಸ್ ಭಾರತದ ಹೊರಗಿದೆ ($lat, $lng).';
-  }
-
-  @override
-  String get gpsOptionalCanPinManually =>
-      'ಇಲ್ಲಿ GPS ಐಚ್ಛಿಕ — ನೀವು ಇನ್ನೂ ಕೈಯಾರೆ ಗಡಿ ಪಿನ್ ಮಾಡಬಹುದು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಮರುಕೇಂದ್ರೀಕರಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ.';
-
-  @override
-  String get addressLookup => 'ವಿಳಾಸ ಹುಡುಕಾಟ';
-
-  @override
-  String get noAddressFound => 'ಈ ಸ್ಥಳಕ್ಕೆ ವಿಳಾಸ ಕಂಡುಬಂದಿಲ್ಲ.';
-
-  @override
-  String get notLookedUpYet => 'ಇನ್ನೂ ಹುಡುಕಿಲ್ಲ.';
-
-  @override
-  String get addressOptionalNeverBlocks =>
-      'ಐಚ್ಛಿಕ — ಹಿಂದಿನ ಪರದೆಯಲ್ಲಿ ವಿಳಾಸ ಟೈಪ್ ಮಾಡಬಹುದು. ಇದು ದೃಢೀಕರಣವನ್ನು ಎಂದಿಗೂ ತಡೆಯುವುದಿಲ್ಲ.';
-
-  @override
-  String get locationSearchLabel => 'ಸ್ಥಳ ಹುಡುಕಾಟ';
-
-  @override
-  String get searchOptionalPinDirectly =>
-      'ಹುಡುಕಾಟ ಐಚ್ಛಿಕ — ನಕ್ಷೆಯಲ್ಲಿ ನೇರವಾಗಿ ಗಡಿ ಪಿನ್ ಮಾಡಿ.';
-
-  @override
-  String get bluePinYourGps =>
-      'ನೀಲಿ ಪಿನ್ = ನಿಮ್ಮ GPS. ಫಾರ್ಮ್ ಸುತ್ತ ಗಡಿ ಮೂಲೆಗಳನ್ನು ಹಾಕಲು ನಕ್ಷೆ ಟ್ಯಾಪ್ ಮಾಡಿ.';
-
-  @override
-  String get tapMapToDropPinsIndia =>
-      'ನಿಮ್ಮ ಫಾರ್ಮ್ ಗಡಿ ಸುತ್ತ ಪಿನ್‌ಗಳನ್ನು ಹಾಕಲು ನಕ್ಷೆ ಟ್ಯಾಪ್ ಮಾಡಿ (ಭಾರತ ಮಾತ್ರ)';
-
-  @override
-  String pinsCount(int count) {
-    return '$count ಪಿನ್‌ಗಳು';
-  }
-
-  @override
-  String acresDisplay(String acres) {
-    return '$acres ಎಕರೆಗಳು';
-  }
-
-  @override
-  String get min3Pins => 'ಕನಿಷ್ಠ 3 ಪಿನ್‌ಗಳು';
 
   @override
   String get undoLabel => 'ರದ್ದುಮಾಡಿ';
@@ -2332,6 +1255,57 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get placeNotKnown => 'ನೀವು ಎಲ್ಲಿದ್ದೀರಿ ಎಂದು ತಿಳಿದಿಲ್ಲ';
+
+  @override
+  String get errorOffline =>
+      'ಶೈನ್ ಗೋಲ್ಡ್‌ಗೆ ಸಂಪರ್ಕ ಇಲ್ಲ. ಸಿಗ್ನಲ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get errorSignInAgain => 'ಮುಂದುವರಿಯಲು ಮತ್ತೆ ಲಾಗಿನ್ ಆಗಿ.';
+
+  @override
+  String get errorServer =>
+      'ಶೈನ್ ಗೋಲ್ಡ್ ಈಗ ಉತ್ತರಿಸುತ್ತಿಲ್ಲ. ಒಂದು ನಿಮಿಷದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get errorCheckDetails =>
+      'ನಮೂನೆಯಲ್ಲಿ ಏನೋ ಸರಿಯಿಲ್ಲ. ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get errorNotAllowed =>
+      'ನಿಮ್ಮ ಖಾತೆಯಿಂದ ಇದನ್ನು ಮಾಡಲಾಗದು. ನಿಮ್ಮ ಅಡ್ಮಿನ್ ಅವರನ್ನು ಕೇಳಿ.';
+
+  @override
+  String get errorGone => 'ಇದು ಈಗ ಇಲ್ಲ. ರಿಫ್ರೆಶ್ ಮಾಡಲು ಕೆಳಗೆ ಎಳೆಯಿರಿ.';
+
+  @override
+  String get errorChangedMeanwhile =>
+      'ಅಷ್ಟರಲ್ಲಿ ಯಾರೋ ಇದನ್ನು ಬದಲಿಸಿದ್ದಾರೆ. ಕೆಳಗೆ ಎಳೆದು ರಿಫ್ರೆಶ್ ಮಾಡಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get errorUnknown => 'ಅದು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String harvestReminderTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ದಿನಗಳಲ್ಲಿ ಕೊಯ್ಲು',
+      one: 'ನಾಳೆ ಕೊಯ್ಲು',
+      zero: 'ಇಂದು ಕೊಯ್ಲು',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderTestTitle => 'ಕೊಯ್ಲು ಜ್ಞಾಪನೆಗಳು ಕೆಲಸ ಮಾಡುತ್ತಿವೆ';
+
+  @override
+  String get reminderTestBody =>
+      'ಪ್ರತಿ ಕೊಯ್ಲಿನ 5 ದಿನ ಮೊದಲು ಇಂತಹ ಸಂದೇಶ ಬರುತ್ತದೆ.';
+
+  @override
+  String get farmerNoName => 'ಹೆಸರು ತಿಳಿದಿಲ್ಲ';
 
   @override
   String get executivesUpdated => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಲಾಗಿದೆ';
@@ -2954,10 +1928,6 @@ class AppLocalizationsKn extends AppLocalizations {
       'ವಾಟ್ಸಾಪ್ ತೆರೆಯಲಿಲ್ಲ. ಅದು ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆಯೇ ನೋಡಿ.';
 
   @override
-  String get whatsAppBadNumber =>
-      'ಈ ಫೋನ್ ಸಂಖ್ಯೆ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ.';
-
-  @override
   String get searchEverything => 'ಎಲ್ಲದರಲ್ಲೂ ಹುಡುಕಿ';
 
   @override
@@ -2986,24 +1956,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get confirmBoundaryButton => 'ಗಡಿ ಉಳಿಸಿ';
 
   @override
-  String addMorePins(int count, String plural) {
-    return 'ಇನ್ನೂ $count ಪಿನ್$plural ಸೇರಿಸಿ';
-  }
-
-  @override
-  String get turnOnLocationToOpenMap =>
-      'ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಾನದಲ್ಲಿ ನಕ್ಷೆ ತೆರೆಯಲು ಲೊಕೇಶನ್ ಆನ್ ಮಾಡಿ.';
-
-  @override
   String get farmBoundaryMustBeInIndia => 'ಜಮೀನು ಭಾರತದೊಳಗೆ ಇರಬೇಕು.';
-
-  @override
-  String get couldNotGetGpsEnableLocation =>
-      'GPS ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಲೊಕೇಶನ್ ಸಕ್ರಿಯಗೊಳಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
-
-  @override
-  String get gpsOutsideIndiaSearchVillage =>
-      'ನಿಮ್ಮ GPS ಭಾರತದ ಹೊರಗಿದೆ. ಗಡಿ ನಕ್ಷೆ ತೆರೆದು ಫಾರ್ಮ್ ಗ್ರಾಮ ಹುಡುಕಿ.';
 
   @override
   String get yourGpsOutsideIndiaSearch =>
@@ -3019,16 +1972,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get captureProspectFarmerDetails => 'ಸೇರಬಹುದಾದ ರೈತ';
 
   @override
-  String get phoneNumberInput => 'ಫೋನ್ ಸಂಖ್ಯೆ';
-
-  @override
   String get landLocationInput => 'ಜಮೀನು ಎಲ್ಲಿದೆ?';
 
   @override
   String get landLocationHint => 'ಹಳ್ಳಿ, ತಾಲ್ಲೂಕು';
-
-  @override
-  String get acresInput => 'ಎಕರೆಗಳು';
 
   @override
   String get currentCropInput => 'ಪ್ರಸ್ತುತ ಬೆಳೆ';
@@ -3040,41 +1987,13 @@ class AppLocalizationsKn extends AppLocalizations {
   String get planningToTake => 'ಅವರು ಯಾವಾಗ ಶುರು ಮಾಡಲು ಬಯಸುತ್ತಾರೆ?';
 
   @override
-  String monthSingular(int count) {
-    return '$count ತಿಂಗಳು';
-  }
-
-  @override
-  String monthPlural(int count) {
-    return '$count ತಿಂಗಳುಗಳು';
-  }
-
-  @override
-  String moLabel(int count) {
-    return '$count ತಿಂ';
-  }
-
-  @override
   String get onboardingStatusLabel => 'ಅವರು ಎಷ್ಟು ಸಿದ್ಧರಿದ್ದಾರೆ?';
-
-  @override
-  String get farmerReadyForOnboarding =>
-      'ರೈತ ಶೀಘ್ರದಲ್ಲೇ ಆನ್‌ಬೋರ್ಡಿಂಗ್‌ಗೆ ಸಿದ್ಧ';
-
-  @override
-  String get needsMoreTime => 'ನಿರ್ಧರಿಸುವ ಮೊದಲು ಇನ್ನಷ್ಟು ಸಮಯ ಬೇಕು';
-
-  @override
-  String get stillEvaluating => 'ಇನ್ನೂ ಮೌಲ್ಯಮಾಪನ ಅಥವಾ ಅನಿರ್ಧಿತ';
 
   @override
   String get notesOptionalInput => 'ಟಿಪ್ಪಣಿಗಳು (ಐಚ್ಛಿಕ)';
 
   @override
   String get saveChanges => 'ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ';
-
-  @override
-  String get saveInteractionButton => 'ಸಂವಹನ ಉಳಿಸಿ';
 
   @override
   String get enterTheCropName => 'ಬೆಳೆ ಹೆಸರು ನಮೂದಿಸಿ';
@@ -3086,58 +2005,20 @@ class AppLocalizationsKn extends AppLocalizations {
   String get interactionSaved => 'ಲೀಡ್ ಉಳಿಸಲಾಗಿದೆ';
 
   @override
-  String get enterValidPhoneNumber => 'ಮಾನ್ಯ ಫೋನ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ';
-
-  @override
-  String get enterAcres => 'ಎಕರೆಗಳನ್ನು ನಮೂದಿಸಿ';
-
-  @override
   String get selectACrop => 'ಬೆಳೆ ಆಯ್ಕೆಮಾಡಿ';
 
   @override
-  String get interactionsTitle => 'ಸಂವಹನಗಳು';
-
-  @override
-  String prospectConversationsCount(int count, String plural) {
-    return '$count ಭಾವಿ ಸಂವಾದ$plural';
-  }
-
-  @override
   String get searchNamePhoneLocation => 'ಹೆಸರು, ಫೋನ್ ಅಥವಾ ಹಳ್ಳಿ';
-
-  @override
-  String get noInteractionsYetTitle => 'ಇನ್ನೂ ಸಂವಹನಗಳಿಲ್ಲ';
 
   @override
   String get logConversationsWithFarmers =>
       'ಸೇರಬಹುದಾದ ರೈತರನ್ನು ಭೇಟಿಯಾದಿರಾ? ಕರೆ ಮಾಡಲು ನೆನಪಿರುವಂತೆ ಇಲ್ಲಿ ಸೇರಿಸಿ.';
 
   @override
-  String get recordButton => 'ರೆಕಾರ್ಡ್';
-
-  @override
-  String get visitReportTitle => 'ಭೇಟಿ ವರದಿ';
-
-  @override
   String get pdfLabel => 'PDF';
 
   @override
-  String get savingPdf => 'ಉಳಿಸಲಾಗುತ್ತಿದೆ…';
-
-  @override
-  String get downloadPDFButton => 'PDF ಡೌನ್‌ಲೋಡ್';
-
-  @override
   String get preparingPdf => 'PDF ತಯಾರಿಸಲಾಗುತ್ತಿದೆ…';
-
-  @override
-  String get downloadReportPdf => 'ವರದಿ PDF ಡೌನ್‌ಲೋಡ್';
-
-  @override
-  String get reportPdfReadyToShare => 'ವರದಿ PDF ಹಂಚಿಕೆ/ಉಳಿಸಲು ಸಿದ್ಧ';
-
-  @override
-  String get fieldReportTitle => 'ಕ್ಷೇತ್ರ ವರದಿ';
 
   @override
   String get noStructuredReportAnswers =>
@@ -3145,9 +2026,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get additionalNotesLabel => 'ಹೆಚ್ಚುವರಿ ಟಿಪ್ಪಣಿಗಳು';
-
-  @override
-  String get voiceNoteTitle => 'ಧ್ವನಿ ನೋಟ್';
 
   @override
   String get voiceNoteRecordedButNotAvailable =>
@@ -3159,75 +2037,10 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get executiveFieldLabel => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್';
-
-  @override
-  String get checkInLabel => 'ಚೆಕ್-ಇನ್';
-
-  @override
-  String get checkOutLabel => 'ಚೆಕ್-ಔಟ್';
-
-  @override
-  String get durationLabel => 'ಅವಧಿ';
-
-  @override
-  String get fetchingPhotosAssemblingPdf =>
-      'ಫೋಟೋಗಳನ್ನು ಪಡೆದು PDF ಜೋಡಿಸಲಾಗುತ್ತಿದೆ — ಕೆಲವು ನಿಮಿಷಗಳು ಬೇಕಾಗಬಹುದು…';
-
-  @override
-  String get yourCoverage => 'ನಿಮ್ಮ ಕವರೇಜ್';
-
-  @override
-  String get networkOverview => 'ನೆಟ್‌ವರ್ಕ್ ಅವಲೋಕನ';
-
-  @override
-  String get acrossAllFieldOperations => 'ಎಲ್ಲಾ ಕ್ಷೇತ್ರ ಕಾರ್ಯಾಚರಣೆಗಳಲ್ಲಿ';
-
-  @override
-  String get totalFieldVisitsLogged => 'ಒಟ್ಟು ಕ್ಷೇತ್ರ ಭೇಟಿಗಳು ದಾಖಲು';
-
-  @override
-  String get fieldActivity => 'ಕ್ಷೇತ್ರ ಚಟುವಟಿಕೆ';
-
-  @override
   String get harvestSoon => 'ಶೀಘ್ರದಲ್ಲಿ ಬೆಳೆ ಕೊಯ್ಲು';
 
   @override
-  String get farmNetworkIndia => 'ಫಾರ್ಮ್ ನೆಟ್‌ವರ್ಕ್ — ಭಾರತ';
-
-  @override
-  String get pinchToZoomHint =>
-      'ಝೂಮ್‌ಗೆ ಪಿಂಚ್ · ಪ್ಯಾನ್‌ಗೆ ಡ್ರ್ಯಾಗ್ · ವಿವರಗಳಿಗೆ ಪಿನ್ ಟ್ಯಾಪ್';
-
-  @override
   String get viewFarmDetails => 'ಫಾರ್ಮ್ ನೋಡಿ';
-
-  @override
-  String get indiaFarmMap => 'ಭಾರತ ಫಾರ್ಮ್ ನಕ್ಷೆ';
-
-  @override
-  String get fullScreenMap => 'ಪೂರ್ಣಪರದೆ ನಕ್ಷೆ';
-
-  @override
-  String get resetView => 'ವೀಕ್ಷಣೆ ಮರುಹೊಂದಿಸಿ';
-
-  @override
-  String get statesLabel => 'ರಾಜ್ಯಗಳು';
-
-  @override
-  String get contactAndIdentity => 'ಸಂಪರ್ಕ ಮತ್ತು ಗುರುತು';
-
-  @override
-  String get verifiedAdministrator => 'ಪರಿಶೀಲಿತ ಅಡ್ಮಿನ್';
-
-  @override
-  String get fullAccessFarmsTeam =>
-      'ಫಾರ್ಮ್‌ಗಳು, ತಂಡ ಮತ್ತು ಬೆಳೆ ಡೇಟಾಗೆ ಪೂರ್ಣ ಪ್ರವೇಶ';
-
-  @override
-  String visitsCount(int count) {
-    return '$count ಭೇಟಿಗಳು';
-  }
 
   @override
   String farmsCount(int count) {
@@ -3235,40 +2048,12 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String recordsCount(int count) {
-    return '$count ದಾಖಲೆಗಳು';
-  }
-
-  @override
-  String minOnSite(int count) {
-    return '$count ನಿಮಿ ಸೈಟ್‌ನಲ್ಲಿ';
-  }
-
-  @override
-  String get onboardFarmTitleCase => 'ಫಾರ್ಮ್ ಆನ್‌ಬೋರ್ಡ್';
-
-  @override
   String get photosLabel => 'ಫೋಟೋಗಳು';
-
-  @override
-  String get copyReport => 'ವರದಿ ನಕಲಿಸಿ';
-
-  @override
-  String get reportCopied => 'ವರದಿ ನಕಲಿಸಲಾಗಿದೆ';
-
-  @override
-  String get couldNotOpenDialer => 'ಫೋನ್ ಡಯಲರ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ';
-
-  @override
-  String get couldNotOpenWhatsApp => 'ವಾಟ್ಸಾಪ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ';
 
   @override
   String tapToRecordMax(String max) {
     return 'ರೆಕಾರ್ಡ್‌ಗೆ ಟ್ಯಾಪ್ (ಗರಿಷ್ಠ $max)';
   }
-
-  @override
-  String get acresLower => 'ಎಕರೆಗಳು';
 
   @override
   String get cropCotton => 'ಹತ್ತಿ';
@@ -3310,28 +2095,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get cancelledLabel => 'ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ';
 
   @override
-  String get checkingLabel => 'ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ';
-
-  @override
-  String get degradedLabel => 'ಭಾಗಶಃ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆ';
-
-  @override
-  String get failedLabel => 'ವಿಫಲವಾಗಿದೆ';
-
-  @override
-  String get allChecksPassed => 'ಎಲ್ಲಾ ಪರಿಶೀಲನೆಗಳು ಯಶಸ್ವಿಯಾಗಿವೆ';
-
-  @override
-  String get visitCompletedEvent => 'ಭೇಟಿ ಪೂರ್ಣಗೊಂಡಿದೆ';
-
-  @override
-  String get voiceNoteAdded => 'ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಸೇರಿಸಲಾಗಿದೆ';
-
-  @override
   String get visitedBy => 'ಭೇಟಿ ನೀಡಿದವರು';
-
-  @override
-  String get viewFullReport => 'ಪೂರ್ಣ ವರದಿ ನೋಡಿ';
 
   @override
   String get visitReportNotFound => 'ಭೇಟಿ ವರದಿ ಸಿಗಲಿಲ್ಲ.';
@@ -3342,23 +2106,8 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String assignedLabel(String names) {
-    return 'ನಿಯೋಜಿಸಲಾಗಿದೆ: $names';
-  }
-
-  @override
-  String harvestDateType(String date, String type) {
-    return 'ಕೊಯ್ಲು $date · $type';
-  }
-
-  @override
   String harvestDateOnly(String date) {
     return 'ಕೊಯ್ಲು $date';
-  }
-
-  @override
-  String farmerLabel(String name) {
-    return 'ರೈತ: $name';
   }
 
   @override
@@ -3370,60 +2119,8 @@ class AppLocalizationsKn extends AppLocalizations {
   String get findingAddress => 'ವಿಳಾಸ ಹುಡುಕಲಾಗುತ್ತಿದೆ…';
 
   @override
-  String get suggestionSelected => 'ಸಲಹೆ ಆಯ್ಕೆಯಾಗಿದೆ — ಉಳಿಸಿ ಒತ್ತಿ';
-
-  @override
-  String get weWillUsePhoneGps =>
-      'ನಿಮ್ಮ ಫೋನ್ GPS ಬಳಸಿ ವಿಳಾಸವನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತುಂಬುತ್ತೇವೆ.';
-
-  @override
-  String pinCoordinates(String lat, String lng) {
-    return 'ಪಿನ್ · $lat, $lng';
-  }
-
-  @override
-  String get noGpsFixReturned => 'GPS ಸ್ಥಾನ ಸಿಗಲಿಲ್ಲ.';
-
-  @override
-  String gpsLookupFailed(String error) {
-    return 'GPS ಹುಡುಕಾಟ ವಿಫಲವಾಗಿದೆ: $error';
-  }
-
-  @override
-  String get couldNotGetGpsPinByHand =>
-      'GPS ಸಿಗಲಿಲ್ಲ — ನೀವು ಗಡಿಯನ್ನು ಕೈಯಿಂದ ಗುರುತಿಸಬಹುದು. ವಿವರಗಳಿಗೆ ಸ್ಥಿತಿ ಪಟ್ಟಿ ಒತ್ತಿ.';
-
-  @override
-  String searchFailedError(String error) {
-    return 'ಹುಡುಕಾಟ ವಿಫಲವಾಗಿದೆ: $error';
-  }
-
-  @override
   String get locationSearchFailed =>
       'ಹುಡುಕಲು ಸಿಗ್ನಲ್ ಬೇಕು. ನಕ್ಷೆಯನ್ನು ಕೈಯಿಂದ ಫಾರ್ಮ್ ಬಳಿಗೆ ಸರಿಸಬಹುದು.';
-
-  @override
-  String get pickLocationInsideIndia =>
-      'ದಯವಿಟ್ಟು ಭಾರತದೊಳಗಿನ ಸ್ಥಳವನ್ನು ಆಯ್ಕೆಮಾಡಿ.';
-
-  @override
-  String get gpsOptionalPinManually =>
-      'ಇಲ್ಲಿ GPS ಐಚ್ಛಿಕ — ಗಡಿಯನ್ನು ನೀವೇ ಗುರುತಿಸಬಹುದು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ರೀಸೆಂಟರ್ ಒತ್ತಿ.';
-
-  @override
-  String get optionalTypeAddressPrevious =>
-      'ಐಚ್ಛಿಕ — ಹಿಂದಿನ ಪರದೆಯಲ್ಲಿ ವಿಳಾಸ ಟೈಪ್ ಮಾಡಬಹುದು. ಇದು ಖಚಿತಪಡಿಸುವಿಕೆಯನ್ನು ತಡೆಯುವುದಿಲ್ಲ.';
-
-  @override
-  String couldNotFetchAddress(String error) {
-    return 'ವಿಳಾಸ ಪಡೆಯಲಾಗಲಿಲ್ಲ: $error';
-  }
-
-  @override
-  String get indiaOnly => 'ಭಾರತ ಮಾತ್ರ';
-
-  @override
-  String get recenterOnMe => 'ನನ್ನ ಸ್ಥಳಕ್ಕೆ ಮರಳಿ';
 
   @override
   String get openInGoogleMaps => 'ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ';
@@ -3433,34 +2130,12 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಮ್ಯಾಪ್ಸ್ ಅಥವಾ ಬ್ರೌಸರ್ ಸ್ಥಾಪಿಸಿ.';
 
   @override
-  String couldNotOpenGoogleMapsError(String error) {
-    return 'ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ ($error)';
-  }
-
-  @override
-  String get pinchZoomTapStates =>
-      'ಜೂಮ್‌ಗೆ ಪಿಂಚ್ · ಸರಿಸಲು ಡ್ರ್ಯಾಗ್ · ರಾಜ್ಯಗಳನ್ನು ಒತ್ತಿ';
-
-  @override
-  String pinchZoomFarmsCount(int count) {
-    return 'ಜಮೀನುಗಳನ್ನು ಜೂಮ್ ಮಾಡಲು ಪಿಂಚ್ · $count ಸ್ಥಳಗಳು';
-  }
-
-  @override
-  String pinchTwoFingers(int farms, String scale) {
-    return 'ಎರಡು ಬೆರಳುಗಳಿಂದ ಪಿಂಚ್ · ಸರಿಸಲು ಡ್ರ್ಯಾಗ್ · $farms ಜಮೀನುಗಳು · $scale×';
-  }
-
-  @override
   String get noMatchingPlaces =>
       'ಹೊಂದುವ ಸ್ಥಳಗಳು ಸಿಗಲಿಲ್ಲ. ಪ್ರದೇಶ + ನಗರದ ಹೆಸರುಗಳೊಂದಿಗೆ ಪ್ರಯತ್ನಿಸಿ.';
 
   @override
   String get couldNotLoadSuggestions =>
       'ವಿಳಾಸ ಸಲಹೆಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
-
-  @override
-  String get searchAddress => 'ವಿಳಾಸ ಹುಡುಕಿ';
 
   @override
   String get pleaseFixHighlightedFields =>
@@ -3473,80 +2148,21 @@ class AppLocalizationsKn extends AppLocalizations {
   String get hidePassword => 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆಮಾಡಿ';
 
   @override
-  String get editMobile => 'ಮೊಬೈಲ್ ಸಂಪಾದಿಸಿ';
-
-  @override
-  String get editAddress => 'ವಿಳಾಸ ಸಂಪಾದಿಸಿ';
-
-  @override
   String get profilePhotoUpdated => 'ಪ್ರೊಫೈಲ್ ಫೋಟೋ ನವೀಕರಿಸಲಾಗಿದೆ';
 
   @override
-  String get tapToUpdatePhoto => 'ಫೋಟೋ ಬದಲಾಯಿಸಲು ಒತ್ತಿ';
-
-  @override
   String get mayTakeAFewMinutes => 'ಇದಕ್ಕೆ ಕೆಲವು ನಿಮಿಷಗಳು ಬೇಕಾಗಬಹುದು…';
-
-  @override
-  String get acrossOneFarm => 'ನೀವು ಸೇರಿಸಿದ 1 ಜಮೀನಿನಲ್ಲಿ';
-
-  @override
-  String acrossXFarms(int count) {
-    return 'ನೀವು ಸೇರಿಸಿದ $count ಜಮೀನುಗಳಲ್ಲಿ';
-  }
-
-  @override
-  String get limitReachedSaving => 'ಮಿತಿ ತಲುಪಿದೆ — ಉಳಿಸಲಾಗುತ್ತಿದೆ…';
-
-  @override
-  String autoSavesAt(String time, int seconds) {
-    return '$time ಕ್ಕೆ ಸ್ವಯಂ-ಉಳಿಕೆ · ${seconds}s ಬಾಕಿ';
-  }
 
   @override
   String get offlineTapPlayToRetry =>
       'ಸಿಗ್ನಲ್ ಇಲ್ಲ. ಸಿಗ್ನಲ್ ಬಂದ ಮೇಲೆ ಮತ್ತೆ ಪ್ಲೇ ಒತ್ತಿ.';
 
   @override
-  String get youAppearOffline => 'ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿರುವಂತಿದೆ';
-
-  @override
   String get couldNotLoadVoiceNote =>
       'ಈ ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ಲೇ ಒತ್ತಿ.';
 
   @override
-  String get playingVoiceNote => 'ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಪ್ಲೇ ಆಗುತ್ತಿದೆ...';
-
-  @override
-  String get recordedVoiceNote => 'ರೆಕಾರ್ಡ್ ಮಾಡಿದ ಧ್ವನಿ ಟಿಪ್ಪಣಿ';
-
-  @override
-  String get playingLabel => 'ಪ್ಲೇ ಆಗುತ್ತಿದೆ';
-
-  @override
-  String playingWithDuration(String duration) {
-    return 'ಪ್ಲೇ ಆಗುತ್ತಿದೆ · $duration';
-  }
-
-  @override
-  String durationTapToPlay(String duration) {
-    return 'ಅವಧಿ $duration · ಪ್ಲೇ ಮಾಡಲು ಒತ್ತಿ';
-  }
-
-  @override
   String get tapPlayToListen => 'ಕೇಳಲು ಪ್ಲೇ ಒತ್ತಿ';
-
-  @override
-  String get requestAlreadyPendingApproval =>
-      'ಒಂದು ವಿನಂತಿ ಈಗಾಗಲೇ ನಿರ್ವಾಹಕರ ಅನುಮೋದನೆಗೆ ಕಾಯುತ್ತಿದೆ.';
-
-  @override
-  String checksNeedAttention(int count) {
-    return '$count ಪರಿಶೀಲನೆಗಳಿಗೆ ಗಮನ ಬೇಕು';
-  }
-
-  @override
-  String get thisFieldIsRequired => 'ಈ ಕ್ಷೇತ್ರ ಕಡ್ಡಾಯ';
 
   @override
   String get selectAtLeastOneOption => 'ಕನಿಷ್ಠ ಒಂದು ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ';
@@ -3556,15 +2172,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get enterYourResponse => 'ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆ ಬರೆಯಿರಿ';
-
-  @override
-  String get visitDateLabel => 'ಭೇಟಿ ದಿನಾಂಕ';
-
-  @override
-  String get farmLocationLabel => 'ಜಮೀನಿನ ಸ್ಥಳ';
-
-  @override
-  String get visitInformation => 'ಭೇಟಿ ಮಾಹಿತಿ';
 
   @override
   String get timelineOneWeek => '1 ವಾರ';
@@ -3588,22 +2195,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String planningTimelineLabel(String timeline, String date) {
     return 'ಶುರು: $timeline · ಸೇರಿಸಿದ್ದು: $date';
   }
-
-  @override
-  String boundaryPinsMarkedOnMap(int pins) {
-    return 'ನಿಮ್ಮ ಸ್ಥಳ ನಕ್ಷೆಯಲ್ಲಿ ತોರಿಸಲಾಗಿದೆ · $pins ಗಡಿ ಪಿನ್‌ಗಳು';
-  }
-
-  @override
-  String readyToConfirmPins(int pins) {
-    return 'ದೃಢೀಕರಿಸಲು ಸಿದ್ಧ · $pins ಪಿನ್‌ಗಳು';
-  }
-
-  @override
-  String get boundaryReady => 'ಗಡಿ ಸಿದ್ಧವಾಗಿದೆ';
-
-  @override
-  String get enterAcresManually => 'ಎಕರೆಗಳನ್ನು ಕೈಯಿಂದ ನಮೂದಿಸಿ';
 
   @override
   String get enterTotalAcres => 'ಎಕರೆಗಳನ್ನು ನಮೂದಿಸಿ';

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/l10n/app_text.dart';
+
 const _kLocaleCode = 'app_locale';
 const _kLanguagePromptDone = 'language_prompt_done';
 
@@ -15,11 +17,16 @@ class LocaleNotifier extends StateNotifier<Locale> {
     final prefs = await SharedPreferences.getInstance();
     final code = prefs.getString(_kLocaleCode);
     if (code == null || code.isEmpty) return;
-    state = Locale(code);
+    _show(Locale(code));
+  }
+
+  void _show(Locale locale) {
+    AppText.use(locale);
+    state = locale;
   }
 
   Future<void> setLocale(Locale locale) async {
-    state = locale;
+    _show(locale);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_kLocaleCode, locale.languageCode);
   }

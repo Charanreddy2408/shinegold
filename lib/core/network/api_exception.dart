@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import '../l10n/app_text.dart';
 import 'json_helpers.dart';
 
 class ApiException implements Exception {
@@ -46,103 +47,56 @@ int? errorStatus(Object error) => switch (error) {
       _ => null,
     };
 
-/// Extract a user-facing message from any API / network failure.
+/// What to tell the person: what happened and what to do about it. A 401 means
+/// signing in again.
+String formatApiError(Object error) => errorStatus(error) == 401
+    ? AppText.now.errorSignInAgain
+    : userFacingErrorMessage(error);
+
+/// The same while signing in, where a 401 means a wrong ID or password and the
+/// server says which.
 String userFacingErrorMessage(Object error) {
-  if (error is ApiException) return error.message;
+  final failure = error is DioException && error.error is ApiException
+      ? error.error! as ApiException
+      : error;
+  return switch (failure) {
+    final ApiException e => e.message,
+    final DioException e => apiExceptionFromDio(e).message,
+    _ => _plain(failure),
+  };
+}
 
-  if (error is DioException) {
-    final nested = error.error;
-    if (nested is ApiException) return nested.message;
-
-    if (error.response?.statusCode == 401) {
-      return 'Please log in again to continue.';
-    }
-
-    if (error.type == DioExceptionType.connectionError ||
-        error.type == DioExceptionType.connectionTimeout ||
-        error.type == DioExceptionType.receiveTimeout) {
-      return 'Unable to reach the server. Check your connection and try again.';
-    }
-
-    final apiMsg = apiErrorMessage(error.response?.data);
-    if (apiMsg != null && apiMsg.isNotEmpty) {
-      return _polishApiMessage(apiMsg, error.response?.statusCode);
-    }
-
-    final status = error.response?.statusCode;
-    if (status != null) {
-      return _defaultMessageForStatus(status);
-    }
-
-    // Avoid raw "DioException [unknown]: null" in UI.
-    return 'Something went wrong. Please try again.';
-  }
-
+/// The words of an exception the app threw itself. Anything else is for
+/// programmers.
+String _plain(Object error) {
   final text = error.toString();
-  return text
-      .replaceFirst('Exception: ', '')
-      .replaceFirst('ApiException: ', '');
+  return text.startsWith('Exception: ')
+      ? text.substring('Exception: '.length)
+      : AppText.now.errorUnknown;
 }
 
-/// Maps API failures to UI copy — only treats real 401s as session expiry.
-String formatApiError(Object error) {
-  if (error is DioException && error.error is ApiException) {
-    final api = error.error as ApiException;
-    if (api.isUnauthorized) {
-      return 'Please log in again to continue.';
-    }
-    return api.message;
-  }
-  if (error is ApiException) {
-    if (error.isUnauthorized) {
-      return 'Please log in again to continue.';
-    }
-    return error.message;
-  }
-  return userFacingErrorMessage(error);
+String _messageForStatus(int? status) {
+  final text = AppText.now;
+  return switch (status) {
+    null => text.errorOffline,
+    400 || 422 => text.errorCheckDetails,
+    401 => text.errorSignInAgain,
+    403 => text.errorNotAllowed,
+    404 => text.errorGone,
+    409 => text.errorChangedMeanwhile,
+    >= 500 => text.errorServer,
+    _ => text.errorUnknown,
+  };
 }
 
-String _polishApiMessage(String message, int? statusCode) {
-  final trimmed = message.trim();
-  if (trimmed.isEmpty) {
-    return statusCode != null
-        ? _defaultMessageForStatus(statusCode)
-        : 'Something went wrong. Please try again.';
-  }
-  // Plain-text 500 bodies from proxies / old servers.
-  if (trimmed.toLowerCase() == 'internal server error') {
-    return 'Server error. Please try again in a moment.';
-  }
-  return trimmed;
-}
-
-String _defaultMessageForStatus(int status) {
-  switch (status) {
-    case 400:
-      return 'Invalid request. Please check your input and try again.';
-    case 403:
-      return 'You do not have permission to perform this action.';
-    case 404:
-      return 'The requested resource was not found.';
-    case 409:
-      return 'This action conflicts with the current state. Please refresh and try again.';
-    case 422:
-      return 'Some fields are invalid. Please review and try again.';
-    case >= 500:
-      return 'Server error ($status). Please try again in a moment.';
-    default:
-      return 'Request failed ($status). Please try again.';
-  }
-}
-
-/// Build [ApiException] from a Dio error response.
+/// Build [ApiException] from a failed request.
 ApiException apiExceptionFromDio(DioException error) {
   final status = error.response?.statusCode;
-  final message = apiErrorMessage(error.response?.data);
+  final said = apiErrorMessage(error.response?.data)?.trim() ?? '';
+  // A server that broke has nothing useful to say.
+  final useful = said.isNotEmpty && (status ?? 0) < 500;
   return ApiException(
-    message != null && message.isNotEmpty
-        ? _polishApiMessage(message, status)
-        : _defaultMessageForStatus(status ?? 0),
+    useful ? said : _messageForStatus(status),
     statusCode: status,
   );
 }

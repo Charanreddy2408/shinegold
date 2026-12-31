@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/app_config.dart';
 import 'api_exception.dart';
-import 'json_helpers.dart';
 import 'saved_replies.dart';
 
 typedef TokenRefreshCallback = Future<String?> Function();
@@ -91,15 +90,7 @@ class DioClient {
             _authFailureHandled = false;
           }
 
-          final message = apiErrorMessage(error.response?.data);
-          final apiEx = ApiException(
-            message != null && message.isNotEmpty
-                ? message
-                : (error.response?.statusCode != null
-                    ? 'Request failed (${error.response!.statusCode})'
-                    : 'Network error'),
-            statusCode: status,
-          );
+          final apiEx = apiExceptionFromDio(error);
           handler.reject(
             DioException(
               requestOptions: error.requestOptions,

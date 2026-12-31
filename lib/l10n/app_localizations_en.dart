@@ -18,14 +18,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseLanguage => 'Choose language';
 
   @override
-  String get chooseLanguageSubtitle =>
-      'You can change this anytime from the menu.';
-
-  @override
-  String get chooseLanguageScreenSubtitle =>
-      'Pick the language you want to use in the app.';
-
-  @override
   String get changeLanguageLaterHint =>
       'You can change this later from your profile.';
 
@@ -96,12 +88,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get submit => 'Submit';
 
   @override
-  String get confirm => 'Confirm';
-
-  @override
-  String get yes => 'Yes';
-
-  @override
   String get no => 'No';
 
   @override
@@ -115,18 +101,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings => 'Settings';
-
-  @override
-  String get errorGeneric => 'Something went wrong. Please try again.';
-
-  @override
-  String get noData => 'Nothing here yet';
-
-  @override
-  String get viewAll => 'View all';
-
-  @override
-  String get requiredField => 'Required';
 
   @override
   String get navHome => 'Home';
@@ -154,9 +128,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navMore => 'More';
-
-  @override
-  String get welcomeBack => 'Welcome back';
 
   @override
   String get signInToShineGold => 'Sign in to Shine Gold';
@@ -197,26 +168,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get forgotPasswordTitle => 'Forgot password';
 
   @override
-  String get forgotPasswordSubtitle =>
-      'Request a password reset from your admin';
-
-  @override
-  String get requestReset => 'Request reset';
-
-  @override
-  String get resetRequested => 'Reset request submitted';
-
-  @override
   String get moreOptions => 'More';
 
   @override
-  String get manageAdminWorkspace => 'Manage your admin workspace';
-
-  @override
   String get nearbyFarms => 'Farms near you';
-
-  @override
-  String get nearbyFarmsSubtitle => 'Farms near you while travelling';
 
   @override
   String get farmers => 'Farmers';
@@ -246,15 +201,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboarded => 'Farms onboarded';
 
   @override
-  String get sendTestNotification => 'Send test notification';
-
-  @override
-  String get testingNotification => 'Sending…';
-
-  @override
-  String get testNotificationSent => 'Test notification sent';
-
-  @override
   String get homeLocationUpdated => 'Home location saved';
 
   @override
@@ -265,12 +211,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get address => 'Address';
-
-  @override
-  String get updateLocation => 'Update location';
-
-  @override
-  String get setHomeLocation => 'Set home location';
 
   @override
   String get usedForNearbyFarms => 'Used to find farms near you';
@@ -294,22 +234,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refreshing => 'Refreshing…';
 
   @override
-  String get requesting => 'Requesting…';
-
-  @override
-  String get enterManually => 'Enter manually';
-
-  @override
   String get currentLocation => 'Current location';
-
-  @override
-  String get pinCodeOptional => 'PIN code (optional)';
-
-  @override
-  String get pinCodeHint => 'Auto-filled from suggestion when possible';
-
-  @override
-  String get locateFromAddress => 'Locate from address';
 
   @override
   String get locating => 'Locating…';
@@ -318,14 +243,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fetchCurrentLocation => 'Use where I am now';
 
   @override
-  String get fetching => 'Fetching…';
-
-  @override
   String get saveLocation => 'Save location';
-
-  @override
-  String get chooseHomeLocation =>
-      'Choose how to set the pin used for nearby farms.';
 
   @override
   String get dashboard => 'Dashboard';
@@ -349,65 +267,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get totalAcres => 'Total acres';
 
   @override
-  String get activeVisits => 'Active visits';
-
-  @override
-  String get pendingApprovals => 'Pending';
-
-  @override
-  String get farmsNearYou => 'Farms Near You';
-
-  @override
-  String withinKmUpdates(String km) {
-    return 'Within $km km · updates every 3 min';
-  }
-
-  @override
-  String get noFarmsNearby => 'No farms nearby';
-
-  @override
-  String noFarmsWithinKm(String km) {
-    return 'No farms within $km km of your current location.';
-  }
-
-  @override
-  String closestFarmAway(String km) {
-    return 'Closest farm is $km km away.';
-  }
-
-  @override
-  String viewAllNearbyFarms(int count) {
-    return 'View all $count nearby farms';
-  }
-
-  @override
-  String get refreshNearby => 'Refresh nearby';
-
-  @override
   String withinKmRadius(String km) {
     return 'Within $km km radius';
   }
-
-  @override
-  String get turnOnLocationNearby =>
-      'Turn on location to see farms near you while travelling.';
-
-  @override
-  String get usingHomeLocation => 'Using home location';
-
-  @override
-  String lastUpdated(String time) {
-    return 'Updated $time';
-  }
-
-  @override
-  String get myFarms => 'My Farms';
-
-  @override
-  String get allFarms => 'All Farms';
-
-  @override
-  String get searchFarms => 'Search farms';
 
   @override
   String get noFarmsFound => 'No farms found';
@@ -446,28 +308,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsapp => 'WhatsApp';
 
   @override
-  String get checkIn => 'Check in';
-
-  @override
   String get startVisit => 'Start visit';
 
   @override
   String get visitReport => 'Visit report';
 
   @override
-  String get downloadPdf => 'Download PDF';
-
-  @override
   String get sharePdf => 'Share PDF';
-
-  @override
-  String get lastVisit => 'Last visit';
-
-  @override
-  String get neverVisited => 'Never visited';
-
-  @override
-  String get assignedTo => 'Assigned to';
 
   @override
   String get unassigned => 'Unassigned';
@@ -502,16 +349,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get visitCompleted => 'Completed';
 
   @override
-  String offlineVisitSynced(int count) {
-    return '$count offline visit synced';
-  }
-
-  @override
-  String offlineVisitsSynced(int count) {
-    return '$count offline visits synced';
-  }
-
-  @override
   String harvestReminderScheduled(int count) {
     return '$count harvest reminder scheduled';
   }
@@ -525,76 +362,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardFarm => 'Onboard farm';
 
   @override
-  String get onboardNewFarm => 'Onboard a new farm';
-
-  @override
   String get farmerName => 'Farmer name';
 
   @override
-  String get farmerPhone => 'Phone number';
-
-  @override
   String get farmName => 'Farm name';
-
-  @override
-  String get village => 'Village';
-
-  @override
-  String get district => 'District';
 
   @override
   String get state => 'State';
 
   @override
   String get pincode => 'PIN code';
-
-  @override
-  String get drawBoundary => 'Draw boundary';
-
-  @override
-  String get editBoundary => 'Edit boundary';
-
-  @override
-  String get boundarySaved => 'Boundary saved';
-
-  @override
-  String get submitFarm => 'Submit farm';
-
-  @override
-  String get farmSubmitted => 'Farm submitted successfully';
-
-  @override
-  String get selectLocationOnMap => 'Select location on map';
-
-  @override
-  String get tapToAddPoint => 'Tap the map to add points';
-
-  @override
-  String get clearPoints => 'Clear points';
-
-  @override
-  String get undoPoint => 'Undo';
-
-  @override
-  String get confirmBoundary => 'Confirm boundary';
-
-  @override
-  String get checkInTitle => 'Check in';
-
-  @override
-  String get checkInSubtitle => 'Confirm you are at the farm';
-
-  @override
-  String get youAreHere => 'You are here';
-
-  @override
-  String get tooFarFromFarm => 'You seem far from this farm';
-
-  @override
-  String get confirmCheckIn => 'Confirm check-in';
-
-  @override
-  String get checkedIn => 'Checked in';
 
   @override
   String get interactions => 'Leads';
@@ -606,28 +383,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noInteractions => 'No leads yet';
 
   @override
-  String get interactionNotes => 'Notes';
-
-  @override
   String get saveInteraction => 'Save lead';
 
   @override
   String get farmInvitations => 'Farm invitations';
 
   @override
-  String get noInvitations => 'No invitations';
-
-  @override
   String get accept => 'Accept';
 
   @override
-  String get decline => 'Decline';
-
-  @override
   String get passwordResetRequests => 'Password reset requests';
-
-  @override
-  String get noPendingResets => 'No pending requests';
 
   @override
   String get approve => 'Approve';
@@ -642,28 +407,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rejected => 'Rejected';
 
   @override
-  String get indiaMap => 'India map';
-
-  @override
-  String get fullscreenMap => 'Fullscreen map';
-
-  @override
   String get zoomIn => 'Zoom in';
 
   @override
   String get zoomOut => 'Zoom out';
-
-  @override
-  String get welcomeSplash => 'Shine Gold';
-
-  @override
-  String get welcomeTagline => 'Organic Agro Invention';
-
-  @override
-  String get getStarted => 'Get started';
-
-  @override
-  String get formRequired => 'Please fill required fields';
 
   @override
   String get photo => 'Photo';
@@ -684,13 +431,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stopRecording => 'Stop recording';
 
   @override
-  String get playAudio => 'Play';
-
-  @override
   String get notes => 'Notes';
-
-  @override
-  String get remarks => 'Remarks';
 
   @override
   String get date => 'Date';
@@ -705,19 +446,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yesterday => 'Yesterday';
 
   @override
-  String get thisWeek => 'This week';
-
-  @override
-  String get thisMonth => 'This month';
-
-  @override
   String get name => 'Name';
 
   @override
   String get phone => 'Phone';
-
-  @override
-  String get email => 'Email';
 
   @override
   String get role => 'Role';
@@ -732,22 +464,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get details => 'Details';
 
   @override
-  String get overview => 'Overview';
-
-  @override
   String get history => 'History';
 
   @override
   String get actions => 'Actions';
-
-  @override
-  String get permissionDenied => 'Permission denied';
-
-  @override
-  String get locationPermissionNeeded => 'Location permission is needed';
-
-  @override
-  String get openSettings => 'Open settings';
 
   @override
   String get offline => 'Offline';
@@ -812,9 +532,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get healthUrgentVisit => 'Visit urgently';
 
   @override
-  String get filterNearby => 'Nearby';
-
-  @override
   String get filterRecentlyVisited => 'Recently visited';
 
   @override
@@ -843,19 +560,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seeAll => 'See all';
 
   @override
-  String get emptyStateHint => 'Pull to refresh or try again later';
-
-  @override
-  String get adminProfile => 'Admin profile';
-
-  @override
-  String get executiveProfile => 'Executive profile';
-
-  @override
   String get account => 'Account';
-
-  @override
-  String get security => 'Security';
 
   @override
   String get notifications => 'Notifications';
@@ -873,97 +578,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordTooShort => 'Use at least 6 characters';
 
   @override
-  String get selectLanguage => 'Select language';
-
-  @override
-  String get languageUpdated => 'Language updated';
-
-  @override
-  String withinRadiusEmptyClosest(String radius, String km) {
-    return 'No farms within $radius km. Closest farm is $km km away.';
-  }
-
-  @override
   String get nearbyFarmsWithinKm => 'Farms within 25 km while travelling';
-
-  @override
-  String get tapPhotoToUpdate => 'Tap your photo above to update it';
 
   @override
   String get contactDetails => 'Your details';
 
   @override
-  String get employeeIdLabel => 'Employee ID';
-
-  @override
   String get adminApprovesPassword => 'The admin approves it';
-
-  @override
-  String get resetApprovedSetPassword =>
-      'Your reset was approved. Set a new password below.';
 
   @override
   String get waitingAdminApproval =>
       'Your request is sent. You can close the app and come back here once the admin has approved it.';
 
   @override
-  String get requestResetSteps =>
-      '1. Request a password reset\n2. Super admin approves (no temporary password)\n3. Set your new password here';
-
-  @override
   String get sending => 'Sending…';
-
-  @override
-  String get requestAlreadyPending => 'Request already pending';
 
   @override
   String get requestPasswordReset => 'Ask for a new password';
 
   @override
-  String get enterNewPassword => 'Enter a new password';
-
-  @override
-  String get confirmYourPassword => 'Confirm your new password';
-
-  @override
-  String get requestSentToAdmin =>
-      'Request sent to admin. After they approve, you can set your new password here.';
-
-  @override
-  String get adminMustApprove => 'Admin must approve your reset request first.';
-
-  @override
   String get updateHomeLocation => 'Update home location';
-
-  @override
-  String get pinReady => 'Pin ready — tap Save';
-
-  @override
-  String get addressNotFound =>
-      'Couldn\'t find that address. Add city or PIN and try again.';
-
-  @override
-  String get gettingCurrentLocation => 'Getting current location…';
 
   @override
   String get couldNotGetLocation =>
       'Could not find where you are. Turn on location, or search for the place.';
-
-  @override
-  String get currentLocationReady => 'Current location ready — tap Save';
-
-  @override
-  String get locateBeforeSaving =>
-      'Locate or fetch current location before saving';
-
-  @override
-  String pinLabel(String lat, String lng) {
-    return 'Pin · $lat, $lng';
-  }
-
-  @override
-  String get weUseGps =>
-      'We\'ll use your phone GPS and fill the address automatically.';
 
   @override
   String get syncHarvestReminders => 'Harvest reminders';
@@ -974,9 +612,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get couldNotSyncReminders =>
       'Could not get the reminders. Check your signal and try again.';
-
-  @override
-  String get noUpcomingHarvests => 'No upcoming harvests in the next 90 days.';
 
   @override
   String harvestRemindersScheduledTest(int count) {
@@ -991,18 +626,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get oneHarvestReminderTest =>
-      '1 harvest reminder scheduled. Test notification sent.';
-
-  @override
-  String get welcomeFieldIntelligence =>
-      'Field intelligence for a greener harvest';
-
-  @override
   String get checkingSession => 'Opening your account…';
-
-  @override
-  String get tapToContinue => 'Tap anywhere to continue';
 
   @override
   String get stillConnecting => 'The signal is weak. This can take a minute.';
@@ -1012,112 +636,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'Whose password is it? Your admin has to approve the change.';
 
   @override
-  String get requestAdminApproval =>
-      'Request admin approval to reset your password.';
-
-  @override
-  String get requestWithAdmin => 'Your request is with the super admin.';
-
-  @override
-  String get adminApprovedChoose =>
-      'Admin approved your reset. Choose a new password.';
-
-  @override
-  String get continueButton => 'Continue';
-
-  @override
   String get change => 'Change';
-
-  @override
-  String get statusPendingApproval => 'Status: Pending approval';
 
   @override
   String get adminNotApprovedYet =>
       'Not approved yet. Call your admin if it is urgent.';
 
   @override
-  String get statusApproved => 'Status: Approved';
-
-  @override
-  String get setNewPasswordNoLogin =>
-      'You can set a new password now. No login or temporary password needed.';
-
-  @override
   String get requestPasswordResetButton => 'Ask the admin';
-
-  @override
-  String get refreshStatusButton => 'Refresh status';
 
   @override
   String get passwordUpdatedSignIn =>
       'Password changed. Sign in with the new one.';
 
   @override
-  String get enterYourEmployeeId => 'Enter your employee ID.';
-
-  @override
-  String get shineGoldOverview => 'Shine Gold overview';
-
-  @override
   String get operations => 'Operations';
-
-  @override
-  String get registeredFarms => 'REGISTERED FARMS';
-
-  @override
-  String get activeFarmsInNetwork => 'Active farms in the network';
-
-  @override
-  String get fieldExecutives => 'FIELD EXECUTIVES';
-
-  @override
-  String get teamMembersOnGround => 'Team members on ground';
-
-  @override
-  String get visitsLogged => 'VISITS LOGGED';
-
-  @override
-  String get completedAndOngoingVisits => 'Completed & ongoing visits';
-
-  @override
-  String get combinedFarmAcreage => 'Combined farm acreage';
-
-  @override
-  String get farmersOnboardedLabel => 'FARMERS ONBOARDED';
-
-  @override
-  String get newFarmersThisSeason => 'New farmers this season';
 
   @override
   String get fieldTeam => 'Field team';
 
   @override
-  String xMembers(int count) {
-    return '$count members';
-  }
-
-  @override
-  String xVisits(int count) {
-    return '$count visits';
-  }
-
-  @override
   String get createFarm => 'Create farm';
 
   @override
-  String xFarmsTotal(int count) {
-    return '$count farms total';
-  }
-
-  @override
-  String get searchFarmsEllipsis => 'Search farms...';
-
-  @override
   String get addExecutive => 'Add executive';
-
-  @override
-  String get addressPinLocateInfo =>
-      'Address + PIN must Locate successfully so home GPS is stored.';
 
   @override
   String get createExecutive => 'Create executive';
@@ -1141,9 +683,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterValidMobileNumber => 'Enter a valid 10-digit mobile number';
 
   @override
-  String get startTypingToSearch => 'Start typing to search address';
-
-  @override
   String get addressRequired => 'Address is required';
 
   @override
@@ -1154,13 +693,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get includeLocalityCity => 'Include locality and city';
 
   @override
-  String get pinCode => 'PIN code';
-
-  @override
-  String get autoFilledFromSuggestion =>
-      'Auto-filled from suggestion when possible';
-
-  @override
   String get pinCodeRequired => 'PIN code is required';
 
   @override
@@ -1168,22 +700,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enterValidIndianPin => 'Enter a valid Indian PIN code';
-
-  @override
-  String get homeGpsPinRequired => 'Home GPS pin (required)';
-
-  @override
-  String get tapLocateAfterAddress =>
-      'Tap Locate after entering address + PIN. Create stays blocked until the pin is verified.';
-
-  @override
-  String get locateAndVerifyAddress => 'Locate & verify address';
-
-  @override
-  String get reVerifyAddress => 'Re-verify address';
-
-  @override
-  String get verified => 'Verified';
 
   @override
   String get atLeast6Characters => 'At least 6 characters';
@@ -1196,16 +712,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get executiveCreated => 'Executive created successfully';
-
-  @override
-  String executiveCreatedWithId(String id) {
-    return 'Executive created — ID: $id';
-  }
-
-  @override
-  String xOfYExecutives(int filtered, int total) {
-    return '$filtered of $total executives';
-  }
 
   @override
   String get searchByNameIdMobile => 'Search by name, ID, or mobile...';
@@ -1223,51 +729,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tryDifferentSearch => 'Try a different search term';
 
   @override
-  String get addressCouldNotVerify =>
-      'Address could not be verified on the map. Improve address/PIN, tap Locate, then create again.';
-
-  @override
-  String get couldNotVerifyAddress =>
-      'Couldn\'t verify this address. Add clearer area/city + correct PIN, then try again.';
-
-  @override
-  String get locateBeforeCreating => 'Locate & verify address before creating';
-
-  @override
-  String get enterAddressFirst => 'Enter an address first';
-
-  @override
-  String get enterPinFirst => 'Enter the 6-digit PIN code first';
-
-  @override
-  String get pinMustBe6Digits => 'PIN code must be a 6-digit number';
-
-  @override
-  String fieldExecutiveId(String id) {
-    return 'Field Executive · $id';
-  }
-
-  @override
   String get assignedFarms => 'Assigned farms';
-
-  @override
-  String xFarms(int count) {
-    return '$count farms';
-  }
 
   @override
   String get noFarmsAssigned => 'No farms assigned yet';
 
   @override
   String get visitHistory => 'Visit history';
-
-  @override
-  String xRecords(int count) {
-    return '$count records';
-  }
-
-  @override
-  String get searchVisitsByFarm => 'Search visits by farm name...';
 
   @override
   String get all => 'All';
@@ -1282,9 +750,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get executiveHasNoVisits => 'This executive has no visit records';
 
   @override
-  String get tryDifferentFarmName => 'Try a different farm name';
-
-  @override
   String get unblockExecutive => 'Unblock executive';
 
   @override
@@ -1292,24 +757,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get total => 'Total';
-
-  @override
-  String get onboardingCoverage => 'Onboarding coverage';
-
-  @override
-  String oneFarmOnboarded(String acres) {
-    return '1 farm onboarded · $acres acres';
-  }
-
-  @override
-  String xFarmsOnboarded(int count, String acres) {
-    return '$count farms onboarded · $acres acres';
-  }
-
-  @override
-  String xMinOnSite(int minutes) {
-    return '$minutes min on site';
-  }
 
   @override
   String get male => 'Male';
@@ -1332,30 +779,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notVisitedYet => 'Not visited yet';
 
   @override
-  String xScheduled(int count) {
-    return '$count scheduled';
-  }
-
-  @override
-  String get searchHarvestsByCrop => 'Search harvests by farm or crop...';
-
-  @override
-  String harvestsOnDate(int day, int month, int year) {
-    return 'Harvests on $day/$month/$year';
-  }
-
-  @override
-  String get noHarvests => 'No harvests';
-
-  @override
-  String get nothingScheduledDate => 'Nothing scheduled for this date';
-
-  @override
-  String xOfYFarmers(int filtered, int total) {
-    return '$filtered of $total farmers';
-  }
-
-  @override
   String get searchFarmersFarms => 'Search farmers, farms, or location...';
 
   @override
@@ -1371,65 +794,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get age => 'Age';
 
   @override
-  String xYears(int age) {
-    return '$age years';
-  }
-
-  @override
-  String get linkedFarms => 'Linked Farms';
-
-  @override
-  String get noFarmLinked => 'No farm linked to this farmer yet.';
-
-  @override
-  String cropLabel(String crop) {
-    return 'Crop: $crop';
-  }
-
-  @override
-  String get cropNotSet => 'Crop not set';
-
-  @override
-  String get oneFarm => '1 farm';
-
-  @override
-  String get farmsNearYouLabel => 'Farms Near You';
-
-  @override
-  String withinKmUpdates3min(String km) {
-    return 'Within $km km · updates every 3 min';
-  }
-
-  @override
-  String get refreshNow => 'Refresh now';
-
-  @override
-  String get locationActive => 'Location active';
-
-  @override
-  String get usingYourHomeLocation => 'Using your home location';
-
-  @override
-  String get gettingLocation => 'Getting location…';
-
-  @override
-  String get waitingForGpsFix => 'Waiting for GPS fix';
-
-  @override
-  String get locationNeeded => 'Location needed';
-
-  @override
   String get live => 'Live';
-
-  @override
-  String updatedTime(String time) {
-    return 'Updated $time';
-  }
-
-  @override
-  String latLngLabel(String lat, String lng) {
-    return 'Lat $lat, Lng $lng';
-  }
 
   @override
   String noFarmsWithinKmLocation(String km) {
@@ -1442,83 +807,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String viewAllXNearbyFarms(int count) {
-    return 'View all $count nearby farms';
-  }
-
-  @override
-  String get openFullMapList => 'Open full map list';
-
-  @override
   String get noFarmsNearbyTitle => 'No farms nearby';
-
-  @override
-  String get noFarmsFoundNearPosition =>
-      'No farms found near your current position yet.';
-
-  @override
-  String closestFarmOutsideRadius(String km, String radius) {
-    return 'Closest farm is $km km away (outside the $radius km radius).';
-  }
-
-  @override
-  String get reviewPasswordResetRequests =>
-      'Review executive password-reset requests. Approve so they can set a new password themselves.';
 
   @override
   String get pending => 'Pending';
 
   @override
-  String get allRequests => 'All';
-
-  @override
-  String get couldNotLoadRequests => 'Could not load requests';
-
-  @override
   String get noPendingRequests => 'No pending requests';
-
-  @override
-  String get noResetRequestsYet => 'No reset requests yet';
-
-  @override
-  String get requestsAppearHere =>
-      'Requests from the forgot-password screen will appear here.';
-
-  @override
-  String get approvedPendingShow =>
-      'Approved and pending requests will show in this list.';
 
   @override
   String get approvePasswordResetQuestion => 'Approve password reset?';
 
   @override
-  String allowUserSetPassword(String name, String id) {
-    return 'Allow $name ($id) to set a new password from their profile. You will not set a temporary password.';
-  }
-
-  @override
-  String approvedUserCanSet(String id) {
-    return 'Approved — $id can now set a new password';
-  }
-
-  @override
-  String requestedDate(String date) {
-    return 'Requested $date';
-  }
-
-  @override
   String superAdminId(String id) {
     return 'Super admin · $id';
   }
-
-  @override
-  String get tapPhotoToUpdateIt => 'Tap your photo above to update it';
-
-  @override
-  String get editMobileNumber => 'Edit Mobile Number';
-
-  @override
-  String get updateContactNumber => 'Update your contact number';
 
   @override
   String get saveMobileNumber => 'Save number';
@@ -1531,12 +834,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mobileNumberUpdated => 'Mobile number updated';
-
-  @override
-  String get editOfficeAddress => 'Edit Office Address';
-
-  @override
-  String get updateAdminAddress => 'Update your administrator address';
 
   @override
   String get saveAddress => 'Save address';
@@ -1554,25 +851,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseNewPassword => 'Choose your new password';
 
   @override
-  String get passwordMustBe6CharsLong =>
-      'Password must be at least 6 characters';
-
-  @override
-  String get confirmNewPasswordPrompt => 'Confirm your new password';
-
-  @override
-  String get passwordsDoNotMatchError => 'Passwords do not match';
-
-  @override
-  String get passwordChangedSuccessfully => 'Password changed successfully';
-
-  @override
-  String get superAdministrator => 'Super Administrator';
-
-  @override
-  String get managingShineGold => 'Managing Shine Gold operations';
-
-  @override
   String get goodMorning => 'Good morning';
 
   @override
@@ -1582,40 +860,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodEvening => 'Good evening';
 
   @override
-  String hiName(String name) {
-    return 'Hi, $name';
-  }
-
-  @override
   String get recordConversations =>
       'Farmers who may join, and when to call them';
 
   @override
   String get farmsYouOnboarded => 'Farms you onboarded';
-
-  @override
-  String get noFarmsOnboardedYet => 'No farms onboarded yet';
-
-  @override
-  String get farmsFromOnboardTab =>
-      'Farms you add from the Onboard tab will show here';
-
-  @override
-  String moreOnboardedFarms(int count) {
-    return '+$count more onboarded farms';
-  }
-
-  @override
-  String get noPriorityFarms => 'No priority farms';
-
-  @override
-  String get pendingVisitsToday => 'Pending visits for today will show up here';
-
-  @override
-  String get farmsForToday => 'Farms for today';
-
-  @override
-  String get tapToViewDetails => 'Tap to view details';
 
   @override
   String get harvest => 'Harvest';
@@ -1644,15 +893,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get apply => 'Apply';
 
   @override
-  String get nearbyFirst => 'Nearby first';
-
-  @override
-  String get farthestFirst => 'Farthest first';
-
-  @override
-  String get nameAZ => 'Name A-Z';
-
-  @override
   String get searchFarmFarmerMobile => 'Search farm, farmer or mobile';
 
   @override
@@ -1660,9 +900,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearFilters => 'Clear filters';
-
-  @override
-  String get nearbyFarmsTitle => 'Nearby Farms';
 
   @override
   String unassignedFarmsWithinKm(int count) {
@@ -1683,28 +920,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Unassigned farms within 70 km of your home location will appear here. Set your home location in Profile if needed.';
 
   @override
-  String farmerPrefix(String name) {
-    return 'Farmer: $name';
-  }
-
-  @override
-  String kmAwayLabel(String km) {
-    return '$km km away';
-  }
-
-  @override
   String get acceptAssignment => 'Accept farm';
-
-  @override
-  String farmAddedToYourFarms(String farmName) {
-    return '$farmName added to your farms';
-  }
-
-  @override
-  String get farmSummary => 'Farm Summary';
-
-  @override
-  String get harvestInformation => 'Harvest Information';
 
   @override
   String get setHarvestDate => 'Set harvest date';
@@ -1713,34 +929,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get type => 'Type';
 
   @override
-  String get harvestStatusLabel => 'Harvest Status';
-
-  @override
   String get updateHarvestDate => 'Update harvest date';
 
   @override
-  String get updating => 'Updating…';
-
-  @override
-  String get harvestDateHistory => 'Harvest date history';
-
-  @override
-  String get byLabel => 'By';
-
-  @override
   String get mapLabel => 'Map';
-
-  @override
-  String get farmPhotosLabel => 'Farm Photos';
 
   @override
   String get noVisitsRecordedYet => 'No visits recorded yet';
 
   @override
   String get continueVisit => 'Continue visit';
-
-  @override
-  String get updateHarvestDateTitle => 'Update harvest date';
 
   @override
   String currentHarvestDate(String date) {
@@ -1776,11 +974,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noMobileNumber => 'No mobile number';
 
   @override
-  String aadharPrefix(String number) {
-    return 'Aadhar: $number';
-  }
-
-  @override
   String get assignExecutives => 'Assign executives';
 
   @override
@@ -1800,19 +993,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get executivesLabel => 'Executives';
 
   @override
-  String get executiveLabel => 'Executive';
-
-  @override
   String get farmVisit => 'Farm Visit';
 
   @override
-  String get startLabel => 'Start';
-
-  @override
   String get reportLabel => 'Report';
-
-  @override
-  String get mediaLabel => 'Media';
 
   @override
   String get offlineAnswersStayOnDevice =>
@@ -1820,10 +1004,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startVisitButton => 'Start visit';
-
-  @override
-  String get checkinRecordsTimeLocation =>
-      'Check-in records your time and location. You will then complete the field visit report.';
 
   @override
   String get continueToMedia => 'Next: photos';
@@ -1842,19 +1022,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewVisit => 'Check and send';
 
   @override
-  String get reportFields => 'Report fields';
-
-  @override
-  String requiredFieldsCount(int answered, int required) {
-    return '$answered / $required required';
-  }
-
-  @override
-  String photosAttachedCount(int count) {
-    return '$count attached';
-  }
-
-  @override
   String get voiceNote => 'Voice note';
 
   @override
@@ -1867,33 +1034,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get submitVisit => 'Send visit';
 
   @override
-  String get requiredFieldNeedsAnswer =>
-      '1 required field still needs your answer';
-
-  @override
-  String requiredFieldsNeedAnswers(int count) {
-    return '$count required fields still need your answers';
-  }
-
-  @override
-  String get requiredFieldNeedAnswerBelow =>
-      '1 required field needs your answer below';
-
-  @override
-  String requiredFieldsNeedAnswersBelow(int count) {
-    return '$count required fields need your answers below';
-  }
-
-  @override
-  String get voiceNoteMarked => 'Voice note marked';
-
-  @override
   String get voiceNoteAutoSaved =>
       'Voice note saved. It reached the 2:30 limit.';
-
-  @override
-  String get offlineModeSyncLater =>
-      'Offline mode — visit will sync when internet returns';
 
   @override
   String get noInternetFarmNotCached =>
@@ -1904,35 +1046,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'No signal, and the visit form is not on this phone yet. Do one visit with signal first.';
 
   @override
-  String couldNotCancelVisit(String error) {
-    return 'Could not cancel visit: $error';
-  }
-
-  @override
   String get microphonePermissionRequired =>
       'Turn on the microphone for Shine Gold in Settings to record.';
 
   @override
-  String couldNotStartRecording(String error) {
-    return 'Could not start recording: $error';
-  }
-
-  @override
-  String couldNotStopRecording(String error) {
-    return 'Could not stop recording: $error';
-  }
-
-  @override
   String get voiceSavedLocallyWillUpload =>
       'Voice note saved on this phone. It goes when you have signal.';
-
-  @override
-  String voiceUploadFailed(String error) {
-    return 'Voice upload failed: $error';
-  }
-
-  @override
-  String get maximum5PhotosAllowed => 'Maximum 5 photos allowed';
 
   @override
   String get visitSubmittedSuccessfully => 'Visit sent';
@@ -1942,27 +1061,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Visit saved on this phone. It goes when you have signal.';
 
   @override
-  String get myVisitsTitle => 'My Visits';
-
-  @override
-  String visitRecordsCount(int count) {
-    return '$count visit records';
-  }
-
-  @override
-  String visitsWaitingToSync(int count, int pending) {
-    return '$count visits · $pending waiting to sync';
-  }
-
-  @override
-  String get syncingOfflineVisits =>
-      'Syncing offline visits — this can take a few minutes on a slow connection…';
-
-  @override
   String get searchByFarmName => 'Search by farm name';
-
-  @override
-  String get allLabel => 'All';
 
   @override
   String get ongoingLabel => 'Ongoing';
@@ -1975,37 +1074,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Open a farm and tap Start visit. Your visits are listed here.';
 
   @override
-  String get offlineVisitSyncedSingular => '1 offline visit synced';
-
-  @override
-  String offlineVisitsSyncedPlural(int count) {
-    return '$count offline visits synced';
-  }
-
-  @override
   String get stillOfflineSyncRetryLater =>
       'No signal yet. The visits stay on this phone and go later.';
-
-  @override
-  String get nothingWaitingToSync => 'Nothing waiting to sync';
-
-  @override
-  String get savedOnDeviceTapToSync => 'Saved on this device · tap to sync now';
-
-  @override
-  String get onboardFarmTitle => 'Onboard farm';
-
-  @override
-  String get farmCreated => 'Farm Created!';
-
-  @override
-  String get farmOnboardedExclaim => 'Farm Onboarded!';
-
-  @override
-  String get farmAddedSuccessfully => 'The farm has been added successfully.';
-
-  @override
-  String get viewDashboard => 'View dashboard';
 
   @override
   String get onboardAnother => 'Onboard another farm';
@@ -2021,14 +1091,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get markFarmBoundaryOnMap => 'Mark the land on the map';
-
-  @override
-  String get yourCurrentGpsShown =>
-      'Your current GPS is shown on the map — tap the button to mark boundary pins';
-
-  @override
-  String get waitingForGpsEnableLocation =>
-      'Waiting for GPS… enable location to center the map on you';
 
   @override
   String get locationAddressOptional => 'Address (optional)';
@@ -2080,39 +1142,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get numberOfPlantsInput => 'Number of plants';
 
   @override
-  String get totalPlantsOnFarm => 'Total plants on this farm';
-
-  @override
-  String get farmPhotosSectionLabel => 'Farm Photos';
-
-  @override
-  String get addPhotoLabel => 'Add photo';
-
-  @override
-  String get tapPhotoToReplace => 'Tap a photo to replace it, or use Remove.';
-
-  @override
-  String optionalAddPhotos(int max) {
-    return 'Optional — add up to $max photos (camera or gallery)';
-  }
-
-  @override
-  String get farmerNameInput => 'Farmer name';
-
-  @override
-  String get mobileNumberInput => 'Mobile Number';
-
-  @override
   String get aadharNumberInput => 'Aadhaar number';
-
-  @override
-  String get aadharHint => '12-digit Aadhar';
-
-  @override
-  String get genderInput => 'Gender';
-
-  @override
-  String get ageInput => 'Age';
 
   @override
   String get enterFarmName => 'Enter the farm name';
@@ -2130,9 +1160,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterFarmerName => 'Enter the farmer\'s name';
 
   @override
-  String get enterFarmerMobile => 'Enter farmer mobile number';
-
-  @override
   String get enterValid12DigitAadhar =>
       'Enter all 12 digits of the Aadhaar number';
 
@@ -2143,120 +1170,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterValidFarmerAge => 'Enter the farmer\'s age';
 
   @override
-  String get enterHarvestTypeOnFarmDetails =>
-      'Enter harvest type on the farm details step';
-
-  @override
-  String get farmBoundaryRequiredGoBack =>
-      'Farm boundary is required. Go back and mark the boundary.';
-
-  @override
   String get farmCreatedSuccessfully => 'Farm added';
-
-  @override
-  String maximumPhotosAllowed(int max) {
-    return 'Maximum $max photos allowed';
-  }
-
-  @override
-  String get removeLabel => 'Remove';
 
   @override
   String get youMustBeSignedInToOnboard =>
       'You must be signed in to onboard a farm.';
 
   @override
-  String get selectFarmBoundary => 'Select Farm Boundary';
-
-  @override
   String get recenterOnMyLocation => 'Go to where I am';
-
-  @override
-  String get showIndia => 'Show India';
 
   @override
   String get searchVillageDistrict => 'Search village or town';
 
   @override
-  String get farmBoundaryStatus => 'Farm boundary — status';
-
-  @override
-  String get tapMapToDropBoundary => 'Tap the map to drop boundary corners';
-
-  @override
-  String get boundaryPinsLabel => 'Boundary pins';
-
-  @override
-  String pinsPlaced(int pins, String acres) {
-    return '$pins pins · $acres acres';
-  }
-
-  @override
-  String minPinsRequired(int pins) {
-    return '$pins of 3 minimum pins placed';
-  }
-
-  @override
   String get tapMapAtEachCorner => 'Tap each corner of the land.';
-
-  @override
-  String get gpsLocationLabel => 'GPS location';
-
-  @override
-  String get gettingFix => 'Getting a fix…';
-
-  @override
-  String get noGpsFixYet => 'No GPS fix yet.';
-
-  @override
-  String fixOutsideIndia(String lat, String lng) {
-    return 'Fix is outside India ($lat, $lng).';
-  }
-
-  @override
-  String get gpsOptionalCanPinManually =>
-      'GPS is optional here — you can still pin the boundary manually. Tap Recenter to retry.';
-
-  @override
-  String get addressLookup => 'Address lookup';
-
-  @override
-  String get noAddressFound => 'No address found for this location.';
-
-  @override
-  String get notLookedUpYet => 'Not looked up yet.';
-
-  @override
-  String get addressOptionalNeverBlocks =>
-      'Optional — you can type the address on the previous screen. This never blocks Confirm.';
-
-  @override
-  String get locationSearchLabel => 'Location search';
-
-  @override
-  String get searchOptionalPinDirectly =>
-      'Search is optional — pin the boundary directly on the map.';
-
-  @override
-  String get bluePinYourGps =>
-      'Blue pin = your GPS. Tap the map to drop boundary corners around the farm.';
-
-  @override
-  String get tapMapToDropPinsIndia =>
-      'Tap the map to drop pins around your farm boundary (India only)';
-
-  @override
-  String pinsCount(int count) {
-    return '$count pins';
-  }
-
-  @override
-  String acresDisplay(String acres) {
-    return '$acres acres';
-  }
-
-  @override
-  String get min3Pins => 'Min 3 pins';
 
   @override
   String get undoLabel => 'Undo';
@@ -2328,6 +1255,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeNotKnown => 'We do not know where you are';
+
+  @override
+  String get errorOffline =>
+      'No connection to Shine Gold. Check your signal and try again.';
+
+  @override
+  String get errorSignInAgain => 'Log in again to continue.';
+
+  @override
+  String get errorServer =>
+      'Shine Gold is not answering right now. Try again in a minute.';
+
+  @override
+  String get errorCheckDetails =>
+      'Something in the form is not right. Check it and try again.';
+
+  @override
+  String get errorNotAllowed => 'Your account cannot do this. Ask your admin.';
+
+  @override
+  String get errorGone => 'This is no longer there. Pull down to refresh.';
+
+  @override
+  String get errorChangedMeanwhile =>
+      'Someone changed this meanwhile. Pull down to refresh, then try again.';
+
+  @override
+  String get errorUnknown => 'That did not work. Try again.';
+
+  @override
+  String harvestReminderTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Harvest in $count days',
+      one: 'Harvest tomorrow',
+      zero: 'Harvest today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderTestTitle => 'Harvest reminders work';
+
+  @override
+  String get reminderTestBody =>
+      'A message like this comes 5 days before each harvest.';
+
+  @override
+  String get farmerNoName => 'Name not known';
 
   @override
   String get executivesUpdated => 'Executives updated';
@@ -2951,10 +1928,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'WhatsApp did not open. Check that it is installed.';
 
   @override
-  String get whatsAppBadNumber =>
-      'This phone number does not work with WhatsApp.';
-
-  @override
   String get searchEverything => 'Search everything';
 
   @override
@@ -2983,24 +1956,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirmBoundaryButton => 'Save boundary';
 
   @override
-  String addMorePins(int count, String plural) {
-    return 'Add $count more pin$plural';
-  }
-
-  @override
-  String get turnOnLocationToOpenMap =>
-      'Turn on location to open the map at your current position.';
-
-  @override
   String get farmBoundaryMustBeInIndia => 'The land must be inside India.';
-
-  @override
-  String get couldNotGetGpsEnableLocation =>
-      'Could not get GPS. Enable location and try again.';
-
-  @override
-  String get gpsOutsideIndiaSearchVillage =>
-      'Your GPS is outside India. Open the boundary map and search the farm village.';
 
   @override
   String get yourGpsOutsideIndiaSearch =>
@@ -3016,16 +1972,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureProspectFarmerDetails => 'A farmer who may join';
 
   @override
-  String get phoneNumberInput => 'Phone number';
-
-  @override
   String get landLocationInput => 'Where is the land?';
 
   @override
   String get landLocationHint => 'Village, mandal';
-
-  @override
-  String get acresInput => 'Acres';
 
   @override
   String get currentCropInput => 'Current crop';
@@ -3037,40 +1987,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planningToTake => 'When do they want to start?';
 
   @override
-  String monthSingular(int count) {
-    return '$count month';
-  }
-
-  @override
-  String monthPlural(int count) {
-    return '$count months';
-  }
-
-  @override
-  String moLabel(int count) {
-    return '$count mo';
-  }
-
-  @override
   String get onboardingStatusLabel => 'How ready are they?';
-
-  @override
-  String get farmerReadyForOnboarding => 'Farmer is ready for onboarding soon';
-
-  @override
-  String get needsMoreTime => 'Needs more time before deciding';
-
-  @override
-  String get stillEvaluating => 'Still evaluating or undecided';
 
   @override
   String get notesOptionalInput => 'Notes (optional)';
 
   @override
   String get saveChanges => 'Save changes';
-
-  @override
-  String get saveInteractionButton => 'Save interaction';
 
   @override
   String get enterTheCropName => 'Enter the crop name';
@@ -3082,58 +2005,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get interactionSaved => 'Lead saved';
 
   @override
-  String get enterValidPhoneNumber => 'Enter a valid phone number';
-
-  @override
-  String get enterAcres => 'Enter acres';
-
-  @override
   String get selectACrop => 'Select a crop';
 
   @override
-  String get interactionsTitle => 'Interactions';
-
-  @override
-  String prospectConversationsCount(int count, String plural) {
-    return '$count prospect conversation$plural';
-  }
-
-  @override
   String get searchNamePhoneLocation => 'Name, phone or village';
-
-  @override
-  String get noInteractionsYetTitle => 'No interactions yet';
 
   @override
   String get logConversationsWithFarmers =>
       'Met a farmer who may join? Add them here so you remember to call.';
 
   @override
-  String get recordButton => 'Record';
-
-  @override
-  String get visitReportTitle => 'Visit Report';
-
-  @override
   String get pdfLabel => 'PDF';
 
   @override
-  String get savingPdf => 'Saving…';
-
-  @override
-  String get downloadPDFButton => 'Download PDF';
-
-  @override
   String get preparingPdf => 'Making the PDF…';
-
-  @override
-  String get downloadReportPdf => 'Download report PDF';
-
-  @override
-  String get reportPdfReadyToShare => 'Report PDF ready to share/save';
-
-  @override
-  String get fieldReportTitle => 'Field Report';
 
   @override
   String get noStructuredReportAnswers =>
@@ -3141,9 +2026,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get additionalNotesLabel => 'Additional notes';
-
-  @override
-  String get voiceNoteTitle => 'Voice Note';
 
   @override
   String get voiceNoteRecordedButNotAvailable =>
@@ -3155,74 +2037,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get executiveFieldLabel => 'Executive';
-
-  @override
-  String get checkInLabel => 'Check-in';
-
-  @override
-  String get checkOutLabel => 'Check-out';
-
-  @override
-  String get durationLabel => 'Duration';
-
-  @override
-  String get fetchingPhotosAssemblingPdf =>
-      'Fetching photos and assembling your PDF — this can take a few minutes…';
-
-  @override
-  String get yourCoverage => 'YOUR COVERAGE';
-
-  @override
-  String get networkOverview => 'Network Overview';
-
-  @override
-  String get acrossAllFieldOperations => 'Across all field operations';
-
-  @override
-  String get totalFieldVisitsLogged => 'Total field visits logged';
-
-  @override
-  String get fieldActivity => 'Field activity';
-
-  @override
   String get harvestSoon => 'Harvest soon';
 
   @override
-  String get farmNetworkIndia => 'Farm Network — India';
-
-  @override
-  String get pinchToZoomHint =>
-      'Pinch to zoom · drag to pan · tap a pin for farm details';
-
-  @override
   String get viewFarmDetails => 'View farm';
-
-  @override
-  String get indiaFarmMap => 'India farm map';
-
-  @override
-  String get fullScreenMap => 'Full screen map';
-
-  @override
-  String get resetView => 'Reset view';
-
-  @override
-  String get statesLabel => 'States';
-
-  @override
-  String get contactAndIdentity => 'Contact & Identity';
-
-  @override
-  String get verifiedAdministrator => 'Verified Administrator';
-
-  @override
-  String get fullAccessFarmsTeam => 'Full access to farms, team & harvest data';
-
-  @override
-  String visitsCount(int count) {
-    return '$count visits';
-  }
 
   @override
   String farmsCount(int count) {
@@ -3230,40 +2048,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String recordsCount(int count) {
-    return '$count records';
-  }
-
-  @override
-  String minOnSite(int count) {
-    return '$count min on site';
-  }
-
-  @override
-  String get onboardFarmTitleCase => 'Onboard Farm';
-
-  @override
   String get photosLabel => 'Photos';
-
-  @override
-  String get copyReport => 'Copy report';
-
-  @override
-  String get reportCopied => 'Report copied';
-
-  @override
-  String get couldNotOpenDialer => 'Could not open phone dialer';
-
-  @override
-  String get couldNotOpenWhatsApp => 'Could not open WhatsApp';
 
   @override
   String tapToRecordMax(String max) {
     return 'Tap to record (max $max)';
   }
-
-  @override
-  String get acresLower => 'acres';
 
   @override
   String get cropCotton => 'Cotton';
@@ -3305,28 +2095,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancelledLabel => 'Cancelled';
 
   @override
-  String get checkingLabel => 'Checking';
-
-  @override
-  String get degradedLabel => 'Degraded';
-
-  @override
-  String get failedLabel => 'Failed';
-
-  @override
-  String get allChecksPassed => 'All checks passed';
-
-  @override
-  String get visitCompletedEvent => 'Visit completed';
-
-  @override
-  String get voiceNoteAdded => 'Voice note added';
-
-  @override
   String get visitedBy => 'Visited by';
-
-  @override
-  String get viewFullReport => 'View full report';
 
   @override
   String get visitReportNotFound => 'This visit report was not found.';
@@ -3337,23 +2106,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String assignedLabel(String names) {
-    return 'Assigned: $names';
-  }
-
-  @override
-  String harvestDateType(String date, String type) {
-    return 'Harvest $date · $type';
-  }
-
-  @override
   String harvestDateOnly(String date) {
     return 'Harvest $date';
-  }
-
-  @override
-  String farmerLabel(String name) {
-    return 'Farmer: $name';
   }
 
   @override
@@ -3365,59 +2119,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get findingAddress => 'Finding address…';
 
   @override
-  String get suggestionSelected => 'Suggestion selected — tap Save';
-
-  @override
-  String get weWillUsePhoneGps =>
-      'We\'ll use your phone GPS and fill the address automatically.';
-
-  @override
-  String pinCoordinates(String lat, String lng) {
-    return 'Pin · $lat, $lng';
-  }
-
-  @override
-  String get noGpsFixReturned => 'No GPS fix returned.';
-
-  @override
-  String gpsLookupFailed(String error) {
-    return 'GPS lookup failed: $error';
-  }
-
-  @override
-  String get couldNotGetGpsPinByHand =>
-      'Could not get GPS — you can still pin the boundary by hand. Tap the status bar for details.';
-
-  @override
-  String searchFailedError(String error) {
-    return 'Search failed: $error';
-  }
-
-  @override
   String get locationSearchFailed =>
       'Search needs signal. You can still move the map to the farm by hand.';
-
-  @override
-  String get pickLocationInsideIndia => 'Please pick a location inside India.';
-
-  @override
-  String get gpsOptionalPinManually =>
-      'GPS is optional here — you can still pin the boundary manually. Tap Recenter to retry.';
-
-  @override
-  String get optionalTypeAddressPrevious =>
-      'Optional — you can type the address on the previous screen. This never blocks Confirm.';
-
-  @override
-  String couldNotFetchAddress(String error) {
-    return 'Could not fetch address: $error';
-  }
-
-  @override
-  String get indiaOnly => 'India only';
-
-  @override
-  String get recenterOnMe => 'Recenter on me';
 
   @override
   String get openInGoogleMaps => 'Open in Google Maps';
@@ -3427,33 +2130,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not open Google Maps. Install Maps or a browser.';
 
   @override
-  String couldNotOpenGoogleMapsError(String error) {
-    return 'Could not open Google Maps ($error)';
-  }
-
-  @override
-  String get pinchZoomTapStates => 'Pinch to zoom · drag to pan · tap states';
-
-  @override
-  String pinchZoomFarmsCount(int count) {
-    return 'Pinch to zoom in on farms · $count locations';
-  }
-
-  @override
-  String pinchTwoFingers(int farms, String scale) {
-    return 'Pinch with two fingers · drag to pan · $farms farms · $scale×';
-  }
-
-  @override
   String get noMatchingPlaces =>
       'No matching places found. Try area + city names.';
 
   @override
   String get couldNotLoadSuggestions =>
       'Could not load address suggestions. Check connection and try again.';
-
-  @override
-  String get searchAddress => 'Search address';
 
   @override
   String get pleaseFixHighlightedFields =>
@@ -3466,80 +2148,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hidePassword => 'Hide password';
 
   @override
-  String get editMobile => 'Edit mobile';
-
-  @override
-  String get editAddress => 'Edit address';
-
-  @override
   String get profilePhotoUpdated => 'Profile photo updated';
 
   @override
-  String get tapToUpdatePhoto => 'Tap to update photo';
-
-  @override
   String get mayTakeAFewMinutes => 'This may take a few minutes…';
-
-  @override
-  String get acrossOneFarm => 'Across 1 farm you onboarded';
-
-  @override
-  String acrossXFarms(int count) {
-    return 'Across $count farms you onboarded';
-  }
-
-  @override
-  String get limitReachedSaving => 'Limit reached — saving…';
-
-  @override
-  String autoSavesAt(String time, int seconds) {
-    return 'Auto-saves at $time · ${seconds}s left';
-  }
 
   @override
   String get offlineTapPlayToRetry =>
       'No signal. Tap play again when you have signal.';
 
   @override
-  String get youAppearOffline => 'You appear to be offline';
-
-  @override
   String get couldNotLoadVoiceNote =>
       'This voice note did not load. Tap play to try again.';
 
   @override
-  String get playingVoiceNote => 'Playing voice note...';
-
-  @override
-  String get recordedVoiceNote => 'Recorded voice note';
-
-  @override
-  String get playingLabel => 'Playing';
-
-  @override
-  String playingWithDuration(String duration) {
-    return 'Playing · $duration';
-  }
-
-  @override
-  String durationTapToPlay(String duration) {
-    return 'Duration $duration · Tap to play';
-  }
-
-  @override
   String get tapPlayToListen => 'Tap play to listen';
-
-  @override
-  String get requestAlreadyPendingApproval =>
-      'A request is already pending admin approval.';
-
-  @override
-  String checksNeedAttention(int count) {
-    return '$count checks need attention';
-  }
-
-  @override
-  String get thisFieldIsRequired => 'This field is required';
 
   @override
   String get selectAtLeastOneOption => 'Select at least one option';
@@ -3549,15 +2172,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enterYourResponse => 'Enter your response';
-
-  @override
-  String get visitDateLabel => 'Visit date';
-
-  @override
-  String get farmLocationLabel => 'Farm location';
-
-  @override
-  String get visitInformation => 'Visit Information';
 
   @override
   String get timelineOneWeek => '1 week';
@@ -3581,22 +2195,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String planningTimelineLabel(String timeline, String date) {
     return 'Start in $timeline · Added $date';
   }
-
-  @override
-  String boundaryPinsMarkedOnMap(int pins) {
-    return 'Your location shown on map · $pins boundary pins';
-  }
-
-  @override
-  String readyToConfirmPins(int pins) {
-    return 'Ready to confirm · $pins pins';
-  }
-
-  @override
-  String get boundaryReady => 'Boundary ready';
-
-  @override
-  String get enterAcresManually => 'Enter acres measured on the ground';
 
   @override
   String get enterTotalAcres => 'Enter the acres';
