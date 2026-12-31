@@ -87,8 +87,8 @@ class _FarmersScreenState extends ConsumerState<FarmersScreen> {
         header: PageHeader(
           leading: const BackButton(),
           title: l10n.farmers,
-          subtitle:
-              saved.isFirstLoad ? l10n.loading : l10n.farmerCount(all.length),
+          subtitle: saved.caption(
+              loading: l10n.loading, loaded: l10n.farmerCount(all.length)),
         ),
         child: RefreshIndicator(
           onRefresh: _refresh,

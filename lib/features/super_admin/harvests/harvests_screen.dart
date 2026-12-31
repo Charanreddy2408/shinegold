@@ -80,8 +80,8 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
     return AppBackground(
       header: PageHeader(
         title: l10n.navHarvests,
-        subtitle:
-            saved.isFirstLoad ? l10n.loading : l10n.harvestCount(farms.length),
+        subtitle: saved.caption(
+            loading: l10n.loading, loaded: l10n.harvestCount(farms.length)),
       ),
       child: RefreshIndicator(
         onRefresh: _refresh,

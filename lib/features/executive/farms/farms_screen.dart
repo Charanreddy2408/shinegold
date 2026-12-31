@@ -125,9 +125,8 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
     return AppBackground(
       header: PageHeader(
         title: l10n.navFarms,
-        subtitle: saved.isFirstLoad
-            ? l10n.loading
-            : l10n.assignedFarmsCount(all.length),
+        subtitle: saved.caption(
+            loading: l10n.loading, loaded: l10n.assignedFarmsCount(all.length)),
         trailing: IconButton(
           tooltip: l10n.nearbyUnassignedFarms,
           onPressed: () => unawaited(context.push(AppRoutes.farmInvitations)),

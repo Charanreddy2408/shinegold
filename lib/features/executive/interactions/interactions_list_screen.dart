@@ -95,8 +95,8 @@ class _InteractionsListScreenState
       body: AppBackground(
         header: PageHeader(
           title: l10n.interactions,
-          subtitle:
-              saved.isFirstLoad ? l10n.loading : l10n.leadCount(all.length),
+          subtitle: saved.caption(
+              loading: l10n.loading, loaded: l10n.leadCount(all.length)),
           leading: const BackButton(),
         ),
         child: RefreshIndicator(

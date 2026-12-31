@@ -120,9 +120,9 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
     return AppBackground(
       header: PageHeader(
         title: l10n.myVisits,
-        subtitle: saved.isFirstLoad
-            ? l10n.loading
-            : l10n.visitCount(all.length + queued.length),
+        subtitle: saved.caption(
+            loading: l10n.loading,
+            loaded: l10n.visitCount(all.length + queued.length)),
       ),
       child: RefreshIndicator(
         onRefresh: _refresh,

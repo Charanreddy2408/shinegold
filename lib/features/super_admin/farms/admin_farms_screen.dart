@@ -93,9 +93,9 @@ class _AdminFarmsScreenState extends ConsumerState<AdminFarmsScreen> {
       body: AppBackground(
         header: PageHeader(
           title: l10n.navFarms,
-          subtitle: saved.isFirstLoad
-              ? l10n.loading
-              : l10n.assignedFarmsCount(all.length),
+          subtitle: saved.caption(
+              loading: l10n.loading,
+              loaded: l10n.assignedFarmsCount(all.length)),
         ),
         child: RefreshIndicator(
           onRefresh: _refresh,

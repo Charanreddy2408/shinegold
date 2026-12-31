@@ -87,9 +87,8 @@ class _ExecutivesScreenState extends ConsumerState<ExecutivesScreen> {
       body: AppBackground(
         header: PageHeader(
           title: l10n.navTeam,
-          subtitle: saved.isFirstLoad
-              ? l10n.loading
-              : l10n.executiveCount(team.length),
+          subtitle: saved.caption(
+              loading: l10n.loading, loaded: l10n.executiveCount(team.length)),
         ),
         child: RefreshIndicator(
           onRefresh: _refresh,

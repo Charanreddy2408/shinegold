@@ -44,6 +44,27 @@ class _Server implements HttpClientAdapter {
 }
 
 void main() {
+  test('a list that could not be loaded is not called empty', () {
+    String? line(Saved<List<int>> saved) => saved.caption(
+          loading: 'Loading',
+          loaded: '${saved.data?.length ?? 0} farms',
+        );
+    expect(line(const Saved()), 'Loading');
+    expect(line(const Saved(error: 'no signal')), isNull);
+    expect(line(const Saved(data: [], error: 'no signal')), '0 farms');
+    expect(line(const Saved(data: [1, 2])), '2 farms');
+  });
+
+  test('a source that throws at once still ends in an error', () async {
+    final saved = SavedNotifier<int>(
+      DioClient().savedReplies,
+      () => throw StateError('no'),
+    );
+    await saved.refresh();
+    expect(saved.state.error, isStateError);
+    expect(saved.state.refreshing, isFalse);
+  });
+
   late Directory folder;
   late _Server server;
 

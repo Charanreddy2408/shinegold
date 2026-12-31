@@ -268,7 +268,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String withinKmRadius(String km) {
-    return 'Within $km km radius';
+    return 'Within $km km';
   }
 
   @override
@@ -375,9 +375,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get interactions => 'Leads';
-
-  @override
-  String get addInteraction => 'Add interaction';
 
   @override
   String get noInteractions => 'No leads yet';

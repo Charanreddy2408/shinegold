@@ -269,7 +269,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String withinKmRadius(String km) {
-    return '$km ಕಿ.ಮೀ ವ್ಯಾಸಾರ್ಧದಲ್ಲಿ';
+    return '$km ಕಿ.ಮೀ ಒಳಗೆ';
   }
 
   @override
@@ -376,9 +376,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get interactions => 'ಲೀಡ್‌ಗಳು';
-
-  @override
-  String get addInteraction => 'ಸಂವಹನ ಸೇರಿಸಿ';
 
   @override
   String get noInteractions => 'ಇನ್ನೂ ಲೀಡ್‌ಗಳಿಲ್ಲ';

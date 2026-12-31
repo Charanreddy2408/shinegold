@@ -85,7 +85,7 @@
   "executives": "Executives",
   "totalFarms": "Total farms",
   "totalAcres": "Total acres",
-  "withinKmRadius": "Within {km} km radius",
+  "withinKmRadius": "Within {km} km",
   "@withinKmRadius": {
     "placeholders": {
       "km": {
@@ -147,7 +147,6 @@
   "state": "State",
   "pincode": "PIN code",
   "interactions": "Leads",
-  "addInteraction": "Add interaction",
   "noInteractions": "No leads yet",
   "saveInteraction": "Save lead",
   "farmInvitations": "Farm invitations",

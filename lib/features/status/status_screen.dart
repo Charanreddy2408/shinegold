@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -151,8 +152,9 @@ class _StatusScreenState extends ConsumerState<StatusScreen> {
                     : took == null
                         ? l10n.statusNotAsked
                         : l10n.statusAnsweredIn(
+                            // Never "0.0 seconds".
                             NumberFormat('0.0')
-                                .format(took.inMilliseconds / 1000),
+                                .format(max(took.inMilliseconds / 1000, 0.1)),
                           ),
               ),
               ValueListenableBuilder(

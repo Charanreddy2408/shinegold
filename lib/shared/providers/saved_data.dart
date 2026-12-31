@@ -21,6 +21,11 @@ class Saved<T> {
 
   /// Nothing to show yet: the only time a loading shape is right.
   bool get isFirstLoad => data == null && error == null && at == null;
+
+  /// The line under a list's title. None when the list could not be loaded:
+  /// "0 farms" would not be true.
+  String? caption({required String loading, required String loaded}) =>
+      isFirstLoad ? loading : (data == null ? null : loaded);
 }
 
 /// Shows saved data first, refreshes behind it, and makes changes at once.
@@ -54,7 +59,7 @@ class SavedNotifier<T> extends StateNotifier<Saved<T>> {
     state = Saved(data: state.data, at: state.at, refreshing: true);
 
     // Reads the saved copy while the request is already on its way.
-    final fresh = _load().then<(T?, Object?)>(
+    final fresh = Future.sync(_load).then<(T?, Object?)>(
       (data) => (data, null),
       onError: (Object e) => (null, e),
     );

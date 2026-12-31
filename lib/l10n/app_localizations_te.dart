@@ -268,7 +268,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String withinKmRadius(String km) {
-    return '$km కి.మీ వ్యాసార్థంలో';
+    return '$km కి.మీ లోపల';
   }
 
   @override
@@ -375,9 +375,6 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get interactions => 'లీడ్‌లు';
-
-  @override
-  String get addInteraction => 'ఇంటరాక్షన్ జోడించండి';
 
   @override
   String get noInteractions => 'ఇంకా లీడ్‌లు లేవు';

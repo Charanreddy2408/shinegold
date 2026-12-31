@@ -613,7 +613,7 @@ abstract class AppLocalizations {
   /// No description provided for @withinKmRadius.
   ///
   /// In en, this message translates to:
-  /// **'Within {km} km radius'**
+  /// **'Within {km} km'**
   String withinKmRadius(String km);
 
   /// No description provided for @noFarmsFound.
@@ -813,12 +813,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leads'**
   String get interactions;
-
-  /// No description provided for @addInteraction.
-  ///
-  /// In en, this message translates to:
-  /// **'Add interaction'**
-  String get addInteraction;
 
   /// No description provided for @noInteractions.
   ///

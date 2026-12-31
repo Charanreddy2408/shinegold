@@ -89,7 +89,11 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
     if (!mounted || !showSnack || count <= 0) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      showShineToast(context, count == 1 ? context.l10n.harvestReminderScheduled(count) : context.l10n.harvestRemindersScheduled(count));
+      showShineToast(
+          context,
+          count == 1
+              ? context.l10n.harvestReminderScheduled(count)
+              : context.l10n.harvestRemindersScheduled(count));
     });
   }
 
@@ -120,7 +124,7 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
         ),
         SearchAction(
           icon: Icons.forum_rounded,
-          label: l10n.addInteraction,
+          label: l10n.recordInteractionButton,
           run: () => unawaited(context.push(AppRoutes.interactionNew)),
         ),
         SearchAction(
