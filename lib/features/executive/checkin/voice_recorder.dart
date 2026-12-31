@@ -1,0 +1,104 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/press_scale.dart';
+import '../../../shared/widgets/shine_card.dart';
+
+/// `1:05`
+String clockText(Duration d) =>
+    '${d.inMinutes}:${d.inSeconds.remainder(60).toString().padLeft(2, '0')}';
+
+/// Records one voice note: tap to start, tap to stop, tap again to replace it.
+class VoiceRecorder extends StatelessWidget {
+  const VoiceRecorder({
+    super.key,
+    required this.recording,
+    required this.elapsed,
+    required this.saved,
+    required this.max,
+    required this.onToggle,
+  });
+
+  final bool recording;
+  final Duration elapsed;
+
+  /// How long the finished note is. Null when there is none.
+  final Duration? saved;
+  final Duration max;
+  final VoidCallback onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final nearlyFull = recording && (max - elapsed).inSeconds <= 15;
+    return ShineCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              PressScale(
+                builder: (_, states) => Material(
+                  color: recording ? AppColors.error : AppColors.leafSoft,
+                  shape: const CircleBorder(),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    statesController: states,
+                    onTap: onToggle,
+                    child: Tooltip(
+                      message:
+                          recording ? l10n.stopRecording : l10n.recordAudio,
+                      child: SizedBox.square(
+                        dimension: 56,
+                        child: Icon(
+                          recording ? Icons.stop_rounded : Icons.mic_rounded,
+                          size: 28,
+                          color: recording ? Colors.white : AppColors.leaf,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.lg),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (recording)
+                      Text(l10n.recordingNow, style: text.titleMedium),
+                    Text(
+                      recording
+                          ? '${clockText(elapsed)} / ${clockText(max)}'
+                          : saved != null
+                              ? l10n.voiceSavedLength(clockText(saved!))
+                              : l10n.tapToRecordMax(clockText(max)),
+                      style: recording
+                          ? text.bodyMedium?.copyWith(
+                              color: nearlyFull ? AppColors.error : null,
+                            )
+                          : text.titleMedium,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (recording) ...[
+            const SizedBox(height: AppSpacing.md),
+            LinearProgressIndicator(
+              value: (elapsed.inMilliseconds / max.inMilliseconds).clamp(0, 1),
+              color: nearlyFull ? AppColors.error : AppColors.leaf,
+              backgroundColor: AppColors.surfaceSunken,
+              borderRadius: BorderRadius.circular(AppSpacing.xs),
+              minHeight: AppSpacing.xs,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
