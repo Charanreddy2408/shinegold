@@ -17,6 +17,7 @@ import 'repository_providers.dart';
 
 const _sessionKey = 'auth_session';
 const _lastEmployeeIdKey = 'last_employee_id';
+const _lastFarmerMobileKey = 'last_farmer_mobile';
 
 /// True only for a real 401 — everything else (offline, timeout, 5xx) must
 /// leave the stored session alone.
@@ -141,12 +142,31 @@ class AuthNotifier extends StateNotifier<AsyncValue<AuthSession?>> {
   static Future<void> saveLastEmployeeId(String employeeId) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_lastEmployeeIdKey, employeeId.trim());
+    await prefs.remove(_lastFarmerMobileKey);
   }
 
-  Future<void> login(String employeeId, String password) async {
+  /// Set only when the last person to sign in on this phone was a farmer.
+  static Future<String?> loadLastFarmerMobile() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_lastFarmerMobileKey);
+  }
+
+  Future<void> login(String employeeId, String password) => _signIn(() async {
+        final session = await _repository.login(employeeId, password);
+        await saveLastEmployeeId(employeeId);
+        return session;
+      });
+
+  Future<void> loginFarmer(String mobile, String pin) => _signIn(() async {
+        final session = await _repository.loginFarmer(mobile, pin);
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString(_lastFarmerMobileKey, mobile);
+        return session;
+      });
+
+  Future<void> _signIn(Future<AuthSession> Function() open) async {
     try {
-      final session = await _repository.login(employeeId, password);
-      await saveLastEmployeeId(employeeId);
+      final session = await open();
       await _persistSession(session);
       // Login user payload lacks stats — refresh from /users/me.
       final user = await _repository.getMe();
@@ -198,6 +218,12 @@ class AuthNotifier extends StateNotifier<AsyncValue<AuthSession?>> {
         newPassword: newPassword,
         confirmPassword: confirmPassword,
       );
+
+  Future<void> changeFarmerPin({
+    required String currentPin,
+    required String newPin,
+  }) =>
+      _repository.changeFarmerPin(currentPin: currentPin, newPin: newPin);
 
   Future<void> changePassword({
     required String currentPassword,
