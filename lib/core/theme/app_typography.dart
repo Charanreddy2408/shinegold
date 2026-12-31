@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// One type scale: 32, 24, 20, 17, 15, 13, with 12 only under nav icons.
+/// One type scale: 44 for the one number a page is about, then 32, 24, 20, 17,
+/// 15, 13, with 12 only under nav icons.
 ///
 /// The lightest weight is 500 because thin strokes vanish in sunlight. Figures
 /// are tabular throughout, so counts, acres and timers never shift.
@@ -42,7 +43,7 @@ class AppTypography {
     const bold = FontWeight.w700;
 
     return TextTheme(
-      displayLarge: style(32, bold, 1.15, tracking: -0.5),
+      displayLarge: style(44, bold, 1.1, tracking: -1),
       displayMedium: style(32, bold, 1.15, tracking: -0.5),
       displaySmall: style(32, bold, 1.15, tracking: -0.5),
       headlineLarge: style(24, bold, 1.25, tracking: -0.3),

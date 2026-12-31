@@ -23,6 +23,47 @@ class AppTheme {
         side: side,
       );
 
+  /// The same theme for anything that sits on the night field.
+  static ThemeData onNight(ThemeData theme) {
+    final text = theme.textTheme;
+    final white = text.apply(
+      bodyColor: AppColors.onNight,
+      displayColor: AppColors.onNight,
+    );
+    TextStyle? soft(TextStyle? style) =>
+        style?.copyWith(color: AppColors.onNightSoft);
+    return theme.copyWith(
+      brightness: Brightness.dark,
+      textTheme: white.copyWith(
+        bodyMedium: soft(text.bodyMedium),
+        bodySmall: soft(text.bodySmall),
+        labelMedium: soft(text.labelMedium),
+        labelSmall: soft(text.labelSmall),
+      ),
+      iconTheme: const IconThemeData(color: AppColors.onNight),
+      focusColor: AppColors.sun.withValues(alpha: 0.3),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          foregroundColor: AppColors.onNight,
+          disabledForegroundColor: AppColors.onNightSoft,
+          minimumSize: const Size.square(AppSpacing.touchTarget),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.sun,
+          minimumSize: const Size.square(AppSpacing.touchTarget),
+          shape: shape(AppSpacing.radiusMd),
+          textStyle: text.titleSmall,
+        ),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: AppColors.sun,
+        linearTrackColor: AppColors.onNight.withValues(alpha: 0.18),
+      ),
+    );
+  }
+
   static ThemeData _build({required bool tallScript}) {
     final text = AppTypography.build(tallScript: tallScript);
     const hairline = BorderSide(color: AppColors.hairline);
@@ -155,8 +196,9 @@ class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.leaf,
-          foregroundColor: Colors.white,
+          backgroundColor: AppColors.sun,
+          foregroundColor: AppColors.ink,
+          iconColor: AppColors.ink,
           disabledBackgroundColor: AppColors.surfaceSunken,
           disabledForegroundColor: AppColors.textMuted,
           elevation: 0,
@@ -191,10 +233,10 @@ class AppTheme {
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: AppColors.leaf,
-        foregroundColor: Colors.white,
-        elevation: 2,
-        highlightElevation: 2,
+        backgroundColor: AppColors.sun,
+        foregroundColor: AppColors.ink,
+        elevation: 3,
+        highlightElevation: 3,
         shape: shape(AppSpacing.radiusLg),
         extendedTextStyle: text.titleMedium,
       ),

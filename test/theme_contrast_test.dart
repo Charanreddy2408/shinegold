@@ -12,7 +12,11 @@ double _ratio(Color a, Color b) {
 /// The app is read outdoors in bright sun, so these pairs may not drift.
 void main() {
   const text = <String, (Color, Color)>{
-    'main button': (Colors.white, AppColors.leaf),
+    'main button': (AppColors.ink, AppColors.sunDeep),
+    'main button, light end': (AppColors.ink, AppColors.sunLight),
+    'text on field': (AppColors.onNight, AppColors.nightLow),
+    'quiet text on field': (AppColors.onNightSoft, AppColors.nightLow),
+    'gold on field': (AppColors.sun, AppColors.nightMid),
     'body on canvas': (AppColors.ink, AppColors.canvas),
     'secondary on canvas': (AppColors.textSecondary, AppColors.canvas),
     'muted on canvas': (AppColors.textMuted, AppColors.canvas),
