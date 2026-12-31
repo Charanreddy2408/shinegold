@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../utils/l10n_ext.dart';
+import 'balanced_text.dart';
+import 'shine_buttons.dart';
 
+/// Nothing to show: says what this place is and what to do next.
 class ShineEmptyState extends StatelessWidget {
   const ShineEmptyState({
     super.key,
@@ -12,6 +16,24 @@ class ShineEmptyState extends StatelessWidget {
     this.action,
   });
 
+  /// Loading failed. Names the problem and offers another try.
+  factory ShineEmptyState.error({
+    Key? key,
+    required BuildContext context,
+    required String message,
+    required VoidCallback onRetry,
+  }) =>
+      ShineEmptyState(
+        key: key,
+        icon: Icons.cloud_off_rounded,
+        title: message,
+        action: ShineSecondaryButton(
+          label: context.l10n.retry,
+          icon: Icons.refresh_rounded,
+          onPressed: onRetry,
+        ),
+      );
+
   final IconData icon;
   final String title;
   final String? subtitle;
@@ -19,40 +41,44 @@ class ShineEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    // Scrolls when the space is short, such as under a calendar.
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xxxl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: BoxDecoration(
-                color: AppColors.primarySoft,
-                shape: BoxShape.circle,
+      child: SingleChildScrollView(
+        primary: false,
+        padding: const EdgeInsets.all(AppSpacing.xxl),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 320),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 40, color: AppColors.leaf),
+              const SizedBox(height: AppSpacing.md),
+              SizedBox(
+                width: double.infinity,
+                child: BalancedText(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: text.titleMedium,
+                ),
               ),
-              child: Icon(icon, size: 36, color: AppColors.primaryDark),
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            if (subtitle != null) ...[
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                subtitle!,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
+              if (subtitle != null) ...[
+                const SizedBox(height: AppSpacing.xs),
+                SizedBox(
+                  width: double.infinity,
+                  child: BalancedText(
+                    subtitle!,
+                    textAlign: TextAlign.center,
+                    style: text.bodyMedium,
+                  ),
+                ),
+              ],
+              if (action != null) ...[
+                const SizedBox(height: AppSpacing.xl),
+                SizedBox(width: 240, child: action!),
+              ],
             ],
-            if (action != null) ...[
-              const SizedBox(height: AppSpacing.xxl),
-              SizedBox(width: 220, child: action!),
-            ],
-          ],
+          ),
         ),
       ),
     );
@@ -65,12 +91,16 @@ class ShineSearchBar extends StatelessWidget {
     required this.controller,
     required this.hint,
     this.onFilterTap,
+    this.filterActive = false,
     this.onChanged,
   });
 
   final TextEditingController controller;
   final String hint;
   final VoidCallback? onFilterTap;
+
+  /// Shows on the filter button that the list below is narrowed.
+  final bool filterActive;
   final ValueChanged<String>? onChanged;
 
   @override
@@ -78,47 +108,49 @@ class ShineSearchBar extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: TextField(
-            controller: controller,
-            onChanged: onChanged,
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: 15),
-            decoration: InputDecoration(
-              hintText: hint,
-              prefixIcon: const Icon(
-                Icons.search_rounded,
-                color: AppColors.textMuted,
-                size: 22,
+          child: ValueListenableBuilder<TextEditingValue>(
+            valueListenable: controller,
+            builder: (context, value, _) => TextField(
+              controller: controller,
+              onChanged: onChanged,
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: hint,
+                hintMaxLines: 1,
+                prefixIcon: const Icon(Icons.search_rounded),
+                suffixIcon: value.text.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: context.l10n.clearLabel,
+                        icon: const Icon(Icons.close_rounded, size: 20),
+                        onPressed: () {
+                          controller.clear();
+                          onChanged?.call('');
+                        },
+                      ),
               ),
-              filled: true,
-              fillColor: AppColors.surfaceCard,
-              contentPadding: const EdgeInsets.symmetric(vertical: 0),
             ),
           ),
         ),
         if (onFilterTap != null) ...[
           const SizedBox(width: AppSpacing.sm),
-          Material(
-            color: AppColors.surfaceCard,
-            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-            elevation: 0,
-            child: InkWell(
-              onTap: onFilterTap,
-              borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-              child: Container(
-                width: AppSpacing.touchTarget,
-                height: AppSpacing.touchTarget,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                  border: Border.all(color: AppColors.borderSubtle),
-                ),
-                child: const Icon(
-                  Icons.tune_rounded,
-                  color: AppColors.primary,
-                  size: 22,
-                ),
+          IconButton.outlined(
+            onPressed: onFilterTap,
+            tooltip: context.l10n.filters,
+            isSelected: filterActive,
+            style: IconButton.styleFrom(
+              fixedSize: const Size.square(56),
+              backgroundColor:
+                  filterActive ? AppColors.leaf : AppColors.surfaceCard,
+              foregroundColor: filterActive ? Colors.white : AppColors.leaf,
+              side: BorderSide(
+                color: filterActive ? AppColors.leaf : AppColors.field,
+              ),
+              shape: RoundedSuperellipseBorder(
+                borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
               ),
             ),
+            icon: const Icon(Icons.tune_rounded),
           ),
         ],
       ],
@@ -126,15 +158,10 @@ class ShineSearchBar extends StatelessWidget {
   }
 }
 
+/// Title of a group of content, with an optional action at the end.
 class SectionHeader extends StatelessWidget {
-  const SectionHeader({
-    super.key,
-    required this.label,
-    required this.title,
-    this.trailing,
-  });
+  const SectionHeader({super.key, required this.title, this.trailing});
 
-  final String label;
   final String title;
   final Widget? trailing;
 
@@ -142,22 +169,17 @@ class SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        AppSpacing.xl,
         AppSpacing.lg,
-        AppSpacing.xl,
-        AppSpacing.sm,
+        AppSpacing.xxl,
+        AppSpacing.lg,
+        AppSpacing.md,
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(label, style: Theme.of(context).textTheme.labelLarge),
-                const SizedBox(height: AppSpacing.xs),
-                Text(title, style: Theme.of(context).textTheme.titleLarge),
-              ],
+            child: Semantics(
+              header: true,
+              child: Text(title, style: Theme.of(context).textTheme.titleLarge),
             ),
           ),
           if (trailing != null) trailing!,
