@@ -11,7 +11,7 @@ import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/enum_l10n.dart';
 import '../../../shared/utils/geo_area.dart';
 import '../../../shared/utils/l10n_ext.dart';
-import '../../../shared/widgets/choice_row.dart';
+import '../../../shared/widgets/choice_group.dart';
 import '../../../shared/widgets/farm_map_preview.dart';
 import '../../../shared/widgets/farm_mark.dart';
 import '../../../shared/widgets/photo_grid.dart';
@@ -149,24 +149,28 @@ class OnboardStep extends StatelessWidget {
             capitals: TextCapitalization.words,
           ),
           if (knownCrops.isNotEmpty)
-            _choices(
-              knownCrops,
+            ChoiceWrap(
+              values: knownCrops,
               selected: form.of(FarmField.crop),
-              label: (crop) => crop,
-              onSelected: (crop) => form.text[FarmField.crop]!.text = crop,
+              nameOf: (crop) => crop,
+              onSelected: (crop) {
+                form.text[FarmField.crop]!.text = crop;
+                onChanged();
+              },
             ),
         ],
       ),
-      _group(
-        context,
-        FarmField.harvestType,
-        l10n.harvestTypeInput,
-        _choices(
-          HarvestType.values,
-          selected: form.harvestType,
-          label: (type) => type.localized(l10n),
-          onSelected: (type) => form.harvestType = type,
-        ),
+      ChoiceGroup(
+        key: keys[FarmField.harvestType],
+        label: l10n.harvestTypeInput,
+        values: HarvestType.values,
+        selected: form.harvestType,
+        nameOf: (type) => type.localized(l10n),
+        error: errorOf(FarmField.harvestType),
+        onSelected: (type) {
+          form.harvestType = type;
+          onChanged();
+        },
       ),
       _date(context),
       if (isCramped(context))
@@ -213,16 +217,17 @@ class OnboardStep extends StatelessWidget {
         ],
         action: TextInputAction.done,
       ),
-      _group(
-        context,
-        FarmField.gender,
-        l10n.gender,
-        _choices(
-          Gender.values,
-          selected: form.gender,
-          label: (gender) => gender.localized(l10n),
-          onSelected: (gender) => form.gender = gender,
-        ),
+      ChoiceGroup(
+        key: keys[FarmField.gender],
+        label: l10n.gender,
+        values: Gender.values,
+        selected: form.gender,
+        nameOf: (gender) => gender.localized(l10n),
+        error: errorOf(FarmField.gender),
+        onSelected: (gender) {
+          form.gender = gender;
+          onChanged();
+        },
       ),
     ];
   }
@@ -257,59 +262,6 @@ class OnboardStep extends StatelessWidget {
           helperText: help,
           errorText: errorOf(field),
         ),
-      );
-
-  /// A question answered by choosing, with its name above and its problem below.
-  Widget _group(
-    BuildContext context,
-    FarmField field,
-    String label,
-    Widget child,
-  ) {
-    final text = Theme.of(context).textTheme;
-    final error = errorOf(field);
-    return Semantics(
-      key: keys[field],
-      container: true,
-      explicitChildNodes: true,
-      label: label,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: AppSpacing.sm,
-        children: [
-          ExcludeSemantics(child: Text(label, style: text.titleSmall)),
-          child,
-          if (error != null)
-            Text(
-              error,
-              style: text.bodySmall?.copyWith(color: AppColors.error),
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _choices<T>(
-    List<T> values, {
-    required T? selected,
-    required String Function(T value) label,
-    required ValueChanged<T> onSelected,
-  }) =>
-      Wrap(
-        spacing: AppSpacing.sm,
-        runSpacing: AppSpacing.sm,
-        children: [
-          for (final value in values)
-            ShineChoice(
-              label: label(value),
-              selected: value == selected,
-              onTap: () {
-                FocusManager.instance.primaryFocus?.unfocus();
-                onSelected(value);
-                onChanged();
-              },
-            ),
-        ],
       );
 
   Widget _date(BuildContext context) {
