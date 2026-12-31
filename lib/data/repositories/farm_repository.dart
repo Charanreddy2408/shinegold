@@ -96,6 +96,9 @@ class FarmRepository {
         mode: mode,
       );
 
+  Future<void> setFarmerPin(String farmId, String pin) =>
+      _dataSource.setFarmerPin(farmId, pin);
+
   Future<HarvestDateChange> updateHarvestDate(
     String farmId, {
     required DateTime harvestDate,

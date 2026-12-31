@@ -18,6 +18,7 @@ import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/repository_providers.dart';
 import '../../../shared/utils/contact_launcher.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/utils/mobile_number.dart';
 import '../../../shared/utils/open_maps.dart';
 import '../../../shared/widgets/aadhar_number_text.dart';
 import '../../../shared/widgets/animated_loading.dart';
@@ -25,6 +26,7 @@ import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_map_preview.dart';
 import '../../../shared/widgets/bottom_action.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/link_row.dart';
 import '../../../shared/widgets/photo_gallery.dart';
 import '../../../shared/widgets/quick_action.dart';
 import '../../../shared/widgets/saved_notice.dart';
@@ -35,6 +37,7 @@ import '../../../shared/widgets/shine_toast.dart';
 import '../../../shared/widgets/user_avatar.dart';
 import '../../super_admin/farms/admin_farm_assign_sheet.dart';
 import 'farm_identity.dart';
+import 'farmer_login_sheet.dart';
 import 'harvest_card.dart';
 import 'harvest_date_sheet.dart';
 import 'visit_log_row.dart';
@@ -259,6 +262,19 @@ class _FarmDetailScreenState extends ConsumerState<FarmDetailScreen> {
               : null,
         ),
       ),
+      if (works && whole && tenDigitMobile(farm.farmer.mobile) != null) ...[
+        const SizedBox(height: AppSpacing.md),
+        RowGroup(
+          children: [
+            LinkRow(
+              icon: Icons.phone_android_rounded,
+              title: l10n.farmerAppLogin,
+              line: l10n.farmerAppLoginLine,
+              onTap: () => unawaited(showFarmerLoginSheet(context, farm)),
+            ),
+          ],
+        ),
+      ],
       SectionHeader(title: l10n.harvest),
       _Padded(
         child: HarvestCard(

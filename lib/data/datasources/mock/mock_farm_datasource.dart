@@ -218,6 +218,10 @@ class MockFarmDataSource implements FarmDataSource {
   }
 
   @override
+  Future<void> setFarmerPin(String farmId, String pin) =>
+      Future<void>.delayed(AppConfig.mockNetworkDelay);
+
+  @override
   Future<HarvestDateChange> updateHarvestDate(
     String farmId, {
     required DateTime harvestDate,

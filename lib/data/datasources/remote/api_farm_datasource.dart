@@ -165,6 +165,10 @@ class ApiFarmDataSource implements FarmDataSource {
   }
 
   @override
+  Future<void> setFarmerPin(String farmId, String pin) => _client.dio
+      .put(ApiEndpoints.farmerLoginFor(farmId), data: {'pin': pin});
+
+  @override
   Future<HarvestDateChange> updateHarvestDate(
     String farmId, {
     required DateTime harvestDate,
