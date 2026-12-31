@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
@@ -99,13 +100,27 @@ class StepAction extends StatelessWidget {
 void scrollToAnswer(BuildContext target) {
   final answer = target.findRenderObject();
   if (answer == null) return;
-  unawaited(
-    Scrollable.of(target).position.ensureVisible(
-          answer,
-          duration: AppMotion.reduced(target) ? Duration.zero : AppMotion.quick,
-          curve: AppMotion.easeOut,
-        ),
-  );
+  final position = Scrollable.of(target).position;
+  // With room for the label on the edge of a field.
+  final offset = RenderAbstractViewport.of(answer)
+      .getOffsetToReveal(
+        answer,
+        0,
+        rect: answer.paintBounds.inflate(AppSpacing.md),
+      )
+      .offset
+      .clamp(position.minScrollExtent, position.maxScrollExtent);
+  if (AppMotion.reduced(target)) {
+    position.jumpTo(offset);
+  } else {
+    unawaited(
+      position.animateTo(
+        offset,
+        duration: AppMotion.quick,
+        curve: AppMotion.easeOut,
+      ),
+    );
+  }
 }
 
 /// Not a lazy list: a missed answer must exist to be scrolled to.
