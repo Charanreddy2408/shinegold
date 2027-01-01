@@ -13,6 +13,7 @@ import '../../shared/providers/farm_data.dart';
 import '../../shared/providers/procurement_data.dart';
 import '../../shared/utils/date_text.dart';
 import '../../shared/utils/l10n_ext.dart';
+import '../../shared/utils/number_input.dart';
 import '../../shared/widgets/app_background.dart';
 import '../../shared/widgets/choice_grid.dart';
 import '../../shared/widgets/farm_picker.dart';
@@ -20,7 +21,6 @@ import '../../shared/widgets/shine_empty_state.dart';
 import '../../shared/widgets/shine_toast.dart';
 import '../../shared/widgets/step_form.dart';
 import '../../shared/widgets/ux_components.dart';
-import 'pickup_sheets.dart';
 import 'widgets/pickup_row.dart';
 import 'widgets/pickup_words.dart';
 import 'widgets/truck_load.dart';
@@ -167,7 +167,7 @@ class _PlanPickupScreenState extends ConsumerState<PlanPickupScreen> {
                   children: [
                     TextField(
                       controller: _kg,
-                      keyboardType: weightKeyboard,
+                      keyboardType: numberPad,
                       inputFormatters: [weightLetters],
                       style: Theme.of(context).textTheme.titleLarge,
                       decoration: InputDecoration(

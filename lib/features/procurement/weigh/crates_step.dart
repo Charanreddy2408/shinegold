@@ -5,13 +5,13 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/utils/cramped.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/utils/number_input.dart';
 import '../../../shared/utils/money.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_toast.dart';
-import '../pickup_sheets.dart';
 import '../widgets/pickup_words.dart';
 import '../widgets/truck_load.dart';
 import '../widgets/weigh_dial.dart';
@@ -97,7 +97,7 @@ class _CratesStepState extends State<CratesStep> {
     final gross = TextField(
       controller: _gross,
       focusNode: _grossFocus,
-      keyboardType: weightKeyboard,
+      keyboardType: numberPad,
       inputFormatters: [weightLetters],
       textInputAction: TextInputAction.done,
       // The button below stays in sight above the keyboard.
@@ -112,7 +112,7 @@ class _CratesStepState extends State<CratesStep> {
     );
     final tare = TextField(
       controller: _tare,
-      keyboardType: weightKeyboard,
+      keyboardType: numberPad,
       inputFormatters: [weightLetters],
       scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 104),
       style: text.headlineMedium,

@@ -17,6 +17,7 @@ class PhotoGrid extends StatelessWidget {
     required this.max,
     required this.onAdd,
     required this.onRemove,
+    this.side = AppSpacing.lg,
   });
 
   final List<XFile> photos;
@@ -24,9 +25,12 @@ class PhotoGrid extends StatelessWidget {
   final VoidCallback onAdd;
   final ValueChanged<int> onRemove;
 
+  /// Zero where the page around it already keeps clear of the edge.
+  final double side;
+
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+        padding: EdgeInsets.symmetric(horizontal: side),
         child: GridView.extent(
           maxCrossAxisExtent: 140,
           mainAxisSpacing: AppSpacing.sm,
