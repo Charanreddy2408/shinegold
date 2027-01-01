@@ -10,7 +10,7 @@ import '../../../shared/utils/open_link.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
-import '../../../shared/widgets/status_chip.dart';
+import '../../../shared/widgets/order_status_tag.dart';
 import '../../../shared/widgets/saved_page.dart';
 import '../../../shared/widgets/money_row.dart';
 import '../../../shared/widgets/sum_card.dart';
@@ -58,22 +58,7 @@ class OrderScreen extends StatelessWidget {
                 ),
                 Text(shortDay(context, order.placedAt), style: text.bodyLarge),
                 const SizedBox(height: AppSpacing.sm),
-                switch (order.status) {
-                  OrderStatus.placed => ShineTag(
-                      label: l10n.orderPlaced,
-                      tone: ShineTone.waiting,
-                      icon: Icons.schedule_rounded,
-                    ),
-                  OrderStatus.delivered => ShineTag(
-                      label: l10n.orderDelivered,
-                      tone: ShineTone.done,
-                      icon: Icons.check_circle_rounded,
-                    ),
-                  OrderStatus.cancelled => ShineTag(
-                      label: l10n.cancelledLabel,
-                      icon: Icons.cancel_rounded,
-                    ),
-                },
+                OrderStatusTag(order.status),
               ],
             ),
           ),
