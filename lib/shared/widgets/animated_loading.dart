@@ -5,12 +5,14 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
+import '../motion/skeleton_reveal.dart';
 import '../utils/l10n_ext.dart';
+import 'corners.dart';
 
 /// Loading state: grey shapes the size of the real content, breathing slowly.
 ///
 /// Only the shapes repaint, so it stays cheap on a slow phone. With reduced
-/// motion they hold still.
+/// motion they hold still. In a [SkeletonReveal] they melt into the content.
 class ShineShimmer extends StatefulWidget {
   const ShineShimmer({super.key, required this.child});
 
@@ -24,17 +26,26 @@ class _ShineShimmerState extends State<ShineShimmer>
     with SingleTickerProviderStateMixin {
   late final _pulse = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 900),
+    duration: const Duration(milliseconds: 500),
   );
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _page = SkeletonReveal.of(context)?..add(this);
     if (AppMotion.reduced(context)) {
       _pulse.stop();
     } else if (!_pulse.isAnimating) {
       _pulse.repeat(reverse: true);
     }
+  }
+
+  SkeletonRevealState? _page;
+
+  @override
+  void deactivate() {
+    _page?.remove(this);
+    super.deactivate();
   }
 
   @override
@@ -74,15 +85,26 @@ class SkeletonBone extends StatelessWidget {
     this.radius = AppSpacing.radiusSm,
   });
 
+  /// Where a mark or a photo will be: its corners fit the card like theirs.
+  const SkeletonBone.mark(double size, {super.key})
+      : height = size,
+        width = size,
+        radius = null;
+
   final double height;
   final double? width;
-  final double radius;
+  final double? radius;
 
   @override
   Widget build(BuildContext context) => SizedBox(
         height: height,
         width: width,
-        child: CustomPaint(painter: _BonePainter(_Pulse.of(context), radius)),
+        child: CustomPaint(
+          painter: _BonePainter(
+            _Pulse.of(context),
+            radius ?? Corners.of(context, AppSpacing.radiusMd),
+          ),
+        ),
       );
 }
 
@@ -121,7 +143,7 @@ class _BonePainter extends CustomPainter {
       Paint()
         ..color = Color.lerp(
           AppColors.hairline,
-          AppColors.surfaceSunken,
+          AppColors.hairline.withValues(alpha: 0.5),
           Curves.easeInOut.transform(pulse.value),
         )!,
     );
@@ -233,4 +255,3 @@ class _SlowOperationNoticeState extends State<SlowOperationNotice> {
     );
   }
 }
-

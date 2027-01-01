@@ -16,7 +16,18 @@ class AppMotion {
   static const Duration reveal = Duration(milliseconds: 700);
 
   /// A form that was refused shakes its head.
-  static const Duration shake = Duration(milliseconds: 320);
+  static const Duration shake = Duration(milliseconds: 280);
+
+  /// One thing melting into another in the same place: a grey shape into its
+  /// card, cleared words into the hint.
+  static const Duration dissolve = Duration(milliseconds: 400);
+
+  /// The light that cleared words leave behind.
+  static const Duration afterglow = Duration(milliseconds: 1000);
+
+  /// How long work may take before a button says so. Anything faster would only
+  /// flicker.
+  static const Duration patience = Duration(milliseconds: 300);
 
   /// Something with weight coming to rest, such as a crate on the truck.
   static const Duration land = Duration(milliseconds: 420);

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../motion/skeleton_reveal.dart';
 import '../utils/l10n_ext.dart';
 import 'balanced_text.dart';
 import 'sky_field.dart';
@@ -85,7 +86,10 @@ class AppBackground extends StatelessWidget {
                           // Clear of the round corners.
                           Padding(
                             padding: const EdgeInsets.only(top: AppSpacing.sm),
-                            child: _column(child),
+                            child: SkeletonReveal(
+                              ground: AppColors.canvas,
+                              child: _column(child),
+                            ),
                           ),
                           const Positioned(
                             top: AppSpacing.sm,
@@ -128,7 +132,9 @@ class AppBackground extends StatelessWidget {
           SliverToBoxAdapter(
             child: OverHills(
               behind: hillsBehind,
-              child: OnSky(child: _column(hero!)),
+              child: OnSky(
+                child: SkeletonReveal(child: _column(hero!)),
+              ),
             ),
           ),
           // At least down to the bottom of the screen, however little is on it.
@@ -145,7 +151,13 @@ class AppBackground extends StatelessWidget {
                   color: AppColors.canvas,
                   borderRadius: _corners,
                 ),
-                child: content,
+                child: ClipRRect(
+                  borderRadius: _corners,
+                  child: SkeletonReveal(
+                    ground: AppColors.canvas,
+                    child: content,
+                  ),
+                ),
               ),
             ),
           ),

@@ -162,11 +162,7 @@ class FarmCardSkeleton extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const SkeletonBone(
-                    height: 56,
-                    width: 56,
-                    radius: AppSpacing.radiusMd,
-                  ),
+                  const SkeletonBone.mark(56),
                   const SizedBox(width: AppSpacing.lg),
                   Expanded(
                     child: Column(

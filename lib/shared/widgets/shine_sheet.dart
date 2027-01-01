@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
+import '../motion/skeleton_reveal.dart';
 import '../utils/l10n_ext.dart';
 import 'balanced_text.dart';
 
@@ -74,6 +76,10 @@ class ShineSheetBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final content = SkeletonReveal(
+      ground: AppColors.surfaceCard,
+      child: child,
+    );
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SafeArea(
@@ -115,17 +121,20 @@ class ShineSheetBody extends StatelessWidget {
                 ],
               ),
             ),
-            if (fills) Expanded(child: child) else Flexible(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.lg,
-                  AppSpacing.lg,
-                  AppSpacing.lg,
-                  AppSpacing.lg,
+            if (fills)
+              Expanded(child: content)
+            else
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.lg,
+                    AppSpacing.lg,
+                    AppSpacing.lg,
+                    AppSpacing.lg,
+                  ),
+                  child: content,
                 ),
-                child: child,
               ),
-            ),
             if (footer != null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(

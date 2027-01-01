@@ -183,16 +183,17 @@ class RowsSkeleton extends StatelessWidget {
     return RowGroup(
       children: [
         for (var i = 0; i < count; i++)
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+          // As high as a FarmRow, so nothing shifts when it comes.
+          Container(
+            constraints: const BoxConstraints(minHeight: 72),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.sm,
+            ),
             child: Row(
               spacing: AppSpacing.lg,
               children: [
-                const SkeletonBone(
-                  width: 48,
-                  height: 48,
-                  radius: AppSpacing.radiusMd,
-                ),
+                const SkeletonBone.mark(48),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

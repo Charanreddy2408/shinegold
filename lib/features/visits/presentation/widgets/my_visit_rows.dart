@@ -249,11 +249,7 @@ class MyVisitsSkeleton extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        const SkeletonBone(
-                          height: 48,
-                          width: 48,
-                          radius: AppSpacing.radiusMd,
-                        ),
+                        const SkeletonBone.mark(48),
                         const SizedBox(width: AppSpacing.lg),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
