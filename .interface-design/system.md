@@ -49,6 +49,9 @@ page and never in a list. Words on the sheet stay on solid cards.
 - A number that is not known yet is a dash, never 0.
 - No graph on top: graphs stand further down, and only when they have
   something to say.
+- The sheet before sign-in is `FieldGlass`: the field shines through from a
+  small blurred picture made once, so it costs nothing while the wind blows. On
+  it stands one white card with all the fields, a line between them.
 
 ## Shape and space
 
@@ -56,7 +59,12 @@ page and never in a list. Words on the sheet stay on solid cards.
   the sides, 24 between sections, 32 around the one big thing. 4 is the half
   step, for two lines that belong together. Nothing in between.
 - Smooth corners everywhere through `AppTheme.shape`. Sheet 32, cards 24,
-  buttons and fields 16, small things 8. Radii shrink inwards.
+  buttons and fields 16, small things 8.
+- Corners fit: what stands in a card turns round the same point as the card.
+  `AppSpacing.inner(outer, gap, own:)` is outer less the gap from edge to edge,
+  never under half of outer, and eases back to its own radius as the two move
+  apart. A card tells what is in it (`Corners.of(context, own)`), so a button,
+  photo or mark fits by itself. Never the same radius inside as outside.
 - Buttons and fields are 56 high, a row 72, the navigation 72.
 - Readings are small: `StatTile` is 72 to 80 high, icon and number on one line.
   A phone shows the whole set without scrolling.
@@ -109,11 +117,22 @@ everything in its place at once.
 
 Spring values and the ideas for the deck, the slide and the rolling digits come
 from beUI (beui.dev, MIT licence). The code is our own.
+- `MorphText`: words that turn into other words. Letters both have slide over,
+  new ones fade in. Telugu and Kannada move by whole words. Only where the same
+  thing changes its name, not for new content.
+- `Dissolve`: cleared words sink and leave a glow. Every search bar has it.
 
 ## Waiting and mistakes
 
 - Saved data first, fresh data after (`SavedNotifier`). Skeletons for a page,
   `SunLoader` inside a button, never a spinner.
+- A page is wrapped once in `SkeletonReveal` (done by `AppBackground` and the
+  sheets): grey shapes melt into what they stood for, in 400 ms.
+- A button at work stays gold, with light running over it. Its words make way
+  for the sun, or turn into what is going on with `busyLabel` ("Signing in…").
+  Under 300 ms nothing shows. A button never changes its size or place.
+- What was refused shakes (`Nudge`), the button that was pressed does not. Red
+  edge, and the reason right under it, until somebody types.
 - The change shows at once and goes back if the server says no.
 - Undo in a toast instead of "Are you sure?".
 - Every empty or broken page is a window on the field (`WeatherArt`,
