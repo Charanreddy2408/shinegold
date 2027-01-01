@@ -28,7 +28,7 @@ class TeamRow extends StatelessWidget {
           padding: EdgeInsetsDirectional.fromSTEB(
             AppSpacing.lg,
             blocked ? AppSpacing.lg : AppSpacing.sm,
-            AppSpacing.sm,
+            AppSpacing.lg,
             blocked ? AppSpacing.lg : AppSpacing.sm,
           ),
           child: Row(
@@ -65,8 +65,10 @@ class TeamRow extends StatelessWidget {
                   ],
                 ),
               ),
-              if (executive.mobile.isNotEmpty)
+              if (executive.mobile.isNotEmpty) ...[
+                const SizedBox(width: AppSpacing.sm),
                 CallButton(name: executive.name, phone: executive.mobile),
+              ],
             ],
           ),
         ),

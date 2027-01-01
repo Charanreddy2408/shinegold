@@ -319,7 +319,7 @@ class _LeadRow extends StatelessWidget {
         ),
         if (lead.phoneNumber.trim().isNotEmpty)
           Padding(
-            padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+            padding: const EdgeInsetsDirectional.only(end: AppSpacing.lg),
             child: CallButton(name: lead.farmerName, phone: lead.phoneNumber),
           ),
       ],

@@ -33,10 +33,7 @@ class ProductLine extends StatelessWidget {
       ],
     );
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.sm,
-      ),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       child: Row(
         spacing: AppSpacing.lg,
         children: [
