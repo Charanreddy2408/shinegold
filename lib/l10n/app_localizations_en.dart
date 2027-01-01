@@ -3331,18 +3331,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatTheyNeed => 'What do they need?';
 
   @override
-  String packsInCrate(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count packs in the crate',
-      one: '1 pack in the crate',
-      zero: 'The crate is empty',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get discountInput => 'Discount in rupees (optional)';
 
   @override
@@ -3591,9 +3579,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weightKg => 'Weight, kg';
 
   @override
-  String get dayLabel => 'Day';
-
-  @override
   String get shopAndMoney => 'Shop and money';
 
   @override
@@ -3676,4 +3661,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get takenAway => 'Farmers no longer see it';
+
+  @override
+  String packsInOrder(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count packs',
+      one: '1 pack',
+    );
+    return '$_temp0';
+  }
 }

@@ -909,7 +909,6 @@
   "paymentsLine": "రైతుల నుంచి వచ్చిన డబ్బు",
   "noStaffOrdersHelp": "రైతుకు కావాల్సినవి రాయండి. బిల్లు దానంతట అదే లెక్కవుతుంది.",
   "whatTheyNeed": "వారికి ఏం కావాలి?",
-  "packsInCrate": "{count, plural, =0{పెట్టె ఖాళీగా ఉంది} one{పెట్టెలో 1 ప్యాక్} other{పెట్టెలో {count} ప్యాక్‌లు}}",
   "discountInput": "తగ్గింపు, రూపాయల్లో (ఐచ్ఛికం)",
   "discountTooBig": "తగ్గింపు ఆర్డర్ కంటే ఎక్కువగా ఉంది",
   "usePoints": "{count, plural, one{1 పాయింట్ వాడండి} other{{count} పాయింట్లు వాడండి}}",
@@ -981,7 +980,6 @@
   "payFarmer": "రైతుకు చెల్లించండి",
   "chooseSales": "ఈ డబ్బు ఏ అమ్మకాలకో ఎంచుకోండి",
   "weightKg": "బరువు, కిలోలు",
-  "dayLabel": "రోజు",
   "shopAndMoney": "దుకాణం, డబ్బు",
   "paymentShort": "చెల్లింపు",
   "testReport": "పరీక్ష నివేదిక",
@@ -1008,5 +1006,6 @@
   "farmersSeeIt": "ఇప్పుడు రైతులకు కనిపిస్తుంది",
   "takeAway": "తీసేయండి",
   "takeAwayHelp": "రైతులకు ఇక కనిపించదు. తిరిగి తీసుకురాలేరు.",
-  "takenAway": "రైతులకు ఇక కనిపించదు"
+  "takenAway": "రైతులకు ఇక కనిపించదు",
+  "packsInOrder": "{count, plural, one{1 ప్యాక్} other{{count} ప్యాక్‌లు}}"
 }

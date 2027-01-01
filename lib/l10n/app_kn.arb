@@ -500,7 +500,7 @@
   "priceOfItems": "ಬೆಲೆ",
   "discountLabel": "ರಿಯಾಯಿತಿ",
   "pointsUsed": "{count, plural, one{1 ಪಾಯಿಂಟ್ ಬಳಸಲಾಗಿದೆ} other{{count} ಪಾಯಿಂಟ್‌ಗಳನ್ನು ಬಳಸಲಾಗಿದೆ}}",
-  "stillToPay": "ಇನ್ನೂ ಪಾವತಿಸಬೇಕಾದದ್ದು",
+  "stillToPay": "ಇನ್ನೂ ಬಾಕಿ",
   "openBill": "ಬಿಲ್ ತೆರೆಯಿರಿ",
   "fileNotOpened": "ಇದು ತೆರೆಯಲಿಲ್ಲ. ಸಿಗ್ನಲ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "notHereAnyMore": "ಇದು ಈಗ ಇಲ್ಲಿ ಇಲ್ಲ",
@@ -909,7 +909,6 @@
   "paymentsLine": "ರೈತರಿಂದ ಬಂದ ಹಣ",
   "noStaffOrdersHelp": "ರೈತರಿಗೆ ಬೇಕಾದದ್ದನ್ನು ಬರೆಯಿರಿ. ಬಿಲ್ ತಾನಾಗಿಯೇ ಲೆಕ್ಕವಾಗುತ್ತದೆ.",
   "whatTheyNeed": "ಅವರಿಗೆ ಏನು ಬೇಕು?",
-  "packsInCrate": "{count, plural, =0{ಪೆಟ್ಟಿಗೆ ಖಾಲಿ ಇದೆ} one{ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ 1 ಪ್ಯಾಕ್} other{ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ {count} ಪ್ಯಾಕ್‌ಗಳು}}",
   "discountInput": "ರಿಯಾಯಿತಿ, ರೂಪಾಯಿಗಳಲ್ಲಿ (ಐಚ್ಛಿಕ)",
   "discountTooBig": "ರಿಯಾಯಿತಿ ಆರ್ಡರ್‌ಗಿಂತ ಹೆಚ್ಚಾಗಿದೆ",
   "usePoints": "{count, plural, one{1 ಪಾಯಿಂಟ್ ಬಳಸಿ} other{{count} ಪಾಯಿಂಟ್‌ಗಳನ್ನು ಬಳಸಿ}}",
@@ -981,7 +980,6 @@
   "payFarmer": "ರೈತರಿಗೆ ಪಾವತಿಸಿ",
   "chooseSales": "ಈ ಹಣ ಯಾವ ಮಾರಾಟಗಳಿಗೆ ಎಂದು ಆರಿಸಿ",
   "weightKg": "ತೂಕ, ಕೆಜಿ",
-  "dayLabel": "ದಿನ",
   "shopAndMoney": "ಅಂಗಡಿ ಮತ್ತು ಹಣ",
   "paymentShort": "ಪಾವತಿ",
   "testReport": "ಪರೀಕ್ಷಾ ವರದಿ",
@@ -1008,5 +1006,6 @@
   "farmersSeeIt": "ಈಗ ರೈತರಿಗೆ ಕಾಣುತ್ತದೆ",
   "takeAway": "ತೆಗೆದುಹಾಕಿ",
   "takeAwayHelp": "ರೈತರಿಗೆ ಇನ್ನು ಕಾಣುವುದಿಲ್ಲ. ಮರಳಿ ತರಲು ಆಗುವುದಿಲ್ಲ.",
-  "takenAway": "ರೈತರಿಗೆ ಇನ್ನು ಕಾಣುವುದಿಲ್ಲ"
+  "takenAway": "ರೈತರಿಗೆ ಇನ್ನು ಕಾಣುವುದಿಲ್ಲ",
+  "packsInOrder": "{count, plural, one{1 ಪ್ಯಾಕ್} other{{count} ಪ್ಯಾಕ್‌ಗಳು}}"
 }

@@ -3340,18 +3340,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get whatTheyNeed => 'వారికి ఏం కావాలి?';
 
   @override
-  String packsInCrate(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'పెట్టెలో $count ప్యాక్‌లు',
-      one: 'పెట్టెలో 1 ప్యాక్',
-      zero: 'పెట్టె ఖాళీగా ఉంది',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get discountInput => 'తగ్గింపు, రూపాయల్లో (ఐచ్ఛికం)';
 
   @override
@@ -3596,9 +3584,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get weightKg => 'బరువు, కిలోలు';
 
   @override
-  String get dayLabel => 'రోజు';
-
-  @override
   String get shopAndMoney => 'దుకాణం, డబ్బు';
 
   @override
@@ -3680,4 +3665,15 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get takenAway => 'రైతులకు ఇక కనిపించదు';
+
+  @override
+  String packsInOrder(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ప్యాక్‌లు',
+      one: '1 ప్యాక్',
+    );
+    return '$_temp0';
+  }
 }

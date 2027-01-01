@@ -5556,12 +5556,6 @@ abstract class AppLocalizations {
   /// **'What do they need?'**
   String get whatTheyNeed;
 
-  /// No description provided for @packsInCrate.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{The crate is empty} one{1 pack in the crate} other{{count} packs in the crate}}'**
-  String packsInCrate(int count);
-
   /// No description provided for @discountInput.
   ///
   /// In en, this message translates to:
@@ -5988,12 +5982,6 @@ abstract class AppLocalizations {
   /// **'Weight, kg'**
   String get weightKg;
 
-  /// No description provided for @dayLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Day'**
-  String get dayLabel;
-
   /// No description provided for @shopAndMoney.
   ///
   /// In en, this message translates to:
@@ -6155,6 +6143,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Farmers no longer see it'**
   String get takenAway;
+
+  /// No description provided for @packsInOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 pack} other{{count} packs}}'**
+  String packsInOrder(int count);
 }
 
 class _AppLocalizationsDelegate

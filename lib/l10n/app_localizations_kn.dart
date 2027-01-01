@@ -1754,7 +1754,7 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get stillToPay => 'ಇನ್ನೂ ಪಾವತಿಸಬೇಕಾದದ್ದು';
+  String get stillToPay => 'ಇನ್ನೂ ಬಾಕಿ';
 
   @override
   String get openBill => 'ಬಿಲ್ ತೆರೆಯಿರಿ';
@@ -3336,18 +3336,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get whatTheyNeed => 'ಅವರಿಗೆ ಏನು ಬೇಕು?';
 
   @override
-  String packsInCrate(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ $count ಪ್ಯಾಕ್‌ಗಳು',
-      one: 'ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ 1 ಪ್ಯಾಕ್',
-      zero: 'ಪೆಟ್ಟಿಗೆ ಖಾಲಿ ಇದೆ',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get discountInput => 'ರಿಯಾಯಿತಿ, ರೂಪಾಯಿಗಳಲ್ಲಿ (ಐಚ್ಛಿಕ)';
 
   @override
@@ -3591,9 +3579,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get weightKg => 'ತೂಕ, ಕೆಜಿ';
 
   @override
-  String get dayLabel => 'ದಿನ';
-
-  @override
   String get shopAndMoney => 'ಅಂಗಡಿ ಮತ್ತು ಹಣ';
 
   @override
@@ -3675,4 +3660,15 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get takenAway => 'ರೈತರಿಗೆ ಇನ್ನು ಕಾಣುವುದಿಲ್ಲ';
+
+  @override
+  String packsInOrder(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಪ್ಯಾಕ್‌ಗಳು',
+      one: '1 ಪ್ಯಾಕ್',
+    );
+    return '$_temp0';
+  }
 }

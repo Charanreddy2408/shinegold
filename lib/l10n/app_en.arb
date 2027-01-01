@@ -1950,14 +1950,6 @@
   "paymentsLine": "Money that came in from farmers",
   "noStaffOrdersHelp": "Write down what a farmer wants. The bill adds itself up.",
   "whatTheyNeed": "What do they need?",
-  "packsInCrate": "{count, plural, =0{The crate is empty} one{1 pack in the crate} other{{count} packs in the crate}}",
-  "@packsInCrate": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "discountInput": "Discount in rupees (optional)",
   "discountTooBig": "The discount is more than the order",
   "usePoints": "{count, plural, one{Use 1 point} other{Use {count} points}}",
@@ -2109,7 +2101,6 @@
   "payFarmer": "Pay the farmer",
   "chooseSales": "Choose the sales this money is for",
   "weightKg": "Weight, kg",
-  "dayLabel": "Day",
   "shopAndMoney": "Shop and money",
   "paymentShort": "Payment",
   "testReport": "Test report",
@@ -2136,5 +2127,13 @@
   "farmersSeeIt": "Farmers can see it now",
   "takeAway": "Take it away",
   "takeAwayHelp": "Farmers no longer see it. It cannot be brought back.",
-  "takenAway": "Farmers no longer see it"
+  "takenAway": "Farmers no longer see it",
+  "packsInOrder": "{count, plural, one{1 pack} other{{count} packs}}",
+  "@packsInOrder": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
