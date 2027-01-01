@@ -89,9 +89,9 @@ class SunCard extends StatelessWidget {
     final ring = isCramped(context) ? 80.0 : 116.0;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        AppSpacing.xl,
+        AppSpacing.lg,
         AppSpacing.sm,
-        AppSpacing.xl,
+        AppSpacing.lg,
         AppSpacing.xxl,
       ),
       child: Column(

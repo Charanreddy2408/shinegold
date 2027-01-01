@@ -72,7 +72,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
     return [
       if (orders.isEmpty)
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
           child: Text(
             l10n.noStaffOrdersHelp,
             style: Theme.of(context).textTheme.bodyLarge,

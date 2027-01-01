@@ -57,7 +57,7 @@ class MoneyRow extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  TintIcon(icon: icon, color: color, size: 44),
+                  TintIcon(icon: icon, color: color, size: 48),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(

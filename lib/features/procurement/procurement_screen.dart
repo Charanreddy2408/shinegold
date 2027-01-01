@@ -262,9 +262,9 @@ class _Hero extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        AppSpacing.xl,
+        AppSpacing.lg,
         AppSpacing.xs,
-        AppSpacing.xl,
+        AppSpacing.lg,
         0,
       ),
       child: Column(

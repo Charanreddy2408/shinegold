@@ -149,7 +149,7 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
           ignoring: _busy,
           child: StepPage(
             children: [
-              SectionHeader(title: l10n.whichFarm),
+              SectionHeader(title: l10n.whichFarm, atTop: true),
               FarmPicker(
                 farmId: farmId,
                 onChosen: (id) {

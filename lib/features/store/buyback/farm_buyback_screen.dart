@@ -75,9 +75,9 @@ class FarmBuybackScreen extends ConsumerWidget {
       if (buyback.sales.isEmpty && buyback.earned == 0)
         Padding(
           padding: const EdgeInsets.fromLTRB(
-            AppSpacing.xl,
+            AppSpacing.lg,
             AppSpacing.sm,
-            AppSpacing.xl,
+            AppSpacing.lg,
             AppSpacing.lg,
           ),
           child: Text(

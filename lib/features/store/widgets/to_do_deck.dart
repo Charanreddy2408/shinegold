@@ -36,14 +36,11 @@ class ToDoHero extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.md,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-              child: Semantics(
-                header: true,
-                child: BalancedText(
-                  title,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
+            Semantics(
+              header: true,
+              child: BalancedText(
+                title,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
             if (deck != null) deck!,

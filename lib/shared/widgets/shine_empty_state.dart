@@ -191,18 +191,22 @@ class SectionHeader extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.trailing,
+    this.atTop = false,
   });
 
   final String title;
   final String? subtitle;
   final Widget? trailing;
 
+  /// The first thing on its page: nothing above it to keep away from.
+  final bool atTop;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
+      padding: EdgeInsets.fromLTRB(
         AppSpacing.lg,
-        AppSpacing.xxl,
+        atTop ? AppSpacing.sm : AppSpacing.xxl,
         AppSpacing.lg,
         AppSpacing.md,
       ),

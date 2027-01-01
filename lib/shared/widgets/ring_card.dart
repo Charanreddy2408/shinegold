@@ -39,9 +39,9 @@ class RingCard extends StatelessWidget {
     final digits = '$done/$total'.length;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        AppSpacing.xl,
+        AppSpacing.lg,
         AppSpacing.sm,
-        AppSpacing.xl,
+        AppSpacing.lg,
         AppSpacing.xxl,
       ),
       child: Column(

@@ -32,6 +32,9 @@ String categoryName(AppLocalizations l10n, ProductCategory category) =>
       ProductCategory.other => l10n.otherProducts,
     };
 
+ProductCategory _first(List<Product> products) => ProductCategory.values
+    .firstWhere((c) => products.any((p) => p.category == c));
+
 /// What farmers can buy. The office changes it; an executive reads the prices.
 class ProductsScreen extends ConsumerWidget {
   const ProductsScreen({super.key});
@@ -82,7 +85,10 @@ class ProductsScreen extends ConsumerWidget {
       children: (context, products) => [
         for (final category in ProductCategory.values)
           if (products.any((p) => p.category == category)) ...[
-            SectionHeader(title: categoryName(l10n, category)),
+            SectionHeader(
+              title: categoryName(l10n, category),
+              atTop: category == _first(products),
+            ),
             RowGroup(
               indent: 88,
               children: [

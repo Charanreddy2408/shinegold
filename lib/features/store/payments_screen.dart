@@ -39,7 +39,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
       children: (_, payments) => payments.isEmpty
           ? [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                 child: Text(
                   l10n.noPaymentsHelp,
                   style: Theme.of(context).textTheme.bodyLarge,

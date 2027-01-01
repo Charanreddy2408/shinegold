@@ -138,7 +138,7 @@ class _PlanPickupScreenState extends ConsumerState<PlanPickupScreen> {
           ignoring: _busy,
           child: StepPage(
             children: [
-              SectionHeader(title: l10n.whichFarm),
+              SectionHeader(title: l10n.whichFarm, atTop: true),
               FarmPicker(
                 farmId: _farmId,
                 onChosen: (id) => setState(() => _farmId = id),

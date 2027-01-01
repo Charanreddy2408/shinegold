@@ -103,9 +103,9 @@ class HeroSkeleton extends StatelessWidget {
         child: ShineShimmer(
           child: Padding(
             padding: EdgeInsets.fromLTRB(
-              AppSpacing.xl,
+              AppSpacing.lg,
               AppSpacing.sm,
-              AppSpacing.xl,
+              AppSpacing.lg,
               AppSpacing.xxl,
             ),
             child: Column(

@@ -97,9 +97,9 @@ class PaymentCheckScreen extends ConsumerWidget {
     return [
       Padding(
         padding: const EdgeInsets.fromLTRB(
-          AppSpacing.xl,
+          AppSpacing.lg,
           AppSpacing.sm,
-          AppSpacing.xl,
+          AppSpacing.lg,
           AppSpacing.lg,
         ),
         child: Column(

@@ -96,9 +96,9 @@ class _GrowthHeroState extends ConsumerState<GrowthHero> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(
-              AppSpacing.xl,
+              AppSpacing.lg,
               AppSpacing.md,
-              AppSpacing.xl,
+              AppSpacing.lg,
               0,
             ),
             child: Column(
