@@ -3259,4 +3259,421 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shineGoldWillPayYou => 'Coming to you';
+
+  @override
+  String get storeTitle => 'Orders and payments';
+
+  @override
+  String get storeLine => 'Sell to farmers, check their money';
+
+  @override
+  String get storeNotOn => 'Orders are not switched on yet';
+
+  @override
+  String ordersToDeliver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orders to deliver',
+      one: '1 order to deliver',
+      zero: 'Everything is delivered',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paymentsToCheck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments to check',
+      one: '1 payment to check',
+      zero: 'No payments to check',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newOrder => 'New order';
+
+  @override
+  String get farmersOwe => 'Farmers still owe';
+
+  @override
+  String get soldThisMonth => 'Sold this month';
+
+  @override
+  String get toDeliver => 'To deliver';
+
+  @override
+  String get soldEachWeek => 'Sold each week';
+
+  @override
+  String get mostSold => 'What sells most';
+
+  @override
+  String get productsAndPrices => 'Products and prices';
+
+  @override
+  String get productsLine => 'What farmers can buy';
+
+  @override
+  String get paymentsTitle => 'Payments';
+
+  @override
+  String get paymentsLine => 'Money that came in from farmers';
+
+  @override
+  String get noStaffOrdersHelp =>
+      'Write down what a farmer wants. The bill adds itself up.';
+
+  @override
+  String get whatTheyNeed => 'What do they need?';
+
+  @override
+  String packsInCrate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count packs in the crate',
+      one: '1 pack in the crate',
+      zero: 'The crate is empty',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get discountInput => 'Discount in rupees (optional)';
+
+  @override
+  String get discountTooBig => 'The discount is more than the order';
+
+  @override
+  String usePoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Use $count points',
+      one: 'Use 1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String amountOff(String amount) {
+    return '$amount off this order';
+  }
+
+  @override
+  String stillOwes(String name, String amount) {
+    return '$name still owes $amount';
+  }
+
+  @override
+  String get placeOrder => 'Place the order';
+
+  @override
+  String get addProductsFirst => 'Add at least one product';
+
+  @override
+  String orderSaved(String number) {
+    return 'Order $number is placed';
+  }
+
+  @override
+  String get officeAddsProducts => 'The office adds the products first.';
+
+  @override
+  String get markDelivered => 'It is delivered';
+
+  @override
+  String orderIsDelivered(String number) {
+    return 'Order $number is delivered';
+  }
+
+  @override
+  String get cancelOrder => 'Cancel this order';
+
+  @override
+  String get cancelOrderHelp =>
+      'A cancelled order stays cancelled. Points the farmer used go back to them.';
+
+  @override
+  String orderIsCancelled(String number) {
+    return 'Order $number is cancelled';
+  }
+
+  @override
+  String writtenByName(String name) {
+    return 'Written down by $name';
+  }
+
+  @override
+  String get recordPayment => 'Write down a payment';
+
+  @override
+  String get toCheck => 'To check';
+
+  @override
+  String get receivedLabel => 'Received';
+
+  @override
+  String get notReceivedLabel => 'Not received';
+
+  @override
+  String get howPaid => 'How was it paid?';
+
+  @override
+  String get methodBank => 'Bank';
+
+  @override
+  String get methodCash => 'Cash';
+
+  @override
+  String get methodOnline => 'Online';
+
+  @override
+  String get receiptPhoto => 'Photo of the receipt';
+
+  @override
+  String get receiptPhotoHelp =>
+      'Optional. It helps the office find the money.';
+
+  @override
+  String get paymentWritten => 'Saved. The office checks it now.';
+
+  @override
+  String get didMoneyArrive => 'Did this money arrive?';
+
+  @override
+  String get lookInBank =>
+      'Look for it in the bank statement before you answer.';
+
+  @override
+  String get moneyArrived => 'Yes, it arrived';
+
+  @override
+  String get moneyNotArrived => 'No, not received';
+
+  @override
+  String get notYourOwn =>
+      'You wrote this down, so somebody else has to check it.';
+
+  @override
+  String get copyNumber => 'Copy the number';
+
+  @override
+  String get numberCopied => 'Number copied';
+
+  @override
+  String get whyNotReceived => 'Why not?';
+
+  @override
+  String get whyNotReceivedHelp =>
+      'The payment is then not counted for the farmer.';
+
+  @override
+  String get reasonNotInBank => 'Not in the bank statement';
+
+  @override
+  String get reasonWrongAmount => 'A different amount came';
+
+  @override
+  String get reasonTwice => 'Written down twice';
+
+  @override
+  String get markedNotReceived => 'Marked as not received';
+
+  @override
+  String get noPayments => 'No payments yet';
+
+  @override
+  String get noPaymentsHelp => 'Money that farmers send shows here.';
+
+  @override
+  String get enterAmount => 'Enter an amount';
+
+  @override
+  String get receivedThisMonth => 'Received this month';
+
+  @override
+  String get addProduct => 'Add a product';
+
+  @override
+  String get productName => 'Name of the product';
+
+  @override
+  String get enterProductName => 'Enter the name';
+
+  @override
+  String get packInput => 'Pack size, as printed on it';
+
+  @override
+  String get packHint => '1 litre, 50 kg bag';
+
+  @override
+  String get enterPack => 'Enter the pack size';
+
+  @override
+  String get priceInput => 'Price in rupees';
+
+  @override
+  String get inStock => 'In stock';
+
+  @override
+  String get inStockHelp => 'Farmers can order it now';
+
+  @override
+  String optionalField(String label) {
+    return '$label (optional)';
+  }
+
+  @override
+  String savedName(String name) {
+    return '$name saved';
+  }
+
+  @override
+  String get takeOutOfShop => 'Take out of the shop';
+
+  @override
+  String outOfShop(String name) {
+    return '$name is out of the shop';
+  }
+
+  @override
+  String notSavedBecause(String reason) {
+    return 'Not saved. $reason';
+  }
+
+  @override
+  String get buybackLabel => 'Buyback';
+
+  @override
+  String get farmerEarned => 'Earned';
+
+  @override
+  String get farmerWasPaid => 'Already paid';
+
+  @override
+  String get soldByFarmer => 'What they sold';
+
+  @override
+  String get paidToFarmer => 'Paid to the farmer';
+
+  @override
+  String get addSale => 'Write down a sale';
+
+  @override
+  String get saleSaved => 'Sale saved';
+
+  @override
+  String get noStaffSalesHelp =>
+      'Write down what the farmer sells to Shine Gold.';
+
+  @override
+  String get priceForKg => 'Price for 1 kg';
+
+  @override
+  String get priceForKgHelp => 'For every sale written down from now on.';
+
+  @override
+  String get noPriceYet =>
+      'There is no price for a kg yet. The office sets it first.';
+
+  @override
+  String get payFarmer => 'Pay the farmer';
+
+  @override
+  String get chooseSales => 'Choose the sales this money is for';
+
+  @override
+  String get weightKg => 'Weight, kg';
+
+  @override
+  String get dayLabel => 'Day';
+
+  @override
+  String get shopAndMoney => 'Shop and money';
+
+  @override
+  String get paymentShort => 'Payment';
+
+  @override
+  String get testReport => 'Test report';
+
+  @override
+  String get addReport => 'Add a test report';
+
+  @override
+  String get whatWasTested => 'What was tested?';
+
+  @override
+  String get soil => 'Soil';
+
+  @override
+  String get water => 'Water';
+
+  @override
+  String get dayOfTest => 'Day of the test';
+
+  @override
+  String get reportNote => 'What should the farmer do?';
+
+  @override
+  String get reportNoteHint =>
+      'In plain words. The farmer sees it in large letters.';
+
+  @override
+  String get photosOfReport => 'Photos of the report';
+
+  @override
+  String get reportNeeds => 'Add a photo, or write what to do';
+
+  @override
+  String get sendReport => 'Send to the farmer';
+
+  @override
+  String get reportSent => 'The farmer can see it now';
+
+  @override
+  String get mediaLine => 'What every farmer sees';
+
+  @override
+  String get noMediaStaffHelp =>
+      'Show farmers a good farm, or how to do something.';
+
+  @override
+  String get addMedia => 'Add a photo or video';
+
+  @override
+  String get youtubeVideo => 'YouTube video';
+
+  @override
+  String get videoLink => 'YouTube address';
+
+  @override
+  String get enterVideoLink => 'Paste the address of a YouTube video';
+
+  @override
+  String get titleInput => 'Title';
+
+  @override
+  String get choosePhotoFirst => 'Choose a photo';
+
+  @override
+  String get showToFarmers => 'Show to farmers';
+
+  @override
+  String get farmersSeeIt => 'Farmers can see it now';
+
+  @override
+  String get takeAway => 'Take it away';
+
+  @override
+  String get takeAwayHelp =>
+      'Farmers no longer see it. It cannot be brought back.';
+
+  @override
+  String get takenAway => 'Farmers no longer see it';
 }

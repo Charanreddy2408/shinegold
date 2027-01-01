@@ -3264,4 +3264,415 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get shineGoldWillPayYou => 'ನಿಮಗೆ ಬರಬೇಕಾದದ್ದು';
+
+  @override
+  String get storeTitle => 'ಆರ್ಡರ್‌ಗಳು ಮತ್ತು ಪಾವತಿಗಳು';
+
+  @override
+  String get storeLine => 'ರೈತರಿಗೆ ಮಾರಾಟ, ಅವರ ಪಾವತಿಗಳು';
+
+  @override
+  String get storeNotOn => 'ಆರ್ಡರ್‌ಗಳು ಇನ್ನೂ ಶುರುವಾಗಿಲ್ಲ';
+
+  @override
+  String ordersToDeliver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಆರ್ಡರ್‌ಗಳನ್ನು ತಲುಪಿಸಬೇಕು',
+      one: '1 ಆರ್ಡರ್ ತಲುಪಿಸಬೇಕು',
+      zero: 'ಎಲ್ಲವನ್ನೂ ತಲುಪಿಸಲಾಗಿದೆ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paymentsToCheck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಪಾವತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಬೇಕು',
+      one: '1 ಪಾವತಿ ಪರಿಶೀಲಿಸಬೇಕು',
+      zero: 'ಪರಿಶೀಲಿಸಬೇಕಾದ ಪಾವತಿಗಳಿಲ್ಲ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newOrder => 'ಹೊಸ ಆರ್ಡರ್';
+
+  @override
+  String get farmersOwe => 'ರೈತರು ಇನ್ನೂ ಕೊಡಬೇಕಾದದ್ದು';
+
+  @override
+  String get soldThisMonth => 'ಈ ತಿಂಗಳ ಮಾರಾಟ';
+
+  @override
+  String get toDeliver => 'ತಲುಪಿಸಬೇಕಾದವು';
+
+  @override
+  String get soldEachWeek => 'ಪ್ರತಿ ವಾರದ ಮಾರಾಟ';
+
+  @override
+  String get mostSold => 'ಹೆಚ್ಚು ಮಾರಾಟವಾಗುವವು';
+
+  @override
+  String get productsAndPrices => 'ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಬೆಲೆಗಳು';
+
+  @override
+  String get productsLine => 'ರೈತರು ಕೊಳ್ಳಬಹುದಾದವು';
+
+  @override
+  String get paymentsTitle => 'ಪಾವತಿಗಳು';
+
+  @override
+  String get paymentsLine => 'ರೈತರಿಂದ ಬಂದ ಹಣ';
+
+  @override
+  String get noStaffOrdersHelp =>
+      'ರೈತರಿಗೆ ಬೇಕಾದದ್ದನ್ನು ಬರೆಯಿರಿ. ಬಿಲ್ ತಾನಾಗಿಯೇ ಲೆಕ್ಕವಾಗುತ್ತದೆ.';
+
+  @override
+  String get whatTheyNeed => 'ಅವರಿಗೆ ಏನು ಬೇಕು?';
+
+  @override
+  String packsInCrate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ $count ಪ್ಯಾಕ್‌ಗಳು',
+      one: 'ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ 1 ಪ್ಯಾಕ್',
+      zero: 'ಪೆಟ್ಟಿಗೆ ಖಾಲಿ ಇದೆ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get discountInput => 'ರಿಯಾಯಿತಿ, ರೂಪಾಯಿಗಳಲ್ಲಿ (ಐಚ್ಛಿಕ)';
+
+  @override
+  String get discountTooBig => 'ರಿಯಾಯಿತಿ ಆರ್ಡರ್‌ಗಿಂತ ಹೆಚ್ಚಾಗಿದೆ';
+
+  @override
+  String usePoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಪಾಯಿಂಟ್‌ಗಳನ್ನು ಬಳಸಿ',
+      one: '1 ಪಾಯಿಂಟ್ ಬಳಸಿ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String amountOff(String amount) {
+    return 'ಈ ಆರ್ಡರ್‌ಗೆ $amount ಕಡಿಮೆ';
+  }
+
+  @override
+  String stillOwes(String name, String amount) {
+    return '$name ಇನ್ನೂ $amount ಕೊಡಬೇಕು';
+  }
+
+  @override
+  String get placeOrder => 'ಆರ್ಡರ್ ಮಾಡಿ';
+
+  @override
+  String get addProductsFirst => 'ಕನಿಷ್ಠ ಒಂದು ಉತ್ಪನ್ನ ಸೇರಿಸಿ';
+
+  @override
+  String orderSaved(String number) {
+    return 'ಆರ್ಡರ್ $number ದಾಖಲಾಗಿದೆ';
+  }
+
+  @override
+  String get officeAddsProducts => 'ಮೊದಲು ಕಚೇರಿ ಉತ್ಪನ್ನಗಳನ್ನು ಸೇರಿಸಬೇಕು.';
+
+  @override
+  String get markDelivered => 'ತಲುಪಿಸಲಾಗಿದೆ';
+
+  @override
+  String orderIsDelivered(String number) {
+    return 'ಆರ್ಡರ್ $number ತಲುಪಿದೆ';
+  }
+
+  @override
+  String get cancelOrder => 'ಈ ಆರ್ಡರ್ ರದ್ದುಮಾಡಿ';
+
+  @override
+  String get cancelOrderHelp =>
+      'ರದ್ದಾದ ಆರ್ಡರ್ ಮತ್ತೆ ತೆರೆಯುವುದಿಲ್ಲ. ರೈತರು ಬಳಸಿದ ಪಾಯಿಂಟ್‌ಗಳು ಹಿಂತಿರುಗುತ್ತವೆ.';
+
+  @override
+  String orderIsCancelled(String number) {
+    return 'ಆರ್ಡರ್ $number ರದ್ದಾಗಿದೆ';
+  }
+
+  @override
+  String writtenByName(String name) {
+    return 'ಬರೆದವರು $name';
+  }
+
+  @override
+  String get recordPayment => 'ಪಾವತಿ ಬರೆಯಿರಿ';
+
+  @override
+  String get toCheck => 'ಪರಿಶೀಲಿಸಬೇಕಾದವು';
+
+  @override
+  String get receivedLabel => 'ಬಂದಿವೆ';
+
+  @override
+  String get notReceivedLabel => 'ಬಂದಿಲ್ಲ';
+
+  @override
+  String get howPaid => 'ಹೇಗೆ ಪಾವತಿಸಿದರು?';
+
+  @override
+  String get methodBank => 'ಬ್ಯಾಂಕ್';
+
+  @override
+  String get methodCash => 'ನಗದು';
+
+  @override
+  String get methodOnline => 'ಆನ್‌ಲೈನ್';
+
+  @override
+  String get receiptPhoto => 'ರಸೀದಿಯ ಫೋಟೋ';
+
+  @override
+  String get receiptPhotoHelp => 'ಐಚ್ಛಿಕ. ಕಚೇರಿಗೆ ಹಣ ಹುಡುಕಲು ಸಹಾಯವಾಗುತ್ತದೆ.';
+
+  @override
+  String get paymentWritten => 'ಉಳಿಸಲಾಗಿದೆ. ಈಗ ಕಚೇರಿ ಪರಿಶೀಲಿಸುತ್ತದೆ.';
+
+  @override
+  String get didMoneyArrive => 'ಈ ಹಣ ಬಂದಿದೆಯೇ?';
+
+  @override
+  String get lookInBank => 'ಉತ್ತರಿಸುವ ಮೊದಲು ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ನಲ್ಲಿ ನೋಡಿ.';
+
+  @override
+  String get moneyArrived => 'ಹೌದು, ಬಂದಿದೆ';
+
+  @override
+  String get moneyNotArrived => 'ಇಲ್ಲ, ಬಂದಿಲ್ಲ';
+
+  @override
+  String get notYourOwn =>
+      'ಇದನ್ನು ನೀವೇ ಬರೆದಿದ್ದೀರಿ, ಆದ್ದರಿಂದ ಬೇರೆಯವರು ಪರಿಶೀಲಿಸಬೇಕು.';
+
+  @override
+  String get copyNumber => 'ಸಂಖ್ಯೆ ನಕಲಿಸಿ';
+
+  @override
+  String get numberCopied => 'ಸಂಖ್ಯೆ ನಕಲಾಗಿದೆ';
+
+  @override
+  String get whyNotReceived => 'ಏಕೆ ಬಂದಿಲ್ಲ?';
+
+  @override
+  String get whyNotReceivedHelp => 'ಆಗ ಈ ಪಾವತಿ ರೈತರ ಲೆಕ್ಕಕ್ಕೆ ಸೇರುವುದಿಲ್ಲ.';
+
+  @override
+  String get reasonNotInBank => 'ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ನಲ್ಲಿ ಇಲ್ಲ';
+
+  @override
+  String get reasonWrongAmount => 'ಬೇರೆ ಮೊತ್ತ ಬಂದಿದೆ';
+
+  @override
+  String get reasonTwice => 'ಎರಡು ಬಾರಿ ಬರೆಯಲಾಗಿದೆ';
+
+  @override
+  String get markedNotReceived => 'ಬಂದಿಲ್ಲ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ';
+
+  @override
+  String get noPayments => 'ಇನ್ನೂ ಪಾವತಿಗಳಿಲ್ಲ';
+
+  @override
+  String get noPaymentsHelp => 'ರೈತರು ಕಳುಹಿಸುವ ಹಣ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.';
+
+  @override
+  String get enterAmount => 'ಮೊತ್ತ ಟೈಪ್ ಮಾಡಿ';
+
+  @override
+  String get receivedThisMonth => 'ಈ ತಿಂಗಳು ಬಂದದ್ದು';
+
+  @override
+  String get addProduct => 'ಉತ್ಪನ್ನ ಸೇರಿಸಿ';
+
+  @override
+  String get productName => 'ಉತ್ಪನ್ನದ ಹೆಸರು';
+
+  @override
+  String get enterProductName => 'ಹೆಸರು ಟೈಪ್ ಮಾಡಿ';
+
+  @override
+  String get packInput => 'ಪ್ಯಾಕ್ ಗಾತ್ರ, ಅದರ ಮೇಲಿರುವಂತೆ';
+
+  @override
+  String get packHint => '1 ಲೀಟರ್, 50 ಕೆಜಿ ಚೀಲ';
+
+  @override
+  String get enterPack => 'ಪ್ಯಾಕ್ ಗಾತ್ರ ಟೈಪ್ ಮಾಡಿ';
+
+  @override
+  String get priceInput => 'ಬೆಲೆ, ರೂಪಾಯಿಗಳಲ್ಲಿ';
+
+  @override
+  String get inStock => 'ಸ್ಟಾಕ್ ಇದೆ';
+
+  @override
+  String get inStockHelp => 'ರೈತರು ಈಗ ಆರ್ಡರ್ ಮಾಡಬಹುದು';
+
+  @override
+  String optionalField(String label) {
+    return '$label (ಐಚ್ಛಿಕ)';
+  }
+
+  @override
+  String savedName(String name) {
+    return '$name ಉಳಿಸಲಾಗಿದೆ';
+  }
+
+  @override
+  String get takeOutOfShop => 'ಅಂಗಡಿಯಿಂದ ತೆಗೆಯಿರಿ';
+
+  @override
+  String outOfShop(String name) {
+    return '$name ಅಂಗಡಿಯಿಂದ ತೆಗೆಯಲಾಗಿದೆ';
+  }
+
+  @override
+  String notSavedBecause(String reason) {
+    return 'ಉಳಿಸಲಾಗಿಲ್ಲ. $reason';
+  }
+
+  @override
+  String get buybackLabel => 'ಖರೀದಿ';
+
+  @override
+  String get farmerEarned => 'ಗಳಿಸಿದ್ದು';
+
+  @override
+  String get farmerWasPaid => 'ಈಗಾಗಲೇ ಪಾವತಿಸಿದ್ದು';
+
+  @override
+  String get soldByFarmer => 'ಅವರು ಮಾರಿದ್ದು';
+
+  @override
+  String get paidToFarmer => 'ರೈತರಿಗೆ ಪಾವತಿಸಿದ್ದು';
+
+  @override
+  String get addSale => 'ಮಾರಾಟ ಬರೆಯಿರಿ';
+
+  @override
+  String get saleSaved => 'ಮಾರಾಟ ಉಳಿಸಲಾಗಿದೆ';
+
+  @override
+  String get noStaffSalesHelp => 'ರೈತರು ಶೈನ್ ಗೋಲ್ಡ್‌ಗೆ ಮಾರುವುದನ್ನು ಬರೆಯಿರಿ.';
+
+  @override
+  String get priceForKg => '1 ಕೆಜಿ ಬೆಲೆ';
+
+  @override
+  String get priceForKgHelp => 'ಇನ್ನು ಮುಂದೆ ಬರೆಯುವ ಪ್ರತಿ ಮಾರಾಟಕ್ಕೆ.';
+
+  @override
+  String get noPriceYet => 'ಕೆಜಿ ಬೆಲೆ ಇನ್ನೂ ಇಲ್ಲ. ಮೊದಲು ಕಚೇರಿ ನಿಗದಿಪಡಿಸಬೇಕು.';
+
+  @override
+  String get payFarmer => 'ರೈತರಿಗೆ ಪಾವತಿಸಿ';
+
+  @override
+  String get chooseSales => 'ಈ ಹಣ ಯಾವ ಮಾರಾಟಗಳಿಗೆ ಎಂದು ಆರಿಸಿ';
+
+  @override
+  String get weightKg => 'ತೂಕ, ಕೆಜಿ';
+
+  @override
+  String get dayLabel => 'ದಿನ';
+
+  @override
+  String get shopAndMoney => 'ಅಂಗಡಿ ಮತ್ತು ಹಣ';
+
+  @override
+  String get paymentShort => 'ಪಾವತಿ';
+
+  @override
+  String get testReport => 'ಪರೀಕ್ಷಾ ವರದಿ';
+
+  @override
+  String get addReport => 'ಪರೀಕ್ಷಾ ವರದಿ ಸೇರಿಸಿ';
+
+  @override
+  String get whatWasTested => 'ಏನನ್ನು ಪರೀಕ್ಷಿಸಲಾಗಿದೆ?';
+
+  @override
+  String get soil => 'ಮಣ್ಣು';
+
+  @override
+  String get water => 'ನೀರು';
+
+  @override
+  String get dayOfTest => 'ಪರೀಕ್ಷೆಯ ದಿನ';
+
+  @override
+  String get reportNote => 'ರೈತರು ಏನು ಮಾಡಬೇಕು?';
+
+  @override
+  String get reportNoteHint =>
+      'ಸರಳ ಮಾತುಗಳಲ್ಲಿ. ರೈತರಿಗೆ ದೊಡ್ಡ ಅಕ್ಷರಗಳಲ್ಲಿ ಕಾಣುತ್ತದೆ.';
+
+  @override
+  String get photosOfReport => 'ವರದಿಯ ಫೋಟೋಗಳು';
+
+  @override
+  String get reportNeeds => 'ಫೋಟೋ ಸೇರಿಸಿ ಅಥವಾ ಏನು ಮಾಡಬೇಕೆಂದು ಬರೆಯಿರಿ';
+
+  @override
+  String get sendReport => 'ರೈತರಿಗೆ ಕಳುಹಿಸಿ';
+
+  @override
+  String get reportSent => 'ಈಗ ರೈತರಿಗೆ ಕಾಣುತ್ತದೆ';
+
+  @override
+  String get mediaLine => 'ಪ್ರತಿ ರೈತರಿಗೆ ಕಾಣುವವು';
+
+  @override
+  String get noMediaStaffHelp =>
+      'ಒಳ್ಳೆಯ ಹೊಲ ಅಥವಾ ಏನನ್ನಾದರೂ ಮಾಡುವ ವಿಧಾನವನ್ನು ರೈತರಿಗೆ ತೋರಿಸಿ.';
+
+  @override
+  String get addMedia => 'ಫೋಟೋ ಅಥವಾ ವೀಡಿಯೊ ಸೇರಿಸಿ';
+
+  @override
+  String get youtubeVideo => 'ಯೂಟ್ಯೂಬ್ ವೀಡಿಯೊ';
+
+  @override
+  String get videoLink => 'ಯೂಟ್ಯೂಬ್ ವಿಳಾಸ';
+
+  @override
+  String get enterVideoLink => 'ಯೂಟ್ಯೂಬ್ ವೀಡಿಯೊದ ವಿಳಾಸ ಪೇಸ್ಟ್ ಮಾಡಿ';
+
+  @override
+  String get titleInput => 'ಶೀರ್ಷಿಕೆ';
+
+  @override
+  String get choosePhotoFirst => 'ಫೋಟೋ ಆರಿಸಿ';
+
+  @override
+  String get showToFarmers => 'ರೈತರಿಗೆ ತೋರಿಸಿ';
+
+  @override
+  String get farmersSeeIt => 'ಈಗ ರೈತರಿಗೆ ಕಾಣುತ್ತದೆ';
+
+  @override
+  String get takeAway => 'ತೆಗೆದುಹಾಕಿ';
+
+  @override
+  String get takeAwayHelp => 'ರೈತರಿಗೆ ಇನ್ನು ಕಾಣುವುದಿಲ್ಲ. ಮರಳಿ ತರಲು ಆಗುವುದಿಲ್ಲ.';
+
+  @override
+  String get takenAway => 'ರೈತರಿಗೆ ಇನ್ನು ಕಾಣುವುದಿಲ್ಲ';
 }

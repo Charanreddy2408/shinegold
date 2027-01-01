@@ -5453,6 +5453,708 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming to you'**
   String get shineGoldWillPayYou;
+
+  /// No description provided for @storeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders and payments'**
+  String get storeTitle;
+
+  /// No description provided for @storeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell to farmers, check their money'**
+  String get storeLine;
+
+  /// No description provided for @storeNotOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders are not switched on yet'**
+  String get storeNotOn;
+
+  /// No description provided for @ordersToDeliver.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Everything is delivered} one{1 order to deliver} other{{count} orders to deliver}}'**
+  String ordersToDeliver(int count);
+
+  /// No description provided for @paymentsToCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No payments to check} one{1 payment to check} other{{count} payments to check}}'**
+  String paymentsToCheck(int count);
+
+  /// No description provided for @newOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'New order'**
+  String get newOrder;
+
+  /// No description provided for @farmersOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmers still owe'**
+  String get farmersOwe;
+
+  /// No description provided for @soldThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold this month'**
+  String get soldThisMonth;
+
+  /// No description provided for @toDeliver.
+  ///
+  /// In en, this message translates to:
+  /// **'To deliver'**
+  String get toDeliver;
+
+  /// No description provided for @soldEachWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold each week'**
+  String get soldEachWeek;
+
+  /// No description provided for @mostSold.
+  ///
+  /// In en, this message translates to:
+  /// **'What sells most'**
+  String get mostSold;
+
+  /// No description provided for @productsAndPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Products and prices'**
+  String get productsAndPrices;
+
+  /// No description provided for @productsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'What farmers can buy'**
+  String get productsLine;
+
+  /// No description provided for @paymentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get paymentsTitle;
+
+  /// No description provided for @paymentsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Money that came in from farmers'**
+  String get paymentsLine;
+
+  /// No description provided for @noStaffOrdersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down what a farmer wants. The bill adds itself up.'**
+  String get noStaffOrdersHelp;
+
+  /// No description provided for @whatTheyNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'What do they need?'**
+  String get whatTheyNeed;
+
+  /// No description provided for @packsInCrate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{The crate is empty} one{1 pack in the crate} other{{count} packs in the crate}}'**
+  String packsInCrate(int count);
+
+  /// No description provided for @discountInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount in rupees (optional)'**
+  String get discountInput;
+
+  /// No description provided for @discountTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'The discount is more than the order'**
+  String get discountTooBig;
+
+  /// No description provided for @usePoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Use 1 point} other{Use {count} points}}'**
+  String usePoints(int count);
+
+  /// No description provided for @amountOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} off this order'**
+  String amountOff(String amount);
+
+  /// No description provided for @stillOwes.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} still owes {amount}'**
+  String stillOwes(String name, String amount);
+
+  /// No description provided for @placeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Place the order'**
+  String get placeOrder;
+
+  /// No description provided for @addProductsFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one product'**
+  String get addProductsFirst;
+
+  /// No description provided for @orderSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number} is placed'**
+  String orderSaved(String number);
+
+  /// No description provided for @officeAddsProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'The office adds the products first.'**
+  String get officeAddsProducts;
+
+  /// No description provided for @markDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'It is delivered'**
+  String get markDelivered;
+
+  /// No description provided for @orderIsDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number} is delivered'**
+  String orderIsDelivered(String number);
+
+  /// No description provided for @cancelOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this order'**
+  String get cancelOrder;
+
+  /// No description provided for @cancelOrderHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A cancelled order stays cancelled. Points the farmer used go back to them.'**
+  String get cancelOrderHelp;
+
+  /// No description provided for @orderIsCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number} is cancelled'**
+  String orderIsCancelled(String number);
+
+  /// No description provided for @writtenByName.
+  ///
+  /// In en, this message translates to:
+  /// **'Written down by {name}'**
+  String writtenByName(String name);
+
+  /// No description provided for @recordPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down a payment'**
+  String get recordPayment;
+
+  /// No description provided for @toCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'To check'**
+  String get toCheck;
+
+  /// No description provided for @receivedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get receivedLabel;
+
+  /// No description provided for @notReceivedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Not received'**
+  String get notReceivedLabel;
+
+  /// No description provided for @howPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'How was it paid?'**
+  String get howPaid;
+
+  /// No description provided for @methodBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get methodBank;
+
+  /// No description provided for @methodCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get methodCash;
+
+  /// No description provided for @methodOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get methodOnline;
+
+  /// No description provided for @receiptPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the receipt'**
+  String get receiptPhoto;
+
+  /// No description provided for @receiptPhotoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. It helps the office find the money.'**
+  String get receiptPhotoHelp;
+
+  /// No description provided for @paymentWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The office checks it now.'**
+  String get paymentWritten;
+
+  /// No description provided for @didMoneyArrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Did this money arrive?'**
+  String get didMoneyArrive;
+
+  /// No description provided for @lookInBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for it in the bank statement before you answer.'**
+  String get lookInBank;
+
+  /// No description provided for @moneyArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it arrived'**
+  String get moneyArrived;
+
+  /// No description provided for @moneyNotArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'No, not received'**
+  String get moneyNotArrived;
+
+  /// No description provided for @notYourOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'You wrote this down, so somebody else has to check it.'**
+  String get notYourOwn;
+
+  /// No description provided for @copyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the number'**
+  String get copyNumber;
+
+  /// No description provided for @numberCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Number copied'**
+  String get numberCopied;
+
+  /// No description provided for @whyNotReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Why not?'**
+  String get whyNotReceived;
+
+  /// No description provided for @whyNotReceivedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment is then not counted for the farmer.'**
+  String get whyNotReceivedHelp;
+
+  /// No description provided for @reasonNotInBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the bank statement'**
+  String get reasonNotInBank;
+
+  /// No description provided for @reasonWrongAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'A different amount came'**
+  String get reasonWrongAmount;
+
+  /// No description provided for @reasonTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'Written down twice'**
+  String get reasonTwice;
+
+  /// No description provided for @markedNotReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as not received'**
+  String get markedNotReceived;
+
+  /// No description provided for @noPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet'**
+  String get noPayments;
+
+  /// No description provided for @noPaymentsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Money that farmers send shows here.'**
+  String get noPaymentsHelp;
+
+  /// No description provided for @enterAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount'**
+  String get enterAmount;
+
+  /// No description provided for @receivedThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Received this month'**
+  String get receivedThisMonth;
+
+  /// No description provided for @addProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a product'**
+  String get addProduct;
+
+  /// No description provided for @productName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the product'**
+  String get productName;
+
+  /// No description provided for @enterProductName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the name'**
+  String get enterProductName;
+
+  /// No description provided for @packInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack size, as printed on it'**
+  String get packInput;
+
+  /// No description provided for @packHint.
+  ///
+  /// In en, this message translates to:
+  /// **'1 litre, 50 kg bag'**
+  String get packHint;
+
+  /// No description provided for @enterPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the pack size'**
+  String get enterPack;
+
+  /// No description provided for @priceInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Price in rupees'**
+  String get priceInput;
+
+  /// No description provided for @inStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get inStock;
+
+  /// No description provided for @inStockHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmers can order it now'**
+  String get inStockHelp;
+
+  /// No description provided for @optionalField.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} (optional)'**
+  String optionalField(String label);
+
+  /// No description provided for @savedName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} saved'**
+  String savedName(String name);
+
+  /// No description provided for @takeOutOfShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Take out of the shop'**
+  String get takeOutOfShop;
+
+  /// No description provided for @outOfShop.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is out of the shop'**
+  String outOfShop(String name);
+
+  /// No description provided for @notSavedBecause.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. {reason}'**
+  String notSavedBecause(String reason);
+
+  /// No description provided for @buybackLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyback'**
+  String get buybackLabel;
+
+  /// No description provided for @farmerEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get farmerEarned;
+
+  /// No description provided for @farmerWasPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Already paid'**
+  String get farmerWasPaid;
+
+  /// No description provided for @soldByFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'What they sold'**
+  String get soldByFarmer;
+
+  /// No description provided for @paidToFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to the farmer'**
+  String get paidToFarmer;
+
+  /// No description provided for @addSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down a sale'**
+  String get addSale;
+
+  /// No description provided for @saleSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale saved'**
+  String get saleSaved;
+
+  /// No description provided for @noStaffSalesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down what the farmer sells to Shine Gold.'**
+  String get noStaffSalesHelp;
+
+  /// No description provided for @priceForKg.
+  ///
+  /// In en, this message translates to:
+  /// **'Price for 1 kg'**
+  String get priceForKg;
+
+  /// No description provided for @priceForKgHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'For every sale written down from now on.'**
+  String get priceForKgHelp;
+
+  /// No description provided for @noPriceYet.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no price for a kg yet. The office sets it first.'**
+  String get noPriceYet;
+
+  /// No description provided for @payFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the farmer'**
+  String get payFarmer;
+
+  /// No description provided for @chooseSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the sales this money is for'**
+  String get chooseSales;
+
+  /// No description provided for @weightKg.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight, kg'**
+  String get weightKg;
+
+  /// No description provided for @dayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get dayLabel;
+
+  /// No description provided for @shopAndMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop and money'**
+  String get shopAndMoney;
+
+  /// No description provided for @paymentShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get paymentShort;
+
+  /// No description provided for @testReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Test report'**
+  String get testReport;
+
+  /// No description provided for @addReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a test report'**
+  String get addReport;
+
+  /// No description provided for @whatWasTested.
+  ///
+  /// In en, this message translates to:
+  /// **'What was tested?'**
+  String get whatWasTested;
+
+  /// No description provided for @soil.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil'**
+  String get soil;
+
+  /// No description provided for @water.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get water;
+
+  /// No description provided for @dayOfTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the test'**
+  String get dayOfTest;
+
+  /// No description provided for @reportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'What should the farmer do?'**
+  String get reportNote;
+
+  /// No description provided for @reportNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In plain words. The farmer sees it in large letters.'**
+  String get reportNoteHint;
+
+  /// No description provided for @photosOfReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos of the report'**
+  String get photosOfReport;
+
+  /// No description provided for @reportNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo, or write what to do'**
+  String get reportNeeds;
+
+  /// No description provided for @sendReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to the farmer'**
+  String get sendReport;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer can see it now'**
+  String get reportSent;
+
+  /// No description provided for @mediaLine.
+  ///
+  /// In en, this message translates to:
+  /// **'What every farmer sees'**
+  String get mediaLine;
+
+  /// No description provided for @noMediaStaffHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Show farmers a good farm, or how to do something.'**
+  String get noMediaStaffHelp;
+
+  /// No description provided for @addMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo or video'**
+  String get addMedia;
+
+  /// No description provided for @youtubeVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'YouTube video'**
+  String get youtubeVideo;
+
+  /// No description provided for @videoLink.
+  ///
+  /// In en, this message translates to:
+  /// **'YouTube address'**
+  String get videoLink;
+
+  /// No description provided for @enterVideoLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the address of a YouTube video'**
+  String get enterVideoLink;
+
+  /// No description provided for @titleInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get titleInput;
+
+  /// No description provided for @choosePhotoFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get choosePhotoFirst;
+
+  /// No description provided for @showToFarmers.
+  ///
+  /// In en, this message translates to:
+  /// **'Show to farmers'**
+  String get showToFarmers;
+
+  /// No description provided for @farmersSeeIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmers can see it now'**
+  String get farmersSeeIt;
+
+  /// No description provided for @takeAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it away'**
+  String get takeAway;
+
+  /// No description provided for @takeAwayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmers no longer see it. It cannot be brought back.'**
+  String get takeAwayHelp;
+
+  /// No description provided for @takenAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmers no longer see it'**
+  String get takenAway;
 }
 
 class _AppLocalizationsDelegate

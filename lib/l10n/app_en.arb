@@ -1918,5 +1918,223 @@
     }
   },
   "weighingRefusedTag": "Not accepted",
-  "shineGoldWillPayYou": "Coming to you"
+  "shineGoldWillPayYou": "Coming to you",
+  "storeTitle": "Orders and payments",
+  "storeLine": "Sell to farmers, check their money",
+  "storeNotOn": "Orders are not switched on yet",
+  "ordersToDeliver": "{count, plural, =0{Everything is delivered} one{1 order to deliver} other{{count} orders to deliver}}",
+  "@ordersToDeliver": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentsToCheck": "{count, plural, =0{No payments to check} one{1 payment to check} other{{count} payments to check}}",
+  "@paymentsToCheck": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newOrder": "New order",
+  "farmersOwe": "Farmers still owe",
+  "soldThisMonth": "Sold this month",
+  "toDeliver": "To deliver",
+  "soldEachWeek": "Sold each week",
+  "mostSold": "What sells most",
+  "productsAndPrices": "Products and prices",
+  "productsLine": "What farmers can buy",
+  "paymentsTitle": "Payments",
+  "paymentsLine": "Money that came in from farmers",
+  "noStaffOrdersHelp": "Write down what a farmer wants. The bill adds itself up.",
+  "whatTheyNeed": "What do they need?",
+  "packsInCrate": "{count, plural, =0{The crate is empty} one{1 pack in the crate} other{{count} packs in the crate}}",
+  "@packsInCrate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discountInput": "Discount in rupees (optional)",
+  "discountTooBig": "The discount is more than the order",
+  "usePoints": "{count, plural, one{Use 1 point} other{Use {count} points}}",
+  "@usePoints": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "amountOff": "{amount} off this order",
+  "@amountOff": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stillOwes": "{name} still owes {amount}",
+  "@stillOwes": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "placeOrder": "Place the order",
+  "addProductsFirst": "Add at least one product",
+  "orderSaved": "Order {number} is placed",
+  "@orderSaved": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "officeAddsProducts": "The office adds the products first.",
+  "markDelivered": "It is delivered",
+  "orderIsDelivered": "Order {number} is delivered",
+  "@orderIsDelivered": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelOrder": "Cancel this order",
+  "cancelOrderHelp": "A cancelled order stays cancelled. Points the farmer used go back to them.",
+  "orderIsCancelled": "Order {number} is cancelled",
+  "@orderIsCancelled": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "writtenByName": "Written down by {name}",
+  "@writtenByName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordPayment": "Write down a payment",
+  "toCheck": "To check",
+  "receivedLabel": "Received",
+  "notReceivedLabel": "Not received",
+  "howPaid": "How was it paid?",
+  "methodBank": "Bank",
+  "methodCash": "Cash",
+  "methodOnline": "Online",
+  "receiptPhoto": "Photo of the receipt",
+  "receiptPhotoHelp": "Optional. It helps the office find the money.",
+  "paymentWritten": "Saved. The office checks it now.",
+  "didMoneyArrive": "Did this money arrive?",
+  "lookInBank": "Look for it in the bank statement before you answer.",
+  "moneyArrived": "Yes, it arrived",
+  "moneyNotArrived": "No, not received",
+  "notYourOwn": "You wrote this down, so somebody else has to check it.",
+  "copyNumber": "Copy the number",
+  "numberCopied": "Number copied",
+  "whyNotReceived": "Why not?",
+  "whyNotReceivedHelp": "The payment is then not counted for the farmer.",
+  "reasonNotInBank": "Not in the bank statement",
+  "reasonWrongAmount": "A different amount came",
+  "reasonTwice": "Written down twice",
+  "markedNotReceived": "Marked as not received",
+  "noPayments": "No payments yet",
+  "noPaymentsHelp": "Money that farmers send shows here.",
+  "enterAmount": "Enter an amount",
+  "receivedThisMonth": "Received this month",
+  "addProduct": "Add a product",
+  "productName": "Name of the product",
+  "enterProductName": "Enter the name",
+  "packInput": "Pack size, as printed on it",
+  "packHint": "1 litre, 50 kg bag",
+  "enterPack": "Enter the pack size",
+  "priceInput": "Price in rupees",
+  "inStock": "In stock",
+  "inStockHelp": "Farmers can order it now",
+  "optionalField": "{label} (optional)",
+  "@optionalField": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "savedName": "{name} saved",
+  "@savedName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOutOfShop": "Take out of the shop",
+  "outOfShop": "{name} is out of the shop",
+  "@outOfShop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notSavedBecause": "Not saved. {reason}",
+  "@notSavedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "buybackLabel": "Buyback",
+  "farmerEarned": "Earned",
+  "farmerWasPaid": "Already paid",
+  "soldByFarmer": "What they sold",
+  "paidToFarmer": "Paid to the farmer",
+  "addSale": "Write down a sale",
+  "saleSaved": "Sale saved",
+  "noStaffSalesHelp": "Write down what the farmer sells to Shine Gold.",
+  "priceForKg": "Price for 1 kg",
+  "priceForKgHelp": "For every sale written down from now on.",
+  "noPriceYet": "There is no price for a kg yet. The office sets it first.",
+  "payFarmer": "Pay the farmer",
+  "chooseSales": "Choose the sales this money is for",
+  "weightKg": "Weight, kg",
+  "dayLabel": "Day",
+  "shopAndMoney": "Shop and money",
+  "paymentShort": "Payment",
+  "testReport": "Test report",
+  "addReport": "Add a test report",
+  "whatWasTested": "What was tested?",
+  "soil": "Soil",
+  "water": "Water",
+  "dayOfTest": "Day of the test",
+  "reportNote": "What should the farmer do?",
+  "reportNoteHint": "In plain words. The farmer sees it in large letters.",
+  "photosOfReport": "Photos of the report",
+  "reportNeeds": "Add a photo, or write what to do",
+  "sendReport": "Send to the farmer",
+  "reportSent": "The farmer can see it now",
+  "mediaLine": "What every farmer sees",
+  "noMediaStaffHelp": "Show farmers a good farm, or how to do something.",
+  "addMedia": "Add a photo or video",
+  "youtubeVideo": "YouTube video",
+  "videoLink": "YouTube address",
+  "enterVideoLink": "Paste the address of a YouTube video",
+  "titleInput": "Title",
+  "choosePhotoFirst": "Choose a photo",
+  "showToFarmers": "Show to farmers",
+  "farmersSeeIt": "Farmers can see it now",
+  "takeAway": "Take it away",
+  "takeAwayHelp": "Farmers no longer see it. It cannot be brought back.",
+  "takenAway": "Farmers no longer see it"
 }
