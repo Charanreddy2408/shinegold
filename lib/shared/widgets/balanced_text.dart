@@ -69,6 +69,19 @@ class _RenderBalance extends RenderShiftedBox {
     return word <= width ? 1 : math.max(0.6, width / (word + 1));
   }
 
+  double _heightAt(double width) {
+    final scale = _fit(child!, width);
+    return child!.getMaxIntrinsicHeight(width / scale) * scale;
+  }
+
+  // The height of the shrunk headline, so a row of cards that asks for it
+  // leaves no empty line below.
+  @override
+  double computeMinIntrinsicHeight(double width) => _heightAt(width);
+
+  @override
+  double computeMaxIntrinsicHeight(double width) => _heightAt(width);
+
   @override
   Size computeDryLayout(BoxConstraints constraints) {
     final loose = constraints.loosen();

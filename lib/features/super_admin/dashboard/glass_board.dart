@@ -4,6 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/utils/cramped.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/balanced_text.dart';
 import '../../../shared/widgets/glass_panel.dart';
 import '../../../shared/widgets/press_scale.dart';
 import '../../../shared/widgets/stat_tile.dart';
@@ -216,7 +217,8 @@ class _Cell extends StatelessWidget {
               ),
             ),
           ),
-          Text(
+          // Shrinks a little before it would break a long Kannada word.
+          BalancedText(
             reading.label,
             style: text.labelMedium?.copyWith(height: 1.35),
           ),
