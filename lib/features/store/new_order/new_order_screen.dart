@@ -206,6 +206,7 @@ class _NewOrderScreenState extends ConsumerState<NewOrderScreen> {
     }
     return [
       RowGroup(
+        indent: 100,
         children: [
           // What can be ordered first.
           for (final inStock in [true, false])
