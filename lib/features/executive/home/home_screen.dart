@@ -119,7 +119,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           : DayCard(
               today: today,
               hasFarms: all!.isNotEmpty,
-              onStart: () => unawaited(_startVisit(today.toVisit.first)),
+              onStart: (farm) => unawaited(_startVisit(farm)),
+              onOpen: (farm) => _openFarm(farm.id),
               onAddFarm: () => switchExecutiveTab(ref, 3),
             ),
       sheet: today == null ? const [_HomeSkeleton()] : _content(all!, today),
@@ -159,7 +160,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ],
         ),
       ],
-      if (today.toVisit.isNotEmpty) ...[
+      // A single one is already on its card above.
+      if (today.toVisit.length > 1) ...[
         SectionHeader(
           title: l10n.farmsToVisit,
           trailing: today.toVisit.length > _shown

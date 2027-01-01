@@ -11,6 +11,7 @@ import 'package:shine_gold/data/models/visit.dart';
 import 'package:shine_gold/features/executive/home/home_screen.dart';
 import 'package:shine_gold/features/executive/home/today.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
+import 'package:shine_gold/shared/motion/card_deck.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
 import 'package:shine_gold/shared/providers/farm_data.dart';
 import 'package:shine_gold/shared/providers/saved_data.dart';
@@ -223,6 +224,27 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+
+    testWidgets('the button is for the farm on top of the pile',
+        (tester) async {
+      await pump(
+        tester,
+        load: () async => [
+          _farm('open', name: 'Open', status: FarmVisitStatus.ongoing),
+          _farm('near', name: 'Near', km: 1),
+        ],
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Continue visit'), findsOneWidget);
+      await tester.timedDrag(
+        find.byType(CardDeck<Farm>),
+        const Offset(-200, 0),
+        const Duration(seconds: 1),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Start visit'), findsOneWidget);
+      expect(find.text('Continue visit'), findsNothing);
+    });
 
     testWidgets('no farms says what to do next', (tester) async {
       await pump(tester, load: () async => []);

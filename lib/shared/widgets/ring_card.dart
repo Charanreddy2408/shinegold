@@ -16,6 +16,7 @@ class RingCard extends StatelessWidget {
     required this.done,
     required this.total,
     required this.ringLabel,
+    this.below,
     this.button,
   });
 
@@ -26,6 +27,9 @@ class RingCard extends StatelessWidget {
 
   /// The ring in words, for a screen reader.
   final String ringLabel;
+
+  /// Between the ring and the button: what the button is about.
+  final Widget? below;
   final (IconData, String, VoidCallback)? button;
 
   @override
@@ -90,8 +94,12 @@ class RingCard extends StatelessWidget {
               ],
             ],
           ),
+          if (below != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            below!,
+          ],
           if (button case (final icon, final label, final onPressed)) ...[
-            const SizedBox(height: AppSpacing.xl),
+            SizedBox(height: below == null ? AppSpacing.xl : AppSpacing.md),
             ShinePrimaryButton(
               icon: icon,
               label: label,
