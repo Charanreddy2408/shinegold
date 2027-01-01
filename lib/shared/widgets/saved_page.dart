@@ -8,6 +8,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../providers/farm_data.dart';
 import '../providers/saved_data.dart';
+import '../motion/rise.dart';
 import 'animated_loading.dart';
 import 'app_background.dart';
 import 'farm_row.dart';
@@ -133,7 +134,7 @@ class _SavedPageState<T> extends ConsumerState<SavedPage<T>> {
           if (data == null)
             ShineShimmer(child: widget.skeleton ?? const RowsSkeleton())
           else
-            ...widget.children(context, data),
+            ...Rise.all(widget.children(context, data)),
         ],
       );
     }
@@ -157,7 +158,9 @@ class _SavedPageState<T> extends ConsumerState<SavedPage<T>> {
             else if (nothing != null || data == null)
               SliverFillRemaining(hasScrollBody: false, child: nothing)
             else
-              SliverList.list(children: widget.children(context, data)),
+              SliverList.list(
+                children: Rise.all(widget.children(context, data)),
+              ),
             const SliverToBoxAdapter(
               child: SizedBox(height: AppSpacing.xxxl),
             ),

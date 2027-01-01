@@ -56,6 +56,7 @@ class StepAction extends StatelessWidget {
     required this.onPressed,
     this.busy = false,
     this.missing = 0,
+    this.above,
   });
 
   final String label;
@@ -65,12 +66,16 @@ class StepAction extends StatelessWidget {
   /// Required answers still to give, once they have been asked for.
   final int missing;
 
+  /// What the button is about, such as the total so far.
+  final Widget? above;
+
   @override
   Widget build(BuildContext context) => BottomAction(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (above != null) above!,
             if (missing > 0)
               Semantics(
                 liveRegion: true,

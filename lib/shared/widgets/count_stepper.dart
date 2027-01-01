@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../motion/rolling_number.dart';
 import '../utils/l10n_ext.dart';
 
 /// A count between a minus and a plus.
@@ -44,9 +45,8 @@ class CountStepper extends StatelessWidget {
           width: size + 4,
           child: FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(
+            child: RollingNumber(
               '$count',
-              textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
           ),

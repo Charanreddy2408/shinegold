@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_spacing.dart';
+import '../motion/rolling_number.dart';
 import 'shine_card.dart';
 
 /// A sum written out the way people do it on paper: the amounts, a line, and
-/// what is left under it.
+/// what is left under it. A figure that changes rolls to its new value.
 class SumCard extends StatelessWidget {
   const SumCard({
     super.key,
@@ -29,7 +30,7 @@ class SumCard extends StatelessWidget {
             spacing: AppSpacing.lg,
             children: [
               Expanded(child: Text(entry.$1, style: label)),
-              Text(entry.$2, style: figure),
+              RollingNumber(entry.$2, style: figure),
             ],
           ),
         );
