@@ -13,7 +13,7 @@ import '../../../shared/utils/acres_format.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/sky_tabs.dart';
-import '../../../shared/widgets/stat_tile.dart';
+import '../../../shared/motion/rolling_number.dart';
 import '../../../shared/widgets/trend_chart.dart';
 
 /// What the line can show.
@@ -117,10 +117,8 @@ class _GrowthHeroState extends ConsumerState<GrowthHero> {
                           else
                             FittedBox(
                               fit: BoxFit.scaleDown,
-                              child: CountUp(
-                                key: ValueKey(_reading),
-                                value: _reading.of(stats),
-                                write: _reading.write,
+                              child: RollingNumber(
+                                _reading.write(_reading.of(stats)),
                                 style: text.displayLarge,
                               ),
                             ),

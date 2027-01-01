@@ -7,6 +7,7 @@ import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/farmer_app.dart';
+import '../../../shared/motion/rolling_number.dart';
 import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/farmer_data.dart';
 import '../../../shared/utils/l10n_ext.dart';
@@ -174,6 +175,23 @@ class _PayScreenState extends ConsumerState<PayScreen> {
                   ),
                   onChanged: (_) => setState(() => _wrongAmount = null),
                   onSubmitted: (_) => _pay(balance.toPay),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Row(
+                  spacing: AppSpacing.md,
+                  children: [
+                    Expanded(
+                      child: Text(l10n.stillToPay, style: text.bodyLarge),
+                    ),
+                    RollingNumber(
+                      rupees(
+                        balance.toPay -
+                            (paiseFrom(_other.text) ?? 0)
+                                .clamp(0, balance.toPay),
+                      ),
+                      style: text.titleLarge,
+                    ),
+                  ],
                 ),
               ],
               const SizedBox(height: AppSpacing.lg),
