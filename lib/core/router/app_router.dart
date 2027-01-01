@@ -241,16 +241,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.login,
-        // The opening and this page are one scene, so the one dissolves into
-        // the other while the logo flies up.
+        // The opening and this page are one shot of the same field. So only the
+        // words change over, at the start, while the logo flies up and the
+        // field glides into its place.
         pageBuilder: (_, state) => CustomTransitionPage(
           key: state.pageKey,
           transitionDuration: AppMotion.reveal,
           reverseTransitionDuration: AppMotion.exit,
           transitionsBuilder: (_, animation, __, child) => FadeTransition(
-            opacity: CurvedAnimation(
-              parent: animation,
-              curve: AppMotion.easeOut,
+            opacity: animation.drive(
+              CurveTween(
+                curve: const Interval(0, 0.3, curve: AppMotion.easeOut),
+              ),
             ),
             child: child,
           ),
