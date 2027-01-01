@@ -452,6 +452,8 @@ class ColumnChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final most = series.expand((s) => s).fold(0.0, math.max);
+    final under = MediaQuery.textScalerOf(context)
+        .scale((text.labelSmall?.fontSize ?? 12) * 1.7);
     String shown(double v) => write?.call(v) ?? '${v.round()}';
 
     Widget column(int s, int i) {
@@ -463,7 +465,11 @@ class ColumnChart extends StatelessWidget {
             if (value > 0)
               FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(shown(value), style: text.labelMedium),
+                child: Text(
+                  shown(value),
+                  softWrap: false,
+                  style: text.labelMedium,
+                ),
               ),
             const SizedBox(height: 2),
             _Grow(
@@ -551,9 +557,18 @@ class ColumnChart extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: AppSpacing.sm),
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(labels[i], style: text.labelSmall),
+                          // One height for all, so the columns stand on one
+                          // line whatever a label had to shrink to.
+                          SizedBox(
+                            height: under,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                labels[i],
+                                softWrap: false,
+                                style: text.labelSmall,
+                              ),
+                            ),
                           ),
                         ],
                       ),

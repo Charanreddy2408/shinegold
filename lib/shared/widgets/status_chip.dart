@@ -58,7 +58,7 @@ class ShineTag extends StatelessWidget {
             Flexible(
               child: Text(
                 label,
-                maxLines: 2,
+                maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context)
                     .textTheme
