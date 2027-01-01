@@ -115,10 +115,7 @@ class _PickupSectionState extends ConsumerState<PickupSection> {
                 onPressed: () => unawaited(
                   context.push('${AppRoutes.procurementNew}?farm=$farmId'),
                 ),
-                icon: const Padding(
-                  padding: EdgeInsets.only(top: 3),
-                  child: Icon(Icons.add_rounded),
-                ),
+                icon: const Icon(Icons.add_rounded),
                 label: Text(l10n.planPickup),
               ),
           ],

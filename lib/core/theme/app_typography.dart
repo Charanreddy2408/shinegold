@@ -32,6 +32,9 @@ class AppTypography {
           fontFamilyFallback: fallback,
           fontSize: size,
           fontWeight: weight,
+          // With the fonts' own middle (see assets/fonts/README.md) this puts
+          // the letters of every script in the middle of a button.
+          leadingDistribution: TextLeadingDistribution.even,
           height: tallScript ? (height < 1.45 ? 1.45 : height + 0.1) : height,
           letterSpacing: tallScript ? 0 : tracking,
           color: color,

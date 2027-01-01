@@ -133,10 +133,7 @@ class _SignaturePadState extends State<SignaturePad> {
             alignment: AlignmentDirectional.centerEnd,
             child: TextButton.icon(
               onPressed: ink.isEmpty ? null : _clear,
-              icon: const Padding(
-                padding: EdgeInsets.only(top: 3),
-                child: Icon(Icons.refresh_rounded, size: 20),
-              ),
+              icon: const Icon(Icons.refresh_rounded, size: 20),
               label: Text(l10n.signAgain),
             ),
           ),

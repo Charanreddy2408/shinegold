@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/theme/app_typography.dart';
 import 'glide.dart';
 
 /// One choice out of a few on the sky, marked by the gold pill, or by a white
@@ -70,6 +71,8 @@ class SkyTabs<T> extends StatelessWidget {
                             // The same line in every script, so the pill keeps
                             // its height on the way.
                             strutStyle: const StrutStyle(
+                              fontFamily: AppTypography.family,
+                              leadingDistribution: TextLeadingDistribution.even,
                               fontSize: 15,
                               height: 1.5,
                               forceStrutHeight: true,
