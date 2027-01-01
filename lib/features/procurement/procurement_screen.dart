@@ -313,8 +313,8 @@ class _Skeleton extends StatelessWidget {
           children: [
             StatGrid(
               children: [
-                SkeletonBone(height: 152, radius: AppSpacing.radiusLg),
-                SkeletonBone(height: 152, radius: AppSpacing.radiusLg),
+                SkeletonBone(height: 80, radius: AppSpacing.radiusLg),
+                SkeletonBone(height: 80, radius: AppSpacing.radiusLg),
               ],
             ),
             Padding(

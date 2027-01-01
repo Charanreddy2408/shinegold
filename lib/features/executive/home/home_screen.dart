@@ -365,7 +365,7 @@ class _HomeSkeleton extends StatelessWidget {
             StatGrid(
               children: [
                 for (var i = 0; i < 4; i++)
-                  const SkeletonBone(height: 152, radius: AppSpacing.radiusLg),
+                  const SkeletonBone(height: 80, radius: AppSpacing.radiusLg),
               ],
             ),
             const Padding(

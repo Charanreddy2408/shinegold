@@ -56,33 +56,39 @@ class StatTile extends StatelessWidget {
                 statesController: states,
                 onTap: onTap,
                 child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  padding: const EdgeInsets.all(AppSpacing.md),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          TintIcon(icon: icon, color: color),
+                          TintIcon(icon: icon, color: color, size: 32),
+                          const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            // Loose inside, or a wide box makes it taller.
+                            child: Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              heightFactor: 1,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: CountUp(
+                                  value: value,
+                                  write: write,
+                                  style: text.headlineMedium
+                                      ?.copyWith(height: 1.25),
+                                ),
+                              ),
+                            ),
+                          ),
                           if (onTap != null)
                             const Icon(
                               Icons.arrow_outward_rounded,
-                              size: 18,
+                              size: 16,
                               color: AppColors.textSecondary,
                             ),
                         ],
                       ),
-                      const SizedBox(height: AppSpacing.md),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: AlignmentDirectional.centerStart,
-                        child: CountUp(
-                          value: value,
-                          write: write,
-                          style: text.displaySmall,
-                        ),
-                      ),
+                      const SizedBox(height: AppSpacing.xs),
                       Text(
                         label,
                         style: text.bodyMedium?.copyWith(height: 1.3),

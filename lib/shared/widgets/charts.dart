@@ -57,7 +57,7 @@ class ChartCard extends StatelessWidget {
     return Padding(
       padding: margin,
       child: ShineCard(
-        padding: const EdgeInsets.all(AppSpacing.xl),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -69,17 +69,17 @@ class ChartCard extends StatelessWidget {
                     children: [
                       Semantics(
                         header: true,
-                        child: Text(title, style: text.titleLarge),
+                        child: Text(title, style: text.titleMedium),
                       ),
                       if (subtitle != null)
-                        Text(subtitle!, style: text.bodyMedium),
+                        Text(subtitle!, style: text.bodySmall),
                     ],
                   ),
                 ),
                 if (trailing != null) trailing!,
               ],
             ),
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.md),
             child,
           ],
         ),
@@ -125,7 +125,7 @@ class DonutChart extends StatelessWidget {
         if (part.value > 0) part,
     ];
     final ring = SizedBox.square(
-      dimension: 136,
+      dimension: 108,
       child: _Grow(
         to: 1,
         builder: (t) => CustomPaint(
@@ -137,10 +137,10 @@ class DonutChart extends StatelessWidget {
                 Text(
                   total,
                   textScaler: TextScaler.noScaling,
-                  style: text.displaySmall?.copyWith(height: 1.1),
+                  style: text.headlineMedium?.copyWith(height: 1.1),
                 ),
                 SizedBox(
-                  width: 84,
+                  width: 66,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
@@ -232,7 +232,7 @@ class _DonutPainter extends CustomPainter {
   final List<ChartPart> parts;
   final double grown;
 
-  static const _width = 16.0;
+  static const _width = 13.0;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -379,7 +379,7 @@ class ShareBar extends StatelessWidget {
       spacing: AppSpacing.md,
       children: [
         SizedBox(
-          height: 18,
+          height: 14,
           child: Row(
             spacing: 2,
             children: [
@@ -430,7 +430,7 @@ class ColumnChart extends StatelessWidget {
     this.names = const [],
     this.colors = const [AppColors.chart1],
     this.write,
-    this.height = 120,
+    this.height = 84,
     this.onTap,
   });
 
