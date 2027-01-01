@@ -131,7 +131,12 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
               ],
               style: text.titleLarge,
               decoration: InputDecoration(
-                labelText: l10n.mobileOrFarmerId,
+                // Large letters on a small phone: smaller, never cut off.
+                label: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(l10n.mobileOrFarmerId),
+                ),
                 errorMaxLines: 3,
                 suffixIcon: _Understood(_login),
                 suffixIconConstraints: const BoxConstraints(minHeight: 48),
