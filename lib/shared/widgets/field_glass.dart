@@ -24,7 +24,7 @@ class FieldGlass extends StatelessWidget {
         ),
         child: RepaintBoundary(
           child: CustomPaint(
-            painter: _GlassPainter(SkyMoment.now, radius),
+            painter: _GlassPainter(radius),
             child: RepaintBoundary(child: child),
           ),
         ),
@@ -32,18 +32,17 @@ class FieldGlass extends StatelessWidget {
 }
 
 class _GlassPainter extends CustomPainter {
-  _GlassPainter(this.moment, this.radius)
-      : super(repaint: ScenePictures.instance);
+  _GlassPainter(this.radius) : super(repaint: ScenePictures.instance);
 
-  final SkyMoment moment;
   final double radius;
 
-  /// Never so thin that quiet text is hard to read on the crop.
+  /// Evening light on the glass: warm where the field shines through, clear
+  /// further down. Never so thin that quiet text is hard to read on the crop.
   static const _veil = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0x80FFFDF0), Color(0xBFFBFAEC), Color(0xF0F6F7EC)],
-    stops: [0, 0.4, 1],
+    colors: [Color(0x99FFE9A6), Color(0xC7FFF4CF), Color(0xF2FDF9E6)],
+    stops: [0, 0.42, 1],
   );
 
   @override
@@ -64,7 +63,10 @@ class _GlassPainter extends CustomPainter {
         image: haze,
         fit: BoxFit.fill,
         filterQuality: FilterQuality.medium,
-        colorFilter: ColorFilter.mode(moment.onLand, BlendMode.modulate),
+        colorFilter: ColorFilter.mode(
+          SkyMoment.evening.onLand,
+          BlendMode.modulate,
+        ),
       );
       canvas.drawRect(area, Paint()..shader = _veil.createShader(area));
     }
@@ -85,6 +87,5 @@ class _GlassPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_GlassPainter old) =>
-      old.moment != moment || old.radius != radius;
+  bool shouldRepaint(_GlassPainter old) => old.radius != radius;
 }

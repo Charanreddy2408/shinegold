@@ -3,8 +3,8 @@
     <color name="ic_launcher_background">#FFFFFF</color>
     <!-- The page colour of the app, so opening it does not flash. -->
     <color name="canvas">#F6F7EC</color>
-    <!-- The sky of the welcome page. -->
-    <color name="sky_top">#CFEBAE</color>
-    <color name="sky">#F3F7CB</color>
-    <color name="sky_low">#FFE38A</color>
+    <!-- The sky of the welcome page: gold at any hour. -->
+    <color name="sky_top">#FFE08A</color>
+    <color name="sky">#FFEDB4</color>
+    <color name="sky_low">#FFD873</color>
 </resources>

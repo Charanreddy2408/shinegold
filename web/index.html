@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Shine Gold for farmers, field executives and the office.">
-  <meta name="theme-color" content="#CFEBAE">
+  <meta name="theme-color" content="#FFE08A">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Shine Gold">
@@ -15,29 +15,29 @@
   <link rel="manifest" href="manifest.json">
   <style>
     /* The same sky, sun and logo as lib/features/welcome, so the app takes over
-       without a jump. Colours: SkyMoment in lib/core/theme/app_colors.dart. */
-    html, body { margin: 0; height: 100%; background: #F3F7CB; }
+       without a jump, and as golden at any hour. Colours: SkyMoment.evening in
+       lib/core/theme/app_colors.dart. */
+    html, body { margin: 0; height: 100%; background: #FFEDB4; }
     #sky {
-      --top: #CFEBAE; --mid: #F3F7CB; --low: #FFE38A;
+      --top: #FFE08A; --mid: #FFEDB4; --low: #FFD873;
       position: fixed; inset: 0; z-index: 1; overflow: hidden;
       background: linear-gradient(var(--top), var(--mid) 33%, var(--low) 66%);
       transition: opacity 260ms ease-out;
     }
-    #sky[data-moment=day] { --top: #D3EDAB; --mid: #EFF7CC; --low: #FFF0B0; }
-    #sky[data-moment=evening] { --top: #FFE08A; --mid: #FFEDB4; --low: #FFD873; }
-    #sky[data-moment=night] { --top: #BFDDB0; --mid: #DCECC6; --low: #F5F3CF; }
     #sky.done { opacity: 0; pointer-events: none; }
     #sky::before {
       content: ""; position: absolute; left: 50%; top: 35%;
       width: 120vmin; height: 120vmin; transform: translate(-50%, -50%);
       background: radial-gradient(closest-side, #fff, #ffffffb3 40%, #fff0);
     }
-    /* The field of lib/shared/widgets/meadow.dart, in the same place. */
+    /* The field of lib/shared/widgets/meadow.dart, in the same place and the
+       same golden light. */
     #land {
       --h: max(63.1vw, 47.3vh);
       position: absolute; height: var(--h); max-width: none;
       top: calc(66vh - .266 * var(--h));
       left: calc((100vw - 1.663 * var(--h)) * .28);
+      filter: url(#gold);
     }
     #sky svg {
       position: absolute; left: 50%; top: 35%;
@@ -65,6 +65,9 @@
     <img id="land" src="assets/assets/scene/field.webp" alt="">
     <svg viewBox="0 0 648 648" aria-hidden="true">
       <defs>
+        <filter id="gold" color-interpolation-filters="sRGB">
+          <feColorMatrix values="1 0 0 0 0  0 .957 0 0 0  0 0 .863 0 0  0 0 0 1 0"/>
+        </filter>
         <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="60" x2="460">
           <stop stop-color="#046A38"/><stop offset=".5" stop-color="#7DAB1E"/><stop offset="1" stop-color="#F6EA00"/>
         </linearGradient>
@@ -81,9 +84,6 @@
   <script>
     (() => {
       const sky = document.getElementById('sky');
-      const hour = new Date().getHours();
-      sky.dataset.moment =
-        hour < 5 || hour >= 19 ? 'night' : hour < 11 ? 'morning' : hour < 16 ? 'day' : 'evening';
       addEventListener('flutter-first-frame', () => {
         sky.classList.add('done');
         setTimeout(() => sky.remove(), 300);
