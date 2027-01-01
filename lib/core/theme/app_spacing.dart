@@ -22,6 +22,6 @@ class AppSpacing {
       (outer - padding).clamp(4, outer).toDouble();
 
   static const double touchTarget = 48;
-  static const double buttonHeight = 54;
-  static const double navBarHeight = 68;
+  static const double buttonHeight = 56;
+  static const double navBarHeight = 72;
 }
