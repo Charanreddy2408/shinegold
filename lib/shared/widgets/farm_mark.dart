@@ -37,11 +37,7 @@ class FarmMark extends StatelessWidget {
           ? ShineImage(url: photoUrl!, width: size, height: size)
           : DecoratedBox(
               decoration: ShapeDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color.lerp(color, Colors.white, 0.22)!, color],
-                ),
+                color: color,
                 shape: AppTheme.shape(Corners.of(context, size * 0.28)),
               ),
               child: boundary.length >= 3

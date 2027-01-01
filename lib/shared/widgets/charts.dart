@@ -350,9 +350,7 @@ class _Bar extends StatelessWidget {
               child: DecoratedBox(
                 decoration: ShapeDecoration(
                   shape: AppTheme.shape(5),
-                  gradient: LinearGradient(
-                    colors: [Color.lerp(color, Colors.white, 0.28)!, color],
-                  ),
+                  color: color,
                 ),
               ),
             ),
@@ -479,17 +477,7 @@ class ColumnChart extends StatelessWidget {
                 constraints: const BoxConstraints(maxWidth: 34),
                 decoration: ShapeDecoration(
                   shape: AppTheme.shape(math.min(8, 2 + height * share / 4)),
-                  gradient: value == 0
-                      ? null
-                      : LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Color.lerp(colors[s], Colors.white, 0.25)!,
-                            colors[s],
-                          ],
-                        ),
-                  color: value == 0 ? AppColors.hairline : null,
+                  color: value == 0 ? AppColors.hairline : colors[s],
                 ),
               ),
             ),
