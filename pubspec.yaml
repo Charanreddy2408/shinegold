@@ -66,6 +66,7 @@ flutter:
   assets:
     - assets/maps/india_states.json
     - assets/photos/
+    - assets/people/
     - assets/scene/field.webp
     - assets/scene/clouds.webp
     - assets/scene/wind.png
