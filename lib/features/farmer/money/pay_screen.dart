@@ -17,7 +17,7 @@ import '../../../shared/widgets/choice_row.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/ux_components.dart';
-import '../widgets/farmer_page.dart';
+import '../../../shared/widgets/saved_page.dart';
 
 /// How much to pay: everything, unless the farmer wants to pay a part.
 class PayScreen extends ConsumerStatefulWidget {
@@ -89,7 +89,7 @@ class _PayScreenState extends ConsumerState<PayScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
-    return FarmerPage<FarmerBalance>(
+    return SavedPage<FarmerBalance>(
       title: l10n.payShineGold,
       main: farmerBalanceProvider,
       empty: (_, balance) => balance.toPay == 0

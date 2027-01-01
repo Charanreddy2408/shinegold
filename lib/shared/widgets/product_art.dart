@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../data/models/farmer_app.dart';
+import '../../core/theme/app_colors.dart';
+import '../../data/models/farmer_app.dart';
 
 /// What a product comes in, as far as its pack size tells.
 enum ProductPack {

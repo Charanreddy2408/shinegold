@@ -9,7 +9,7 @@ import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/money.dart';
 import '../../../shared/widgets/status_chip.dart';
-import '../widgets/money_row.dart';
+import '../../../shared/widgets/money_row.dart';
 import '../../../core/theme/app_colors.dart';
 
 /// One order and its bill. Says only what is unusual: money still to pay, or

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../shared/utils/cramped.dart';
-import '../../../shared/widgets/stat_tile.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_spacing.dart';
+import '../utils/cramped.dart';
+import 'stat_tile.dart';
 
 /// One dated line of money, as in a passbook: what it was, and how much.
 class MoneyRow extends StatelessWidget {

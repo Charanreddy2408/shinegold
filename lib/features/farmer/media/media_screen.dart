@@ -11,7 +11,7 @@ import '../../../shared/widgets/photo_gallery.dart';
 import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_image.dart';
-import '../widgets/farmer_page.dart';
+import '../../../shared/widgets/saved_page.dart';
 
 /// Photos and videos from Shine Gold, latest first. A video plays in YouTube.
 class MediaScreen extends StatelessWidget {
@@ -20,7 +20,7 @@ class MediaScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return FarmerPage<List<MediaItem>>(
+    return SavedPage<List<MediaItem>>(
       title: l10n.photosAndVideos,
       main: mediaProvider,
       empty: (_, items) => items.isEmpty

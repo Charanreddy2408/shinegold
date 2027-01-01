@@ -2896,7 +2896,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get procurementNotOn => 'Procurement is not switched on yet';
 
   @override
-  String get procurementNotOnHelp =>
+  String get notOnYetHelp =>
       'The app is ready. It starts working when the Shine Gold server is updated.';
 
   @override

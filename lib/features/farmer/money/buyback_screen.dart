@@ -14,9 +14,9 @@ import '../../../shared/widgets/farm_row.dart';
 import '../../procurement/widgets/pickup_section.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/status_chip.dart';
-import '../widgets/farmer_page.dart';
-import '../widgets/money_row.dart';
-import '../widgets/sum_card.dart';
+import '../../../shared/widgets/saved_page.dart';
+import '../../../shared/widgets/money_row.dart';
+import '../../../shared/widgets/sum_card.dart';
 import '../../../core/theme/app_colors.dart';
 
 /// What Shine Gold bought back: sold, earned, paid, and still to come.
@@ -26,7 +26,7 @@ class BuybackScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return FarmerPage<Buyback>(
+    return SavedPage<Buyback>(
       title: l10n.soldToShineGold,
       main: buybackProvider,
       empty: (_, buyback) => buyback.sales.isEmpty && buyback.earned == 0

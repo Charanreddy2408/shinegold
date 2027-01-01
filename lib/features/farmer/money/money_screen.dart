@@ -22,8 +22,8 @@ import '../../../shared/widgets/link_row.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/status_chip.dart';
 import '../widgets/balance_card.dart';
-import '../widgets/farmer_page.dart';
-import '../widgets/money_row.dart';
+import '../../../shared/widgets/saved_page.dart';
+import '../../../shared/widgets/money_row.dart';
 
 /// What is owed, the ways into bills, buyback and points, and the passbook.
 class MoneyScreen extends ConsumerWidget {
@@ -34,7 +34,7 @@ class MoneyScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final buyback = ref.watch(buybackProvider).data;
     final points = ref.watch(pointsProvider).data;
-    return FarmerPage<FarmerBalance>(
+    return SavedPage<FarmerBalance>(
       isTab: true,
       title: l10n.navMoney,
       main: farmerBalanceProvider,

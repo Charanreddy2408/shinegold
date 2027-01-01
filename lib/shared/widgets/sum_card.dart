@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/shine_card.dart';
+import '../../core/theme/app_spacing.dart';
+import 'shine_card.dart';
 
 /// A sum written out the way people do it on paper: the amounts, a line, and
 /// what is left under it.

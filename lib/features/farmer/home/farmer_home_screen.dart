@@ -20,8 +20,8 @@ import '../farm/report_row.dart';
 import '../money/order_row.dart';
 import '../widgets/balance_card.dart';
 import '../widgets/contact_card.dart';
-import '../widgets/farmer_page.dart';
-import '../widgets/money_row.dart';
+import '../../../shared/widgets/saved_page.dart';
+import '../../../shared/widgets/money_row.dart';
 
 /// What the farmer opens the app for: what they owe, what is coming to them,
 /// who to call, how the farm stands, and what is new.
@@ -42,7 +42,7 @@ class FarmerHomeScreen extends ConsumerWidget {
 
     void openTab(int tab) => ref.read(farmerTabProvider.notifier).state = tab;
 
-    return FarmerPage<FarmerBalance>(
+    return SavedPage<FarmerBalance>(
       isTab: true,
       header: BrandGreetingHeader(name: name),
       main: farmerBalanceProvider,

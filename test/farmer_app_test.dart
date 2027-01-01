@@ -32,7 +32,7 @@ import 'package:shine_gold/features/farmer/profile/farmer_profile_screen.dart';
 import 'package:shine_gold/features/farmer/shop/product_screen.dart';
 import 'package:shine_gold/features/farmer/shop/shop_screen.dart';
 import 'package:shine_gold/features/farmer/widgets/balance_card.dart';
-import 'package:shine_gold/features/farmer/shop/product_art.dart';
+import 'package:shine_gold/shared/widgets/product_art.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
 import 'package:shine_gold/shared/providers/farmer_data.dart';

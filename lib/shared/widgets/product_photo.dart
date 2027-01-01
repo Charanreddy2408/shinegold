@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_spacing.dart';
-import '../../../data/models/farmer_app.dart';
-import '../../../shared/widgets/shine_image.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../data/models/farmer_app.dart';
+import 'shine_image.dart';
 import 'product_art.dart';
 
 /// The product as it looks in the hand. Until there is a photo, the pack it

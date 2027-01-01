@@ -8,8 +8,8 @@ import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/money.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../widgets/balance_card.dart';
-import '../widgets/farmer_page.dart';
-import '../widgets/money_row.dart';
+import '../../../shared/widgets/saved_page.dart';
+import '../../../shared/widgets/money_row.dart';
 import '../../../core/theme/app_colors.dart';
 
 /// Points from bringing other farmers in, and what they are worth.
@@ -20,7 +20,7 @@ class PointsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
-    return FarmerPage<PointsWallet>(
+    return SavedPage<PointsWallet>(
       title: l10n.pointsLabel,
       main: pointsProvider,
       hero: (context, wallet) => SunCard(

@@ -10,12 +10,13 @@ import '../../../shared/utils/contact_launcher.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/money.dart';
 import '../../../shared/widgets/bottom_action.dart';
+import '../../../shared/widgets/count_stepper.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/status_chip.dart';
-import '../widgets/farmer_page.dart';
-import 'product_photo.dart';
+import '../../../shared/widgets/saved_page.dart';
+import '../../../shared/widgets/product_photo.dart';
 
 /// One product, and an order for it already typed into WhatsApp.
 class ProductScreen extends ConsumerStatefulWidget {
@@ -56,7 +57,7 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
     final text = Theme.of(context).textTheme;
     final account = ref.watch(farmerAccountProvider).data;
     final mobile = account?.orderMobile;
-    return FarmerPage<List<Product>>(
+    return SavedPage<List<Product>>(
       title: l10n.navShop,
       main: productsProvider,
       also: [farmerAccountProvider],
@@ -171,20 +172,6 @@ class _HowMany extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
-    Widget step(IconData icon, String tip, VoidCallback? onPressed) =>
-        IconButton.outlined(
-          tooltip: tip,
-          onPressed: onPressed,
-          icon: Icon(icon),
-          style: IconButton.styleFrom(
-            fixedSize: const Size.square(52),
-            foregroundColor: AppColors.leaf,
-            side: const BorderSide(color: AppColors.field),
-            shape: RoundedSuperellipseBorder(
-              borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-            ),
-          ),
-        );
     return ShineCard(
       child: Wrap(
         alignment: WrapAlignment.spaceBetween,
@@ -202,21 +189,7 @@ class _HowMany extends StatelessWidget {
               ),
             ],
           ),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              step(Icons.remove_rounded, l10n.oneLess, onLess),
-              SizedBox(
-                width: 56,
-                child: Text(
-                  '$count',
-                  textAlign: TextAlign.center,
-                  style: text.headlineSmall,
-                ),
-              ),
-              step(Icons.add_rounded, l10n.oneMore, onMore),
-            ],
-          ),
+          CountStepper(count: count, onLess: onLess, onMore: onMore),
         ],
       ),
     );

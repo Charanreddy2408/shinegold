@@ -8,7 +8,7 @@ import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
-import '../widgets/farmer_page.dart';
+import '../../../shared/widgets/saved_page.dart';
 import 'order_row.dart';
 
 class OrdersScreen extends ConsumerWidget {
@@ -17,7 +17,7 @@ class OrdersScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return FarmerPage<List<FarmerOrder>>(
+    return SavedPage<List<FarmerOrder>>(
       title: l10n.ordersAndBills,
       main: farmerOrdersProvider,
       empty: (context, orders) => orders.isEmpty

@@ -2901,7 +2901,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get procurementNotOn => 'ಬೆಳೆ ಖರೀದಿ ಇನ್ನೂ ಶುರುವಾಗಿಲ್ಲ';
 
   @override
-  String get procurementNotOnHelp =>
+  String get notOnYetHelp =>
       'ಆ್ಯಪ್ ಸಿದ್ಧವಾಗಿದೆ. ಶೈನ್ ಗೋಲ್ಡ್ ಸರ್ವರ್ ಅಪ್‌ಡೇಟ್ ಆದಾಗ ಕೆಲಸ ಮಾಡುತ್ತದೆ.';
 
   @override

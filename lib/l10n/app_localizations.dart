@@ -4841,11 +4841,11 @@ abstract class AppLocalizations {
   /// **'Procurement is not switched on yet'**
   String get procurementNotOn;
 
-  /// No description provided for @procurementNotOnHelp.
+  /// No description provided for @notOnYetHelp.
   ///
   /// In en, this message translates to:
   /// **'The app is ready. It starts working when the Shine Gold server is updated.'**
-  String get procurementNotOnHelp;
+  String get notOnYetHelp;
 
   /// No description provided for @aboutKg.
   ///

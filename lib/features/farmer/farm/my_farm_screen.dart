@@ -14,7 +14,7 @@ import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/link_row.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
-import '../widgets/farmer_page.dart';
+import '../../../shared/widgets/saved_page.dart';
 import 'farm_land_card.dart';
 import 'report_row.dart';
 
@@ -25,7 +25,7 @@ class MyFarmScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return FarmerPage<FarmerAccount>(
+    return SavedPage<FarmerAccount>(
       isTab: true,
       title: l10n.navMyFarm,
       main: farmerAccountProvider,

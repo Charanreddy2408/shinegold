@@ -2906,7 +2906,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get procurementNotOn => 'పంట కొనుగోలు ఇంకా మొదలు కాలేదు';
 
   @override
-  String get procurementNotOnHelp =>
+  String get notOnYetHelp =>
       'యాప్ సిద్ధంగా ఉంది. షైన్ గోల్డ్ సర్వర్ అప్‌డేట్ అయ్యాక పని చేస్తుంది.';
 
   @override

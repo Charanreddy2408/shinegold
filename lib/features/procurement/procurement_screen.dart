@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/network/api_exception.dart';
-import '../../core/network/trouble.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -23,12 +22,12 @@ import '../../shared/widgets/bottom_action.dart';
 import '../../shared/widgets/choice_row.dart';
 import '../../shared/widgets/farm_row.dart';
 import '../../shared/widgets/link_row.dart';
+import '../../shared/widgets/not_on_yet.dart';
 import '../../shared/widgets/saved_notice.dart';
 import '../../shared/widgets/shine_buttons.dart';
 import '../../shared/widgets/shine_empty_state.dart';
 import '../../shared/widgets/sky_field.dart';
 import '../../shared/widgets/stat_tile.dart';
-import '../../shared/widgets/weather_art.dart';
 import 'widgets/buying_graphs.dart';
 import 'widgets/pickup_row.dart';
 import 'widgets/pickup_words.dart';
@@ -79,24 +78,11 @@ class _ProcurementScreenState extends ConsumerState<ProcurementScreen> {
     );
 
     if (all == null && !saved.isFirstLoad) {
-      final trouble = Trouble.of(saved.error);
-      // A server from before procurement does not know the address.
-      final notYet = trouble == Trouble.gone || trouble == Trouble.notReady;
       return Scaffold(
         body: AppBackground(
           header: header,
-          child: notYet
-              ? ShineEmptyState(
-                  icon: Icons.local_shipping_rounded,
-                  weather: Weather.digging,
-                  title: l10n.procurementNotOn,
-                  subtitle: l10n.procurementNotOnHelp,
-                  action: ShineSecondaryButton(
-                    label: l10n.refreshStatus,
-                    icon: Icons.refresh_rounded,
-                    onPressed: _refresh,
-                  ),
-                )
+          child: NotOnYet.isWhy(saved.error)
+              ? NotOnYet(title: l10n.procurementNotOn, onRetry: _refresh)
               : ShineEmptyState.error(
                   context: context,
                   message: formatApiError(saved.error!),

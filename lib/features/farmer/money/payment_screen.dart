@@ -23,7 +23,7 @@ import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../widgets/balance_card.dart';
 import '../widgets/contact_card.dart';
-import '../widgets/farmer_page.dart';
+import '../../../shared/widgets/saved_page.dart';
 
 /// How one payment stands, in plain words. Only the server says it is received;
 /// coming back from the payment page proves nothing.

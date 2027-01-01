@@ -11,7 +11,7 @@ import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_image.dart';
-import '../widgets/farmer_page.dart';
+import '../../../shared/widgets/saved_page.dart';
 import 'report_row.dart';
 
 /// One soil or water test: what it means first, then the paper itself.
@@ -27,7 +27,7 @@ class ReportScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
-    return FarmerPage<List<FarmReport>>(
+    return SavedPage<List<FarmReport>>(
       title: l10n.soilAndWaterReports,
       main: farmReportsProvider,
       empty: (context, reports) => _find(reports) == null

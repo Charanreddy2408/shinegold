@@ -1663,7 +1663,7 @@
   "noPickupsHelp": "Plan one when a farm is ready to harvest. Weighing, grade and payment follow from it.",
   "noPickupsHere": "Nothing here right now",
   "procurementNotOn": "Procurement is not switched on yet",
-  "procurementNotOnHelp": "The app is ready. It starts working when the Shine Gold server is updated.",
+  "notOnYetHelp": "The app is ready. It starts working when the Shine Gold server is updated.",
   "aboutKg": "About {kg} kg",
   "@aboutKg": {
     "placeholders": {

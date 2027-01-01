@@ -3,25 +3,27 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/network/api_exception.dart';
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../shared/providers/farm_data.dart';
-import '../../../shared/providers/saved_data.dart';
-import '../../../shared/widgets/animated_loading.dart';
-import '../../../shared/widgets/app_background.dart';
-import '../../../shared/widgets/farm_row.dart';
-import '../../../shared/widgets/sky_field.dart';
-import '../../../shared/widgets/saved_notice.dart';
-import '../../../shared/widgets/shine_empty_state.dart';
+import '../../core/network/api_exception.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_spacing.dart';
+import '../providers/farm_data.dart';
+import '../providers/saved_data.dart';
+import 'animated_loading.dart';
+import 'app_background.dart';
+import 'farm_row.dart';
+import 'sky_field.dart';
+import 'saved_notice.dart';
+import 'not_on_yet.dart';
+import 'shine_empty_state.dart';
 
-/// Every page of the farmer's app: saved data at once, a fresh copy behind it,
-/// pull down to refresh, and a plain word when there is nothing yet.
+/// A page with one thing on it from the server: saved data at once, a fresh
+/// copy behind it, pull down to refresh, and a plain word when there is nothing
+/// yet.
 ///
 /// [main] decides what the page waits for. [also] is loaded with it and shows
 /// up when it comes.
-class FarmerPage<T> extends ConsumerStatefulWidget {
-  const FarmerPage({
+class SavedPage<T> extends ConsumerStatefulWidget {
+  const SavedPage({
     super.key,
     this.title,
     this.subtitle,
@@ -34,6 +36,7 @@ class FarmerPage<T> extends ConsumerStatefulWidget {
     this.empty,
     this.skeleton,
     this.bottom,
+    this.notYet,
   });
 
   final String? title;
@@ -60,11 +63,14 @@ class FarmerPage<T> extends ConsumerStatefulWidget {
   /// The one main button, always in reach.
   final Widget? Function(BuildContext context, T data)? bottom;
 
+  /// What to say when the server does not have this part yet.
+  final String? notYet;
+
   @override
-  ConsumerState<FarmerPage<T>> createState() => _FarmerPageState<T>();
+  ConsumerState<SavedPage<T>> createState() => _SavedPageState<T>();
 }
 
-class _FarmerPageState<T> extends ConsumerState<FarmerPage<T>> {
+class _SavedPageState<T> extends ConsumerState<SavedPage<T>> {
   @override
   void initState() {
     super.initState();
@@ -88,12 +94,14 @@ class _FarmerPageState<T> extends ConsumerState<FarmerPage<T>> {
     final nothing = data == null
         ? (saved.isFirstLoad
             ? null
-            : ShineEmptyState.error(
-                context: context,
-                message: formatApiError(saved.error ?? ''),
-                error: saved.error,
-                onRetry: _refresh,
-              ))
+            : widget.notYet != null && NotOnYet.isWhy(saved.error)
+                ? NotOnYet(title: widget.notYet!, onRetry: _refresh)
+                : ShineEmptyState.error(
+                    context: context,
+                    message: formatApiError(saved.error ?? ''),
+                    error: saved.error,
+                    onRetry: _refresh,
+                  ))
         : widget.empty?.call(context, data);
     return Scaffold(
       backgroundColor: AppColors.canvas,

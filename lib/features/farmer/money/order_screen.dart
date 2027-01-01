@@ -11,9 +11,9 @@ import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/status_chip.dart';
-import '../widgets/farmer_page.dart';
-import '../widgets/money_row.dart';
-import '../widgets/sum_card.dart';
+import '../../../shared/widgets/saved_page.dart';
+import '../../../shared/widgets/money_row.dart';
+import '../../../shared/widgets/sum_card.dart';
 import '../../../core/theme/app_colors.dart';
 
 /// One order: what was bought, and how the bill adds up.
@@ -29,7 +29,7 @@ class OrderScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
-    return FarmerPage<List<FarmerOrder>>(
+    return SavedPage<List<FarmerOrder>>(
       title: l10n.ordersAndBills,
       main: farmerOrdersProvider,
       empty: (_, orders) => _find(orders) == null

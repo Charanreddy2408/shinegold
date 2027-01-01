@@ -17,9 +17,9 @@ import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/status_chip.dart';
-import '../widgets/farmer_page.dart';
-import '../widgets/money_row.dart';
-import 'product_photo.dart';
+import '../../../shared/widgets/saved_page.dart';
+import '../../../shared/widgets/money_row.dart';
+import '../../../shared/widgets/product_photo.dart';
 
 /// What Shine Gold sells to its farmers, by kind, with the picture first.
 class ShopScreen extends ConsumerWidget {
@@ -29,7 +29,7 @@ class ShopScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final points = ref.watch(pointsProvider).data;
-    return FarmerPage<List<Product>>(
+    return SavedPage<List<Product>>(
       isTab: true,
       title: l10n.navShop,
       subtitle: l10n.shopHelp,

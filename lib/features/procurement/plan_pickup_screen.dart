@@ -7,17 +7,15 @@ import 'package:go_router/go_router.dart';
 import '../../core/network/action_key.dart';
 import '../../core/network/api_exception.dart';
 import '../../core/router/app_router.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../data/models/farm.dart';
 import '../../shared/providers/farm_data.dart';
 import '../../shared/providers/procurement_data.dart';
 import '../../shared/utils/date_text.dart';
 import '../../shared/utils/l10n_ext.dart';
-import '../../shared/utils/list_search.dart';
 import '../../shared/widgets/app_background.dart';
 import '../../shared/widgets/choice_grid.dart';
-import '../../shared/widgets/farm_row.dart';
+import '../../shared/widgets/farm_picker.dart';
 import '../../shared/widgets/shine_empty_state.dart';
 import '../../shared/widgets/shine_toast.dart';
 import '../../shared/widgets/step_form.dart';
@@ -42,7 +40,6 @@ enum _Day { today, tomorrow, other }
 
 class _PlanPickupScreenState extends ConsumerState<PlanPickupScreen> {
   late String? _farmId = widget.farmId;
-  final _search = TextEditingController();
   final _kg = TextEditingController();
   final _note = TextEditingController();
   final _actionKey = newActionKey();
@@ -52,16 +49,7 @@ class _PlanPickupScreenState extends ConsumerState<PlanPickupScreen> {
   String? _error;
 
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) unawaited(ref.read(farmsProvider.notifier).ensure());
-    });
-  }
-
-  @override
   void dispose() {
-    _search.dispose();
     _kg.dispose();
     _note.dispose();
     super.dispose();
@@ -151,7 +139,12 @@ class _PlanPickupScreenState extends ConsumerState<PlanPickupScreen> {
           child: StepPage(
             children: [
               SectionHeader(title: l10n.whichFarm),
-              _farm(farms, farm),
+              FarmPicker(
+                farmId: _farmId,
+                onChosen: (id) => setState(() => _farmId = id),
+                fixed: widget.farmId != null,
+                missing: _checked,
+              ),
               SectionHeader(title: l10n.whichDay),
               _sides(
                 child: ChoiceGrid<_Day>(
@@ -218,96 +211,6 @@ class _PlanPickupScreenState extends ConsumerState<PlanPickupScreen> {
         missing: _checked ? missing : 0,
         onPressed: () => unawaited(_save(farm)),
       ),
-    );
-  }
-
-  /// The chosen farm, or the ones to choose from with the nearest harvest on
-  /// top.
-  Widget _farm(List<Farm> farms, Farm? farm) {
-    final l10n = context.l10n;
-    if (farm != null) {
-      return RowGroup(
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: FarmRow(
-                  id: farm.id,
-                  name: farm.name,
-                  farm: farm,
-                  line: '${farm.crop} · ${farm.farmer.displayName}',
-                  hero: false,
-                  onTap: () => setState(() => _farmId = null),
-                ),
-              ),
-              if (widget.farmId == null)
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-                  child: TextButton(
-                    onPressed: () => setState(() => _farmId = null),
-                    child: Text(l10n.change),
-                  ),
-                ),
-            ],
-          ),
-        ],
-      );
-    }
-    final found = [
-      for (final farm in farms)
-        if (matchesListSearch(
-          _search.text,
-          [
-            farm.name,
-            farm.farmer.name,
-            farm.farmer.mobile,
-            farm.location,
-            farm.crop,
-          ],
-        ))
-          farm,
-    ]..sort((a, b) => a.harvestDate.compareTo(b.harvestDate));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.md,
-      children: [
-        _sides(
-          child: ShineSearchBar(
-            controller: _search,
-            hint: l10n.searchFarmFarmerMobile,
-            onChanged: (_) => setState(() {}),
-          ),
-        ),
-        if (found.isEmpty)
-          _sides(child: Text(l10n.noPickupsHere))
-        else
-          RowGroup(
-            children: [
-              for (final farm in found.take(5))
-                FarmRow(
-                  id: farm.id,
-                  name: farm.name,
-                  farm: farm,
-                  line: '${farm.crop} · ${farm.farmer.displayName}',
-                  trailing: farm.hasHarvestDate
-                      ? shortDay(context, farm.harvestDate)
-                      : '',
-                  hero: false,
-                  onTap: () => setState(() => _farmId = farm.id),
-                ),
-            ],
-          ),
-        if (_checked)
-          _sides(
-            child: Text(
-              l10n.whichFarm,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelLarge
-                  ?.copyWith(color: AppColors.error),
-            ),
-          ),
-      ],
     );
   }
 

@@ -7,7 +7,7 @@ import '../../../core/router/app_router.dart';
 import '../../../data/models/farmer_app.dart';
 import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/l10n_ext.dart';
-import '../widgets/money_row.dart';
+import '../../../shared/widgets/money_row.dart';
 import '../../../core/theme/app_colors.dart';
 
 IconData reportIcon(ReportKind kind) =>
