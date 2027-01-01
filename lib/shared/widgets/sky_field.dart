@@ -7,6 +7,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import 'animated_loading.dart';
+import 'scene_pictures.dart';
 
 /// The sky behind every header, in the light of the hour: blue in the morning,
 /// peach in the evening, pale blue with a moon at night. Dark text reads on
@@ -92,7 +93,7 @@ class OverHills extends StatelessWidget {
             right: 0,
             bottom: -AppSpacing.radiusXl,
             height: height + behind + AppSpacing.radiusXl,
-            child: const RepaintBoundary(
+            child: RepaintBoundary(
               child: CustomPaint(painter: _HillPainter()),
             ),
           ),
@@ -133,18 +134,43 @@ class HeroSkeleton extends StatelessWidget {
 
 /// The sky, its sun or moon in the top right corner, and light around it.
 class _SkyPainter extends CustomPainter {
-  const _SkyPainter(this.moment);
+  _SkyPainter(this.moment) : super(repaint: ScenePictures.instance);
 
   final SkyMoment moment;
 
   @override
   void paint(Canvas canvas, Size size) {
     paintSky(canvas, size, moment, math.min(size.height, 460));
+    _clouds(canvas, size);
     final sun = Offset(size.width - 30, -6);
-    paintLight(canvas, sun, 240, moment, 1);
+    paintLight(canvas, sun, 240, moment, 1, disc: 0, beams: false);
     if (moment == SkyMoment.night) {
       paintStars(canvas, Size(size.width, 220), 1);
     }
+  }
+
+  /// The same clouds as on the way in, standing still and thin enough for the
+  /// words in front of them.
+  void _clouds(Canvas canvas, Size size) {
+    final clouds = ScenePictures.instance.clouds;
+    if (clouds == null) return;
+    final wide = math.max(560.0, math.min(size.width, 900) * 1.3);
+    final area =
+        Rect.fromLTWH(size.width * 0.42 - wide * 0.5, -34, wide, wide / 2);
+    canvas.drawImageRect(
+      clouds,
+      Offset.zero & Size(clouds.width.toDouble(), clouds.height.toDouble()),
+      area,
+      Paint()
+        ..filterQuality = FilterQuality.medium
+        // The thickness is in the green channel: white that thick.
+        ..colorFilter = const ColorFilter.matrix([
+          0, 0, 0, 0, 255, //
+          0, 0, 0, 0, 255,
+          0, 0, 0, 0, 242,
+          0, 0.62, 0, 0, 0,
+        ]),
+    );
   }
 
   @override
@@ -174,6 +200,7 @@ void paintLight(
   double strength, {
   double turn = 0,
   double disc = 30,
+  bool beams = true,
 }) {
   final area = Rect.fromCircle(center: at, radius: reach);
   final warm = moment.light;
@@ -187,6 +214,29 @@ void paintLight(
       ).createShader(area);
   canvas.drawRect(area, Paint()..shader = fade(0.85, 0.28));
 
+  if (beams) {
+    canvas.drawPath(
+      _beams(at, reach, turn),
+      Paint()..shader = fade(0.55, 0.26),
+    );
+  }
+
+  if (disc > 0) {
+    canvas.drawCircle(
+      at,
+      disc,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            Color.lerp(warm, Colors.white, 0.65)!,
+            warm,
+          ],
+        ).createShader(Rect.fromCircle(center: at, radius: disc)),
+    );
+  }
+}
+
+Path _beams(Offset at, double reach, double turn) {
   final beams = Path();
   for (var i = 0; i < 12; i++) {
     final a = i * math.pi / 6 + turn;
@@ -203,21 +253,7 @@ void paintLight(
       )
       ..close();
   }
-  canvas.drawPath(beams, Paint()..shader = fade(0.55, 0.26));
-
-  if (disc > 0) {
-    canvas.drawCircle(
-      at,
-      disc,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            Color.lerp(warm, Colors.white, 0.65)!,
-            warm,
-          ],
-        ).createShader(Rect.fromCircle(center: at, radius: disc)),
-    );
-  }
+  return beams;
 }
 
 final List<(double, double, double)> _stars = () {
@@ -239,49 +275,35 @@ void paintStars(Canvas canvas, Size size, double strength) {
   }
 }
 
-/// One soft ridge from edge to edge, everything under it filled.
-Path hillPath(
-  Size size, {
-  required double top,
-  required double lift,
-  required double phase,
-}) {
-  final w = size.width;
-  double at(double x) =>
-      top +
-      lift *
-          (0.5 +
-              0.34 * math.sin(x * 5.2 + phase) +
-              0.16 * math.sin(x * 11 + phase * 2));
-  final path = Path()..moveTo(0, at(0));
-  const steps = 16;
-  for (var i = 1; i <= steps; i++) {
-    final x = i / steps, before = (i - 0.5) / steps;
-    // Through the middle of each step, so the ridge has no corners.
-    final bend = 2 * at(before) - (at(x) + at((i - 1) / steps)) / 2;
-    path.quadraticBezierTo(before * w, bend, x * w, at(x));
-  }
-  return path
-    ..lineTo(w, size.height)
-    ..lineTo(0, size.height)
-    ..close();
-}
-
 class _HillPainter extends CustomPainter {
-  const _HillPainter();
+  _HillPainter() : super(repaint: ScenePictures.instance);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final up = size.height - AppSpacing.radiusXl;
-    canvas
-      ..drawPath(
-        hillPath(size, top: 0, lift: up * 0.6, phase: 0.4),
-        Paint()..color = AppColors.hillFar,
-      )
-      ..drawPath(
-        hillPath(size, top: up * 0.4, lift: up * 0.6, phase: 3.3),
+    final pictures = ScenePictures.instance;
+    if (pictures.field == null) {
+      canvas.drawRect(
+        Rect.fromLTWH(0, size.height * 0.4, size.width, size.height * 0.6),
         Paint()..color = AppColors.hillNear,
       );
+      return;
+    }
+    canvas.clipRect(Offset.zero & size);
+    final high = math.max(
+      size.width * 1.12 / ScenePictures.shape,
+      size.height * 1.02,
+    );
+    final wide = high * ScenePictures.shape;
+    pictures.paintLand(
+      canvas,
+      Rect.fromLTWH(
+        (size.width - wide) * 0.28,
+        -high * 0.03,
+        wide,
+        high,
+      ),
+      SkyMoment.now,
+    );
   }
 
   @override

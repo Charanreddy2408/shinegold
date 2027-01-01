@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
+import 'scene_pictures.dart';
 import 'sky_field.dart';
 
 /// What the weather is like in Shine Gold: a small scene for every state a
@@ -190,15 +191,17 @@ class _WeatherPainter extends CustomPainter {
       _cloud(canvas, at.translate(math.sin(t) * h * 0.02, 0), h * 0.36,
           const Color(0xFFF7F8EA));
     }
-    canvas
-      ..drawPath(
-        hillPath(size, top: h * 0.64, lift: h * 0.12, phase: 0.4),
-        Paint()..color = AppColors.hillFar,
-      )
-      ..drawPath(
-        hillPath(size, top: h * 0.74, lift: h * 0.12, phase: 3.3),
-        Paint()..color = AppColors.hillNear,
-      );
+    final wide = math.max(size.width, h * 0.4 * ScenePictures.shape);
+    ScenePictures.instance.paintLand(
+      canvas,
+      Rect.fromLTWH(
+        (size.width - wide) * 0.28,
+        h * 0.56,
+        wide,
+        size.height - h * 0.56,
+      ),
+      moment,
+    );
     final ground = Offset(size.width / 2, h * 0.86);
     switch (weather) {
       case Weather.digging:
