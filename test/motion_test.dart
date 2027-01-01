@@ -7,6 +7,7 @@ import 'package:shine_gold/shared/motion/card_deck.dart';
 import 'package:shine_gold/shared/motion/rolling_number.dart';
 import 'package:shine_gold/shared/motion/slide_to_confirm.dart';
 import 'package:shine_gold/shared/motion/springy.dart';
+import 'package:shine_gold/shared/motion/steady_frames.dart';
 
 Future<void> _pump(WidgetTester tester, Widget child, {bool reduced = false}) =>
     tester.pumpWidget(
@@ -195,5 +196,18 @@ void main() {
     await _pump(tester, spring(1), reduced: true);
     await tester.pump();
     expect(at, 1);
+  });
+
+  test('a late frame holds a movement up and skips none of it', () {
+    final clock = SteadyTime();
+    List<int> shown(List<int> frames) => [
+          for (final ms in frames)
+            clock.at(Duration(milliseconds: ms)).inMilliseconds,
+        ];
+    // The frame after 33 took 400 ms. What is left of the movement goes on from
+    // there, at the same pace as before.
+    expect(shown([0, 16, 33, 433, 450, 466]), [0, 16, 33, 83, 100, 116]);
+    // A phone that is only slow keeps the time of the clock on the wall.
+    expect(shown([516, 566, 616]), [166, 216, 266]);
   });
 }

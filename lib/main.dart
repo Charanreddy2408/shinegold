@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app.dart';
+import 'shared/motion/steady_frames.dart';
 import 'shared/services/app_start.dart';
 import 'shared/services/problem_log.dart';
 import 'shared/widgets/broken_part.dart';
@@ -12,7 +13,7 @@ import 'shared/widgets/scene_pictures.dart';
 /// Nothing slow belongs here: until [runApp] the person looks at an empty
 /// launch screen. Sound, notifications and the server start when first used.
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  SteadyFrames();
   _catchEverything();
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
