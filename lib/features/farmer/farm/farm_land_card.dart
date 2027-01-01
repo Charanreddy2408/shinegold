@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/widgets/corners.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
@@ -49,13 +50,18 @@ class FarmLandCard extends StatelessWidget {
                 label: farm.name,
                 child: SizedBox(
                   height: 128,
-                  child: DecoratedBox(
-                    decoration: ShapeDecoration(
-                      gradient: AppColors.leafGradient,
-                      shape: AppTheme.shape(AppSpacing.radiusMd),
-                    ),
-                    child: CustomPaint(
-                      painter: LandShapePainter(farm.boundary),
+                  // Inside the card, so it knows its corner.
+                  child: Builder(
+                    builder: (context) => DecoratedBox(
+                      decoration: ShapeDecoration(
+                        gradient: AppColors.leafGradient,
+                        shape: AppTheme.shape(
+                          Corners.of(context, AppSpacing.radiusMd),
+                        ),
+                      ),
+                      child: CustomPaint(
+                        painter: LandShapePainter(farm.boundary),
+                      ),
                     ),
                   ),
                 ),

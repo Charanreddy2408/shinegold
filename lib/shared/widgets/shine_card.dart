@@ -4,6 +4,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import 'press_scale.dart';
+import 'corners.dart';
 
 /// White surface with one hairline and one soft shadow.
 ///
@@ -35,7 +36,12 @@ class ShineCard extends StatelessWidget {
           ? const BorderSide(color: AppColors.hairline)
           : BorderSide(color: accentColor!, width: 1.5),
     );
-    final content = Padding(padding: padding, child: child);
+    final content = Corners(
+      outer: AppSpacing.radiusLg,
+      // Rows from edge to edge keep the usual distance themselves.
+      gap: padding.left > 0 ? padding.left : AppSpacing.lg,
+      child: Padding(padding: padding, child: child),
+    );
 
     Widget surface(Widget inner) => DecoratedBox(
           decoration: ShapeDecoration(

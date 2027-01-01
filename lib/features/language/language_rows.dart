@@ -20,7 +20,10 @@ import '../auth/welcome_word.dart';
 class LanguageRows extends ConsumerWidget {
   const LanguageRows({super.key});
 
-  static const _inset = AppSpacing.sm;
+  static const _inset = AppSpacing.xs;
+
+  /// It stands in the corner of the sheet.
+  static final _radius = AppSpacing.inner(AppSpacing.radiusXl, AppSpacing.lg);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -29,7 +32,7 @@ class LanguageRows extends ConsumerWidget {
     return DecoratedBox(
       decoration: ShapeDecoration(
         color: AppColors.surfaceCard,
-        shape: AppTheme.shape(AppSpacing.radiusXl),
+        shape: AppTheme.shape(_radius),
         shadows: AppColors.cardShadow,
       ),
       child: Padding(
@@ -37,7 +40,7 @@ class LanguageRows extends ConsumerWidget {
         child: Glide(
           count: locales.length,
           index: locales.indexWhere((l) => l.languageCode == current),
-          radius: AppSpacing.inner(AppSpacing.radiusXl, _inset),
+          radius: AppSpacing.inner(_radius, _inset),
           builder: (context, keys) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.xs,
@@ -92,7 +95,7 @@ class _Row extends StatelessWidget {
           child: InkWell(
             statesController: states,
             customBorder: AppTheme.shape(
-              AppSpacing.inner(AppSpacing.radiusXl, LanguageRows._inset),
+              AppSpacing.inner(LanguageRows._radius, LanguageRows._inset),
             ),
             onTap: onTap,
             // The same height in every script, so nothing moves under the
@@ -164,7 +167,13 @@ class _Badge extends StatelessWidget {
         height: _size,
         alignment: Alignment.center,
         decoration: ShapeDecoration(
-          shape: AppTheme.shape(AppSpacing.radiusMd),
+          shape: AppTheme.shape(
+            AppSpacing.inner(
+              AppSpacing.inner(LanguageRows._radius, LanguageRows._inset),
+              AppSpacing.lg,
+              own: AppSpacing.radiusMd,
+            ),
+          ),
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,

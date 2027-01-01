@@ -6,6 +6,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../utils/cramped.dart';
 import 'press_scale.dart';
+import 'corners.dart';
 
 /// One reading: what it is, how much, and its own colour. Opens the list behind
 /// the number when there is one.
@@ -55,47 +56,51 @@ class StatTile extends StatelessWidget {
               child: InkWell(
                 statesController: states,
                 onTap: onTap,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.lg,
-                    vertical: AppSpacing.sm,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          TintIcon(icon: icon, color: color, size: 32),
-                          const SizedBox(width: AppSpacing.sm),
-                          Expanded(
-                            // Loose inside, or a wide box makes it taller.
-                            child: Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              heightFactor: 1,
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: CountUp(
-                                  value: value,
-                                  write: write,
-                                  style: text.headlineMedium,
+                child: Corners(
+                  outer: AppSpacing.radiusLg,
+                  gap: AppSpacing.lg,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                      vertical: AppSpacing.sm,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            TintIcon(icon: icon, color: color, size: 32),
+                            const SizedBox(width: AppSpacing.sm),
+                            Expanded(
+                              // Loose inside, or a wide box makes it taller.
+                              child: Align(
+                                alignment: AlignmentDirectional.centerStart,
+                                heightFactor: 1,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: CountUp(
+                                    value: value,
+                                    write: write,
+                                    style: text.headlineMedium,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                          if (onTap != null)
-                            const Icon(
-                              Icons.arrow_outward_rounded,
-                              size: 16,
-                              color: AppColors.textSecondary,
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        label,
-                        style: text.bodyMedium,
-                      ),
-                    ],
+                            if (onTap != null)
+                              const Icon(
+                                Icons.arrow_outward_rounded,
+                                size: 16,
+                                color: AppColors.textSecondary,
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          label,
+                          style: text.bodyMedium,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -126,7 +131,7 @@ class TintIcon extends StatelessWidget {
     final dark = color.computeLuminance() > 0.35;
     return DecoratedBox(
       decoration: ShapeDecoration(
-        shape: AppTheme.shape(size * 0.32),
+        shape: AppTheme.shape(Corners.of(context, size * 0.32)),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,

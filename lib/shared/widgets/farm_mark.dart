@@ -4,6 +4,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../utils/land_shape.dart';
 import 'shine_image.dart';
+import 'corners.dart';
 
 /// A farm's own picture: its real boundary, else its photo, else the first
 /// letter of its name. The same mark flies from the list to the farm page.
@@ -41,7 +42,7 @@ class FarmMark extends StatelessWidget {
                   end: Alignment.bottomRight,
                   colors: [Color.lerp(color, Colors.white, 0.22)!, color],
                 ),
-                shape: AppTheme.shape(size * 0.28),
+                shape: AppTheme.shape(Corners.of(context, size * 0.28)),
               ),
               child: boundary.length >= 3
                   ? CustomPaint(painter: LandShapePainter(boundary))

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/widgets/corners.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
@@ -171,7 +172,7 @@ class CalendarLeaf extends StatelessWidget {
           decoration: ShapeDecoration(
             color: AppColors.surfaceCard,
             shape: AppTheme.shape(
-              AppSpacing.radiusSm,
+              Corners.of(context, AppSpacing.radiusSm),
               side: const BorderSide(color: AppColors.hairline),
             ),
           ),

@@ -244,7 +244,9 @@ class _SlideToConfirmState extends State<SlideToConfirm>
                           decoration: ShapeDecoration(
                             gradient: AppColors.sunGradient,
                             shadows: AppColors.chosenShadow,
-                            shape: AppTheme.shape(AppSpacing.radiusMd),
+                            shape: AppTheme.shape(
+                              AppSpacing.inner(AppSpacing.radiusLg, _edge),
+                            ),
                           ),
                           child: Align(
                             alignment: Alignment.centerRight,

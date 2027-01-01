@@ -8,6 +8,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../utils/l10n_ext.dart';
 import 'photo_gallery.dart';
+import 'corners.dart';
 
 /// Photos about to be sent, with a tile to add another until there are [max].
 class PhotoGrid extends StatelessWidget {
@@ -67,7 +68,7 @@ class _AddPhoto extends StatelessWidget {
         button: true,
         child: Material(
           color: AppColors.leafSoft,
-          shape: AppTheme.shape(AppSpacing.radiusMd),
+          shape: AppTheme.shape(Corners.of(context, AppSpacing.radiusMd)),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
@@ -131,7 +132,9 @@ class _PhonePhotoState extends State<PhonePhoto> {
       fit: StackFit.expand,
       children: [
         ClipRSuperellipse(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+          borderRadius: BorderRadius.circular(
+            Corners.of(context, AppSpacing.radiusMd),
+          ),
           child: ColoredBox(
             color: AppColors.leafSoft,
             child: FutureBuilder<Uint8List>(

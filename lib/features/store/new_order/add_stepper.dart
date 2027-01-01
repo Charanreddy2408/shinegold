@@ -2,6 +2,7 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 
+import '../../../shared/widgets/corners.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -44,7 +45,7 @@ class AddStepper extends StatelessWidget {
           child: Material(
             color: Color.lerp(AppColors.leafSoft, AppColors.sunSoft, t),
             shape: AppTheme.shape(
-              AppSpacing.radiusMd,
+              Corners.of(context, AppSpacing.radiusMd),
               side: BorderSide(
                 color: Color.lerp(AppColors.field, AppColors.sunRim, t)!,
               ),

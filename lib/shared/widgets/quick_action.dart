@@ -4,6 +4,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import 'press_scale.dart';
+import 'corners.dart';
 
 /// A thing to do right now, such as calling: icon above its word, so it reads
 /// at a glance and still fits when the word is long.
@@ -26,7 +27,7 @@ class QuickAction extends StatelessWidget {
       child: PressScale(
         builder: (_, states) => Material(
           color: AppColors.leafSoft,
-          shape: AppTheme.shape(AppSpacing.radiusMd),
+          shape: AppTheme.shape(Corners.of(context, AppSpacing.radiusMd)),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             statesController: states,

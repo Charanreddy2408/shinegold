@@ -5,6 +5,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../utils/media_url.dart';
+import 'corners.dart';
 
 /// A photo from the server: decoded at the size it is shown. Until it fades in
 /// there is a field out of focus in its place.
@@ -14,7 +15,7 @@ class ShineImage extends StatelessWidget {
     required this.url,
     this.width,
     this.height,
-    this.radius = AppSpacing.radiusMd,
+    this.radius,
     this.fit = BoxFit.cover,
     this.semanticLabel,
     this.placeholder,
@@ -23,7 +24,9 @@ class ShineImage extends StatelessWidget {
   final String url;
   final double? width;
   final double? height;
-  final double radius;
+
+  /// Fits the card it stands in when left out.
+  final double? radius;
   final BoxFit fit;
   final String? semanticLabel;
 
@@ -49,7 +52,9 @@ class ShineImage extends StatelessWidget {
       image: true,
       label: semanticLabel,
       child: ClipRSuperellipse(
-        borderRadius: BorderRadius.circular(radius),
+        borderRadius: BorderRadius.circular(
+          radius ?? Corners.of(context, AppSpacing.radiusMd),
+        ),
         child: DecoratedBox(
           decoration: const BoxDecoration(gradient: outOfFocus),
           child: SizedBox(

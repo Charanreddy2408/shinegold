@@ -4,6 +4,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../motion/rolling_number.dart';
 import '../utils/l10n_ext.dart';
+import 'corners.dart';
 
 /// A count between a minus and a plus.
 class CountStepper extends StatelessWidget {
@@ -33,7 +34,8 @@ class CountStepper extends StatelessWidget {
             foregroundColor: AppColors.leaf,
             side: const BorderSide(color: AppColors.field),
             shape: RoundedSuperellipseBorder(
-              borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+              borderRadius: BorderRadius.circular(
+                  Corners.of(context, AppSpacing.radiusMd)),
             ),
           ),
         );
