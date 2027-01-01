@@ -186,9 +186,9 @@ class _WeatherPainter extends CustomPainter {
       final at = Offset(size.width / 2, h * 0.3);
       _rain(canvas, at, h);
       _cloud(canvas, at.translate(-h * 0.24, h * 0.02), h * 0.26,
-          const Color(0xFFC9D8E2));
+          const Color(0xFFD9E0C4));
       _cloud(canvas, at.translate(math.sin(t) * h * 0.02, 0), h * 0.36,
-          const Color(0xFFE9F0F4));
+          const Color(0xFFF7F8EA));
     }
     canvas
       ..drawPath(
@@ -243,7 +243,7 @@ class _WeatherPainter extends CustomPainter {
 
   void _rain(Canvas canvas, Offset at, double h) {
     final drop = Paint()
-      ..color = const Color(0xFF5C93BE)
+      ..color = const Color(0xFF3E9650)
       ..strokeWidth = 2.5
       ..strokeCap = StrokeCap.round;
     for (var i = 0; i < 9; i++) {
@@ -270,7 +270,7 @@ class _WeatherPainter extends CustomPainter {
         ..strokeCap = StrokeCap.round,
     );
     for (final (side, up, long, color) in [
-      (-1.0, 0.45, 0.5, const Color(0xFF1FA35B)),
+      (-1.0, 0.45, 0.5, AppColors.chart3),
       (1.0, 0.7, 0.58, AppColors.chart1),
       (-0.7, 0.98, 0.42, AppColors.sunDeep),
     ]) {
@@ -316,7 +316,7 @@ class _WeatherPainter extends CustomPainter {
           bottomLeft: Radius.circular(h * 0.1),
           bottomRight: Radius.circular(h * 0.1),
         ),
-        Paint()..color = const Color(0xFF7D93A0),
+        Paint()..color = const Color(0xFF7F8B6A),
       )
       ..restore();
     final heap = Path()

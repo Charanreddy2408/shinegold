@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Shine Gold colours, taken from the logo. Each colour has one job.
+/// Shine Gold colours: the greens and golds of the logo, their tints, and
+/// nothing else. Each colour has one job.
 ///
 /// * [leaf]: the brand, the main button, anything finished or healthy.
 /// * [sun]: the main button, today, and what needs the person now. Always with
@@ -8,48 +9,60 @@ import 'package:flutter/material.dart';
 ///   A gold pill marks whatever is chosen, everywhere in the app.
 /// * [SkyMoment]: behind every header, always light, with [ink] on it.
 /// * [chart1] to [chart6]: one colour for one thing in a graph or a number tile.
-/// * [warning], [error], [info]: state only, never decoration.
+/// * [warning], [error], [info]: state only, never decoration. [error] is the
+///   one colour that is not in the logo: a mistake has to look like one.
 ///
 /// Text pairs are held to 4.5:1 by `test/theme_contrast_test.dart`.
 class AppColors {
   AppColors._();
 
-  // From the logo
-  static const leaf = Color(0xFF0B5D34);
-  static const leafDeep = Color(0xFF084526);
-  static const leafSoft = Color(0xFFE3F2E1);
-  static const sun = Color(0xFFFFC72C);
-  static const sunSoft = Color(0xFFFFF1C7);
-  static const sunLight = Color(0xFFFFDC6B);
-  static const sunDeep = Color(0xFFF7AE00);
+  // From the logo, exactly
+  static const leaf = Color(0xFF046A38);
+  static const lime = Color(0xFF7DAB1E);
+  static const sun = Color(0xFFFDBB12);
+  static const sunDeep = Color(0xFFF2A100);
+
+  // The same colours, deeper or paler
+  static const leafDeep = Color(0xFF034A28);
+  static const leafSoft = Color(0xFFE6F2DA);
+  static const sunLight = Color(0xFFFFD65C);
+  static const sunSoft = Color(0xFFFFF2CC);
 
   /// The edge of gold shapes on something pale.
-  static const sunRim = Color(0xFFB87400);
+  static const sunRim = Color(0xFFB07000);
 
   // On the sky, at any time of day
   static const onSky = ink;
   static const onSkySoft = Color(0xFF33493D);
 
   // The hills between the sky and the page
-  static const hillFar = Color(0xFFBFE6A3);
-  static const hillNear = Color(0xFF93D47F);
-  static const hillDeep = Color(0xFF3FAE62);
+  static const hillFar = Color(0xFFCFE59A);
+  static const hillNear = Color(0xFFA9CF6A);
+  static const hillDeep = Color(0xFF5E9F3A);
 
-  // Graphs, in this order. Checked for colour-blind readers; [chart2] is pale
-  // on white, so its number is always written next to it.
-  static const chart1 = Color(0xFF12834A);
-  static const chart2 = Color(0xFFE0A100);
-  static const chart3 = Color(0xFF2F6FDB);
-  static const chart4 = Color(0xFFD2482C);
-  static const chart5 = Color(0xFF7A4BC2);
-  static const chart6 = Color(0xFF0097A7);
+  // Graphs, in this order: the logo's greens and golds, light next to dark so
+  // that colour-blind readers tell neighbours apart. [chart2] and [chart5] are
+  // pale on white, so their numbers are always written next to them.
+  static const chart1 = leaf;
+  static const chart2 = Color(0xFFE5A000);
+  static const chart3 = Color(0xFF3E9650);
+  static const chart4 = Color(0xFF9A4F00);
+  static const chart5 = Color(0xFFA3B818);
+  static const chart6 = Color(0xFF6B6A00);
 
   /// One colour for one farm or person, the same everywhere they appear. Deep
   /// enough for white letters.
   static Color identity(String key) {
-    const all = [chart1, chart3, chart4, chart5, chart6];
+    const all = [
+      leaf,
+      Color(0xFF9A4F00),
+      Color(0xFF2C7D43),
+      Color(0xFF6B6A00),
+      Color(0xFF8A6100),
+      Color(0xFF4B7410),
+    ];
     final sum = key.codeUnits.fold(7, (n, unit) => (n * 31 + unit) & 0xFFFFFF);
-    return Color.lerp(all[sum % all.length], leafDeep, 0.12)!;
+    return all[sum % all.length];
   }
 
   static const chartOther = Color(0xFF8B978F);
@@ -61,23 +74,23 @@ class AppColors {
   static const textMuted = Color(0xFF5A6B60);
 
   // Surfaces
-  static const canvas = Color(0xFFF3F6EF);
-  static const canvasClear = Color(0x00F3F6EF);
+  static const canvas = Color(0xFFF6F7EC);
+  static const canvasClear = Color(0x00F6F7EC);
   static const surfaceCard = Color(0xFFFFFFFF);
-  static const surfaceSunken = Color(0xFFEDF2E9);
+  static const surfaceSunken = Color(0xFFEFF2E0);
 
   // Lines: hairline separates, field edges an input (3:1 or better).
-  static const hairline = Color(0xFFDDE5D9);
+  static const hairline = Color(0xFFE0E6D0);
   static const field = Color(0xFF7A8B80);
 
   // State
   static const success = leaf;
-  static const warning = Color(0xFF9A3B00);
-  static const warningSoft = Color(0xFFFFEBDD);
+  static const warning = Color(0xFF8A4600);
+  static const warningSoft = Color(0xFFFFEECB);
   static const error = Color(0xFFB3201D);
   static const errorSoft = Color(0xFFFDE9E7);
-  static const info = Color(0xFF0F5C86);
-  static const infoSoft = Color(0xFFE3F1F8);
+  static const info = Color(0xFF4F6300);
+  static const infoSoft = Color(0xFFF1F6D6);
 
   static const sunGradient = LinearGradient(
     begin: Alignment.topLeft,
@@ -89,7 +102,7 @@ class AppColors {
   static const leafGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF1FA35B), leaf],
+    colors: [Color(0xFF4FA03A), leaf],
   );
 
   /// The resting shadow: a close edge and a soft green one further down.
@@ -118,19 +131,19 @@ class AppColors {
 /// follows it, and stays pale enough for [AppColors.ink] at any hour.
 enum SkyMoment {
   morning(
-    [Color(0xFFA5DDF2), Color(0xFFD8F2E6), Color(0xFFFFF0BF)],
+    [Color(0xFFCFEBAE), Color(0xFFF3F7CB), Color(0xFFFFE38A)],
     AppColors.sun,
   ),
   day(
-    [Color(0xFF93D5F4), Color(0xFFC9ECF6), Color(0xFFF1FAE2)],
+    [Color(0xFFD3EDAB), Color(0xFFEFF7CC), Color(0xFFFFF0B0)],
     AppColors.sunLight,
   ),
   evening(
-    [Color(0xFFFFC8A0), Color(0xFFFFE0B4), Color(0xFFFFF3CF)],
-    Color(0xFFFF9D3C),
+    [Color(0xFFFFE08A), Color(0xFFFFEDB4), Color(0xFFFFD873)],
+    AppColors.sunDeep,
   ),
   night(
-    [Color(0xFFAFCDEE), Color(0xFFD3E6F6), Color(0xFFF0F6EC)],
+    [Color(0xFFBFDDB0), Color(0xFFDCECC6), Color(0xFFF5F3CF)],
     Color(0xFFFFFFFF),
   );
 

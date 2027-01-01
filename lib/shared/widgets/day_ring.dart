@@ -80,7 +80,7 @@ class _DayRingPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.bottomLeft,
           end: Alignment.topRight,
-          colors: [AppColors.leaf, Color(0xFF62B738), AppColors.sun],
+          colors: [AppColors.leaf, AppColors.lime, AppColors.sun],
         ).createShader(Rect.fromCircle(center: center, radius: outer * 0.74)),
     );
 

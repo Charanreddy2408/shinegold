@@ -205,10 +205,10 @@ class FarmHealthCard extends StatelessWidget {
         parts: [
           for (final (health, color) in const [
             (FarmHealthStatus.healthy, AppColors.chart1),
-            (FarmHealthStatus.needsWater, AppColors.chart3),
+            (FarmHealthStatus.needsWater, AppColors.chart5),
             (FarmHealthStatus.needsAttention, AppColors.chart2),
-            (FarmHealthStatus.urgentVisit, AppColors.chart5),
-            (FarmHealthStatus.critical, AppColors.chart4),
+            (FarmHealthStatus.urgentVisit, AppColors.chart4),
+            (FarmHealthStatus.critical, AppColors.error),
           ])
             part(health, health.localized(l10n), color),
           part(null, l10n.notReported, AppColors.chartOther),

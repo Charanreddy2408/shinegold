@@ -164,7 +164,7 @@ class InkPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final ink = Paint()
-      ..color = const Color(0xFF1D3F8F)
+      ..color = AppColors.leafDeep
       ..style = PaintingStyle.stroke
       ..strokeWidth = (size.height * 0.022).clamp(1.6, 3.4)
       ..strokeCap = StrokeCap.round

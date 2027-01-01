@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Shine Gold for farmers, field executives and the office.">
-  <meta name="theme-color" content="#A5DDF2">
+  <meta name="theme-color" content="#CFEBAE">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Shine Gold">
@@ -16,16 +16,16 @@
   <style>
     /* The same sky, sun and logo as lib/features/welcome, so the app takes over
        without a jump. Colours: SkyMoment in lib/core/theme/app_colors.dart. */
-    html, body { margin: 0; height: 100%; background: #D8F2E6; }
+    html, body { margin: 0; height: 100%; background: #F3F7CB; }
     #sky {
-      --top: #A5DDF2; --mid: #D8F2E6; --low: #FFF0BF;
+      --top: #CFEBAE; --mid: #F3F7CB; --low: #FFE38A;
       position: fixed; inset: 0; z-index: 1; overflow: hidden;
       background: linear-gradient(var(--top), var(--mid) 33%, var(--low) 66%);
       transition: opacity 260ms ease-out;
     }
-    #sky[data-moment=day] { --top: #93D5F4; --mid: #C9ECF6; --low: #F1FAE2; }
-    #sky[data-moment=evening] { --top: #FFC8A0; --mid: #FFE0B4; --low: #FFF3CF; }
-    #sky[data-moment=night] { --top: #AFCDEE; --mid: #D3E6F6; --low: #F0F6EC; }
+    #sky[data-moment=day] { --top: #D3EDAB; --mid: #EFF7CC; --low: #FFF0B0; }
+    #sky[data-moment=evening] { --top: #FFE08A; --mid: #FFEDB4; --low: #FFD873; }
+    #sky[data-moment=night] { --top: #BFDDB0; --mid: #DCECC6; --low: #F5F3CF; }
     #sky.done { opacity: 0; pointer-events: none; }
     #sky::before {
       content: ""; position: absolute; left: 50%; top: 35%;
@@ -34,7 +34,7 @@
     }
     #sky::after {
       content: ""; position: absolute; inset: 66% 0 0;
-      background: linear-gradient(#93D47F, #52B866);
+      background: linear-gradient(#A9CF6A, #5E9F3A);
     }
     #sky svg {
       position: absolute; left: 50%; top: 35%;

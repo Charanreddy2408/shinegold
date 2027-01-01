@@ -64,10 +64,10 @@ class _TruckPainter extends CustomPainter {
   static const _wood = Color(0xFFD9A05F);
   static const _woodDark = Color(0xFFB07B4A);
   static const _fruits = [
-    Color(0xFFF7AE00),
-    Color(0xFF3FAE62),
-    Color(0xFFD2482C),
-    Color(0xFFFFC72C),
+    AppColors.sunDeep,
+    AppColors.chart3,
+    AppColors.chart4,
+    AppColors.sun,
   ];
 
   @override
@@ -179,7 +179,7 @@ class _TruckPainter extends CustomPainter {
           ..lineTo(189, 55)
           ..lineTo(166, 55)
           ..close(),
-        Paint()..color = const Color(0xFFD8F2FA),
+        Paint()..color = const Color(0xFFF1F6D6),
       )
       ..drawRRect(
         RRect.fromRectAndRadius(

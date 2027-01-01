@@ -34,10 +34,10 @@ class ShineImage extends StatelessWidget {
     begin: Alignment(-0.3, -1),
     end: Alignment(0.3, 1),
     colors: [
-      Color(0xFFCBE8F1),
-      Color(0xFFEAF6E2),
-      Color(0xFFC9E8B4),
-      Color(0xFF9FD48C),
+      Color(0xFFDDEFB8),
+      Color(0xFFF6F6CF),
+      Color(0xFFCFE59A),
+      Color(0xFFA9CF6A),
     ],
     stops: [0, 0.4, 0.6, 1],
   );

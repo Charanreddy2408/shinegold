@@ -3,6 +3,8 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_colors.dart';
+
 /// How something is doing, as a plant: upright and in flower at 1, bent over
 /// and brown at 0. Always next to the word, never instead of it.
 class PlantMark extends StatelessWidget {
@@ -37,7 +39,7 @@ class _PlantPainter extends CustomPainter {
     Color(0xFF9A6237),
     Color(0xFFC98A12),
     Color(0xFF4F9E3A),
-    Color(0xFF12834A),
+    AppColors.leaf,
   ];
   static const _soil = Color(0xFFB98554);
 
@@ -98,7 +100,7 @@ class _PlantPainter extends CustomPainter {
     }
 
     if (health > 0.9) {
-      final petal = Paint()..color = const Color(0xFFFFC72C);
+      final petal = Paint()..color = AppColors.sun;
       for (var i = 0; i < 6; i++) {
         canvas.drawCircle(
           tip + Offset.fromDirection(i * math.pi / 3, 0.075),
