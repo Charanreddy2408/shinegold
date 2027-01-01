@@ -12,7 +12,7 @@ import '../../../shared/providers/farmer_data.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/farm_row.dart';
-import '../../../shared/widgets/link_row.dart';
+import '../../../shared/widgets/photo_banner.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/saved_page.dart';
 import 'farm_land_card.dart';
@@ -45,15 +45,11 @@ class MyFarmScreen extends ConsumerWidget {
         SectionHeader(title: l10n.soilAndWaterReports),
         _Reports(withFarm: account.farms.length > 1),
         const SizedBox(height: AppSpacing.xxl),
-        RowGroup(
-          children: [
-            LinkRow(
-              icon: Icons.play_circle_outline_rounded,
-              title: l10n.photosAndVideos,
-              line: l10n.photosAndVideosHelp,
-              onTap: () => unawaited(context.push(AppRoutes.farmerMedia)),
-            ),
-          ],
+        PhotoBanner(
+          photo: ShinePhoto.harvest,
+          title: l10n.photosAndVideos,
+          line: l10n.photosAndVideosHelp,
+          onTap: () => unawaited(context.push(AppRoutes.farmerMedia)),
         ),
       ],
     );

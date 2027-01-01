@@ -14,6 +14,7 @@ import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/open_link.dart';
 import '../../../shared/widgets/bottom_action.dart';
+import '../../../shared/widgets/photo_banner.dart';
 import '../../../shared/widgets/photo_gallery.dart';
 import '../../../shared/widgets/send_sheet.dart';
 import '../../../shared/widgets/shine_buttons.dart';
@@ -130,6 +131,10 @@ class _MediaCard extends StatelessWidget {
             )
           : const Icon(Icons.photo_rounded, size: 48, color: Colors.white),
     );
+    final waiting = Stack(
+      fit: StackFit.expand,
+      children: [ShinePhoto.of(item.url).picture, sign],
+    );
     final picture = item.previewUrl ?? (item.isVideo ? null : item.url);
     return ShineCard(
       padding: EdgeInsets.zero,
@@ -140,13 +145,8 @@ class _MediaCard extends StatelessWidget {
           AspectRatio(
             aspectRatio: 16 / 9,
             child: picture == null
-                ? DecoratedBox(
-                    decoration: const BoxDecoration(
-                      gradient: ShineImage.outOfFocus,
-                    ),
-                    child: sign,
-                  )
-                : ShineImage(url: picture, radius: 0, placeholder: sign),
+                ? waiting
+                : ShineImage(url: picture, radius: 0, placeholder: waiting),
           ),
           Padding(
             padding: const EdgeInsets.all(AppSpacing.lg),

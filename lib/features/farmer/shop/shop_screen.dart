@@ -19,6 +19,7 @@ import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/status_chip.dart';
 import '../../../shared/widgets/saved_page.dart';
 import '../../../shared/widgets/money_row.dart';
+import '../../../shared/widgets/photo_banner.dart';
 import '../../../shared/widgets/product_photo.dart';
 
 /// What Shine Gold sells to its farmers, by kind, with the picture first.
@@ -32,7 +33,6 @@ class ShopScreen extends ConsumerWidget {
     return SavedPage<List<Product>>(
       isTab: true,
       title: l10n.navShop,
-      subtitle: l10n.shopHelp,
       main: productsProvider,
       also: [pointsProvider, farmerAccountProvider],
       skeleton: const _Skeleton(),
@@ -44,8 +44,14 @@ class ShopScreen extends ConsumerWidget {
             )
           : null,
       children: (context, products) => [
+        const SizedBox(height: AppSpacing.sm),
+        PhotoBanner(
+          photo: ShinePhoto.sowing,
+          title: l10n.shopHelp,
+          wordsAtEnd: true,
+        ),
         if (points != null && points.balance > 0) ...[
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.md),
           RowGroup(
             children: [
               MoneyRow(
