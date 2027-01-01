@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shine_gold/core/theme/app_theme.dart';
+import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/motion/card_deck.dart';
 import 'package:shine_gold/shared/motion/rolling_number.dart';
 import 'package:shine_gold/shared/motion/slide_to_confirm.dart';
@@ -10,6 +12,7 @@ Future<void> _pump(WidgetTester tester, Widget child, {bool reduced = false}) =>
     tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.forLocale(const Locale('en')),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
         home: MediaQuery(
           data: MediaQueryData(disableAnimations: reduced),
           child: Scaffold(
@@ -121,6 +124,41 @@ void main() {
         await push(-180);
         expect(top(tester), next);
       }
+    });
+
+    testWidgets('says who is on top, also to a screen reader', (tester) async {
+      final reader = tester.ensureSemantics();
+      final tops = <String>[];
+      Widget told(List<String> names) => CardDeck<String>(
+            items: names,
+            idOf: (name) => name,
+            onTop: tops.add,
+            builder: (_, name) =>
+                Card(child: SizedBox(height: 120, child: Text(name))),
+          );
+      await _pump(tester, told(['a', 'b', 'c']));
+      await tester.pumpAndSettle();
+      expect(tops, isEmpty);
+      await tester.timedDrag(
+        find.byType(CardDeck<String>),
+        const Offset(-180, 0),
+        const Duration(seconds: 1),
+      );
+      await tester.pumpAndSettle();
+      expect(tops, ['b']);
+
+      tester.semantics.customAction(
+        find.semantics.byAction(SemanticsAction.customAction),
+        const CustomSemanticsAction(label: 'Next'),
+      );
+      await tester.pumpAndSettle();
+      expect(tops, ['b', 'c']);
+
+      // Dealt with elsewhere: the next one up is told too.
+      await _pump(tester, told(['a', 'b']));
+      await tester.pumpAndSettle();
+      expect(tops, ['b', 'c', 'a']);
+      reader.dispose();
     });
 
     testWidgets('shows the next one when the top one is dealt with',

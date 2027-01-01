@@ -2,26 +2,33 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import '../../core/theme/app_motion.dart';
+import '../utils/l10n_ext.dart';
 import 'springy.dart';
 
 /// Cards on a pile, the next ones peeping out behind. Push the top one aside
 /// with a finger and it goes to the back; the others come forward. When a card
 /// is gone for good, the next one rises into its place.
 ///
-/// The pile is as high as the card on top.
+/// The pile is as high as its tallest card. The first pile after the app opens
+/// leans aside once, so the finger knows it can be pushed.
 class CardDeck<T> extends StatefulWidget {
   const CardDeck({
     super.key,
     required this.items,
     required this.idOf,
     required this.builder,
+    this.onTop,
   });
 
   final List<T> items;
   final Object Function(T item) idOf;
   final Widget Function(BuildContext context, T item) builder;
+
+  /// Another card came to lie on top.
+  final ValueChanged<T>? onTop;
 
   @override
   State<CardDeck<T>> createState() => _CardDeckState<T>();
@@ -32,6 +39,9 @@ class _CardDeckState<T> extends State<CardDeck<T>>
   static const _seen = 3;
   static const _peep = 10.0;
   static const _flick = 500.0;
+  static const _leanAfter = Duration(milliseconds: 900);
+
+  static bool _hasLeaned = false;
 
   /// How far the top card is pushed aside, in card widths.
   late final AnimationController _aside;
@@ -39,6 +49,7 @@ class _CardDeckState<T> extends State<CardDeck<T>>
   /// The cards that went to the back, in the order they went.
   final _passed = <Object>[];
   double _width = 1;
+  Timer? _lean;
 
   List<T> get _pile {
     final rest = [
@@ -56,10 +67,43 @@ class _CardDeckState<T> extends State<CardDeck<T>>
   void initState() {
     super.initState();
     _aside = AnimationController.unbounded(vsync: this, value: 0);
+    if (widget.items.firstOrNull case final item?) _top = widget.idOf(item);
+    if (!_hasLeaned && widget.items.length > 1) {
+      _lean = Timer(_leanAfter, _showItMoves);
+    }
+  }
+
+  @override
+  void didUpdateWidget(CardDeck<T> old) {
+    super.didUpdateWidget(old);
+    final top = _pile.firstOrNull;
+    if (top == null || widget.idOf(top) == _top) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _tell());
+  }
+
+  void _showItMoves() {
+    if (_hasLeaned || AppMotion.reduced(context)) return;
+    // Under another page nobody sees it.
+    if (!TickerMode.valuesOf(context).enabled) return;
+    _hasLeaned = true;
+    unawaited(
+      _aside.animateWith(springTo(AppSprings.panel, _aside, 0, velocity: -7)),
+    );
+  }
+
+  /// Who is on top, as last told.
+  Object? _top;
+
+  void _tell() {
+    final top = mounted ? _pile.firstOrNull : null;
+    if (top == null || widget.idOf(top) == _top) return;
+    _top = widget.idOf(top);
+    widget.onTop?.call(top);
   }
 
   @override
   void dispose() {
+    _lean?.cancel();
     _aside.dispose();
     super.dispose();
   }
@@ -96,6 +140,7 @@ class _CardDeckState<T> extends State<CardDeck<T>>
         ..add(id);
       _aside.value = 0;
     });
+    _tell();
   }
 
   @override
@@ -117,7 +162,7 @@ class _CardDeckState<T> extends State<CardDeck<T>>
               children: [
                 for (var i = behind; i >= 0; i--)
                   if (i == 0)
-                    _top(shown.first, canPass: behind > 0)
+                    _first(shown.first, canPass: behind > 0)
                   else
                     ExcludeSemantics(
                       key: ValueKey(widget.idOf(shown[i])),
@@ -155,14 +200,17 @@ class _CardDeckState<T> extends State<CardDeck<T>>
         child: RepaintBoundary(child: widget.builder(context, item)),
       );
 
-  Widget _top(T item, {required bool canPass}) {
+  Widget _first(T item, {required bool canPass}) {
     final card = RepaintBoundary(child: widget.builder(context, item));
     return KeyedSubtree(
       key: ValueKey(widget.idOf(item)),
       child: !canPass
           ? card
           : GestureDetector(
-              onHorizontalDragStart: (_) => _aside.stop(),
+              onHorizontalDragStart: (_) {
+                _lean?.cancel();
+                _aside.stop();
+              },
               onHorizontalDragUpdate: (drag) =>
                   _aside.value += drag.primaryDelta! / _width,
               onHorizontalDragEnd: _letGo,
@@ -176,7 +224,16 @@ class _CardDeckState<T> extends State<CardDeck<T>>
                     child: child,
                   ),
                 ),
-                child: card,
+                // One thing to a screen reader, with "Next" as its action.
+                child: MergeSemantics(
+                  child: Semantics(
+                    customSemanticsActions: {
+                      CustomSemanticsAction(label: context.l10n.next): () =>
+                          unawaited(_toBack(1, 0)),
+                    },
+                    child: card,
+                  ),
+                ),
               ),
             ),
     );
