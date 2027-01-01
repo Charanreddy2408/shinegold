@@ -462,7 +462,7 @@ class ColumnChart extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            if (value > 0)
+            if (value > 0 && series.length == 1)
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
@@ -543,9 +543,30 @@ class ColumnChart extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
+                          // Side by side, each column is too narrow for its
+                          // figure. Over both there is room for all of them.
+                          if (series.length > 1)
+                            for (var s = 0; s < series.length; s++)
+                              if (series[s][i] > 0)
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    shown(series[s][i]),
+                                    softWrap: false,
+                                    style: text.labelMedium?.copyWith(
+                                      color: Color.lerp(
+                                        colors[s],
+                                        AppColors.ink,
+                                        0.25,
+                                      ),
+                                    ),
+                                  ),
+                                ),
                           ConstrainedBox(
                             constraints: BoxConstraints(
-                              minHeight: height + 24,
+                              minHeight: series.length > 1 && most > 0
+                                  ? 0
+                                  : height + 24,
                             ),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.end,
