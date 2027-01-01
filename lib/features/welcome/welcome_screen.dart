@@ -15,7 +15,7 @@ import '../../shared/utils/l10n_ext.dart';
 import '../../shared/widgets/animated_loading.dart';
 import '../../shared/widgets/meadow.dart';
 import '../../shared/widgets/sky_field.dart';
-import '../../shared/widgets/shine_logo.dart';
+import '../auth/entry_scene.dart';
 
 /// Sunrise over the field. The light comes over the hills, the logo opens in
 /// it, and the sun runs over the crop towards the person and over the logo.
@@ -143,12 +143,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                   right: 0,
                   child: Column(
                     children: [
-                      Hero(
-                        tag: ShineLogo,
-                        child: ShineLogo(
-                          size: logo,
-                          grown: still ? kAlwaysCompleteAnimation : _logo,
-                        ),
+                      FlyingLogo(
+                        size: logo,
+                        grown: still ? kAlwaysCompleteAnimation : _logo,
                       ),
                       const SizedBox(height: AppSpacing.lg),
                       FadeTransition(
