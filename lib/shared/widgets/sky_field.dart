@@ -9,9 +9,9 @@ import '../../core/theme/app_theme.dart';
 import 'animated_loading.dart';
 import 'scene_pictures.dart';
 
-/// The sky behind every header, in the light of the hour: blue in the morning,
-/// peach in the evening, pale blue with a moon at night. Dark text reads on
-/// all of them.
+/// The sky behind every header, in the logo's greens and golds and in the light
+/// of the hour: fresh green by day, gold in the evening, soft green at night.
+/// Dark text reads on all of them.
 class SkyField extends StatelessWidget {
   const SkyField({super.key, required this.child, this.moment});
 
