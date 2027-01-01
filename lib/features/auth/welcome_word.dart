@@ -12,9 +12,6 @@ class WelcomeWord extends StatelessWidget {
   /// Under the big logo. Small beside it, on a small phone or while typing.
   final bool big;
 
-  /// How much of the word the tip of the pen is wide.
-  static const _tip = 0.22;
-
   @override
   Widget build(BuildContext context) {
     final word = context.l10n.welcome;
@@ -34,32 +31,45 @@ class WelcomeWord extends StatelessWidget {
       child: FittedBox(
         fit: BoxFit.scaleDown,
         alignment: big ? Alignment.center : AlignmentDirectional.centerStart,
-        child: AppMotion.reduced(context)
-            ? letters
-            : TweenAnimationBuilder<double>(
-                key: ValueKey(word),
-                tween: Tween(begin: 0, end: 1),
-                duration: const Duration(milliseconds: 1100),
-                curve: const Interval(0.2, 1, curve: Curves.easeInOutSine),
-                child: letters,
-                builder: (context, written, child) => written == 1
-                    ? child!
-                    : ShaderMask(
-                        blendMode: BlendMode.dstIn,
-                        shaderCallback: (box) {
-                          final pen = written * (1 + _tip);
-                          return LinearGradient(
-                            colors: const [Colors.white, Color(0x00FFFFFF)],
-                            stops: [
-                              (pen - _tip).clamp(0.0, 1.0),
-                              pen.clamp(0.0, 1.0),
-                            ],
-                          ).createShader(box);
-                        },
-                        child: child,
-                      ),
-              ),
+        child: Written(key: ValueKey(word), child: letters),
       ),
     );
   }
+}
+
+/// Letters that appear from left to right, as if a pen wrote them. Once, when
+/// they are new.
+class Written extends StatelessWidget {
+  const Written({super.key, required this.child});
+
+  final Widget child;
+
+  /// How much of the word the tip of the pen is wide.
+  static const _tip = 0.22;
+
+  @override
+  Widget build(BuildContext context) => AppMotion.reduced(context)
+      ? child
+      : TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: const Duration(milliseconds: 1100),
+          curve: const Interval(0.2, 1, curve: Curves.easeInOutSine),
+          child: child,
+          builder: (context, written, child) => written == 1
+              ? child!
+              : ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (box) {
+                    final pen = written * (1 + _tip);
+                    return LinearGradient(
+                      colors: const [Colors.white, Color(0x00FFFFFF)],
+                      stops: [
+                        (pen - _tip).clamp(0.0, 1.0),
+                        pen.clamp(0.0, 1.0),
+                      ],
+                    ).createShader(box);
+                  },
+                  child: child,
+                ),
+        );
 }

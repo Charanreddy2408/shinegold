@@ -3,14 +3,17 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shine_gold/core/theme/app_theme.dart';
+import 'package:shine_gold/features/language/language_selection_screen.dart';
 import 'package:shine_gold/features/super_admin/more/admin_more_sheet.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/providers/locale_provider.dart';
 import 'package:shine_gold/shared/widgets/language_picker.dart';
 
-Widget _app(Widget home) {
+Widget _app(Widget home, {ThemeData? theme}) {
   return ProviderScope(
     child: MaterialApp(
+      theme: theme,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
@@ -184,6 +187,40 @@ void main() {
       }
     },
   );
+
+  testWidgets('the first choice fits a small phone and can be changed',
+      (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1.0;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(
+      _app(
+        const LanguageSelectionScreen(),
+        theme: AppTheme.forLocale(const Locale('te')),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 2));
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(LanguageSelectionScreen)),
+    );
+    for (final (name, code) in const [
+      ('తెలుగు', 'te'),
+      ('ಕನ್ನಡ', 'kn'),
+      ('English', 'en'),
+    ]) {
+      await tester.ensureVisible(find.text(name));
+      await tester.pump();
+      await tester.tap(find.text(name));
+      await tester.pump(const Duration(seconds: 2));
+      expect(container.read(localeProvider).languageCode, code);
+      expect(tester.takeException(), isNull);
+    }
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 30));
+  });
 
   testWidgets('language prompt is re-armed only by a deliberate logout',
       (tester) async {

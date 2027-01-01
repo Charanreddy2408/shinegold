@@ -23,5 +23,18 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
     }
     await loader.load();
   }
+  // The hand-drawn greeting.
+  for (final (family, file) in const [
+    ('Akaya', 'AkayaKanadaka'),
+    ('AkayaTelugu', 'AkayaTelivigala'),
+  ]) {
+    await (FontLoader(family)
+          ..addFont(
+            File('assets/fonts/$file-Regular.ttf')
+                .readAsBytes()
+                .then(ByteData.sublistView),
+          ))
+        .load();
+  }
   await testMain();
 }

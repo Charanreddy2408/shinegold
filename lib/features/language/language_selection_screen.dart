@@ -8,9 +8,9 @@ import '../../shared/providers/auth_provider.dart';
 import '../../shared/providers/locale_provider.dart';
 import '../../shared/utils/l10n_ext.dart';
 import '../../shared/widgets/bottom_action.dart';
-import '../../shared/widgets/language_picker.dart';
 import '../../shared/widgets/shine_buttons.dart';
 import '../auth/entry_scene.dart';
+import 'language_rows.dart';
 
 /// First-run language screen, shown once after a sign-in until the user
 /// confirms. Deliberate logout re-arms it; a cold start with a live session
@@ -47,8 +47,12 @@ class LanguageSelectionScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.lg,
             children: [
-              Text(l10n.changeLanguageLaterHint, style: text.bodyLarge),
-              const LanguageList(),
+              const LanguageRows(),
+              Text(
+                l10n.changeLanguageLaterHint,
+                textAlign: TextAlign.center,
+                style: text.bodyMedium,
+              ),
             ],
           ),
         ),
