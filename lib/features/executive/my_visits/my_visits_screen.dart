@@ -207,7 +207,7 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.lg,
-              AppSpacing.md,
+              AppSpacing.lg,
               AppSpacing.lg,
               0,
             ),
@@ -286,7 +286,7 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
     }
     return [
       SliverPadding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+        padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
         sliver: SliverList.builder(
           itemCount: days.length,
           itemBuilder: (context, i) {

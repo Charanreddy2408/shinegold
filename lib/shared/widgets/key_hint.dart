@@ -88,7 +88,7 @@ class KeyHint extends StatelessWidget {
                         ),
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
                         child: Text(
                           key,
                           style: Theme.of(context).textTheme.labelSmall,

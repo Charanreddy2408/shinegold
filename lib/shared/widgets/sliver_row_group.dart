@@ -10,7 +10,7 @@ class SliverRowGroup extends StatelessWidget {
     super.key,
     required this.itemCount,
     required this.itemBuilder,
-    this.indent = 76,
+    this.indent = 80,
   });
 
   final int itemCount;

@@ -32,7 +32,7 @@ class ContactCard extends StatelessWidget {
           spacing: AppSpacing.lg,
           children: [
             Row(
-              spacing: AppSpacing.md,
+              spacing: AppSpacing.lg,
               children: [
                 UserAvatar(name: name),
                 Expanded(

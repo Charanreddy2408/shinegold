@@ -142,7 +142,7 @@ class StaffOrderScreen extends ConsumerWidget {
           ),
           if (canCancel)
             Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.md),
+              padding: const EdgeInsets.only(top: AppSpacing.sm),
               child: TextButton(
                 style: TextButton.styleFrom(foregroundColor: AppColors.error),
                 onPressed: () => unawaited(
@@ -180,7 +180,7 @@ class _Bill extends StatelessWidget {
       line: shortDay(context, bill.placedAt),
       children: [
         Row(
-          spacing: AppSpacing.md,
+          spacing: AppSpacing.lg,
           children: [
             Expanded(
               child: Column(
@@ -222,7 +222,7 @@ class _Bill extends StatelessWidget {
           ],
         ],
         if (order.placedBy.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.sm),
           Text(
             l10n.writtenByName(order.placedBy),
             style: text.bodyMedium,

@@ -206,7 +206,7 @@ class _NewOrderScreenState extends ConsumerState<NewOrderScreen> {
     }
     return [
       RowGroup(
-        indent: 100,
+        indent: 104,
         children: [
           // What can be ordered first.
           for (final inStock in [true, false])
@@ -259,7 +259,7 @@ class _NewOrderScreenState extends ConsumerState<NewOrderScreen> {
           onChanged: (_) => setState(() {}),
         ),
       ),
-      const SizedBox(height: AppSpacing.md),
+      const SizedBox(height: AppSpacing.lg),
       if (points > 0) ...[
         RowGroup(
           children: [
@@ -271,7 +271,7 @@ class _NewOrderScreenState extends ConsumerState<NewOrderScreen> {
             ),
           ],
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.lg),
       ],
       SumCard(
         lines: [

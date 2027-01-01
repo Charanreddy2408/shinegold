@@ -92,7 +92,7 @@ class _StoreSectionState extends ConsumerState<StoreSection> {
         ),
         if (owes > 0) OwesLine(name: widget.farmer, paise: owes),
         if (orders.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.lg),
           RowGroup(
             children: [
               for (final order in orders.take(_shown))

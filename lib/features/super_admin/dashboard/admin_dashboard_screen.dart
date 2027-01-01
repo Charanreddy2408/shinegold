@@ -294,7 +294,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.lg,
-        AppSpacing.md,
+        AppSpacing.lg,
         AppSpacing.lg,
         0,
       ),
@@ -307,10 +307,10 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               child: InkWell(
                 onTap: () => _open(const FarmsByStateScreen()),
                 child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.xl),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: AppSpacing.md,
+                    spacing: AppSpacing.sm,
                     children: [
                       Builder(
                         builder: (context) => Text(
@@ -320,7 +320,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                       ),
                       // The room is kept while the outlines are read.
                       SizedBox(
-                        height: 260,
+                        height: 256,
                         child: map == null || groups == null
                             ? null
                             : IndiaFarmMap(
@@ -396,7 +396,7 @@ class _Skeleton extends StatelessWidget {
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               child: Column(
-                spacing: AppSpacing.md,
+                spacing: AppSpacing.lg,
                 children: [
                   SkeletonBone(height: 216, radius: AppSpacing.radiusLg),
                   SkeletonBone(height: 168, radius: AppSpacing.radiusLg),

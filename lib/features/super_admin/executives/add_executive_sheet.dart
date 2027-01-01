@@ -119,7 +119,7 @@ Future<Executive?> showAddExecutiveSheet(
                           key: ValueKey(place),
                           latitude: place.latitude,
                           longitude: place.longitude,
-                          height: 140,
+                          height: 136,
                         ),
                       ],
                     ),

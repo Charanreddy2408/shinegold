@@ -196,7 +196,7 @@ class _PasswordResetStepsState extends ConsumerState<PasswordResetSteps> {
         ),
       _wait => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.md,
+          spacing: AppSpacing.lg,
           children: [
             Semantics(
               liveRegion: true,
@@ -263,7 +263,7 @@ class _Step extends StatelessWidget {
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.md,
+        spacing: AppSpacing.lg,
         children: [
           Column(
             children: [
@@ -309,11 +309,11 @@ class _Step extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.only(
                 top: AppSpacing.xs,
-                bottom: last ? 0 : AppSpacing.xl,
+                bottom: last ? 0 : AppSpacing.xxl,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: AppSpacing.md,
+                spacing: AppSpacing.sm,
                 children: [
                   Text(
                     title,

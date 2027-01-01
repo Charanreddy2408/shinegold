@@ -443,11 +443,11 @@ class _Skeleton extends StatelessWidget {
           child: Column(
             children: [
               SizedBox(height: AppSpacing.sm),
-              SkeletonBone(height: 52, radius: AppSpacing.radiusMd),
+              SkeletonBone(height: 56, radius: AppSpacing.radiusMd),
               SizedBox(height: AppSpacing.lg),
-              SkeletonBone(height: 334, radius: AppSpacing.radiusLg),
+              SkeletonBone(height: 336, radius: AppSpacing.radiusLg),
               SizedBox(height: AppSpacing.xxl),
-              SkeletonBone(height: 146, radius: AppSpacing.radiusLg),
+              SkeletonBone(height: 144, radius: AppSpacing.radiusLg),
             ],
           ),
         ),

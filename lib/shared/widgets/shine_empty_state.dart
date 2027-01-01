@@ -94,7 +94,7 @@ class ShineEmptyState extends StatelessWidget {
                 ),
               ],
               if (action != null) ...[
-                const SizedBox(height: AppSpacing.xl),
+                const SizedBox(height: AppSpacing.xxl),
                 SizedBox(width: 240, child: action!),
               ],
             ],
@@ -208,7 +208,7 @@ class SectionHeader extends StatelessWidget {
         AppSpacing.lg,
         atTop ? AppSpacing.sm : AppSpacing.xxl,
         AppSpacing.lg,
-        AppSpacing.md,
+        AppSpacing.sm,
       ),
       child: Row(
         children: [

@@ -49,9 +49,9 @@ class NearbyCard extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.lg,
-            AppSpacing.md,
+            AppSpacing.sm,
             AppSpacing.xs,
-            AppSpacing.md,
+            AppSpacing.sm,
           ),
           child: Row(
             children: [
@@ -65,7 +65,7 @@ class NearbyCard extends ConsumerWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: AppSpacing.md),
+              const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,17 +155,17 @@ class _LivePill extends StatelessWidget {
           color: AppColors.leafSoft,
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: 6,
+            spacing: AppSpacing.xs,
             children: [
               const DecoratedBox(
                 decoration: ShapeDecoration(
                   shape: CircleBorder(),
                   color: AppColors.chart1,
                 ),
-                child: SizedBox.square(dimension: 7),
+                child: SizedBox.square(dimension: 8),
               ),
               Text(
                 context.l10n.live,
@@ -190,9 +190,9 @@ class _Say extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: EdgeInsets.fromLTRB(
           AppSpacing.lg,
-          AppSpacing.md,
+          AppSpacing.sm,
           action == null ? AppSpacing.lg : AppSpacing.xs,
-          AppSpacing.md,
+          AppSpacing.sm,
         ),
         child: Row(
           children: [

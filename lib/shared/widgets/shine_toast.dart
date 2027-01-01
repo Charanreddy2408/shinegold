@@ -40,7 +40,7 @@ void showShineToast(
             size: 24,
             color: isError ? AppColors.error : AppColors.leaf,
           ),
-          const SizedBox(width: AppSpacing.md),
+          const SizedBox(width: AppSpacing.lg),
           Expanded(child: Text(message)),
         ],
       ),

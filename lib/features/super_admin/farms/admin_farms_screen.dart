@@ -177,7 +177,7 @@ class _AdminFarmsScreenState extends ConsumerState<AdminFarmsScreen> {
       AppSpacing.lg,
       AppSpacing.xs,
       AppSpacing.lg,
-      AppSpacing.xl,
+      AppSpacing.lg,
     );
     Widget fill(Widget child) =>
         SliverFillRemaining(hasScrollBody: false, child: child);

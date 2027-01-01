@@ -115,9 +115,9 @@ class _FarmCard extends StatelessWidget {
         : l10n.lastVisitDate(shortDay(context, farm.lastVisited!));
     return ShineCard(
       onTap: onTap,
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       child: Row(
-        spacing: AppSpacing.md,
+        spacing: AppSpacing.lg,
         children: [
           FarmMark(farmId: farm.id, name: farm.name, size: 48, hero: flies),
           Expanded(

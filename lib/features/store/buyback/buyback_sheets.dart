@@ -204,7 +204,7 @@ class _PayOutSheetState extends ConsumerState<_PayOutSheet> {
           ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.md,
+        spacing: AppSpacing.lg,
         children: [
           Column(
             children: [
@@ -256,7 +256,7 @@ class _Total extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Row(
-      spacing: AppSpacing.md,
+      spacing: AppSpacing.lg,
       children: [
         Expanded(child: Text(line, style: text.bodyLarge)),
         RollingNumber(rupees(paise), style: text.headlineSmall),

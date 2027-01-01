@@ -40,7 +40,7 @@ class BrandGreetingHeader extends StatelessWidget {
       titleWidget: Row(
         children: [
           const ShineLogo(size: 56),
-          const SizedBox(width: AppSpacing.md),
+          const SizedBox(width: AppSpacing.lg),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

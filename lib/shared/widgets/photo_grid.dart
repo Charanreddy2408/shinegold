@@ -163,7 +163,7 @@ class _PhonePhotoState extends State<PhonePhoto> {
                 child: Padding(
                   padding: EdgeInsets.all(AppSpacing.xs),
                   child:
-                      Icon(Icons.close_rounded, size: 18, color: Colors.white),
+                      Icon(Icons.close_rounded, size: 16, color: Colors.white),
                 ),
               ),
             ),

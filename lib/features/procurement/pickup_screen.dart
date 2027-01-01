@@ -140,9 +140,9 @@ class _PickupScreenState extends ConsumerState<PickupScreen> {
       if (!cancelled)
         Padding(
           padding: const EdgeInsets.fromLTRB(
-            AppSpacing.md,
+            AppSpacing.lg,
             AppSpacing.sm,
-            AppSpacing.md,
+            AppSpacing.lg,
             AppSpacing.lg,
           ),
           child: PickupRoute(pickup.stage),
@@ -182,7 +182,7 @@ class _PickupScreenState extends ConsumerState<PickupScreen> {
           child: ShineCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.md,
+              spacing: AppSpacing.lg,
               children: [
                 Text(
                   pickup.farmerName,
@@ -342,7 +342,7 @@ class _Hero extends StatelessWidget {
         children: [
           BalancedText(title, style: text.displaySmall),
           if (line.isNotEmpty) Text(line, style: text.bodyLarge),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.lg),
           Align(
             heightFactor: 0.9,
             child: TruckLoad(

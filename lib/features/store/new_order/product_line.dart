@@ -35,10 +35,10 @@ class ProductLine extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.lg,
-        vertical: AppSpacing.md,
+        vertical: AppSpacing.sm,
       ),
       child: Row(
-        spacing: AppSpacing.md,
+        spacing: AppSpacing.lg,
         children: [
           SizedBox.square(
             dimension: 72,

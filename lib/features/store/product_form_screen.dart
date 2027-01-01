@@ -190,7 +190,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                   spacing: AppSpacing.lg,
                   children: [
                     SizedBox(
-                      height: 180,
+                      height: 184,
                       child: _photos.isEmpty
                           ? ProductPhoto(
                               product: seen,
@@ -301,7 +301,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                 ),
               if (old != null)
                 Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.md),
+                  padding: const EdgeInsets.only(top: AppSpacing.sm),
                   child: TextButton(
                     style:
                         TextButton.styleFrom(foregroundColor: AppColors.error),

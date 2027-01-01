@@ -486,7 +486,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen>
           AppSpacing.lg,
           0,
           AppSpacing.lg,
-          AppSpacing.md,
+          AppSpacing.lg,
         ),
         child: banner,
       );
@@ -554,7 +554,7 @@ class _Added extends StatelessWidget {
                     label: l10n.viewFarmDetails,
                     onPressed: () => context.push('/farm/${farm.id}'),
                   ),
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: AppSpacing.sm),
                   ShineSecondaryButton(
                     label: l10n.onboardAnother,
                     onPressed: onAnother,

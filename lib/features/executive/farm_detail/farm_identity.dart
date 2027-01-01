@@ -38,7 +38,7 @@ class FarmIdentity extends StatelessWidget {
             photoUrl: farm.photoUrls.firstOrNull,
             size: 72,
           ),
-          const SizedBox(width: AppSpacing.md),
+          const SizedBox(width: AppSpacing.lg),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

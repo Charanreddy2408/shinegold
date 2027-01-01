@@ -181,11 +181,11 @@ class PeopleSkeleton extends StatelessWidget {
             children: [
               for (var i = 0; i < 6; i++)
                 const SizedBox(
-                  height: 73,
+                  height: 72,
                   child: Row(
                     children: [
                       SkeletonBone(width: 48, height: 48, radius: 24),
-                      SizedBox(width: AppSpacing.md),
+                      SizedBox(width: AppSpacing.lg),
                       Expanded(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -193,7 +193,7 @@ class PeopleSkeleton extends StatelessWidget {
                           spacing: AppSpacing.sm,
                           children: [
                             SkeletonBone(width: 160, height: 16),
-                            SkeletonBone(width: 100, height: 12),
+                            SkeletonBone(width: 104, height: 16),
                           ],
                         ),
                       ),

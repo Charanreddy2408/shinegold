@@ -25,9 +25,9 @@ class CrateBar extends StatelessWidget {
       child: answers.crates.isEmpty
           ? const SizedBox(width: double.infinity)
           : Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.md),
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
               child: Row(
-                spacing: AppSpacing.md,
+                spacing: AppSpacing.lg,
                 children: [
                   Expanded(
                     child: Text(

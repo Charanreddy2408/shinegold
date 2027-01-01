@@ -141,8 +141,8 @@ class SoftRefreshBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        height: 3,
-        child: visible ? const LinearProgressIndicator(minHeight: 3) : null,
+        height: 4,
+        child: visible ? const LinearProgressIndicator(minHeight: 4) : null,
       );
 }
 
@@ -215,7 +215,7 @@ class _SlowOperationNoticeState extends State<SlowOperationNotice> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(widget.icon, size: 14, color: AppColors.textMuted),
+                  Icon(widget.icon, size: 16, color: AppColors.textMuted),
                   const SizedBox(width: AppSpacing.xs),
                   Flexible(
                     child: Text(

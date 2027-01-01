@@ -74,7 +74,7 @@ class FarmerHomeScreen extends ConsumerWidget {
         ],
         PickupSection(openOnly: true, title: l10n.weCollect),
         if (executive != null || office != null) ...[
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.lg),
           ContactCard(
             name: executive?.name ?? l10n.shineGoldOffice,
             role: executive == null ? null : l10n.yourExecutive,
@@ -116,7 +116,7 @@ class _Skeleton extends StatelessWidget {
   Widget build(BuildContext context) => const Padding(
         padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
         child: Column(
-          spacing: AppSpacing.md,
+          spacing: AppSpacing.lg,
           children: [
             RowsSkeleton(count: 1),
             RowsSkeleton(count: 2),

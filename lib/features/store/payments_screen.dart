@@ -106,7 +106,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
         },
         onSelected: (status) => setState(() => _only = status),
       ),
-      const SizedBox(height: AppSpacing.md),
+      const SizedBox(height: AppSpacing.lg),
       RowGroup(
         children: [
           for (final payment in payments)

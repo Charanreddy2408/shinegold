@@ -51,7 +51,7 @@ class ShopScreen extends ConsumerWidget {
           wordsAtEnd: true,
         ),
         if (points != null && points.balance > 0) ...[
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.lg),
           RowGroup(
             children: [
               MoneyRow(
@@ -98,13 +98,13 @@ class _Shelf extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
       child: Column(
-        spacing: AppSpacing.md,
+        spacing: AppSpacing.lg,
         children: [
           for (var i = 0; i < products.length; i += across)
             IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: AppSpacing.md,
+                spacing: AppSpacing.lg,
                 children: [
                   for (final product in products.skip(i).take(across))
                     Expanded(
@@ -150,14 +150,14 @@ class _ProductCard extends StatelessWidget {
       ],
     );
     return ShineCard(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       onTap: () => unawaited(context.push(AppRoutes.farmerProduct(product.id))),
       child: wide
           ? Row(
-              spacing: AppSpacing.md,
+              spacing: AppSpacing.lg,
               children: [
                 SizedBox.square(
-                  dimension: 88,
+                  dimension: 72,
                   child: ProductPhoto(product: product),
                 ),
                 Expanded(child: words),
@@ -165,7 +165,7 @@ class _ProductCard extends StatelessWidget {
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.md,
+              spacing: AppSpacing.sm,
               children: [
                 SizedBox(height: 112, child: ProductPhoto(product: product)),
                 words,
@@ -189,16 +189,16 @@ class _Skeleton extends StatelessWidget {
         0,
       ),
       child: Column(
-        spacing: AppSpacing.md,
+        spacing: AppSpacing.lg,
         children: [
           for (var row = 0; row < 2; row++)
             Row(
-              spacing: AppSpacing.md,
+              spacing: AppSpacing.lg,
               children: [
                 for (var i = 0; i < 2; i++)
                   const Expanded(
                     child: SkeletonBone(
-                      height: 228,
+                      height: 240,
                       radius: AppSpacing.radiusLg,
                     ),
                   ),

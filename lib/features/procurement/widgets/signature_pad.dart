@@ -93,7 +93,7 @@ class _SignaturePadState extends State<SignaturePad> {
               ),
               child: SizedBox(
                 key: _box,
-                height: 148,
+                height: 152,
                 child: ValueListenableBuilder(
                   valueListenable: _ink,
                   builder: (_, ink, __) => CustomPaint(
@@ -102,7 +102,7 @@ class _SignaturePadState extends State<SignaturePad> {
                       alignment: const Alignment(0, 0.72),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.xl,
+                          horizontal: AppSpacing.lg,
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,

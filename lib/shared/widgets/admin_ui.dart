@@ -115,7 +115,7 @@ class _AdminFormSheetState extends State<_AdminFormSheet> {
                 message: _error!,
                 icon: Icons.error_outline_rounded,
               ),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: AppSpacing.lg),
             ],
             ShinePrimaryButton(
               label: widget.submitLabel,

@@ -48,9 +48,9 @@ class ClosedPage extends ConsumerWidget {
                         Expanded(
                           child: Center(
                             child: SingleChildScrollView(
-                              padding: const EdgeInsets.all(AppSpacing.xl),
+                              padding: const EdgeInsets.all(AppSpacing.xxl),
                               child: Column(
-                                spacing: AppSpacing.md,
+                                spacing: AppSpacing.lg,
                                 children: [
                                   WeatherArt(
                                     old ? Weather.growing : Weather.digging,
@@ -89,7 +89,7 @@ class ClosedPage extends ConsumerWidget {
                         Padding(
                           padding: const EdgeInsets.all(AppSpacing.lg),
                           child: Column(
-                            spacing: AppSpacing.md,
+                            spacing: AppSpacing.sm,
                             children: [
                               if (old && url != null && url.hasScheme)
                                 ShinePrimaryButton(

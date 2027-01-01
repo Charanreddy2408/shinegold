@@ -212,7 +212,7 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
       AppSpacing.lg,
       AppSpacing.xs,
       AppSpacing.lg,
-      AppSpacing.xl,
+      AppSpacing.lg,
     );
     Widget fill(Widget child) =>
         SliverFillRemaining(hasScrollBody: false, child: child);
@@ -276,7 +276,7 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
               AppSpacing.lg,
               AppSpacing.xs,
               AppSpacing.lg,
-              AppSpacing.md,
+              AppSpacing.lg,
             ),
             child: FriendlyErrorBanner(
               message: l10n.turnOnLocationForNearest,

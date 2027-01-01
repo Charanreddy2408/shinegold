@@ -118,7 +118,7 @@ class _HomeLocationSheetState extends ConsumerState<_HomeLocationSheet> {
       subtitle: l10n.usedForNearbyFarms,
       footer: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: AppSpacing.md,
+        spacing: AppSpacing.sm,
         children: [
           if (_error != null)
             FriendlyErrorBanner(
@@ -156,7 +156,7 @@ class _HomeLocationSheetState extends ConsumerState<_HomeLocationSheet> {
               key: ValueKey(place),
               latitude: place.latitude,
               longitude: place.longitude,
-              height: 140,
+              height: 136,
             ),
         ],
       ),

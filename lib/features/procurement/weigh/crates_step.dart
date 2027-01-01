@@ -107,7 +107,7 @@ class _CratesStepState extends State<CratesStep> {
       inputFormatters: [weightLetters],
       textInputAction: TextInputAction.done,
       // The button below stays in sight above the keyboard.
-      scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 104),
+      scrollPadding: const EdgeInsets.fromLTRB(24, 24, 24, 104),
       style: text.headlineMedium,
       decoration: InputDecoration(labelText: l10n.withCrop),
       onChanged: (typed) {
@@ -120,7 +120,7 @@ class _CratesStepState extends State<CratesStep> {
       controller: _tare,
       keyboardType: numberPad,
       inputFormatters: [weightLetters],
-      scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 104),
+      scrollPadding: const EdgeInsets.fromLTRB(24, 24, 24, 104),
       style: text.headlineMedium,
       decoration: InputDecoration(labelText: l10n.emptyCrate),
       onChanged: (typed) {
@@ -139,7 +139,7 @@ class _CratesStepState extends State<CratesStep> {
             height: isCramped(context) ? 88 : 104,
           ),
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.lg),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
           child: ShineCard(
@@ -157,7 +157,7 @@ class _CratesStepState extends State<CratesStep> {
                 ] else
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: AppSpacing.md,
+                    spacing: AppSpacing.lg,
                     children: [Expanded(child: gross), Expanded(child: tare)],
                   ),
                 if (error != null)

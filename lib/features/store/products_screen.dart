@@ -90,7 +90,7 @@ class ProductsScreen extends ConsumerWidget {
               atTop: category == _first(products),
             ),
             RowGroup(
-              indent: 88,
+              indent: isCramped(context) ? 56 : 88,
               children: [
                 for (final product in products)
                   if (product.category == category)
@@ -132,17 +132,17 @@ class _ProductRow extends StatelessWidget {
               ),
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: cramped ? AppSpacing.md : AppSpacing.lg,
-          vertical: AppSpacing.md,
+          horizontal: cramped ? AppSpacing.sm : AppSpacing.lg,
+          vertical: product.available ? AppSpacing.sm : AppSpacing.lg,
         ),
         child: Row(
-          spacing: cramped ? AppSpacing.sm : AppSpacing.md,
+          spacing: cramped ? AppSpacing.sm : AppSpacing.lg,
           children: [
             AnimatedOpacity(
               opacity: product.available ? 1 : 0.4,
               duration: AppMotion.quick,
               child: SizedBox.square(
-                dimension: cramped ? 44 : 60,
+                dimension: cramped ? 40 : 56,
                 child: ExcludeSemantics(child: ProductPhoto(product: product)),
               ),
             ),

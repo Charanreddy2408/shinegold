@@ -142,7 +142,7 @@ class SunCard extends StatelessWidget {
             ],
           ),
           if (button != null) ...[
-            const SizedBox(height: AppSpacing.xl),
+            const SizedBox(height: AppSpacing.lg),
             button!,
           ],
         ],

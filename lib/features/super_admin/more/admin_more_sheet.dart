@@ -125,7 +125,7 @@ class _MoreTile extends StatelessWidget {
         minTileHeight: 64,
         contentPadding: EdgeInsets.zero,
         leading: TintIcon(icon: icon, color: color, size: 40),
-        horizontalTitleGap: AppSpacing.md,
+        horizontalTitleGap: AppSpacing.lg,
         title: Text(
           title,
           style: Theme.of(context)

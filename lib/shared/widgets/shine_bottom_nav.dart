@@ -159,7 +159,7 @@ class _ShineShellState extends State<ShineShell> {
                       width: 104,
                       child: Column(
                         children: [
-                          const SizedBox(height: AppSpacing.md),
+                          const SizedBox(height: AppSpacing.lg),
                           if (widget.onSearch != null) ...[
                             _RailSearch(onTap: _search),
                             const SizedBox(height: AppSpacing.sm),
@@ -196,7 +196,10 @@ class _ShineShellState extends State<ShineShell> {
 
   static Widget _sized(Axis axis, Widget button) => axis == Axis.horizontal
       ? Expanded(child: button)
-      : SizedBox(height: 72, width: double.infinity, child: button);
+      : SizedBox(
+          height: AppSpacing.navBarHeight,
+          width: double.infinity,
+          child: button);
 }
 
 class _SearchScope extends InheritedWidget {
@@ -286,12 +289,13 @@ class _NavButton extends StatelessWidget {
                     size: 24,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSpacing.xs),
                 // Shrinks instead of cutting off: a tab must stay readable in
                 // Telugu and Kannada and at large text sizes.
                 Padding(
                   // Never against its neighbour or the edge of the screen.
-                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(

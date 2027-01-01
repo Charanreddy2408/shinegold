@@ -176,7 +176,7 @@ class _SlideToConfirmState extends State<SlideToConfirm>
     }
     final label = Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: _thumb + AppSpacing.md,
+        horizontal: _thumb + AppSpacing.lg,
         vertical: AppSpacing.sm,
       ),
       child: Text(

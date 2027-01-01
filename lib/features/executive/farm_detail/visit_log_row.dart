@@ -50,7 +50,7 @@ class VisitLogRow extends StatelessWidget {
                     if (log.photoUrls.isNotEmpty || hasVoice) ...[
                       const SizedBox(height: AppSpacing.xs),
                       Wrap(
-                        spacing: AppSpacing.md,
+                        spacing: AppSpacing.lg,
                         children: [
                           if (log.photoUrls.isNotEmpty)
                             _Attachment(

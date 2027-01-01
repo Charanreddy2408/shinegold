@@ -25,7 +25,7 @@ class StepProgress extends StatelessWidget {
             AppSpacing.lg,
             0,
             AppSpacing.lg,
-            AppSpacing.md,
+            AppSpacing.sm,
           ),
           child: Row(
             spacing: AppSpacing.xs,
@@ -39,7 +39,7 @@ class StepProgress extends StatelessWidget {
                           : Colors.white.withValues(alpha: 0.75),
                       shape: const StadiumBorder(),
                     ),
-                    child: const SizedBox(height: 6),
+                    child: const SizedBox(height: AppSpacing.sm),
                   ),
                 ),
             ],
@@ -113,7 +113,7 @@ void scrollToAnswer(BuildContext target) {
       .getOffsetToReveal(
         answer,
         0,
-        rect: answer.paintBounds.inflate(AppSpacing.md),
+        rect: answer.paintBounds.inflate(AppSpacing.lg),
       )
       .offset
       .clamp(position.minScrollExtent, position.maxScrollExtent);

@@ -42,14 +42,14 @@ class SumCard extends StatelessWidget {
           children: [
             if (above != null) ...[
               Text(above!, style: text.bodyLarge),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: AppSpacing.sm),
             ],
             for (final (i, entry) in lines.indexed) ...[
               if (i > 0) const SizedBox(height: AppSpacing.sm),
               line(entry, text.bodyLarge, text.titleMedium),
             ],
             const Padding(
-              padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+              padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
               child: Divider(height: 1),
             ),
             line(result, text.titleMedium, text.titleLarge),

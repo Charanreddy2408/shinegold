@@ -181,7 +181,7 @@ class _InvitationCard extends StatelessWidget {
     ].where((s) => s.trim().isNotEmpty);
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      padding: const EdgeInsets.only(bottom: AppSpacing.lg),
       child: Listener(
         onPointerDown: (_) => onTouch(),
         child: ShineCard(
@@ -193,7 +193,7 @@ class _InvitationCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   FarmMark(farmId: farm.id, name: farm.name),
-                  const SizedBox(width: AppSpacing.md),
+                  const SizedBox(width: AppSpacing.lg),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

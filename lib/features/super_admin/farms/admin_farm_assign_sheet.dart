@@ -161,7 +161,7 @@ class _Skeleton extends StatelessWidget {
           children: [
             for (var i = 0; i < 4; i++)
               const Padding(
-                padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+                padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
                 child: SkeletonBone(height: 48, radius: AppSpacing.radiusSm),
               ),
           ],

@@ -173,7 +173,7 @@ class PaymentCheckScreen extends ConsumerWidget {
             onTap: () => showPhotoGallery(context, urls: [proof]),
             child: ShineImage(
               url: proof,
-              height: 260,
+              height: 256,
               width: double.infinity,
               radius: AppSpacing.radiusLg,
               semanticLabel: l10n.receiptPhoto,
@@ -183,7 +183,7 @@ class PaymentCheckScreen extends ConsumerWidget {
       ],
       if (payment.toCheck && !isMine)
         Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.md),
+          padding: const EdgeInsets.only(top: AppSpacing.sm),
           child: TextButton(
             style: TextButton.styleFrom(foregroundColor: AppColors.error),
             onPressed: () => unawaited(

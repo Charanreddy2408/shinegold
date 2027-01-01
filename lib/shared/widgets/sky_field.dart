@@ -118,7 +118,7 @@ class HeroSkeleton extends StatelessWidget {
               AppSpacing.xxl,
             ),
             child: Column(
-              spacing: AppSpacing.xl,
+              spacing: AppSpacing.lg,
               children: [
                 SkeletonBone(height: 124, radius: AppSpacing.radiusLg),
                 SkeletonBone(

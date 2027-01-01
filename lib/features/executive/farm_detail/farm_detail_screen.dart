@@ -265,7 +265,7 @@ class _FarmDetailScreenState extends ConsumerState<FarmDetailScreen> {
     return [
       SavedNotice(saved: saved, onRetry: _refresh),
       FarmIdentity(farm: farm),
-      const SizedBox(height: AppSpacing.xl),
+      const SizedBox(height: AppSpacing.lg),
       _Padded(
         child: _FarmerCard(
           farmer: farm.farmer,
@@ -275,7 +275,7 @@ class _FarmDetailScreenState extends ConsumerState<FarmDetailScreen> {
         ),
       ),
       if (works && whole && tenDigitMobile(farm.farmer.mobile) != null) ...[
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.lg),
         RowGroup(
           children: [
             LinkRow(
@@ -405,7 +405,7 @@ class _FarmerCard extends StatelessWidget {
           Row(
             children: [
               UserAvatar(name: name, photoUrl: farmer.photoUrl),
-              const SizedBox(width: AppSpacing.md),
+              const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -490,7 +490,7 @@ class _DetailSkeleton extends StatelessWidget {
                 width: 72,
                 radius: AppSpacing.radiusMd,
               ),
-              const SizedBox(width: AppSpacing.md),
+              const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -502,14 +502,14 @@ class _DetailSkeleton extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xl),
+          const SizedBox(height: AppSpacing.lg),
           ShineCard(
             child: Column(
               children: [
                 Row(
                   children: [
                     const SkeletonBone(height: 48, width: 48, radius: 24),
-                    const SizedBox(width: AppSpacing.md),
+                    const SizedBox(width: AppSpacing.lg),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [

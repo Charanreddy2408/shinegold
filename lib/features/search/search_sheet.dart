@@ -214,9 +214,9 @@ class _SearchBodyState extends ConsumerState<_SearchBody> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(
-            AppSpacing.xl,
-            AppSpacing.md,
-            AppSpacing.xl,
+            AppSpacing.lg,
+            AppSpacing.sm,
+            AppSpacing.lg,
             AppSpacing.sm,
           ),
           child: Focus(
@@ -266,9 +266,9 @@ class _SearchBodyState extends ConsumerState<_SearchBody> {
                             for (final (title, items) in groups) ...[
                               Padding(
                                 padding: const EdgeInsets.fromLTRB(
-                                  AppSpacing.md,
                                   AppSpacing.lg,
-                                  AppSpacing.md,
+                                  AppSpacing.lg,
+                                  AppSpacing.lg,
                                   AppSpacing.xs,
                                 ),
                                 child: Semantics(
@@ -302,7 +302,7 @@ class _SearchBodyState extends ConsumerState<_SearchBody> {
         child: ListTile(
           minTileHeight: 64,
           contentPadding:
-              const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
           shape: AppTheme.shape(AppSpacing.radiusMd),
           selected: keyboard && isSelected,
           selectedTileColor: AppColors.leafSoft,
@@ -336,7 +336,7 @@ class _IconTile extends StatelessWidget {
         ),
         child: SizedBox.square(
           dimension: 40,
-          child: Icon(icon, size: 22, color: AppColors.leaf),
+          child: Icon(icon, size: 24, color: AppColors.leaf),
         ),
       );
 }
@@ -350,9 +350,9 @@ class _SearchSkeleton extends StatelessWidget {
       child: ListView(
         physics: const NeverScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(
-          AppSpacing.xl,
+          AppSpacing.lg,
           AppSpacing.xxxl,
-          AppSpacing.xl,
+          AppSpacing.lg,
           0,
         ),
         children: [
@@ -369,7 +369,7 @@ class _SearchSkeleton extends StatelessWidget {
                     children: [
                       SkeletonBone(width: 160, height: 16),
                       SizedBox(height: AppSpacing.sm),
-                      SkeletonBone(width: 110, height: 12),
+                      SkeletonBone(width: 112, height: 16),
                     ],
                   ),
                 ],
@@ -395,8 +395,8 @@ class _KeyLegend extends StatelessWidget {
           ? const SizedBox.shrink()
           : Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.xl,
-                vertical: AppSpacing.md,
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.sm,
               ),
               child: Wrap(
                 spacing: AppSpacing.lg,

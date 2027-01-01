@@ -29,7 +29,7 @@ class LinkRow extends StatelessWidget {
           vertical: AppSpacing.sm,
         ),
         leading: TintIcon(icon: icon, color: color, size: 48),
-        horizontalTitleGap: AppSpacing.md,
+        horizontalTitleGap: AppSpacing.lg,
         title: Text(title, style: Theme.of(context).textTheme.titleMedium),
         subtitle: line == null ? null : Text(line!),
         trailing: const Icon(Icons.chevron_right_rounded),

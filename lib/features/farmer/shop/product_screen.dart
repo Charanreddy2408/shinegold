@@ -94,7 +94,7 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(
-                  height: 220,
+                  height: 224,
                   child: ProductPhoto(
                     product: product,
                     radius: AppSpacing.radiusLg,
@@ -127,7 +127,7 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
                     onMore:
                         _count < _most ? () => setState(() => _count++) : null,
                   ),
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: AppSpacing.sm),
                   Text(
                     mobile == null && account != null
                         ? l10n.noNumberToOrder
@@ -177,7 +177,7 @@ class _HowMany extends StatelessWidget {
         alignment: WrapAlignment.spaceBetween,
         crossAxisAlignment: WrapCrossAlignment.center,
         spacing: AppSpacing.lg,
-        runSpacing: AppSpacing.md,
+        runSpacing: AppSpacing.sm,
         children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,

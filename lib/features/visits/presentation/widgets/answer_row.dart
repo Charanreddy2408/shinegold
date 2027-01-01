@@ -65,7 +65,7 @@ class AnswerRow extends StatelessWidget {
     final row = Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.lg,
-        vertical: AppSpacing.md,
+        vertical: AppSpacing.sm,
       ),
       child: Row(
         children: [
@@ -88,7 +88,7 @@ class AnswerRow extends StatelessWidget {
               ],
             ),
           ),
-          if (health case final health?) PlantMark(health, size: 44),
+          if (health case final health?) PlantMark(health, size: 48),
         ],
       ),
     );
@@ -116,7 +116,7 @@ class _Part extends StatelessWidget {
       child: Row(
         spacing: AppSpacing.sm,
         children: [
-          if (health case final health?) PlantMark(health, size: 28),
+          if (health case final health?) PlantMark(health, size: 24),
           Expanded(
             child: Text(
               name,

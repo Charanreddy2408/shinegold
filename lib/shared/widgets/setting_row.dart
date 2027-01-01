@@ -20,7 +20,7 @@ class SettingRow extends StatelessWidget {
   });
 
   /// Where the hairline between two rows starts.
-  static const double indent = 68;
+  static const double indent = 72;
 
   final IconData icon;
   final String title;
@@ -45,7 +45,7 @@ class SettingRow extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.lg,
-                vertical: AppSpacing.md,
+                vertical: AppSpacing.sm,
               ),
               child: Row(
                 spacing: AppSpacing.lg,
@@ -53,7 +53,7 @@ class SettingRow extends StatelessWidget {
                   TintIcon(
                     icon: icon,
                     color: danger ? AppColors.error : color,
-                    size: 36,
+                    size: 40,
                   ),
                   Expanded(
                     child: Column(

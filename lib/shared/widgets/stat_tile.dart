@@ -56,7 +56,10 @@ class StatTile extends StatelessWidget {
                 statesController: states,
                 onTap: onTap,
                 child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.md),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.lg,
+                    vertical: AppSpacing.sm,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -185,13 +188,13 @@ class StatGrid extends StatelessWidget {
                     ? 1
                     : 2;
             return Column(
-              spacing: AppSpacing.md,
+              spacing: AppSpacing.sm,
               children: [
                 for (var i = 0; i < children.length; i += across)
                   IntrinsicHeight(
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: AppSpacing.md,
+                      spacing: AppSpacing.sm,
                       children: [
                         for (var j = i; j < i + across; j++)
                           Expanded(

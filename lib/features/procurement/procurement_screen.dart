@@ -200,13 +200,13 @@ class _ProcurementScreenState extends ConsumerState<ProcurementScreen> {
       ),
       if (shown.isEmpty)
         Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
+          padding: const EdgeInsets.all(AppSpacing.xxl),
           child: Text(l10n.noPickupsHere, textAlign: TextAlign.center),
         ),
       for (final (stage, pickups) in shown) ...[
         SectionHeader(title: stageToDo(l10n, stage)),
         RowGroup(
-          indent: 76,
+          indent: 80,
           children: [
             for (final pickup in pickups)
               PickupRow(
@@ -286,7 +286,7 @@ class _Hero extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: text.bodyLarge,
             ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.lg),
           // The truck stands on the hills below.
           Align(
             alignment: Alignment.bottomCenter,

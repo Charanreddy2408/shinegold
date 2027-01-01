@@ -18,7 +18,7 @@ class WelcomeWord extends StatelessWidget {
     final letters = Padding(
       // The mask stops at the edge, and some letters reach past their line:
       // Telugu and Kannada hang a letter under the word.
-      padding: EdgeInsets.fromLTRB(6, 0, 6, big ? 12 : 4),
+      padding: EdgeInsets.fromLTRB(8, 0, 8, big ? 8 : 4),
       child: Text(
         word,
         maxLines: 1,

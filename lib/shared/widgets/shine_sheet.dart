@@ -84,7 +84,7 @@ class ShineSheetBody extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.only(
-                left: AppSpacing.xl,
+                left: AppSpacing.lg,
                 right: AppSpacing.sm,
               ),
               child: Row(
@@ -118,9 +118,9 @@ class ShineSheetBody extends StatelessWidget {
             if (fills) Expanded(child: child) else Flexible(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.xl,
                   AppSpacing.lg,
-                  AppSpacing.xl,
+                  AppSpacing.lg,
+                  AppSpacing.lg,
                   AppSpacing.lg,
                 ),
                 child: child,
@@ -129,9 +129,9 @@ class ShineSheetBody extends StatelessWidget {
             if (footer != null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.xl,
+                  AppSpacing.lg,
                   AppSpacing.sm,
-                  AppSpacing.xl,
+                  AppSpacing.lg,
                   AppSpacing.lg,
                 ),
                 child: footer,

@@ -387,7 +387,7 @@ class _Panel extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.md,
+        spacing: AppSpacing.lg,
         children: [
           Semantics(
             liveRegion: true,

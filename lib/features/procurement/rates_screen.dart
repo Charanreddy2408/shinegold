@@ -90,7 +90,7 @@ class _RatesScreenState extends ConsumerState<RatesScreen> {
                         for (final rate in rates)
                           Padding(
                             padding:
-                                const EdgeInsets.only(bottom: AppSpacing.md),
+                                const EdgeInsets.only(bottom: AppSpacing.lg),
                             child: _RateCard(
                               rate,
                               onTap: mayEdit ? () => _edit(rate) : null,
@@ -127,7 +127,7 @@ class _RateCard extends StatelessWidget {
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.md,
+        spacing: AppSpacing.lg,
         children: [
           Row(
             children: [

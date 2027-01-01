@@ -66,7 +66,7 @@ class VoiceRecorder extends StatelessWidget {
                           dimension: 56,
                           child: IconSwap.icon(
                             recording ? Icons.stop_rounded : Icons.mic_rounded,
-                            size: 28,
+                            size: 24,
                             color: recording ? Colors.white : AppColors.leaf,
                           ),
                         ),
@@ -99,9 +99,9 @@ class VoiceRecorder extends StatelessWidget {
               ],
             ),
             if (recording) ...[
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: AppSpacing.sm),
               VoiceWave(loudness: loudness),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: AppSpacing.sm),
               LinearProgressIndicator(
                 value:
                     (elapsed.inMilliseconds / max.inMilliseconds).clamp(0, 1),

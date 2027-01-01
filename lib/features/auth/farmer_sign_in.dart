@@ -196,7 +196,7 @@ class _Understood extends StatelessWidget {
             _ => (Icons.phone_android_rounded, AppColors.chart1),
           };
           return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             child: AnimatedSwitcher(
               duration: AppMotion.quick,
               switchInCurve: AppMotion.easeOut,

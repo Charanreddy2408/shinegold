@@ -41,7 +41,7 @@ class SignInBody extends StatelessWidget {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.md,
+              spacing: AppSpacing.lg,
               children: fields,
             ),
           ),

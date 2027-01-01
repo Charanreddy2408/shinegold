@@ -370,7 +370,7 @@ class _HomeSkeleton extends StatelessWidget {
             ),
             const Padding(
               padding: EdgeInsets.all(AppSpacing.lg),
-              child: SkeletonBone(height: 291, radius: AppSpacing.radiusLg),
+              child: SkeletonBone(height: 288, radius: AppSpacing.radiusLg),
             ),
           ],
         ),

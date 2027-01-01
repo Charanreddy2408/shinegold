@@ -100,9 +100,9 @@ class _Row extends StatelessWidget {
             child: SizedBox(
               height: MediaQuery.textScalerOf(context).scale(76),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                 child: Row(
-                  spacing: AppSpacing.md,
+                  spacing: AppSpacing.lg,
                   children: [
                     _Badge(locale: locale, chosen: chosen),
                     Text(
@@ -123,7 +123,7 @@ class _Row extends StatelessWidget {
                             // Some letters reach past their line.
                             padding: const EdgeInsets.symmetric(
                               horizontal: AppSpacing.xs,
-                              vertical: 6,
+                              vertical: 8,
                             ),
                             child: chosen ? Written(child: greeting) : greeting,
                           ),

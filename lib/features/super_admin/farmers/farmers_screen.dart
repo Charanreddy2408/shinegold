@@ -173,7 +173,7 @@ class _FarmerRow extends StatelessWidget {
         horizontal: AppSpacing.lg,
         vertical: 0,
       ),
-      horizontalTitleGap: AppSpacing.md,
+      horizontalTitleGap: AppSpacing.lg,
       leading: UserAvatar(name: name, photoUrl: farmer.photoUrl),
       title: Text(
         name.isEmpty ? farmer.mobile : name,

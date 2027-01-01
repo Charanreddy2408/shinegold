@@ -58,7 +58,7 @@ class DynamicVisitForm extends StatelessWidget {
           if (q.questionType != FormQuestionType.sectionHeader)
             Padding(
               key: questionKeys[q.questionKey],
-              padding: const EdgeInsets.only(bottom: AppSpacing.md),
+              padding: const EdgeInsets.only(bottom: AppSpacing.lg),
               child: _QuestionCard(
                 question: q,
                 error: fieldErrors[q.questionKey],
@@ -68,7 +68,7 @@ class DynamicVisitForm extends StatelessWidget {
           // Who, where and when are already at the top of the page.
           else if (q.questionKey != 'visit_metadata')
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
               child: Semantics(
                 header: true,
                 child: Text(
@@ -291,7 +291,7 @@ class _OptionRow extends StatelessWidget {
           duration: AppMotion.quick,
           constraints: const BoxConstraints(minHeight: AppSpacing.touchTarget),
           padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
+            horizontal: AppSpacing.sm,
             vertical: AppSpacing.xs,
           ),
           decoration: ShapeDecoration(
@@ -308,7 +308,7 @@ class _OptionRow extends StatelessWidget {
             children: [
               Icon(icon,
                   color: selected ? AppColors.leaf : AppColors.textMuted),
-              const SizedBox(width: AppSpacing.md),
+              const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -321,7 +321,7 @@ class _OptionRow extends StatelessWidget {
                   ],
                 ),
               ),
-              if (health case final health?) PlantMark(health, size: 44),
+              if (health case final health?) PlantMark(health, size: 48),
             ],
           ),
         ),
@@ -437,7 +437,7 @@ class _Matrix extends StatelessWidget {
     final plants = PlantScale.fits(columns.map((c) => c.$1));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.md,
+      spacing: AppSpacing.lg,
       children: [
         for (final (row, label) in _entries('rows'))
           Semantics(

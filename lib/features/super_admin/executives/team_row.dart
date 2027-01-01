@@ -25,11 +25,11 @@ class TeamRow extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 72),
         child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
+          padding: EdgeInsetsDirectional.fromSTEB(
             AppSpacing.lg,
-            AppSpacing.md,
-            AppSpacing.md,
-            AppSpacing.md,
+            blocked ? AppSpacing.lg : AppSpacing.sm,
+            AppSpacing.sm,
+            blocked ? AppSpacing.lg : AppSpacing.sm,
           ),
           child: Row(
             children: [
@@ -37,7 +37,7 @@ class TeamRow extends StatelessWidget {
                 name: executive.name,
                 photoUrl: executive.profilePhotoUrl,
               ),
-              const SizedBox(width: AppSpacing.md),
+              const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

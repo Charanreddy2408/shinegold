@@ -121,7 +121,7 @@ class _FarmPickerState extends ConsumerState<FarmPicker> {
     ]..sort((a, b) => a.harvestDate.compareTo(b.harvestDate));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.md,
+      spacing: AppSpacing.lg,
       children: [
         _sides(
           ShineSearchBar(

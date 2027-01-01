@@ -186,7 +186,7 @@ class RowsSkeleton extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(AppSpacing.lg),
             child: Row(
-              spacing: AppSpacing.md,
+              spacing: AppSpacing.lg,
               children: [
                 const SkeletonBone(
                   width: 48,

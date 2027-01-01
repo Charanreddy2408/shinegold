@@ -30,11 +30,11 @@ class ToDoHero extends StatelessWidget {
           AppSpacing.lg,
           AppSpacing.xs,
           AppSpacing.lg,
-          AppSpacing.md,
+          AppSpacing.lg,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.md,
+          spacing: AppSpacing.lg,
           children: [
             Semantics(
               header: true,
@@ -63,7 +63,7 @@ class OrderDeck extends StatelessWidget {
           mark: FarmMark(
             farmId: order.farmId,
             name: order.farmName,
-            size: 52,
+            size: 48,
             hero: false,
           ),
           who: order.farmerName,
@@ -90,7 +90,7 @@ class PaymentDeck extends StatelessWidget {
               paymentLook(context.l10n, payment.payment.method);
           final reference = payment.payment.reference;
           return _ToDoCard(
-            mark: TintIcon(icon: icon, color: color, size: 52),
+            mark: TintIcon(icon: icon, color: color, size: 48),
             who: payment.farmerName,
             what: reference == null ? name : '$name · $reference',
             amount: rupees(payment.payment.amount),
@@ -126,10 +126,10 @@ class _ToDoCard extends StatelessWidget {
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.md,
+        spacing: AppSpacing.sm,
         children: [
           Row(
-            spacing: AppSpacing.md,
+            spacing: AppSpacing.lg,
             children: [
               mark,
               Expanded(
@@ -154,7 +154,7 @@ class _ToDoCard extends StatelessWidget {
             ],
           ),
           Row(
-            spacing: AppSpacing.md,
+            spacing: AppSpacing.lg,
             children: [
               Expanded(
                 child: FittedBox(

@@ -56,7 +56,7 @@ class FarmCard extends StatelessWidget {
 
     return RepaintBoundary(
       child: Padding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.md),
+        padding: const EdgeInsets.only(bottom: AppSpacing.lg),
         child: Listener(
           onPointerDown: onTouch == null ? null : (_) => onTouch!(),
           child: ShineCard(
@@ -73,7 +73,7 @@ class FarmCard extends StatelessWidget {
                       photoUrl: farm.photoUrls.firstOrNull,
                       hero: hero,
                     ),
-                    const SizedBox(width: AppSpacing.md),
+                    const SizedBox(width: AppSpacing.lg),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,7 +100,7 @@ class FarmCard extends StatelessWidget {
                 ),
                 // From here on the whole width of the card, so two chips and
                 // two dates stand side by side in every language.
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: AppSpacing.lg),
                 Wrap(
                   spacing: AppSpacing.sm,
                   runSpacing: AppSpacing.xs,
@@ -155,7 +155,7 @@ class FarmCardSkeleton extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return ShineShimmer(
       child: Padding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.md),
+        padding: const EdgeInsets.only(bottom: AppSpacing.lg),
         child: ShineCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,7 +167,7 @@ class FarmCardSkeleton extends StatelessWidget {
                     width: 56,
                     radius: AppSpacing.radiusMd,
                   ),
-                  const SizedBox(width: AppSpacing.md),
+                  const SizedBox(width: AppSpacing.lg),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,7 +180,7 @@ class FarmCardSkeleton extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: AppSpacing.lg),
               const SkeletonBone(height: 28, width: 160),
               const SizedBox(height: AppSpacing.sm),
               SkeletonLine(style: text.labelMedium, width: 220),
@@ -204,7 +204,7 @@ class _Line extends StatelessWidget {
     final color = strong ? AppColors.ink : AppColors.textMuted;
     return Row(
       mainAxisSize: MainAxisSize.min,
-      spacing: 6,
+      spacing: AppSpacing.xs,
       children: [
         Icon(icon, size: 16, color: color),
         Flexible(

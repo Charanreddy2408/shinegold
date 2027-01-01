@@ -81,12 +81,12 @@ class _ProfilePhotoEditorState extends ConsumerState<ProfilePhotoEditor> {
               ),
             ),
             child: SizedBox.square(
-              dimension: 34,
+              dimension: 32,
               child: sending == null
                   ? const Icon(
                       Icons.photo_camera_rounded,
                       color: Colors.white,
-                      size: 18,
+                      size: 16,
                     )
                   : const Center(
                       child: SunLoader(size: 20, color: Colors.white),

@@ -141,13 +141,13 @@ class _HealthLine extends ConsumerWidget {
                     padding: EdgeInsets.fromLTRB(
                       AppSpacing.lg,
                       top,
-                      AppSpacing.md,
+                      AppSpacing.sm,
                       0,
                     ),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(minHeight: 48),
                       child: Row(
-                        spacing: AppSpacing.md,
+                        spacing: AppSpacing.lg,
                         children: [
                           Icon(line.icon, size: 24, color: line.mark),
                           Expanded(

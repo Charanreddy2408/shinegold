@@ -202,7 +202,7 @@ class PageHeader extends StatelessWidget {
         // and the icon still lines up with the content below.
         padding: EdgeInsets.fromLTRB(
           leading == null ? AppSpacing.lg : AppSpacing.xs,
-          AppSpacing.md,
+          AppSpacing.sm,
           trailing == null && search == null ? AppSpacing.lg : AppSpacing.sm,
           AppSpacing.xs,
         ),

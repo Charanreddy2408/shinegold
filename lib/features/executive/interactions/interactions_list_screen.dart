@@ -271,13 +271,13 @@ class _LeadRow extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.lg,
-                  AppSpacing.md,
                   AppSpacing.sm,
-                  AppSpacing.md,
+                  AppSpacing.sm,
+                  AppSpacing.sm,
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: AppSpacing.md,
+                  spacing: AppSpacing.lg,
                   children: [
                     UserAvatar(name: lead.farmerName),
                     Expanded(
@@ -319,7 +319,7 @@ class _LeadRow extends StatelessWidget {
         ),
         if (lead.phoneNumber.trim().isNotEmpty)
           Padding(
-            padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
+            padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
             child: CallButton(name: lead.farmerName, phone: lead.phoneNumber),
           ),
       ],
@@ -342,7 +342,7 @@ class _LeadsSkeleton extends StatelessWidget {
               AppSpacing.lg,
               AppSpacing.xxl,
               AppSpacing.lg,
-              AppSpacing.md,
+              AppSpacing.sm,
             ),
             child: SkeletonLine(style: text.titleLarge, width: 160),
           ),
@@ -353,7 +353,7 @@ class _LeadsSkeleton extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.lg,
-                    vertical: AppSpacing.md,
+                    vertical: AppSpacing.lg,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

@@ -32,18 +32,18 @@ class PaperSlip extends StatelessWidget {
       shadowColor: const Color(0x66084526),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
-          AppSpacing.xl,
-          AppSpacing.xl,
-          AppSpacing.xl,
+          AppSpacing.lg,
+          AppSpacing.xxl,
+          AppSpacing.lg,
           AppSpacing.xxxl,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
-              spacing: AppSpacing.md,
+              spacing: AppSpacing.lg,
               children: [
-                const ShineLogo(size: 44),
+                const ShineLogo(size: 48),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,11 +79,11 @@ class SlipLine extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return MergeSemantics(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 3),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
-          spacing: AppSpacing.md,
+          spacing: AppSpacing.lg,
           children: [
             Expanded(
               child: Text(
@@ -105,7 +105,7 @@ class SlipDashes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Padding(
-        padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+        padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
         child: SizedBox(
           height: 1.5,
           width: double.infinity,

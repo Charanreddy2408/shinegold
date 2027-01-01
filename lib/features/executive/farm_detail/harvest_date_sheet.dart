@@ -99,7 +99,7 @@ class _HarvestDateSheetState extends State<_HarvestDateSheet> {
             ),
             onTap: _pick,
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.lg),
           TextField(
             controller: _reason,
             minLines: 2,

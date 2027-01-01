@@ -120,7 +120,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
             _all = false;
           }),
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.lg),
         RowGroup(
           children: [
             for (final order in _all ? shown : shown.take(_shown))

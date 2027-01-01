@@ -125,8 +125,8 @@ class _Pane extends StatelessWidget {
                 onTap: reading.onTap,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.md,
-                    vertical: 10,
+                    horizontal: AppSpacing.sm,
+                    vertical: AppSpacing.sm,
                   ),
                   child: child,
                 ),
@@ -202,7 +202,7 @@ class _Cell extends StatelessWidget {
                           color: Color(0xB3FFFFFF),
                         ),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 7),
+                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
                           child: Text(
                             context.l10n.newThisWeek(reading.thisWeek),
                             style: text.labelMedium?.copyWith(
@@ -239,7 +239,7 @@ class _Line extends StatelessWidget {
     return _Pane(
       reading: reading,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 28),
+        constraints: const BoxConstraints(minHeight: 24),
         child: Row(
           spacing: AppSpacing.sm,
           children: [

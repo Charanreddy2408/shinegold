@@ -84,7 +84,7 @@ class EntryScene extends StatelessWidget {
           children: [
             const FlyingLogo(size: 136),
             // The greeting has its own air above the letters.
-            SizedBox(height: title == null ? 0 : AppSpacing.md),
+            SizedBox(height: title == null ? 0 : AppSpacing.sm),
             _Title(title, big: true),
             if (below != null) ...[
               const SizedBox(height: AppSpacing.xs),
@@ -105,7 +105,7 @@ class EntryScene extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               child: Row(
-                spacing: AppSpacing.md,
+                spacing: AppSpacing.lg,
                 children: [
                   FlyingLogo(size: typing ? 44 : 64),
                   Expanded(child: _Title(title)),
@@ -146,7 +146,7 @@ class EntryScene extends StatelessWidget {
                           const SizedBox(height: AppSpacing.xxxl),
                           _Title(title, big: true),
                           if (below != null) ...[
-                            const SizedBox(height: AppSpacing.md),
+                            const SizedBox(height: AppSpacing.sm),
                             Center(child: below!),
                           ],
                           Expanded(child: child),
@@ -203,7 +203,7 @@ class _Title extends StatelessWidget {
     final title = this.title;
     if (title == null) {
       return Padding(
-        padding: EdgeInsets.symmetric(horizontal: big ? AppSpacing.xl : 0),
+        padding: EdgeInsets.symmetric(horizontal: big ? AppSpacing.lg : 0),
         child: WelcomeWord(big: big),
       );
     }
@@ -218,7 +218,7 @@ class _Title extends StatelessWidget {
       header: true,
       child: big
           ? Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               child: SizedBox(width: double.infinity, child: words),
             )
           : words,

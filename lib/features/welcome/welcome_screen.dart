@@ -157,7 +157,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                               ?.copyWith(color: AppColors.leafDeep),
                         ),
                       ),
-                      const SizedBox(height: AppSpacing.md),
+                      const SizedBox(height: AppSpacing.sm),
                       Text(
                         waiting ? context.l10n.checkingSession : '',
                         textAlign: TextAlign.center,

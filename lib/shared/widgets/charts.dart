@@ -39,7 +39,7 @@ class ChartCard extends StatelessWidget {
     required this.child,
     this.margin = const EdgeInsets.fromLTRB(
       AppSpacing.lg,
-      AppSpacing.md,
+      AppSpacing.lg,
       AppSpacing.lg,
       0,
     ),
@@ -79,7 +79,7 @@ class ChartCard extends StatelessWidget {
                 if (trailing != null) trailing!,
               ],
             ),
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.lg),
             child,
           ],
         ),
@@ -164,7 +164,7 @@ class DonutChart extends StatelessWidget {
       builder: (context, box) =>
           MediaQuery.textScalerOf(context).scale(1) > 1.15 || box.maxWidth < 280
               ? Column(
-                  spacing: AppSpacing.md,
+                  spacing: AppSpacing.lg,
                   children: [ring, names],
                 )
               : Row(
@@ -291,16 +291,16 @@ class RankBars extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
                   child: Row(
-                    spacing: AppSpacing.md,
+                    spacing: AppSpacing.lg,
                     children: [
                       if (leading != null) leading!(i),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
-                          spacing: 6,
+                          spacing: AppSpacing.sm,
                           children: [
                             Row(
-                              spacing: AppSpacing.md,
+                              spacing: AppSpacing.lg,
                               children: [
                                 Expanded(
                                   child: Text(
@@ -339,7 +339,7 @@ class _Bar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        height: 10,
+        height: 8,
         child: _Grow(
           to: share,
           builder: (value) => Align(
@@ -376,10 +376,10 @@ class ShareBar extends StatelessWidget {
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.md,
+      spacing: AppSpacing.sm,
       children: [
         SizedBox(
-          height: 14,
+          height: 16,
           child: Row(
             spacing: 2,
             children: [
@@ -471,7 +471,7 @@ class ColumnChart extends StatelessWidget {
                   style: text.labelMedium,
                 ),
               ),
-            const SizedBox(height: 2),
+            const SizedBox(height: AppSpacing.xs),
             _Grow(
               to: most == 0 ? 0 : value / most,
               builder: (share) => Container(
@@ -500,7 +500,7 @@ class ColumnChart extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.md,
+      spacing: AppSpacing.sm,
       children: [
         if (series.length > 1)
           Wrap(

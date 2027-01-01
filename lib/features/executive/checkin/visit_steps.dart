@@ -133,7 +133,7 @@ class MediaStep extends StatelessWidget {
         ),
         if (voice != null && voicePath != null)
           Padding(
-            padding: _sides.copyWith(top: AppSpacing.md),
+            padding: _sides.copyWith(top: AppSpacing.lg),
             child: VoiceNotePlayer.recorded(
               key: ValueKey(voicePath),
               path: voicePath!,
@@ -216,7 +216,7 @@ class ReviewStep extends StatelessWidget {
               ),
             ),
           ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.sm),
         Padding(
           padding: _sides,
           child: Text(
@@ -246,7 +246,7 @@ class ReportSkeleton extends StatelessWidget {
           const SizedBox(height: AppSpacing.lg),
           for (var i = 0; i < 3; i++)
             Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.md),
+              padding: const EdgeInsets.only(bottom: AppSpacing.lg),
               child: ShineCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

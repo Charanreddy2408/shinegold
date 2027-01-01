@@ -87,7 +87,7 @@ class MyVisitRow extends StatelessWidget {
                 )
               else if (photos > 0 || visit.hasVoiceNote)
                 Wrap(
-                  spacing: AppSpacing.md,
+                  spacing: AppSpacing.lg,
                   children: [
                     if (photos > 0)
                       _Left(
@@ -159,7 +159,7 @@ class _RowShape extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.lg,
-          vertical: AppSpacing.md,
+          vertical: AppSpacing.lg,
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -173,7 +173,7 @@ class _RowShape extends StatelessWidget {
               // The same farm can be listed many times.
               hero: false,
             ),
-            const SizedBox(width: AppSpacing.md),
+            const SizedBox(width: AppSpacing.lg),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -235,7 +235,7 @@ class MyVisitsSkeleton extends StatelessWidget {
                 AppSpacing.lg,
                 AppSpacing.xxl,
                 AppSpacing.lg,
-                AppSpacing.md,
+                AppSpacing.sm,
               ),
               child: SkeletonLine(style: text.titleLarge, width: 96),
             ),
@@ -245,7 +245,7 @@ class MyVisitsSkeleton extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: AppSpacing.lg,
-                      vertical: AppSpacing.md,
+                      vertical: AppSpacing.lg,
                     ),
                     child: Row(
                       children: [
@@ -254,7 +254,7 @@ class MyVisitsSkeleton extends StatelessWidget {
                           width: 48,
                           radius: AppSpacing.radiusMd,
                         ),
-                        const SizedBox(width: AppSpacing.md),
+                        const SizedBox(width: AppSpacing.lg),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

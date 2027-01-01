@@ -21,7 +21,7 @@ class CallButton extends StatelessWidget {
           minimumSize: const Size.square(48),
         ),
         tooltip: context.l10n.callPerson(name),
-        icon: const Icon(Icons.call_rounded, size: 22),
+        icon: const Icon(Icons.call_rounded, size: 24),
         onPressed: () => unawaited(ContactLauncher.callOrSnack(context, phone)),
       );
 }

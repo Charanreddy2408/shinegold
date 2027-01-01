@@ -51,20 +51,22 @@ class MoneyRow extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 72),
             child: Padding(
-              padding: const EdgeInsets.symmetric(
+              padding: EdgeInsets.symmetric(
                 horizontal: AppSpacing.lg,
-                vertical: AppSpacing.md,
+                // Two lines stand in the middle of the row. A third needs
+                // air of its own.
+                vertical: tag == null ? AppSpacing.sm : AppSpacing.lg,
               ),
               child: Row(
                 children: [
                   TintIcon(icon: icon, color: color, size: 48),
-                  const SizedBox(width: AppSpacing.md),
+                  const SizedBox(width: AppSpacing.lg),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
-                          spacing: AppSpacing.md,
+                          spacing: AppSpacing.lg,
                           children: [
                             Expanded(
                               child: Column(

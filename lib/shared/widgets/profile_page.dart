@@ -34,10 +34,10 @@ class ProfilePage extends StatelessWidget {
         onRefresh: onRefresh,
         hero: Padding(
           padding: const EdgeInsets.fromLTRB(
-            AppSpacing.xl,
+            AppSpacing.lg,
             0,
-            AppSpacing.xl,
-            AppSpacing.xl,
+            AppSpacing.lg,
+            AppSpacing.xxl,
           ),
           child: Column(
             children: [
@@ -48,20 +48,20 @@ class ProfilePage extends StatelessWidget {
                   boxShadow: AppColors.chosenShadow,
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.all(3),
+                  padding: const EdgeInsets.all(AppSpacing.xs),
                   child: DecoratedBox(
                     decoration: const BoxDecoration(
                       shape: BoxShape.circle,
                       color: AppColors.surfaceCard,
                     ),
                     child: Padding(
-                      padding: const EdgeInsets.all(3),
+                      padding: const EdgeInsets.all(AppSpacing.xs),
                       child: photo,
                     ),
                   ),
                 ),
               ),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: AppSpacing.lg),
               Builder(
                 builder: (context) {
                   final text = Theme.of(context).textTheme;
@@ -85,7 +85,7 @@ class ProfilePage extends StatelessWidget {
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: AppSpacing.lg,
-                            vertical: 6,
+                            vertical: AppSpacing.sm,
                           ),
                           child: Text(
                             role,

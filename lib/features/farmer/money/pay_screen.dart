@@ -137,7 +137,7 @@ class _PayScreenState extends ConsumerState<PayScreen> {
               ),
               const SizedBox(height: AppSpacing.xxl),
               Text(l10n.howMuchToPay, style: text.titleMedium),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: AppSpacing.sm),
               IntrinsicHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -176,9 +176,9 @@ class _PayScreenState extends ConsumerState<PayScreen> {
                   onChanged: (_) => setState(() => _wrongAmount = null),
                   onSubmitted: (_) => _pay(balance.toPay),
                 ),
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: AppSpacing.lg),
                 Row(
-                  spacing: AppSpacing.md,
+                  spacing: AppSpacing.lg,
                   children: [
                     Expanded(
                       child: Text(l10n.stillToPay, style: text.bodyLarge),

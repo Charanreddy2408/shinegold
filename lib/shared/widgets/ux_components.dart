@@ -52,9 +52,9 @@ class FriendlyErrorBanner extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.lg,
-            AppSpacing.md,
             AppSpacing.sm,
-            AppSpacing.md,
+            AppSpacing.sm,
+            AppSpacing.sm,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
@@ -66,7 +66,7 @@ class FriendlyErrorBanner extends StatelessWidget {
                     color: isError ? AppColors.error : AppColors.info,
                     size: 24,
                   ),
-                  const SizedBox(width: AppSpacing.md),
+                  const SizedBox(width: AppSpacing.lg),
                   Expanded(
                     child: Text(
                       message,
@@ -116,10 +116,10 @@ class ConditionSelector extends StatelessWidget {
     // tile taller instead of overflowing it.
     return LayoutBuilder(
       builder: (context, constraints) {
-        final tileWidth = (constraints.maxWidth - AppSpacing.md) / 2;
+        final tileWidth = (constraints.maxWidth - AppSpacing.sm) / 2;
         return Wrap(
-          spacing: AppSpacing.md,
-          runSpacing: AppSpacing.md,
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
           children: [
             for (final (option, icon, tone) in _options)
               SizedBox(

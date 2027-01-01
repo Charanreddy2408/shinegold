@@ -228,7 +228,7 @@ class _Times extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(child: Text(label, style: text.bodyMedium)),
-                    const SizedBox(width: AppSpacing.md),
+                    const SizedBox(width: AppSpacing.lg),
                     Text(value, style: text.titleMedium),
                   ],
                 ),
@@ -236,7 +236,7 @@ class _Times extends StatelessWidget {
           else
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: AppSpacing.md,
+              spacing: AppSpacing.lg,
               children: [
                 for (final (label, value) in facts)
                   Expanded(
@@ -267,7 +267,7 @@ class _ReportSkeleton extends StatelessWidget {
     Widget answer(double width) => Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg,
-            vertical: AppSpacing.md,
+            vertical: AppSpacing.sm,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -290,7 +290,7 @@ class _ReportSkeleton extends StatelessWidget {
             ),
             child: ShineCard(
               child: Row(
-                spacing: AppSpacing.md,
+                spacing: AppSpacing.lg,
                 children: [
                   for (var i = 0; i < 3; i++)
                     Expanded(
@@ -311,7 +311,7 @@ class _ReportSkeleton extends StatelessWidget {
               AppSpacing.lg,
               AppSpacing.xxl,
               AppSpacing.lg,
-              AppSpacing.md,
+              AppSpacing.sm,
             ),
             child: Align(
               alignment: AlignmentDirectional.centerStart,

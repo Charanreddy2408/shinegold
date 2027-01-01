@@ -178,7 +178,7 @@ class OnboardStep extends StatelessWidget {
       else
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: AppSpacing.md,
+          spacing: AppSpacing.lg,
           children: [for (final field in numbers) Expanded(child: field)],
         ),
     ];
@@ -368,7 +368,7 @@ class _LandCard extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(
-                spacing: AppSpacing.md,
+                spacing: AppSpacing.lg,
                 children: [
                   const SizedBox(
                     height: 88,

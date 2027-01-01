@@ -77,7 +77,7 @@ class _AdminNearbyFarmsScreenState
                       AppSpacing.lg,
                       0,
                       AppSpacing.lg,
-                      AppSpacing.md,
+                      AppSpacing.lg,
                     ),
                     child: FriendlyErrorBanner(
                       message: l10n.measuredFromHome,

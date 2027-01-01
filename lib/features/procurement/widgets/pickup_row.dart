@@ -69,10 +69,10 @@ class PickupRow extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg,
-            vertical: AppSpacing.md,
+            vertical: AppSpacing.sm,
           ),
           child: Row(
-            spacing: AppSpacing.md,
+            spacing: AppSpacing.lg,
             children: [
               CalendarLeaf(pickup.day, late: late, faded: cancelled),
               Expanded(
@@ -166,7 +166,7 @@ class CalendarLeaf extends StatelessWidget {
       child: MediaQuery.withNoTextScaling(
         child: Container(
           width: 48,
-          height: 52,
+          height: 56,
           clipBehavior: Clip.antiAlias,
           decoration: ShapeDecoration(
             color: AppColors.surfaceCard,

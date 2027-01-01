@@ -53,8 +53,8 @@ class AppTheme {
     final control = shape(AppSpacing.radiusMd);
     const buttonSize = Size(AppSpacing.touchTarget, AppSpacing.buttonHeight);
     const buttonPadding = EdgeInsets.symmetric(
-      horizontal: AppSpacing.xl,
-      vertical: AppSpacing.md,
+      horizontal: AppSpacing.lg,
+      vertical: AppSpacing.sm,
     );
 
     OutlineInputBorder field(Color color, [double width = 1]) =>

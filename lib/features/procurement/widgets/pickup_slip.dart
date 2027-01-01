@@ -59,7 +59,7 @@ class PickupSlip extends StatelessWidget {
           '${pickup.farmName} · ${pickup.crop}',
           style: text.bodyMedium,
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.sm),
         SlipLine(
           l10n.cratesOnScale(w.crates.length),
           l10n.kgAmount(kilos(gross)),
@@ -86,9 +86,9 @@ class PickupSlip extends StatelessWidget {
         if (pickup.reference != null)
           SlipLine(l10n.stagePaid, l10n.referenceNumber(pickup.reference!)),
         if (signed && ink != null) ...[
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.sm),
           SizedBox(
-            height: 84,
+            height: 88,
             child: CustomPaint(painter: InkPainter(ink.strokes)),
           ),
           const Divider(height: 1, color: AppColors.field),

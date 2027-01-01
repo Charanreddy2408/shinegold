@@ -88,10 +88,10 @@ class _StatusScreenState extends ConsumerState<StatusScreen> {
         onRefresh: ref.read(appHealthProvider.notifier).check,
         hero: Padding(
           padding: const EdgeInsets.fromLTRB(
-            AppSpacing.xl,
+            AppSpacing.lg,
             AppSpacing.sm,
-            AppSpacing.xl,
-            AppSpacing.xl,
+            AppSpacing.lg,
+            AppSpacing.lg,
           ),
           child: Builder(
             builder: (context) {
@@ -99,7 +99,7 @@ class _StatusScreenState extends ConsumerState<StatusScreen> {
               return Column(
                 spacing: AppSpacing.sm,
                 children: [
-                  WeatherArt(weather, height: 148),
+                  WeatherArt(weather, height: 152),
                   const SizedBox(height: AppSpacing.xs),
                   Semantics(
                     liveRegion: true,

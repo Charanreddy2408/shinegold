@@ -252,7 +252,7 @@ class _Person extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: AppSpacing.md,
+        spacing: AppSpacing.lg,
         children: [
           UserAvatar(name: request.userName),
           Expanded(

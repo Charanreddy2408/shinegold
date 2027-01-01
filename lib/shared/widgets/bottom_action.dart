@@ -18,10 +18,10 @@ class BottomAction extends StatelessWidget {
         children: [
           // The page fades out behind the button instead of ending at a line.
           const Positioned(
-            top: -AppSpacing.xl,
+            top: -AppSpacing.xxl,
             left: 0,
             right: 0,
-            height: AppSpacing.xl,
+            height: AppSpacing.xxl,
             child: IgnorePointer(
               child: DecoratedBox(
                 decoration: BoxDecoration(

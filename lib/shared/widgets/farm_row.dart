@@ -54,7 +54,7 @@ class FarmRow extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.lg,
-                vertical: AppSpacing.md,
+                vertical: AppSpacing.sm,
               ),
               child: Row(
                 children: [
@@ -66,7 +66,7 @@ class FarmRow extends StatelessWidget {
                     size: 48,
                     hero: hero,
                   ),
-                  const SizedBox(width: AppSpacing.md),
+                  const SizedBox(width: AppSpacing.lg),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,7 +88,7 @@ class FarmRow extends StatelessWidget {
                     ),
                   ),
                   if (!stacked && trailing.isNotEmpty) ...[
-                    const SizedBox(width: AppSpacing.md),
+                    const SizedBox(width: AppSpacing.lg),
                     Text(
                       trailing,
                       style: text.labelLarge?.copyWith(color: AppColors.ink),
@@ -109,7 +109,7 @@ class RowGroup extends StatelessWidget {
   const RowGroup({
     super.key,
     required this.children,
-    this.indent = 76,
+    this.indent = 80,
     this.margin = const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
   });
 

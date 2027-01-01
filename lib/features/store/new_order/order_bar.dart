@@ -28,9 +28,9 @@ class OrderBar extends StatelessWidget {
       child: draft.isEmpty
           ? const SizedBox(width: double.infinity)
           : Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.md),
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
               child: Row(
-                spacing: AppSpacing.md,
+                spacing: AppSpacing.lg,
                 children: [
                   ExcludeSemantics(
                     child: _Products(draft.counts.keys.toList()),

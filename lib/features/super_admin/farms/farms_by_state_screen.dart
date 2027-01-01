@@ -182,7 +182,7 @@ class _Skeleton extends StatelessWidget {
             const SkeletonBone(height: 48, radius: AppSpacing.radiusMd),
             const SizedBox(height: AppSpacing.lg),
             for (var i = 0; i < 3; i++) ...const [
-              SkeletonBone(height: 73, radius: AppSpacing.radiusLg),
+              SkeletonBone(height: 72, radius: AppSpacing.radiusLg),
               SizedBox(height: AppSpacing.sm),
             ],
           ],

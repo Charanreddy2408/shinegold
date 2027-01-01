@@ -882,7 +882,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
           AppSpacing.lg,
           0,
           AppSpacing.lg,
-          AppSpacing.md,
+          AppSpacing.lg,
         ),
         child: banner,
       );

@@ -95,11 +95,11 @@ class RingCard extends StatelessWidget {
             ],
           ),
           if (below != null) ...[
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.lg),
             below!,
           ],
           if (button case (final icon, final label, final onPressed)) ...[
-            SizedBox(height: below == null ? AppSpacing.xl : AppSpacing.md),
+            const SizedBox(height: AppSpacing.lg),
             ShinePrimaryButton(
               icon: icon,
               label: label,

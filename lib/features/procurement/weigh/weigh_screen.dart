@@ -304,7 +304,7 @@ class _WeighScreenState extends ConsumerState<WeighScreen>
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.xl,
+          spacing: AppSpacing.lg,
           children: [
             PickupSlip(
               signed: false,

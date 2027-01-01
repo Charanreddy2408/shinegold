@@ -48,7 +48,7 @@ class FarmLandCard extends StatelessWidget {
                 image: true,
                 label: farm.name,
                 child: SizedBox(
-                  height: 132,
+                  height: 128,
                   child: DecoratedBox(
                     decoration: ShapeDecoration(
                       gradient: AppColors.leafGradient,

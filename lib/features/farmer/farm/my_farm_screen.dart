@@ -39,7 +39,7 @@ class MyFarmScreen extends ConsumerWidget {
             subtitle: l10n.noFarmHereHelp,
           ),
         for (final (i, farm) in account.farms.indexed) ...[
-          if (i > 0) const SizedBox(height: AppSpacing.md),
+          if (i > 0) const SizedBox(height: AppSpacing.lg),
           FarmLandCard(farm: farm, large: true),
         ],
         SectionHeader(title: l10n.soilAndWaterReports),

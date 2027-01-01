@@ -276,7 +276,7 @@ class _VoiceNotePlayerState extends State<VoiceNotePlayer> {
     final known = total.inSeconds > 0;
     final started = _playing || _position > Duration.zero;
     return ShineCard(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       child: Row(
         children: [
           IconButton.filled(
@@ -288,7 +288,7 @@ class _VoiceNotePlayerState extends State<VoiceNotePlayer> {
                     _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
                   ),
           ),
-          const SizedBox(width: AppSpacing.md),
+          const SizedBox(width: AppSpacing.lg),
           Expanded(
             child: _error != null
                 ? Semantics(
