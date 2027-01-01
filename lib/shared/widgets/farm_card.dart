@@ -5,6 +5,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../data/models/farm.dart';
 import '../utils/acres_format.dart';
 import '../utils/date_text.dart';
+import '../utils/distance_format.dart';
 import '../utils/l10n_ext.dart';
 import 'animated_loading.dart';
 import 'farm_mark.dart';
@@ -46,7 +47,7 @@ class FarmCard extends StatelessWidget {
     final facts = [
       if (farm.totalAcres > 0) l10n.acresLabel(formatAcres(farm.totalAcres)),
       if (farm.distanceKm != null)
-        l10n.kmAway(farm.distanceKm!.toStringAsFixed(1)),
+        l10n.kmAway(formatKm(farm.distanceKm!)),
       // A number never parts from its unit at the end of a line.
     ].map((fact) => fact.replaceAll(' ', '\u00A0')).join(' · ');
     final team = farm.assignedExecutives.length > 1

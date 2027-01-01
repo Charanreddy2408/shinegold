@@ -13,6 +13,7 @@ import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/location_provider.dart';
 import '../../../shared/providers/nearby_farms_provider.dart';
 import '../../../shared/utils/cramped.dart';
+import '../../../shared/utils/distance_format.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/admin_ui.dart';
 import '../../../shared/widgets/animated_loading.dart';
@@ -129,7 +130,7 @@ class NearbyCard extends ConsumerWidget {
     );
   }
 
-  static String _km(Farm farm) => farm.distanceKm!.toStringAsFixed(1);
+  static String _km(Farm farm) => formatKm(farm.distanceKm!);
 
   void _locate(WidgetRef ref) =>
       unawaited(ref.read(locationProvider.notifier).requestLocation());

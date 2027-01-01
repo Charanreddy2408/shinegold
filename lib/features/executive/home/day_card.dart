@@ -6,6 +6,7 @@ import '../../../data/models/farm.dart';
 import '../../../shared/motion/card_deck.dart';
 import '../../../shared/utils/cramped.dart';
 import '../../../shared/utils/date_text.dart';
+import '../../../shared/utils/distance_format.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/farm_mark.dart';
 import '../../../shared/widgets/ring_card.dart';
@@ -107,7 +108,7 @@ class _FarmCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final cramped = isCramped(context);
     final away = switch (farm.distanceKm) {
-      final km? => l10n.kmShort(km.toStringAsFixed(1)),
+      final km? => l10n.kmShort(formatKm(km)),
       null => null,
     };
     final visited = farm.lastVisited == null

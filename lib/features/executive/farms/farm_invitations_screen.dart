@@ -12,6 +12,7 @@ import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/location_provider.dart';
 import '../../../shared/providers/repository_providers.dart';
+import '../../../shared/utils/distance_format.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_card.dart';
@@ -177,7 +178,7 @@ class _InvitationCard extends StatelessWidget {
       farm.farmerName ?? '',
       farm.locationAddress ?? '',
       if (farm.distanceKm != null)
-        l10n.kmAway(farm.distanceKm!.toStringAsFixed(1)),
+        l10n.kmAway(formatKm(farm.distanceKm!)),
     ].where((s) => s.trim().isNotEmpty);
 
     return Padding(

@@ -15,6 +15,7 @@ import 'package:shine_gold/shared/motion/card_deck.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
 import 'package:shine_gold/shared/providers/farm_data.dart';
 import 'package:shine_gold/shared/providers/saved_data.dart';
+import 'package:shine_gold/shared/utils/distance_format.dart';
 
 final _now = DateTime.now();
 
@@ -139,6 +140,13 @@ void main() {
       );
       expect(today.harvestSoon.map((f) => f.id), ['today', 'second']);
     });
+  });
+
+  test('a distance has a decimal only when it says something', () {
+    expect(formatKm(22), '22');
+    expect(formatKm(21.97), '22');
+    expect(formatKm(5.1), '5.1');
+    expect(formatKm(227.94), '227.9');
   });
 
   group('screen', () {

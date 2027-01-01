@@ -11,6 +11,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/location_provider.dart';
 import '../../../shared/providers/nearby_farms_provider.dart';
+import '../../../shared/utils/distance_format.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_card.dart';
@@ -166,7 +167,7 @@ class _AdminNearbyFarmsScreenState
           ? l10n.noFarmsWithinKmLocation(radius)
           : l10n.noFarmsClosestAway(
               radius,
-              near.closestKm!.toStringAsFixed(1),
+              formatKm(near.closestKm!),
             ),
       action: ShineSecondaryButton(
         label: l10n.retry,

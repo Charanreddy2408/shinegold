@@ -291,8 +291,8 @@ void main() {
       await show(
         NearbyFarms(farms: close, closest: close.first, hasPlace: true),
       );
-      expect(find.text('3.0 km'), findsOneWidget);
-      expect(find.text('4.0 km'), findsNothing);
+      expect(find.text('3 km'), findsOneWidget);
+      expect(find.text('4 km'), findsNothing);
       expect(find.text('Show all 5'), findsOneWidget);
     });
 
