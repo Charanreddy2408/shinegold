@@ -126,7 +126,6 @@ class AppTheme {
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return text.labelSmall?.copyWith(
-            fontSize: 12,
             color: selected ? AppColors.leaf : AppColors.textMuted,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
           );
@@ -235,7 +234,7 @@ class AppTheme {
         labelStyle: text.bodyMedium,
         floatingLabelStyle: text.bodyMedium?.copyWith(color: AppColors.leaf),
         hintStyle: text.bodyMedium?.copyWith(color: AppColors.textMuted),
-        errorStyle: text.bodySmall?.copyWith(color: AppColors.error),
+        errorStyle: text.bodyMedium?.copyWith(color: AppColors.error),
         errorMaxLines: 3,
         helperMaxLines: 3,
       ),

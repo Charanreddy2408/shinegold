@@ -298,7 +298,6 @@ class _NavButton extends StatelessWidget {
                       item.label,
                       maxLines: 1,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            fontSize: 12,
                             color: color,
                             fontWeight:
                                 selected ? FontWeight.w700 : FontWeight.w500,

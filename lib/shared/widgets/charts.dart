@@ -125,7 +125,7 @@ class DonutChart extends StatelessWidget {
         if (part.value > 0) part,
     ];
     final ring = SizedBox.square(
-      dimension: 108,
+      dimension: 112,
       child: _Grow(
         to: 1,
         builder: (t) => CustomPaint(
@@ -137,10 +137,10 @@ class DonutChart extends StatelessWidget {
                 Text(
                   total,
                   textScaler: TextScaler.noScaling,
-                  style: text.headlineMedium?.copyWith(height: 1.1),
+                  style: text.headlineMedium?.copyWith(height: 1),
                 ),
                 SizedBox(
-                  width: 66,
+                  width: 64,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
@@ -201,7 +201,7 @@ class _PartRow extends StatelessWidget {
                 Expanded(
                   child: Text(
                     part.label,
-                    style: text.bodyMedium?.copyWith(height: 1.25),
+                    style: text.bodyMedium,
                   ),
                 ),
                 Text(part.shown, style: text.titleMedium),

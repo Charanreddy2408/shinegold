@@ -28,8 +28,7 @@ class ChoiceGrid<T> extends StatelessWidget {
   static const double _sides = AppSpacing.sm;
 
   double _longest(BuildContext context) {
-    final style =
-        Theme.of(context).textTheme.labelLarge?.copyWith(fontSize: 14);
+    final style = Theme.of(context).textTheme.labelLarge;
     final painter = TextPainter(
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),

@@ -120,7 +120,6 @@ class _Choice extends StatelessWidget {
   Widget build(BuildContext context) {
     final gold = selected && filled;
     final style = Theme.of(context).textTheme.labelLarge?.copyWith(
-          fontSize: 14,
           color: selected ? AppColors.ink : AppColors.textSecondary,
         );
     return Semantics(

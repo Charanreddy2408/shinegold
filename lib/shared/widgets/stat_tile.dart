@@ -74,8 +74,7 @@ class StatTile extends StatelessWidget {
                                 child: CountUp(
                                   value: value,
                                   write: write,
-                                  style: text.headlineMedium
-                                      ?.copyWith(height: 1.25),
+                                  style: text.headlineMedium,
                                 ),
                               ),
                             ),
@@ -91,7 +90,7 @@ class StatTile extends StatelessWidget {
                       const SizedBox(height: AppSpacing.xs),
                       Text(
                         label,
-                        style: text.bodyMedium?.copyWith(height: 1.3),
+                        style: text.bodyMedium,
                       ),
                     ],
                   ),

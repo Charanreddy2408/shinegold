@@ -4,8 +4,13 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// One type scale: 44 for the one number a page is about, then 32, 24, 20, 17,
-/// 15, 13, with 12 only under nav icons.
+/// One type scale: 40, 32, 24, 20, 16, 14, 12. Every line is a multiple of 4
+/// high, so text keeps to the same grid as the gaps around it.
+///
+/// - 40 and 32: the one number or sentence a page is about.
+/// - 24: the title of a page. 20: the title of a section.
+/// - 16: the name of a thing, a button, running text.
+/// - 14: what is said about it. 12: captions, graph axes and tab names.
 ///
 /// The lightest weight is 500 because thin strokes vanish in sunlight. Figures
 /// are tabular throughout, so counts, acres and timers never shift.
@@ -23,7 +28,8 @@ class AppTypography {
     TextStyle style(
       double size,
       FontWeight weight,
-      double height, {
+      double line,
+      double tallLine, {
       Color color = AppColors.ink,
       double tracking = 0,
     }) =>
@@ -35,7 +41,7 @@ class AppTypography {
           // With the fonts' own middle (see assets/fonts/README.md) this puts
           // the letters of every script in the middle of a button.
           leadingDistribution: TextLeadingDistribution.even,
-          height: tallScript ? (height < 1.45 ? 1.45 : height + 0.1) : height,
+          height: (tallScript ? tallLine : line) / size,
           letterSpacing: tallScript ? 0 : tracking,
           color: color,
           fontFeatures: const [FontFeature.tabularFigures()],
@@ -45,22 +51,25 @@ class AppTypography {
     const semi = FontWeight.w600;
     const bold = FontWeight.w700;
 
+    const second = AppColors.textSecondary;
+    const quiet = AppColors.textMuted;
+
     return TextTheme(
-      displayLarge: style(44, bold, 1.1, tracking: -1),
-      displayMedium: style(32, bold, 1.15, tracking: -0.5),
-      displaySmall: style(32, bold, 1.15, tracking: -0.5),
-      headlineLarge: style(24, bold, 1.25, tracking: -0.3),
-      headlineMedium: style(24, bold, 1.25, tracking: -0.3),
-      headlineSmall: style(20, bold, 1.3, tracking: -0.2),
-      titleLarge: style(20, semi, 1.3, tracking: -0.2),
-      titleMedium: style(17, semi, 1.35),
-      titleSmall: style(15, semi, 1.35),
-      bodyLarge: style(17, medium, 1.45),
-      bodyMedium: style(15, medium, 1.45, color: AppColors.textSecondary),
-      bodySmall: style(13, medium, 1.45, color: AppColors.textMuted),
-      labelLarge: style(15, semi, 1.3),
-      labelMedium: style(13, semi, 1.3, color: AppColors.textSecondary),
-      labelSmall: style(13, medium, 1.3, color: AppColors.textMuted),
+      displayLarge: style(40, bold, 48, 56, tracking: -1),
+      displayMedium: style(32, bold, 40, 48, tracking: -0.5),
+      displaySmall: style(32, bold, 40, 48, tracking: -0.5),
+      headlineLarge: style(24, bold, 32, 36, tracking: -0.3),
+      headlineMedium: style(24, bold, 32, 36, tracking: -0.3),
+      headlineSmall: style(20, bold, 28, 32, tracking: -0.2),
+      titleLarge: style(20, semi, 28, 32, tracking: -0.2),
+      titleMedium: style(16, semi, 24, 24),
+      titleSmall: style(14, semi, 20, 24),
+      bodyLarge: style(16, medium, 24, 28),
+      bodyMedium: style(14, medium, 20, 24, color: second),
+      bodySmall: style(12, medium, 16, 20, color: quiet),
+      labelLarge: style(14, semi, 20, 20),
+      labelMedium: style(14, semi, 20, 20, color: second),
+      labelSmall: style(12, medium, 16, 20, color: quiet),
     );
   }
 

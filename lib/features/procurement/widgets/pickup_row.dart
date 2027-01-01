@@ -171,7 +171,7 @@ class CalendarLeaf extends StatelessWidget {
           decoration: ShapeDecoration(
             color: AppColors.surfaceCard,
             shape: AppTheme.shape(
-              12,
+              AppSpacing.radiusSm,
               side: const BorderSide(color: AppColors.hairline),
             ),
           ),
@@ -180,7 +180,7 @@ class CalendarLeaf extends StatelessWidget {
               ColoredBox(
                 color: top,
                 child: SizedBox(
-                  height: 18,
+                  height: 16,
                   width: double.infinity,
                   child: Center(
                     child: FittedBox(

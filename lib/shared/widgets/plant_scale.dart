@@ -116,7 +116,6 @@ class _Plant extends StatelessWidget {
                       child: Text(
                         name,
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                              fontSize: 14,
                               color: selected
                                   ? AppColors.ink
                                   : AppColors.textSecondary,

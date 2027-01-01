@@ -23,7 +23,7 @@ class WelcomeWord extends StatelessWidget {
         word,
         maxLines: 1,
         textScaler: big ? TextScaler.noScaling : null,
-        style: AppTypography.greeting.copyWith(fontSize: big ? 60 : 36),
+        style: AppTypography.greeting.copyWith(fontSize: big ? 56 : 32),
       ),
     );
     return Semantics(

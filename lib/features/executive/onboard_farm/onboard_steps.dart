@@ -389,7 +389,7 @@ class _LandCard extends StatelessWidget {
             padding: const EdgeInsets.only(top: AppSpacing.sm),
             child: Text(
               error!,
-              style: text.bodySmall?.copyWith(color: AppColors.error),
+              style: text.bodyMedium?.copyWith(color: AppColors.error),
             ),
           ),
       ],

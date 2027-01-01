@@ -45,7 +45,7 @@ class ChoiceGroup<T> extends StatelessWidget {
           if (error != null)
             Text(
               error!,
-              style: text.bodySmall?.copyWith(color: AppColors.error),
+              style: text.bodyMedium?.copyWith(color: AppColors.error),
             ),
         ],
       ),

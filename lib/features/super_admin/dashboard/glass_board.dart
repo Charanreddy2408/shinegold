@@ -175,8 +175,7 @@ class _Cell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final number =
-        (big ? text.displaySmall : text.headlineSmall)!.copyWith(height: 1.2);
+    final number = (big ? text.displaySmall : text.headlineSmall)!;
     return _Pane(
       reading: reading,
       child: Column(
@@ -220,7 +219,7 @@ class _Cell extends StatelessWidget {
           // Shrinks a little before it would break a long Kannada word.
           BalancedText(
             reading.label,
-            style: text.labelMedium?.copyWith(height: 1.35),
+            style: text.labelMedium,
           ),
         ],
       ),
@@ -248,10 +247,10 @@ class _Line extends StatelessWidget {
             Expanded(
               child: Text(
                 reading.label,
-                style: text.labelMedium?.copyWith(height: 1.25),
+                style: text.labelMedium,
               ),
             ),
-            _Number(reading, text.headlineSmall?.copyWith(height: 1.2)),
+            _Number(reading, text.headlineSmall),
           ],
         ),
       ),

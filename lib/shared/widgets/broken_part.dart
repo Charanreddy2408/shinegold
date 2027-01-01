@@ -22,8 +22,8 @@ class BrokenPart extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontFamily: 'Anek',
-                  fontSize: 15,
-                  height: 1.4,
+                  fontSize: 14,
+                  height: 20 / 14,
                   fontWeight: FontWeight.w500,
                   color: AppColors.ink,
                   decoration: TextDecoration.none,

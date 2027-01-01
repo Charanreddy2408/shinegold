@@ -80,7 +80,7 @@ class _Row extends StatelessWidget {
       lookupAppLocalizations(locale).welcome,
       locale: locale,
       maxLines: 1,
-      style: AppTypography.greeting.copyWith(fontSize: 28),
+      style: AppTypography.greeting.copyWith(fontSize: 24),
     );
     return Semantics(
       button: true,

@@ -73,8 +73,8 @@ class SkyTabs<T> extends StatelessWidget {
                             strutStyle: const StrutStyle(
                               fontFamily: AppTypography.family,
                               leadingDistribution: TextLeadingDistribution.even,
-                              fontSize: 15,
-                              height: 1.5,
+                              fontSize: 14,
+                              height: 24 / 14,
                               forceStrutHeight: true,
                             ),
                             style: text.labelLarge?.copyWith(
