@@ -53,6 +53,31 @@ first, and turns round from wherever it is. Used in the navigation, `SkyTabs`,
 - What is finished is kept as a picture (`Freeze`), so only what moves is drawn.
 - Reduced motion: the finished picture, no movement.
 
+### The motion kit (`lib/shared/motion`)
+
+Motion comes before drawings: when a page needs life, move what is already
+there. Springs (`AppSprings`), because a spring can be caught and turned round
+half way.
+
+- `SlideToConfirm`: for what cannot be taken back (money arrived, order
+  delivered). The gold follows the finger, a flick is enough, then the tick is
+  drawn. With a screen reader it is a button. One on a page, at its foot.
+- `CardDeck`: what waits for somebody, as a pile to flick through. Only with
+  real work in it, never as decoration.
+- `RollingNumber`: a sum that changes while somebody looks at it. Not for
+  numbers that only load.
+- `Rise`: the first six parts of a page come in once, 40 ms apart. Never again
+  when scrolling back.
+- `Unroll`: the new bill comes out like paper. Once, when it is new.
+- `DrawnCheck`, `Springy`: the pieces the others are made of.
+
+Not allowed: movement that somebody has to wait for, two things that call for
+the eye at once, movement on a list that is scrolled. Reduced motion puts
+everything in its place at once.
+
+Spring values and the ideas for the deck, the slide and the rolling digits come
+from beUI (beui.dev, MIT licence). The code is our own.
+
 ## Waiting and mistakes
 
 - Saved data first, fresh data after (`SavedNotifier`). Skeletons for a page,

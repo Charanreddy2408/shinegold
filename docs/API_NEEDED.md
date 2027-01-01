@@ -13,7 +13,8 @@ Nothing here breaks a phone that has not been updated.
 | 1 | [Farmer sign-in with a password](#1-farmer-sign-in) | A 10-digit number with a 6-digit password still works, because the app also sends the old fields. A farmer ID, or any longer password, does not |
 | 2 | [Procurement](#2-procurement) | The page says "Procurement is not switched on yet" |
 | 3 | [App settings and closing for work](#3-app-settings-and-closing-for-work) | The app never asks for an update and has no maintenance page |
-| 4 | [Smaller things](#4-smaller-things) | Written with each one |
+| 4 | [Orders and payments for staff](#4-orders-and-payments-for-staff) | The pages work with today's routes. The parts below stay hidden |
+| 5 | [Smaller things](#5-smaller-things) | Written with each one |
 
 ---
 
@@ -399,7 +400,41 @@ Exists. It must answer without a login and stay fast. The app asks it after a fa
 
 ---
 
-## 4. Smaller things
+## 4. Orders and payments for staff
+
+The staff pages for orders, payments, products, buyback, test reports, photos and videos use the routes that are already on the branch `farmer-app`. All of them were tried from the app's own code against that branch and a local database on 1 January 2027. Nothing has to change in them.
+
+Three reads are missing.
+
+### 4.1 `GET /farms/{farm_id}/farmer-balance`
+
+Who: an admin, or an executive who may see the farm. It is what the farmer reads at `GET /farmer/balance`, for the farmer of this farm, over all of their farms.
+
+```json
+{
+  "billed_paise": 1870000,
+  "paid_paise": 1472000,
+  "under_review_paise": 150000,
+  "points": 250,
+  "points_value_paise": 25000
+}
+```
+
+`points_value_paise` is what all the points together take off an order: `points` times `POINT_VALUE_PAISE`, and 0 while points cannot be used.
+
+The app uses it for the line "Suresh still owes ₹3,980" and for "Use 250 points" on a new order. Until it is there both stay away, so staff cannot use a farmer's points.
+
+### 4.2 `GET /payments` for executives
+
+Today it is for admins only. An executive should get the payments they wrote down themselves, in the same shape, with `status` and `reject_reason`. Otherwise they never learn that the office did not find the money. The app does not show such a page yet; it is added when the route is there.
+
+### 4.3 `GET /farms/{farm_id}/reports` for staff
+
+The soil and water reports of a farm, newest first, as the farmer gets them. Staff can send a report today but cannot see earlier ones. The app adds the list when the route is there.
+
+---
+
+## 5. Smaller things
 
 | What | Why |
 |---|---|
@@ -412,7 +447,7 @@ Exists. It must answer without a login and stay fast. The app asks it after a fa
 
 ---
 
-## 5. Questions for Shine Gold
+## 6. Questions for Shine Gold
 
 1. Which crops are bought by grade, and what are today's rates for A, B and C?
 2. Does an executive decide the grade alone, or does the store check it?
