@@ -295,7 +295,7 @@
   "passwordRequired": "Password is required",
   "passwordMustBe6Chars": "Password must be at least 6 characters",
   "executiveCreated": "Executive created successfully",
-  "searchByNameIdMobile": "Search by name, ID, or mobile...",
+  "searchByNameIdMobile": "Search name, ID or mobile",
   "noExecutives": "No executives",
   "noMatches": "No matches",
   "addFirstExecutive": "Add your first field executive",

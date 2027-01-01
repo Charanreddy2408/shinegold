@@ -708,7 +708,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get executiveCreated => 'Executive created successfully';
 
   @override
-  String get searchByNameIdMobile => 'Search by name, ID, or mobile...';
+  String get searchByNameIdMobile => 'Search name, ID or mobile';
 
   @override
   String get noExecutives => 'No executives';

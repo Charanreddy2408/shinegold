@@ -711,7 +711,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get executiveCreated => 'ఎగ్జిక్యూటివ్ విజయవంతంగా సృష్టించబడింది';
 
   @override
-  String get searchByNameIdMobile => 'పేరు, ID లేదా మొబైల్ ద్వారా వెతకండి...';
+  String get searchByNameIdMobile => 'పేరు, ID, మొబైల్ వెతకండి';
 
   @override
   String get noExecutives => 'ఎగ్జిక్యూటివ్‌లు లేరు';

@@ -1411,7 +1411,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchByNameIdMobile.
   ///
   /// In en, this message translates to:
-  /// **'Search by name, ID, or mobile...'**
+  /// **'Search name, ID or mobile'**
   String get searchByNameIdMobile;
 
   /// No description provided for @noExecutives.

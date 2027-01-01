@@ -709,7 +709,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get executiveCreated => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಯಶಸ್ವಿಯಾಗಿ ರಚಿಸಲಾಗಿದೆ';
 
   @override
-  String get searchByNameIdMobile => 'ಹೆಸರು, ID ಅಥವಾ ಮೊಬೈಲ್ ಮೂಲಕ ಹುಡುಕಿ...';
+  String get searchByNameIdMobile => 'ಹೆಸರು, ID, ಮೊಬೈಲ್ ಹುಡುಕಿ';
 
   @override
   String get noExecutives => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್‌ಗಳಿಲ್ಲ';

@@ -218,7 +218,7 @@
   "passwordRequired": "పాస్‌వర్డ్ అవసరం",
   "passwordMustBe6Chars": "పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి",
   "executiveCreated": "ఎగ్జిక్యూటివ్ విజయవంతంగా సృష్టించబడింది",
-  "searchByNameIdMobile": "పేరు, ID లేదా మొబైల్ ద్వారా వెతకండి...",
+  "searchByNameIdMobile": "పేరు, ID, మొబైల్ వెతకండి",
   "noExecutives": "ఎగ్జిక్యూటివ్‌లు లేరు",
   "noMatches": "సరిపోలికలు లేవు",
   "addFirstExecutive": "మీ మొదటి ఫీల్డ్ ఎగ్జిక్యూటివ్‌ను జోడించండి",
