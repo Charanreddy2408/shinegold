@@ -49,21 +49,16 @@ enum TrendSpan {
       : DateTime(start.year, start.month + 1, 0);
 }
 
-/// What was added in the week or month that begins on [start].
-typedef TrendPoint = ({DateTime start, DashboardStats added});
-
-/// The company's growth, counted by the server week by week or month by month.
-final adminTrendProvider = StateNotifierProvider.family<
-    SavedNotifier<List<TrendPoint>>, Saved<List<TrendPoint>>, TrendSpan>(
-  (ref, span) => savedNotifier(
+/// What was added since Monday, for the whole company.
+final SavedProvider<DashboardStats> adminWeekProvider = StateNotifierProvider(
+  (ref) => savedNotifier(
     ref,
-    (_) => Future.wait([
-      for (final start in span.starts(DateTime.now()))
-        ref
-            .read(dashboardRepositoryProvider)
-            .getStats(from: start, to: span.lastDay(start))
-            .then((added) => (start: start, added: added)),
-    ]),
+    (_) {
+      final start = TrendSpan.weeks.starts(DateTime.now()).last;
+      return ref
+          .read(dashboardRepositoryProvider)
+          .getStats(from: start, to: TrendSpan.weeks.lastDay(start));
+    },
   ),
 );
 

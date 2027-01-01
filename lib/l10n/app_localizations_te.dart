@@ -1235,17 +1235,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get inNumbers => 'సంఖ్యల్లో';
 
   @override
-  String weeksCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count వారాలు',
-      one: '1 వారం',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String monthsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1255,17 +1244,6 @@ class AppLocalizationsTe extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String weekFrom(String date) {
-    return '$date నుండి వారం';
-  }
-
-  @override
-  String get thisWeek => 'ఈ వారం';
-
-  @override
-  String get thisMonth => 'ఈ నెల';
 
   @override
   String get farmsRightNow => 'ఇప్పుడు ఫారమ్‌ల స్థితి';
@@ -3676,4 +3654,9 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get welcome => 'స్వాగతం';
+
+  @override
+  String newThisWeek(int count) {
+    return '+$count ఈ వారం';
+  }
 }

@@ -2320,35 +2320,11 @@ abstract class AppLocalizations {
   /// **'In numbers'**
   String get inNumbers;
 
-  /// No description provided for @weeksCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{1 week} other{{count} weeks}}'**
-  String weeksCount(int count);
-
   /// No description provided for @monthsCount.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{1 month} other{{count} months}}'**
   String monthsCount(int count);
-
-  /// No description provided for @weekFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'Week from {date}'**
-  String weekFrom(String date);
-
-  /// No description provided for @thisWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'This week'**
-  String get thisWeek;
-
-  /// No description provided for @thisMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'This month'**
-  String get thisMonth;
 
   /// No description provided for @farmsRightNow.
   ///
@@ -6149,6 +6125,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Welcome'**
   String get welcome;
+
+  /// No description provided for @newThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} this week'**
+  String newThisWeek(int count);
 }
 
 class _AppLocalizationsDelegate

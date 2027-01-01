@@ -551,14 +551,6 @@
   "waitingForApproval": "Waiting for your approval",
   "needsYou": "Needs you",
   "inNumbers": "In numbers",
-  "weeksCount": "{count, plural, one{1 week} other{{count} weeks}}",
-  "@weeksCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "monthsCount": "{count, plural, one{1 month} other{{count} months}}",
   "@monthsCount": {
     "placeholders": {
@@ -567,16 +559,6 @@
       }
     }
   },
-  "weekFrom": "Week from {date}",
-  "@weekFrom": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "thisWeek": "This week",
-  "thisMonth": "This month",
   "farmsRightNow": "Farms right now",
   "harvestsAhead": "Harvests ahead",
   "landByCrop": "Land by crop",
@@ -2135,5 +2117,13 @@
       }
     }
   },
-  "welcome": "Welcome"
+  "welcome": "Welcome",
+  "newThisWeek": "+{count} this week",
+  "@newThisWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

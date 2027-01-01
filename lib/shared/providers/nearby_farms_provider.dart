@@ -13,7 +13,7 @@ import 'location_provider.dart';
 class NearbyFarms {
   const NearbyFarms({
     this.farms = const [],
-    this.closestKm,
+    this.closest,
     this.hasPlace = false,
     this.fromHome = false,
   });
@@ -41,7 +41,7 @@ class NearbyFarms {
     ]..sort((a, b) => a.distanceKm!.compareTo(b.distanceKm!));
     return NearbyFarms(
       farms: placed.where((f) => f.distanceKm! <= radiusKm).toList(),
-      closestKm: placed.firstOrNull?.distanceKm,
+      closest: placed.firstOrNull,
       hasPlace: true,
     );
   }
@@ -49,7 +49,9 @@ class NearbyFarms {
   final List<Farm> farms;
 
   /// The nearest farm, even when it is outside [radiusKm].
-  final double? closestKm;
+  final Farm? closest;
+
+  double? get closestKm => closest?.distanceKm;
 
   /// False when there is neither a position nor a home to measure from.
   final bool hasPlace;
@@ -71,7 +73,7 @@ final nearbyFarmsProvider = Provider<NearbyFarms>((ref) {
   );
   return NearbyFarms(
     farms: near.farms,
-    closestKm: near.closestKm,
+    closest: near.closest,
     hasPlace: near.hasPlace,
     fromHome: near.hasPlace && position == null,
   );

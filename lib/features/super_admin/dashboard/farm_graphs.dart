@@ -116,6 +116,8 @@ class HarvestsAheadCard extends StatelessWidget {
             !farm.harvestDate.toLocal().isBefore(now))
           farm.harvestDate.toLocal(),
     ];
+    final last = DateTime(now.year, now.month + _months);
+    if (!ahead.any((d) => d.isBefore(last))) return const SizedBox.shrink();
     return ChartCard(
       title: l10n.harvestsAhead,
       subtitle: l10n.monthsCount(_months),
@@ -179,7 +181,7 @@ class CropLandCard extends StatelessWidget {
 }
 
 /// What the last visits said about the plants. A farm nobody has reported on is
-/// counted as that, never as healthy.
+/// counted as that, never as healthy. Left out until there is a first report.
 class FarmHealthCard extends StatelessWidget {
   const FarmHealthCard(this.farms, {super.key});
 
@@ -187,6 +189,9 @@ class FarmHealthCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (farms.every((f) => f.healthStatus == null)) {
+      return const SizedBox.shrink();
+    }
     final l10n = context.l10n;
     ChartPart part(FarmHealthStatus? health, String label, Color color) =>
         ChartPart(

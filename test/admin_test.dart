@@ -22,6 +22,7 @@ import 'package:shine_gold/data/repositories/executive_repository.dart';
 import 'package:shine_gold/data/repositories/farm_repository.dart';
 import 'package:shine_gold/features/executive/farm_detail/farm_detail_screen.dart';
 import 'package:shine_gold/features/super_admin/dashboard/admin_dashboard_screen.dart';
+import 'package:shine_gold/features/super_admin/dashboard/glass_board.dart';
 import 'package:shine_gold/features/super_admin/executives/admin_executive_profile_screen.dart';
 import 'package:shine_gold/features/super_admin/farmers/farmers_screen.dart';
 import 'package:shine_gold/features/super_admin/harvests/harvests_screen.dart';
@@ -36,7 +37,6 @@ import 'package:shine_gold/shared/providers/saved_data.dart';
 import 'package:shine_gold/shared/utils/farm_filters.dart';
 import 'package:shine_gold/shared/utils/india_map.dart';
 import 'package:shine_gold/shared/utils/location_coords.dart';
-import 'package:shine_gold/shared/widgets/stat_tile.dart';
 
 final _now = DateTime.now();
 
@@ -197,6 +197,16 @@ void main() {
             ),
           ),
           nearbyFarmsProvider.overrideWithValue(const NearbyFarms()),
+          adminWeekProvider.overrideWith(
+            (_) => saved(
+              () => const DashboardStats(
+                totalFarms: 0,
+                farmersOnboarded: 0,
+                totalExecutives: 0,
+                totalVisits: 4,
+              ),
+            ),
+          ),
           ...overrides,
         ],
         child: MaterialApp(
@@ -221,16 +231,69 @@ void main() {
       ];
       await pump(tester, const AdminDashboardScreen());
 
-      double tile(String label) => tester
-          .widget<StatTile>(
-            find.byWidgetPredicate((w) => w is StatTile && w.label == label),
-          )
-          .value;
+      final board = tester.widget<GlassBoard>(find.byType(GlassBoard));
+      double? tile(String label) =>
+          [...board.main, ...board.company, ...board.ahead]
+              .singleWhere((reading) => reading.label == label)
+              .value;
       expect(tile('Farms'), 3);
       expect(tile('Farms to visit'), 1);
       expect(tile('Total acres'), 7.5);
       expect(find.text('1 farm has no executive'), findsOneWidget);
       expect(find.textContaining('needs a new password'), findsNothing);
+    });
+
+    testWidgets('has no number for what it could not load', (tester) async {
+      farms = [_farm('1')];
+      await pump(
+        tester,
+        const AdminDashboardScreen(),
+        overrides: [
+          adminStatsProvider.overrideWith(
+            (_) => SavedNotifier<DashboardStats>(
+              SavedReplies(folder: () async => null),
+              () async => throw Exception('No signal'),
+            ),
+          ),
+        ],
+      );
+      final board = tester.widget<GlassBoard>(find.byType(GlassBoard));
+      expect(board.main.first.value, isNull);
+      expect(find.text('–'), findsNWidgets(3));
+    });
+
+    testWidgets('always shows the farms around you', (tester) async {
+      farms = [_farm('1')];
+      Future<void> show(NearbyFarms near) => pump(
+            tester,
+            const AdminDashboardScreen(),
+            overrides: [nearbyFarmsProvider.overrideWithValue(near)],
+          );
+
+      await show(const NearbyFarms());
+      expect(find.text('Farms near you'), findsOneWidget);
+      expect(find.text('Turn on'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox());
+      final far = _farm('far').copyWith(distanceKm: 227.94);
+      await show(NearbyFarms(closest: far, hasPlace: true));
+      expect(
+        find.text('No farms within 25 km. Closest farm is 227.9 km away.'),
+        findsOneWidget,
+      );
+      expect(find.text('227.9 km'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox());
+      final close = [
+        for (var i = 1; i < 6; i++)
+          _farm('n$i').copyWith(distanceKm: i.toDouble()),
+      ];
+      await show(
+        NearbyFarms(farms: close, closest: close.first, hasPlace: true),
+      );
+      expect(find.text('3.0 km'), findsOneWidget);
+      expect(find.text('4.0 km'), findsNothing);
+      expect(find.text('Show all 5'), findsOneWidget);
     });
 
     testWidgets('asks for nothing when nothing is waiting', (tester) async {

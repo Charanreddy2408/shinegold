@@ -33,10 +33,24 @@ first, and turns round from wherever it is. Used in the navigation, `SkyTabs`,
 `ChoiceRow` and farmer/staff. A choice that matters less gets the white pill
 (`quiet`). Answers that stand on their own turn gold in place (`ShineChoice`).
 
+## Glass (`GlassPanel`)
+
+The admin's home opens on one pane of frosted glass with every number the
+company counts (`GlassBoard`): two big, three for the company, two for what is
+coming up. The sky and the hills are really blurred behind it, so one pane on a
+page and never in a list. Words on the sheet stay on solid cards.
+
+- The hills rise behind the glass (`AppBackground.hero(hillsBehind:)`).
+- A number that is not known yet is a dash, never 0.
+- No graph on top: graphs stand further down, and only when they have
+  something to say.
+
 ## Shape and space
 
 - Smooth corners everywhere through `AppTheme.shape`. Sheet 28, cards 20,
   buttons and fields 16. Radii shrink inwards.
+- Readings are small: `StatTile` is about 80 high, icon and number on one line.
+  A phone shows the whole set without scrolling.
 - Steps of 4, sides 16. Cards lift with a soft green shadow, never a hard line.
 - Everything that can be tapped is at least 48 high, whatever its icon.
 - Numbers use tabular figures. Headlines are balanced over two lines.
@@ -123,5 +137,5 @@ the top left. No stock illustrations, no emoji.
 - Page: `AppBackground` with `PageHeader`. Pages that open on one big thing:
   `AppBackground.hero`. Own page: `ProfilePage`. Before sign-in: `EntryScene`.
 - Lists `RowGroup`, settings `SettingRow`, readings `StatTile`, graphs in
-  `charts.dart` and `trend_chart.dart`. Graphs show real data only.
+  `charts.dart`. Graphs show real data only.
 - Check in Telugu and Kannada at 360x640 with large text.

@@ -68,12 +68,20 @@ class OnSky extends StatelessWidget {
 /// Hills under [child], never behind its words, running on behind the round corners of
 /// the page that starts there.
 class OverHills extends StatelessWidget {
-  const OverHills({super.key, required this.child, this.height = 40});
+  const OverHills({
+    super.key,
+    required this.child,
+    this.height = 40,
+    this.behind = 0,
+  });
 
   final Widget child;
 
-  /// How far up the hills reach.
+  /// How far up the hills reach below [child].
   final double height;
+
+  /// How much further they rise behind [child]. Only for a child on glass.
+  final double behind;
 
   @override
   Widget build(BuildContext context) => Stack(
@@ -83,7 +91,7 @@ class OverHills extends StatelessWidget {
             left: 0,
             right: 0,
             bottom: -AppSpacing.radiusXl,
-            height: height + AppSpacing.radiusXl,
+            height: height + behind + AppSpacing.radiusXl,
             child: const RepaintBoundary(
               child: CustomPaint(painter: _HillPainter()),
             ),

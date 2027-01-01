@@ -1231,17 +1231,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inNumbers => 'In numbers';
 
   @override
-  String weeksCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count weeks',
-      one: '1 week',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String monthsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1251,17 +1240,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String weekFrom(String date) {
-    return 'Week from $date';
-  }
-
-  @override
-  String get thisWeek => 'This week';
-
-  @override
-  String get thisMonth => 'This month';
 
   @override
   String get farmsRightNow => 'Farms right now';
@@ -3672,4 +3650,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcome => 'Welcome';
+
+  @override
+  String newThisWeek(int count) {
+    return '+$count this week';
+  }
 }

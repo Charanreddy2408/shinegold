@@ -14,7 +14,6 @@ import '../../../data/models/farm.dart';
 import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/farm_data.dart';
-import '../../../shared/providers/nearby_farms_provider.dart';
 import '../../../shared/providers/procurement_data.dart';
 import '../../../shared/providers/store_data.dart';
 import '../../../shared/utils/acres_format.dart';
@@ -33,16 +32,15 @@ import '../../../shared/widgets/sky_field.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
-import '../../../shared/widgets/stat_tile.dart';
 import '../../../shared/widgets/user_avatar.dart';
 import '../executives/admin_executive_profile_screen.dart';
 import '../farmers/farmers_screen.dart';
 import '../farms/farms_by_state_screen.dart';
 import '../farms/india_farm_map.dart';
-import '../nearby/admin_nearby_farms_screen.dart';
+import '../nearby/nearby_card.dart';
 import '../password_reset/admin_password_reset_screen.dart';
 import 'farm_graphs.dart';
-import 'growth_hero.dart';
+import 'glass_board.dart';
 
 /// The company at a glance. Every number here is counted, none is a guess.
 class AdminDashboardScreen extends ConsumerStatefulWidget {
@@ -63,6 +61,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       if (!mounted) return;
       unawaited(ref.read(farmsProvider.notifier).ensure());
       unawaited(ref.read(adminStatsProvider.notifier).ensure());
+      unawaited(ref.read(adminWeekProvider.notifier).ensure());
       unawaited(ref.read(teamProvider.notifier).ensure());
       unawaited(ref.read(passwordResetsProvider.notifier).ensure());
       unawaited(ref.read(pickupsProvider.notifier).ensure());
@@ -77,9 +76,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         ref.read(passwordResetsProvider.notifier).refresh(),
         ref.read(pickupsProvider.notifier).refresh(),
         ref.read(staffPaymentsProvider.notifier).refresh(),
-        for (final span in TrendSpan.values)
-          if (ref.read(adminTrendProvider(span).notifier).hasStarted)
-            ref.read(adminTrendProvider(span).notifier).refresh(),
+        ref.read(adminWeekProvider.notifier).refresh(),
       ]);
 
   void _open(Widget page) =>
@@ -113,7 +110,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     if (all == null) {
       return AppBackground.hero(
         header: header,
-        hero: const GrowthHero(),
+        hero: _board(all),
+        hillsBehind: 110,
         onRefresh: _refresh,
         maxWidth: 1120,
         sheet: const [_Skeleton()],
@@ -121,14 +119,15 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     }
     return AppBackground.hero(
       header: header,
-      hero: const GrowthHero(),
+      hero: _board(all),
+        hillsBehind: 110,
       onRefresh: _refresh,
       maxWidth: 1120,
       sheet: [
         SavedNotice(saved: farms, onRetry: _refresh),
-        _tiles(all),
+        if (all.isNotEmpty) const NearbyCard(),
         ..._needsYou(all),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.xs),
         if (all.isEmpty)
           _firstFarm()
         else
@@ -144,58 +143,68 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               _team(),
             ],
           ),
-        ..._nearby(),
       ],
     );
   }
 
   /// Everything the company counts, each number opening its own list.
-  Widget _tiles(List<Farm> farms) {
+  Widget _board(List<Farm>? farms) {
     final l10n = context.l10n;
     final stats = ref.watch(adminStatsProvider).data;
-    final acres = farms.fold<double>(0, (sum, f) => sum + f.totalAcres);
+    final week = ref.watch(adminWeekProvider).data;
     final now = DateTime.now();
-    double count(bool Function(Farm farm) test) =>
-        farms.where(test).length.toDouble();
-    return StatGrid(
-      children: [
-        StatTile(
-          icon: Icons.eco_rounded,
-          label: l10n.navFarms,
-          value: farms.length.toDouble(),
-          color: AppColors.chart1,
-          onTap: () => _openFarms(QuickFarmFilter.all),
+    double? count(bool Function(Farm farm) test) =>
+        farms?.where(test).length.toDouble();
+    return GlassBoard(
+      main: [
+        Reading(
+          icon: Icons.fact_check_rounded,
+          label: l10n.finishedVisits,
+          value: stats?.totalVisits.toDouble(),
+          thisWeek: week?.totalVisits ?? 0,
+          color: AppColors.chart5,
         ),
-        StatTile(
+        Reading(
           icon: Icons.landscape_rounded,
           label: l10n.totalAcres,
-          value: acres,
+          value: farms?.fold<double>(0, (sum, f) => sum + f.totalAcres),
           write: formatAcres,
           color: AppColors.chart2,
           onTap: () => _open(const FarmsByStateScreen()),
         ),
-        StatTile(
+      ],
+      company: [
+        Reading(
+          icon: Icons.eco_rounded,
+          label: l10n.navFarms,
+          value: farms?.length.toDouble(),
+          color: AppColors.chart1,
+          onTap: () => _openFarms(QuickFarmFilter.all),
+        ),
+        Reading(
           icon: Icons.agriculture_rounded,
           label: l10n.farmers,
-          value: (stats?.farmersOnboarded ?? 0).toDouble(),
+          value: stats?.farmersOnboarded.toDouble(),
           color: AppColors.chart4,
           onTap: () => _open(const FarmersScreen()),
         ),
-        StatTile(
+        Reading(
           icon: Icons.badge_rounded,
           label: l10n.executives,
-          value: (stats?.totalExecutives ?? 0).toDouble(),
+          value: stats?.totalExecutives.toDouble(),
           color: AppColors.chart3,
           onTap: () => _switchTab(2),
         ),
-        StatTile(
+      ],
+      ahead: [
+        Reading(
           icon: Icons.directions_walk_rounded,
           label: l10n.farmsToVisit,
           value: count((f) => f.needsVisit),
           color: AppColors.chart5,
           onTap: () => _openFarms(QuickFarmFilter.toVisit),
         ),
-        StatTile(
+        Reading(
           icon: Icons.event_available_rounded,
           label: l10n.harvestSoon,
           value: count((f) => harvestIsSoon(f, now)),
@@ -272,40 +281,6 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               title: l10n.farmsWithoutExecutive(alone),
               line: l10n.tapToAssign,
               onTap: () => _openFarms(QuickFarmFilter.unassigned),
-            ),
-        ],
-      ),
-    ];
-  }
-
-  List<Widget> _nearby() {
-    final l10n = context.l10n;
-    final near = ref.watch(nearbyFarmsProvider);
-    if (near.farms.isEmpty) return const [];
-    return [
-      SectionHeader(
-        title: l10n.nearbyFarms,
-        subtitle: near.fromHome ? l10n.measuredFromHome : null,
-        trailing: near.farms.length > _shown
-            ? TextButton(
-                onPressed: () => _open(const AdminNearbyFarmsScreen()),
-                child: Text(l10n.seeAll),
-              )
-            : null,
-      ),
-      RowGroup(
-        children: [
-          for (final farm in near.farms.take(_shown))
-            FarmRow(
-              id: farm.id,
-              name: farm.name,
-              farm: farm,
-              line: farm.crop,
-              trailing: l10n.kmShort(farm.distanceKm!.toStringAsFixed(1)),
-              onTouch: () => preloadFarm(ref, farm.id),
-              onTap: () => unawaited(
-                context.push(AppRoutes.farmDetail.replaceFirst(':id', farm.id)),
-              ),
             ),
         ],
       ),
@@ -418,15 +393,15 @@ class _Skeleton extends StatelessWidget {
   Widget build(BuildContext context) => ShineShimmer(
         child: Column(
           children: [
-            StatGrid(
-              children: [
-                for (var i = 0; i < 6; i++)
-                  const SkeletonBone(height: 152, radius: AppSpacing.radiusLg),
-              ],
-            ),
             const Padding(
-              padding: EdgeInsets.all(AppSpacing.lg),
-              child: SkeletonBone(height: 240, radius: AppSpacing.radiusLg),
+              padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+              child: Column(
+                spacing: AppSpacing.md,
+                children: [
+                  SkeletonBone(height: 216, radius: AppSpacing.radiusLg),
+                  SkeletonBone(height: 168, radius: AppSpacing.radiusLg),
+                ],
+              ),
             ),
           ],
         ),
