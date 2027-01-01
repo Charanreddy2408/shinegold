@@ -40,7 +40,6 @@
   "navTeam": "టీమ్",
   "navHarvests": "పంటలు",
   "navMore": "మరిన్ని",
-  "signInToShineGold": "షైన్ గోల్డ్‌లో సైన్ ఇన్ చేయండి",
   "signIn": "సైన్ ఇన్",
   "useEmployeeCredentials": "మీ ఆఫీసు ఇచ్చిన ఉద్యోగి ID వాడండి.",
   "employeeId": "ఉద్యోగి ID",
@@ -1007,5 +1006,6 @@
   "takeAway": "తీసేయండి",
   "takeAwayHelp": "రైతులకు ఇక కనిపించదు. తిరిగి తీసుకురాలేరు.",
   "takenAway": "రైతులకు ఇక కనిపించదు",
-  "packsInOrder": "{count, plural, one{1 ప్యాక్} other{{count} ప్యాక్‌లు}}"
+  "packsInOrder": "{count, plural, one{1 ప్యాక్} other{{count} ప్యాక్‌లు}}",
+  "welcome": "స్వాగతం"
 }

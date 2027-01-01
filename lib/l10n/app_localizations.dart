@@ -340,12 +340,6 @@ abstract class AppLocalizations {
   /// **'More'**
   String get navMore;
 
-  /// No description provided for @signInToShineGold.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in to Shine Gold'**
-  String get signInToShineGold;
-
   /// No description provided for @signIn.
   ///
   /// In en, this message translates to:
@@ -6149,6 +6143,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 pack} other{{count} packs}}'**
   String packsInOrder(int count);
+
+  /// No description provided for @welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get welcome;
 }
 
 class _AppLocalizationsDelegate

@@ -8,6 +8,7 @@ import '../../shared/widgets/balanced_text.dart';
 import '../../shared/widgets/meadow.dart';
 import '../../shared/widgets/shine_logo.dart';
 import '../../shared/widgets/sky_field.dart';
+import 'welcome_word.dart';
 
 /// The pages before the app itself: the meadow with the logo in the sun, and
 /// the form on a sheet in front of it. On a wide screen they stand side by
@@ -18,7 +19,7 @@ import '../../shared/widgets/sky_field.dart';
 class EntryScene extends StatelessWidget {
   const EntryScene({
     super.key,
-    required this.title,
+    this.title,
     this.below,
     required this.child,
     this.bottom,
@@ -26,7 +27,8 @@ class EntryScene extends StatelessWidget {
 
   static const double _wide = 900;
 
-  final String title;
+  /// Without one the page greets.
+  final String? title;
 
   /// Under the title, still on the sky. Put away while somebody types.
   final Widget? below;
@@ -81,7 +83,8 @@ class EntryScene extends StatelessWidget {
         child: Column(
           children: [
             const Hero(tag: ShineLogo, child: ShineLogo(size: 136)),
-            const SizedBox(height: AppSpacing.md),
+            // The greeting has its own air above the letters.
+            SizedBox(height: title == null ? 0 : AppSpacing.md),
             _Title(title, big: true),
             if (below != null) ...[
               const SizedBox(height: AppSpacing.xs),
@@ -164,11 +167,18 @@ class EntryScene extends StatelessWidget {
 class _Title extends StatelessWidget {
   const _Title(this.title, {this.big = false});
 
-  final String title;
+  final String? title;
   final bool big;
 
   @override
   Widget build(BuildContext context) {
+    final title = this.title;
+    if (title == null) {
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: big ? AppSpacing.xl : 0),
+        child: WelcomeWord(big: big),
+      );
+    }
     final text = Theme.of(context).textTheme;
     final words = BalancedText(
       title,

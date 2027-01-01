@@ -25,6 +25,10 @@ Future<void> main() async {
       const ['Anek'],
       await rootBundle.loadString('assets/fonts/OFL.txt'),
     );
+    yield LicenseEntryWithLineBreaks(
+      const ['Akaya Kanadaka', 'Akaya Telivigala'],
+      await rootBundle.loadString('assets/fonts/OFL-Akaya.txt'),
+    );
   });
   await AppStart.load();
   runApp(const ProviderScope(child: ShineGoldApp()));

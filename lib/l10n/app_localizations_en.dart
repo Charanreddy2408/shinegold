@@ -130,9 +130,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navMore => 'More';
 
   @override
-  String get signInToShineGold => 'Sign in to Shine Gold';
-
-  @override
   String get signIn => 'Sign in';
 
   @override
@@ -3672,4 +3669,7 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get welcome => 'Welcome';
 }

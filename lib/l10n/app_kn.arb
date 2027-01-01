@@ -40,7 +40,6 @@
   "navTeam": "ತಂಡ",
   "navHarvests": "ಬೆಳೆಗಳು",
   "navMore": "ಇನ್ನಷ್ಟು",
-  "signInToShineGold": "ಶೈನ್ ಗೋಲ್ಡ್‌ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ",
   "signIn": "ಸೈನ್ ಇನ್",
   "useEmployeeCredentials": "ನಿಮ್ಮ ಕಚೇರಿ ಕೊಟ್ಟ ಉದ್ಯೋಗಿ ID ಬಳಸಿ.",
   "employeeId": "ಉದ್ಯೋಗಿ ID",
@@ -1007,5 +1006,6 @@
   "takeAway": "ತೆಗೆದುಹಾಕಿ",
   "takeAwayHelp": "ರೈತರಿಗೆ ಇನ್ನು ಕಾಣುವುದಿಲ್ಲ. ಮರಳಿ ತರಲು ಆಗುವುದಿಲ್ಲ.",
   "takenAway": "ರೈತರಿಗೆ ಇನ್ನು ಕಾಣುವುದಿಲ್ಲ",
-  "packsInOrder": "{count, plural, one{1 ಪ್ಯಾಕ್} other{{count} ಪ್ಯಾಕ್‌ಗಳು}}"
+  "packsInOrder": "{count, plural, one{1 ಪ್ಯಾಕ್} other{{count} ಪ್ಯಾಕ್‌ಗಳು}}",
+  "welcome": "ಸ್ವಾಗತ"
 }

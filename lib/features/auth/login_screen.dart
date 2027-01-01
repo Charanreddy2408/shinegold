@@ -62,7 +62,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return EntryScene(
-      title: context.l10n.signInToShineGold,
       below: SkyTabs<Locale>(
         values: supportedAppLocales,
         selected: ref.watch(localeProvider),
@@ -162,6 +161,9 @@ class _WhoSwitch extends StatelessWidget {
                                           ? l10n.farmer
                                           : l10n.shineGoldStaff,
                                       textAlign: TextAlign.center,
+                                      // Keeps the icon beside two lines.
+                                      textWidthBasis:
+                                          TextWidthBasis.longestLine,
                                       style: text.labelLarge?.copyWith(
                                         color: isFarmer == farmer
                                             ? AppColors.ink

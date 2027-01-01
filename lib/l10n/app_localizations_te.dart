@@ -130,9 +130,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get navMore => 'మరిన్ని';
 
   @override
-  String get signInToShineGold => 'షైన్ గోల్డ్‌లో సైన్ ఇన్ చేయండి';
-
-  @override
   String get signIn => 'సైన్ ఇన్';
 
   @override
@@ -3676,4 +3673,7 @@ class AppLocalizationsTe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get welcome => 'స్వాగతం';
 }

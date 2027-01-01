@@ -66,9 +66,18 @@ flutter:
   assets:
     - assets/maps/india_states.json
     - assets/fonts/OFL.txt
+    - assets/fonts/OFL-Akaya.txt
   # Anek (SIL Open Font License): one family drawn for English, Telugu and
   # Kannada. Bundled so text is right offline. Subset to three weights.
   fonts:
+    # Only the letters of "Welcome" in three languages (36 kB instead of 900).
+    # For another word, cut them again from Google Fonts with pyftsubset.
+    - family: Akaya
+      fonts:
+        - asset: assets/fonts/AkayaKanadaka-Regular.ttf
+    - family: AkayaTelugu
+      fonts:
+        - asset: assets/fonts/AkayaTelivigala-Regular.ttf
     - family: Anek
       fonts:
         - asset: assets/fonts/AnekLatin-Medium.ttf

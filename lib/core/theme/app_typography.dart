@@ -62,4 +62,13 @@ class AppTypography {
   }
 
   static final TextStyle statNumber = textTheme.displayLarge!;
+
+  /// Hand-drawn letters for the greeting, and nothing else: the font holds
+  /// only the letters of that one word.
+  static const TextStyle greeting = TextStyle(
+    fontFamily: 'Akaya',
+    fontFamilyFallback: ['AkayaTelugu', ...fallback],
+    height: 1.25,
+    color: AppColors.leafDeep,
+  );
 }

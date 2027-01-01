@@ -40,7 +40,6 @@
   "navTeam": "Team",
   "navHarvests": "Harvests",
   "navMore": "More",
-  "signInToShineGold": "Sign in to Shine Gold",
   "signIn": "Sign in",
   "useEmployeeCredentials": "Use the employee ID your office gave you.",
   "employeeId": "Employee ID",
@@ -2135,5 +2134,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "welcome": "Welcome"
 }
