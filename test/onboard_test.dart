@@ -54,7 +54,7 @@ void main() {
     // Map pictures cannot be fetched in a test. Everything else must be clean.
     final report = FlutterError.onError!;
     FlutterError.onError = (details) {
-      if (!'${details.exception}'.contains('basemaps')) report(details);
+      if (!'${details.exception}'.contains('openstreetmap')) report(details);
     };
     addTearDown(() => FlutterError.onError = report);
     SharedPreferences.setMockInitialValues({});

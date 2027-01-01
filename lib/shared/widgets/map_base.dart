@@ -4,15 +4,16 @@ import 'package:flutter_map/flutter_map.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 
-/// The one background map used across the app.
+/// The one background map used across the app. OpenStreetMap asks for no key,
+/// only that the app names itself and its makers are named on the map.
 class MapTiles extends StatelessWidget {
   const MapTiles({super.key});
 
   @override
   Widget build(BuildContext context) => TileLayer(
-        urlTemplate:
-            'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-        subdomains: const ['a', 'b', 'c', 'd'],
+        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        // Closer than this the last picture is enlarged.
+        maxNativeZoom: 19,
         userAgentPackageName: 'com.shinegold.shine_gold',
       );
 }
@@ -27,7 +28,7 @@ class MapCredit extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
           child: Text(
-            '© OpenStreetMap, © CARTO',
+            '© OpenStreetMap contributors',
             textScaler: TextScaler.noScaling,
             style: Theme.of(context)
                 .textTheme
