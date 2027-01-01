@@ -134,7 +134,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final l10n = context.l10n;
     final queued = ref.watch(queuedVisitsProvider).length;
     final dashboard = ref.watch(executiveDashboardProvider).data;
-    final listed = {for (final f in today.toVisit.take(_shown)) f.id};
+    // These lie on the pile above, and the mark on top flies from there.
+    final onPile = {for (final f in today.toVisit) f.id};
     final byId = {for (final f in farms) f.id: f};
     final hasPickups = ref.watch(
       pickupsProvider.select(
@@ -159,36 +160,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ],
         ),
       ],
-      // A single one is already on its card above.
-      if (today.toVisit.length > 1) ...[
-        SectionHeader(
-          title: l10n.farmsToVisit,
-          trailing: today.toVisit.length > _shown
-              ? TextButton(
-                  onPressed: () => switchExecutiveTab(ref, 1),
-                  child: Text(l10n.seeAll),
-                )
-              : null,
-        ),
-        RowGroup(
-          children: [
-            for (final farm in today.toVisit.take(_shown))
-              FarmRow(
-                id: farm.id,
-                name: farm.name,
-                farm: farm,
-                line: farm.lastVisited == null
-                    ? l10n.notVisitedYet
-                    : l10n.lastVisitDate(shortDay(context, farm.lastVisited!)),
-                trailing: farm.distanceKm == null
-                    ? ''
-                    : l10n.kmShort(farm.distanceKm!.toStringAsFixed(1)),
-                onTouch: () => preloadFarm(ref, farm.id),
-                onTap: () => _openFarm(farm.id),
-              ),
-          ],
-        ),
-      ],
       const PickupSection(openOnly: true, most: 2),
       _weeks(),
       if (today.harvestSoon.isNotEmpty) ...[
@@ -202,7 +173,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 farm: farm,
                 line: farm.crop,
                 trailing: shortDay(context, farm.harvestDate),
-                hero: !listed.contains(farm.id),
+                hero: !onPile.contains(farm.id),
                 onTouch: () => preloadFarm(ref, farm.id),
                 onTap: () => _openFarm(farm.id),
               ),

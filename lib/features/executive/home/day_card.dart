@@ -70,7 +70,7 @@ class _DayCardState extends State<DayCard> {
               onTop: (farm) => setState(() => _top = farm.id),
               builder: (_, farm) => _FarmCard(
                 farm,
-                flies: farms.length == 1,
+                flies: farm.id == next.id,
                 onTap: () => widget.onOpen(farm),
               ),
             ),
@@ -98,7 +98,7 @@ class _FarmCard extends StatelessWidget {
 
   final Farm farm;
 
-  /// Its mark flies to the farm page. With more farms the list below does that.
+  /// Its mark flies to the farm page: the one on top.
   final bool flies;
   final VoidCallback onTap;
 

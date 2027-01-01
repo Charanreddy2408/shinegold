@@ -254,6 +254,29 @@ void main() {
       expect(find.text('Continue visit'), findsNothing);
     });
 
+    testWidgets('a farm to visit is on the pile and nowhere else',
+        (tester) async {
+      await pump(
+        tester,
+        load: () async => [
+          _farm('near', name: 'Near', km: 1),
+          _farm('far', name: 'Far', km: 9),
+        ],
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('2 farms to visit'), findsOneWidget);
+      for (final name in ['Near', 'Far']) {
+        expect(find.text(name), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byType(CardDeck<Farm>),
+            matching: find.text(name),
+          ),
+          findsOneWidget,
+        );
+      }
+    });
+
     testWidgets('no farms says what to do next', (tester) async {
       await pump(tester, load: () async => []);
       await tester.pumpAndSettle();
