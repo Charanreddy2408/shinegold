@@ -20,12 +20,17 @@ Only the logo's colours: its greens, lime, yellow, gold and amber, and darker
 or paler steps of them. No blue, teal, purple or pink anywhere. Red is the one
 colour from outside.
 
-- **Gold** (`sunGradient`, ink text): the one main button of a page, and
-  whatever is chosen. Nothing else is solid gold, except days and rays that are
-  done.
-- **Leaf**: links, icons and lines you can act on.
-- **chart1 to chart6**: graphs, tiles and the icon of a setting, always in this
-  order. Every farm and person has a colour of their own (`identity`).
+- **Gold** (`sunGradient`, ink text): the one main button of a page, and the tab
+  you are on. Nothing else is solid gold, except days and rays that are done and
+  a visit that is going on.
+- **Leaf**: links, lines you can act on, and a chosen filter or answer.
+- **Icons at the start of a row** (`TintIcon`) are all the same: leaf on
+  `leafSoft`. Only a state has a tone of its own: amber for trouble, red for
+  leaving. A colour that means nothing is left out.
+- **chart1 to chart6**: graphs, tiles and readings, always in this order. Every
+  farm and person has a colour of their own (`identity`).
+- Colour is flat. Light and shade belong to the sky, the field, the gold button
+  and the drawn things (truck, scale, packs), not to tiles, icons or bars.
 - Red only for errors and leaving. Never colour alone: an icon or word says the
   same.
 - Every pair of text and background is checked in `theme_contrast_test.dart`.
@@ -33,10 +38,16 @@ colour from outside.
 
 ## Selection
 
-One gold pill (`Glide`). It slides to the new choice in 280 ms, front edge
-first, and turns round from wherever it is. Used in the navigation, `SkyTabs`,
-`ChoiceRow` and farmer/staff. A choice that matters less gets the white pill
-(`quiet`). Answers that stand on their own turn gold in place (`ShineChoice`).
+One pill (`Glide`). It slides to the new choice in 280 ms, front edge first, and
+turns round from wherever it is. It has three looks (`PillLook`):
+
+- gold for where you are: the navigation, farmer/staff, the language
+- white on the sky (`SkyTabs.quiet`)
+- soft green with a leaf edge for filters and answers on a page (`ChoiceRow`,
+  `PlantScale`, the grade), so the one gold thing there stays the button
+
+Answers that stand on their own look the same (`ShineChoice`), and a chosen one
+takes no more room than before.
 
 ## Before the app (`EntryScene`)
 
@@ -67,6 +78,7 @@ company counts (`GlassBoard`): two big, three for the company, two for what is
 coming up. The sky and the field are really blurred behind it, so one pane on a
 page and never in a list. Words on the sheet stay on solid cards.
 
+- One pane. Thin lines keep the readings apart, never a pane on the pane.
 - The field rises behind the glass (`AppBackground.hero(hillsBehind:)`).
 - A number that is not known yet is a dash, never 0.
 - No graph on top: graphs stand further down, and only when they have
@@ -208,7 +220,8 @@ shows the real number:
   edge and the farmer's signature. The day of a pickup is a calendar leaf.
 - `PlantMark`: how a farm is doing, from flowering to wilted. The word stands
   next to it.
-- `DayRing`: the logo's ring, one ray for each farm or part paid.
+- `DayRing`: the logo's ring, one ray for each farm or part paid. A ray is short
+  and green while it waits, and grows out in gold when it is done.
 - `ProductArt`: the sack, bottle or pouch a product comes in, in its own colour,
   until there is a photo.
 
