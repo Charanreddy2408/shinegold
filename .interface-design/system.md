@@ -59,16 +59,23 @@ Motion comes before drawings: when a page needs life, move what is already
 there. Springs (`AppSprings`), because a spring can be caught and turned round
 half way.
 
-- `SlideToConfirm`: for what cannot be taken back (money arrived, order
-  delivered). The gold follows the finger, a flick is enough, then the tick is
+- `SlideToConfirm`: for what cannot be taken back (money arrived, money paid,
+  order delivered). In a sheet through `SendSheet(slide: true)`; the keyboard
+  does not get round it. The gold follows the finger, a flick is enough, then the tick is
   drawn. With a screen reader it is a button. One on a page, at its foot.
 - `CardDeck`: what waits for somebody, as a pile to flick through. Only with
   real work in it, never as decoration.
+  On the executive's home it chooses: the button is for the farm on top. The
+  first pile after the app opens leans aside once to show that it moves.
 - `RollingNumber`: a sum that changes while somebody looks at it. Not for
   numbers that only load.
 - `Rise`: the first six parts of a page come in once, 40 ms apart. Never again
   when scrolling back.
 - `Unroll`: the new bill comes out like paper. Once, when it is new.
+- `GrowIn`: a row that was just added opens up. The rows around it stand still
+  otherwise.
+- `VoiceWave`: what the microphone hears, while it records. Flat means it is
+  covered.
 - `DrawnCheck`, `Springy`: the pieces the others are made of.
 
 Not allowed: movement that somebody has to wait for, two things that call for
