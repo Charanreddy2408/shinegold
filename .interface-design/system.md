@@ -9,7 +9,7 @@ You are standing in the field. The sky is the header, a real field runs behind
 the page, and the page is a light sheet in front of it. The sky follows the
 clock on the phone (`SkyMoment`) in the logo's own colours: fresh green by day,
 gold in the evening, soft green at night. It is always light, so dark text reads
-on it at any hour.
+on it at any hour. Before the app itself it is always gold.
 
 Not allowed: dark pages, black headers, plain white and green, purple
 gradients, decoration that means nothing.
@@ -37,6 +37,28 @@ One gold pill (`Glide`). It slides to the new choice in 280 ms, front edge
 first, and turns round from wherever it is. Used in the navigation, `SkyTabs`,
 `ChoiceRow` and farmer/staff. A choice that matters less gets the white pill
 (`quiet`). Answers that stand on their own turn gold in place (`ShineChoice`).
+
+## Before the app (`EntryScene`)
+
+The opening, the sign-in and the choice of language are one shot of one field
+under a golden sky. Gold is the brand, so it does not follow the clock: people
+see these pages for seconds, and one picture can be finished properly.
+
+- The sheet is as high as its form. The button stands right under the fields,
+  and everything the form does not need is field.
+- Who signs in is chosen by a face (`RolePicker`), so nobody has to read: a
+  farmer and a colleague, real photos without a background, looking over the
+  edge of their cards. The gold slides behind the chosen one, who steps forward
+  while the other steps back. A tick says it without colour.
+- A word about a mistake opens above the fields. The fields and the button stay
+  under the finger.
+- Small phones: the greeting beside the logo under 700 high, the faces beside
+  their names where the form needs the room, and out of the way while somebody
+  types. Sideways the languages stand in the same line. From 900 wide the form
+  stands beside the field.
+- In this order: the field glides into its place while the logo flies and the
+  sheet rises, then the languages, the farmer, and 100 ms later the colleague.
+  The greeting is written last.
 
 ## Glass (`GlassPanel`)
 
@@ -80,10 +102,11 @@ page and never in a list. Words on the sheet stay on solid cards.
   refused shakes once (`Nudge`), and the words say why.
 - Only the way in is a show: the logo opens in the sunrise and light runs over
   it, 2.4 s signed out and 0.9 s signed in. A tap skips it. It covers loading
-  and never adds to it. Then it dissolves into the sign-in page.
-- The field is a photo that moves (`Meadow`, `shaders/scene.frag`): the wind
-  runs through the crop and the clouds drift for 24 s, then everything stands
-  still and costs nothing. A touch brings a new gust.
+  and never adds to it. Then the same field glides on to the sign-in page.
+- The field is a photo that moves (`Meadow`, `shaders/scene.frag`): gusts run
+  through the crop as waves of light and the clouds drift. All meadows are one
+  scene with one wind. It drops while somebody types, and three minutes after
+  the last touch, and then costs nothing. A touch brings a new gust.
 - Reduced motion: the finished picture, no movement.
 
 ### The motion kit (`lib/shared/motion`)
@@ -132,7 +155,7 @@ from beUI (beui.dev, MIT licence). The code is our own.
   for the sun, or turn into what is going on with `busyLabel` ("Signing in…").
   Under 300 ms nothing shows. A button never changes its size or place.
 - What was refused shakes (`Nudge`), the button that was pressed does not. Red
-  edge, and the reason right under it, until somebody types.
+  edge, and the reason right beside it, until somebody types.
 - The change shows at once and goes back if the server says no.
 - Undo in a toast instead of "Are you sure?".
 - Every empty or broken page is a window on the field (`WeatherArt`,
@@ -151,6 +174,10 @@ banners (`PhotoBanner`, `ShinePhoto`). The photo keeps to one side and melts
 into light mist, and the words stand on the mist. Sources and licence are in the
 README next to the files. A picture of the farm itself always comes first.
 Nothing is drawn on a photo for decoration: no plants on the field.
+
+The two people on the sign-in page (`assets/people`) are from a photo library.
+A real farmer and a real executive of Shine Gold are better, with their written
+consent: same file names, same place of the eyes, and the code stays as it is.
 
 ## Letters
 
