@@ -5,6 +5,7 @@ import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../shared/utils/cramped.dart';
 import '../../shared/widgets/balanced_text.dart';
+import '../../shared/widgets/field_glass.dart';
 import '../../shared/widgets/meadow.dart';
 import '../../shared/widgets/shine_logo.dart';
 import '../../shared/widgets/sky_field.dart';
@@ -52,13 +53,13 @@ class EntryScene extends StatelessWidget {
           Meadow(
             calm: typing,
             sun: roomy ? const Alignment(0, -0.36) : const Alignment(-0.72, 0),
-            land: _corner + (roomy ? _field : _strip),
+            land: _corner + (roomy ? _field(context) : _strip),
             child: OnSky(
               child: SafeArea(
                 bottom: false,
                 child: SizedBox(
                   width: double.infinity,
-                  child: roomy ? _centred() : _inLine(typing),
+                  child: roomy ? _centred(context) : _inLine(typing),
                 ),
               ),
             ),
@@ -72,13 +73,14 @@ class EntryScene extends StatelessWidget {
   static const _corner = AppSpacing.radiusXl;
 
   /// The land in sight between the title and the sheet.
-  static const double _field = 88;
+  static double _field(BuildContext context) =>
+      MediaQuery.sizeOf(context).height < 860 ? 64 : 88;
   static const double _strip = 24;
 
-  Widget _centred() => Padding(
-        padding: const EdgeInsets.only(
+  Widget _centred(BuildContext context) => Padding(
+        padding: EdgeInsets.only(
           top: AppSpacing.xxl,
-          bottom: _corner + _field,
+          bottom: _corner + _field(context),
         ),
         child: Column(
           children: [
@@ -226,7 +228,7 @@ class _Title extends StatelessWidget {
   }
 }
 
-/// The sheet in front of the hills. It rises into place once, as the scene
+/// The sheet in front of the hills, of glass the field shines through. It rises into place once, as the scene
 /// comes to rest.
 class _Sheet extends StatelessWidget {
   const _Sheet({required this.child});
@@ -249,14 +251,8 @@ class _Sheet extends StatelessWidget {
               offset: Offset(0, 72 * down),
               child: child,
             ),
-            child: DecoratedBox(
-              decoration: const BoxDecoration(
-                color: AppColors.canvas,
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(AppSpacing.radiusXl),
-                ),
-                boxShadow: AppColors.barShadow,
-              ),
+            child: FieldGlass(
+              radius: AppSpacing.radiusXl,
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(

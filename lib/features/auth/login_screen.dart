@@ -16,6 +16,7 @@ import '../../shared/widgets/language_picker.dart';
 import '../../shared/widgets/sky_tabs.dart';
 import 'entry_scene.dart';
 import 'farmer_sign_in.dart';
+import 'sign_in_body.dart';
 import 'staff_sign_in.dart';
 
 /// Farmers and staff sign in here, each in their own way. The phone remembers
@@ -30,6 +31,7 @@ class LoginScreen extends ConsumerStatefulWidget {
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   /// Null for the moment it takes to read who was here last.
   bool? _isFarmer;
+  final _same = SameWords();
 
   @override
   void initState() {
@@ -87,8 +89,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ),
           Expanded(
             child: switch (_isFarmer) {
-              true => FarmerSignIn(onSignedIn: _enter),
-              false => StaffSignIn(onSignedIn: _enter),
+              true => FarmerSignIn(same: _same, onSignedIn: _enter),
+              false => StaffSignIn(same: _same, onSignedIn: _enter),
               null => const SizedBox.shrink(),
             },
           ),
@@ -105,19 +107,28 @@ class _WhoSwitch extends StatelessWidget {
   final bool? isFarmer;
   final ValueChanged<bool> onChanged;
 
+  static const _inset = AppSpacing.xs;
+
+  /// It stands in the corner of the sheet.
+  static final _radius = AppSpacing.inner(AppSpacing.radiusXl, AppSpacing.lg);
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     return DecoratedBox(
       decoration: ShapeDecoration(
-        color: AppColors.surfaceSunken,
-        shape: AppTheme.shape(AppSpacing.radiusMd + 4),
+        color: const Color(0x8CFFFFFF),
+        shape: AppTheme.shape(
+          _radius,
+          side: const BorderSide(color: Color(0xB3FFFFFF)),
+        ),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(4),
+        padding: const EdgeInsets.all(_inset),
         child: Glide(
           count: 2,
+          radius: AppSpacing.inner(_radius, _inset),
           index: switch (isFarmer) { null => -1, true => 0, false => 1 },
           builder: (context, keys) => IntrinsicHeight(
             child: Row(
@@ -133,7 +144,9 @@ class _WhoSwitch extends StatelessWidget {
                       child: Material(
                         type: MaterialType.transparency,
                         child: InkWell(
-                          customBorder: AppTheme.shape(AppSpacing.radiusMd),
+                          customBorder: AppTheme.shape(
+                            AppSpacing.inner(_radius, _inset),
+                          ),
                           onTap: () => onChanged(farmer),
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(minHeight: 48),

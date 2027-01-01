@@ -1,15 +1,21 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_motion.dart';
 
-/// A short shake of the head when it appears, and again when [message] is
-/// another one: "no, not that". Reduced motion leaves it still.
+/// A short shake of the head, each time [on] becomes something else: "no, not
+/// that". With [atOnce] also when it appears. Reduced motion leaves it still.
+///
+/// The swings are those of transitions.dev: two wide ones, a short one, rest.
 class Nudge extends StatefulWidget {
-  const Nudge({super.key, required this.message, required this.child});
+  const Nudge({
+    super.key,
+    required this.on,
+    this.atOnce = true,
+    required this.child,
+  });
 
-  final String message;
+  final Object on;
+  final bool atOnce;
   final Widget child;
 
   @override
@@ -17,11 +23,19 @@ class Nudge extends StatefulWidget {
 }
 
 class _NudgeState extends State<Nudge> with SingleTickerProviderStateMixin {
-  static const _far = 6.0;
-  static const _times = 2.5;
+  static Animatable<double> _swing(double from, double to) =>
+      Tween(begin: from, end: to).chain(CurveTween(curve: AppMotion.easeOut));
+
+  static final _swings = TweenSequence<double>([
+    TweenSequenceItem(tween: _swing(0, 6), weight: 80),
+    TweenSequenceItem(tween: _swing(6, -6), weight: 80),
+    TweenSequenceItem(tween: _swing(-6, 4), weight: 60),
+    TweenSequenceItem(tween: _swing(4, 0), weight: 60),
+  ]);
 
   late final _shake =
       AnimationController(vsync: this, duration: AppMotion.shake);
+  late final _at = _shake.drive(_swings);
   bool _begun = false;
 
   @override
@@ -29,13 +43,13 @@ class _NudgeState extends State<Nudge> with SingleTickerProviderStateMixin {
     super.didChangeDependencies();
     if (_begun) return;
     _begun = true;
-    _start();
+    if (widget.atOnce) _start();
   }
 
   @override
   void didUpdateWidget(Nudge old) {
     super.didUpdateWidget(old);
-    if (old.message != widget.message) _start();
+    if (old.on != widget.on) _start();
   }
 
   void _start() {
@@ -50,15 +64,9 @@ class _NudgeState extends State<Nudge> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-        animation: _shake,
-        // Swings less and less, and ends exactly where it began.
+        animation: _at,
         builder: (_, child) => Transform.translate(
-          offset: Offset(
-            math.sin(_shake.value * _times * 2 * math.pi) *
-                _far *
-                (1 - _shake.value),
-            0,
-          ),
+          offset: Offset(_at.value, 0),
           child: child,
         ),
         child: widget.child,

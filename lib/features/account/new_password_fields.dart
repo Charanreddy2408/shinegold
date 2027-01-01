@@ -21,6 +21,7 @@ class PasswordField extends StatefulWidget {
     required this.controller,
     required this.label,
     required this.hint,
+    this.leading,
     this.focusNode,
     this.validator,
     this.onChanged,
@@ -34,6 +35,9 @@ class PasswordField extends StatefulWidget {
 
   /// One of [AutofillHints], so the phone can fill it in or save it.
   final String hint;
+
+  /// In front of the field, such as a lock.
+  final Widget? leading;
   final FocusNode? focusNode;
   final FormFieldValidator<String>? validator;
   final ValueChanged<String>? onChanged;
@@ -63,6 +67,7 @@ class _PasswordFieldState extends State<PasswordField> {
         onFieldSubmitted: (_) => widget.onSubmitted?.call(),
         validator: widget.validator,
         decoration: InputDecoration(
+          prefixIcon: widget.leading,
           labelText: widget.label,
           errorMaxLines: 3,
           suffixIcon: IconButton(

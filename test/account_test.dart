@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +19,7 @@ import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
 import 'package:shine_gold/shared/providers/locale_provider.dart';
 import 'package:shine_gold/shared/providers/repository_providers.dart';
+import 'package:shine_gold/shared/widgets/shine_buttons.dart';
 
 User _user(UserRole role) => User(
       id: 'u1',
@@ -129,6 +132,36 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(auth.logins, 1);
     expect(find.textContaining('do not match'), findsOneWidget);
+  });
+
+  testWidgets('a wrong password shakes the card and leaves the button alone',
+      (tester) async {
+    await _pump(tester, const LoginScreen(), auth: _Auth());
+    // The sheet has risen into its place.
+    await tester.pump(const Duration(seconds: 1));
+    final lock = find.byIcon(Icons.lock_rounded);
+    final asFarmer = tester.getRect(lock);
+    await tester.tap(find.text('Shine Gold staff'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.getRect(lock), asFarmer);
+    await tester.enterText(find.byType(TextFormField).first, 'EXEC001');
+    await tester.enterText(find.byType(TextFormField).last, 'wrong');
+    await tester.pump(const Duration(seconds: 1));
+
+    final button = find.byType(ShinePrimaryButton);
+    final field = find.byType(TextFormField).first;
+    final place = tester.getRect(button), rest = tester.getRect(field);
+    await tester.tap(find.text('Sign in'));
+    var far = 0.0;
+    for (var ms = 0; ms < 1000; ms += 16) {
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(tester.getRect(button).center, place.center);
+      expect(tester.getSize(button), place.size);
+      far = math.max(far, (tester.getRect(field).left - rest.left).abs());
+    }
+    expect(find.textContaining('do not match'), findsOneWidget);
+    expect(far, greaterThan(4));
+    expect(tester.getRect(field), rest);
   });
 
   testWidgets('the language can be changed before signing in', (tester) async {

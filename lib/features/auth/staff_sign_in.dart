@@ -9,15 +9,16 @@ import '../../core/config/app_config.dart';
 import '../../core/network/api_exception.dart';
 import '../../core/router/app_router.dart';
 import '../../shared/providers/auth_provider.dart';
+import '../../shared/motion/morph_text.dart';
 import '../../shared/utils/l10n_ext.dart';
-import '../../shared/widgets/ux_components.dart';
 import '../account/new_password_fields.dart';
 import 'sign_in_body.dart';
 
 /// Executives and admins: an employee ID and a password.
 class StaffSignIn extends ConsumerStatefulWidget {
-  const StaffSignIn({super.key, required this.onSignedIn});
+  const StaffSignIn({super.key, required this.same, required this.onSignedIn});
 
+  final SameWords same;
   final Future<void> Function() onSignedIn;
 
   @override
@@ -31,6 +32,10 @@ class _StaffSignInState extends ConsumerState<StaffSignIn> {
   final _passwordFocus = FocusNode();
   bool _busy = false;
   String? _error;
+
+  /// What was typed is wrong, not the signal or the server.
+  bool _wrong = false;
+  int _mistakes = 0;
 
   @override
   void initState() {
@@ -53,15 +58,24 @@ class _StaffSignInState extends ConsumerState<StaffSignIn> {
   }
 
   void _clearError() {
-    if (_error != null) setState(() => _error = null);
+    if (_error == null) return;
+    setState(() {
+      _error = null;
+      _wrong = false;
+    });
   }
 
   Future<void> _signIn() async {
-    if (_busy || !_form.currentState!.validate()) return;
+    if (_busy) return;
+    if (!_form.currentState!.validate()) {
+      setState(() => _mistakes++);
+      return;
+    }
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       _busy = true;
       _error = null;
+      _wrong = false;
     });
     try {
       await ref
@@ -74,12 +88,13 @@ class _StaffSignInState extends ConsumerState<StaffSignIn> {
       if (!mounted) return;
       final message = userFacingErrorMessage(e);
       setState(() {
-        _error = message.contains('Invalid employee ID')
-            ? context.l10n.invalidCredentials
-            : message;
+        _busy = false;
+        _wrong = message.contains('Invalid employee ID');
+        _error = _wrong ? context.l10n.invalidCredentials : message;
+        if (_wrong) _mistakes++;
       });
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted && _busy) setState(() => _busy = false);
     }
   }
 
@@ -97,10 +112,19 @@ class _StaffSignInState extends ConsumerState<StaffSignIn> {
           onSignIn: _signIn,
           forgotLabel: l10n.forgotPassword,
           onForgot: () => context.push(AppRoutes.forgotPassword),
+          same: widget.same,
+          help: l10n.useEmployeeCredentials,
+          mistakes: _mistakes,
+          wrong: _wrong,
+          error: _error,
+          foot: AppConfig.showDemoCredentials
+              ? Text(
+                  l10n.demoCredentials,
+                  textAlign: TextAlign.center,
+                  style: text.bodySmall,
+                )
+              : null,
           fields: [
-            // The fields say the same, so on a small phone it gives way.
-            if (MediaQuery.sizeOf(context).height >= 760)
-              Text(l10n.useEmployeeCredentials, style: text.bodyMedium),
             TextFormField(
               controller: _id,
               onChanged: (_) => _clearError(),
@@ -110,7 +134,13 @@ class _StaffSignInState extends ConsumerState<StaffSignIn> {
               autofillHints: const [AutofillHints.username],
               textInputAction: TextInputAction.next,
               decoration: InputDecoration(
-                labelText: l10n.employeeId,
+                prefixIcon:
+                    FieldIcon(key: widget.same.icon, Icons.badge_rounded),
+                label: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: MorphText(key: widget.same.name, l10n.employeeId),
+                ),
                 hintText: l10n.employeeIdHint,
               ),
               onFieldSubmitted: (_) => _passwordFocus.requestFocus(),
@@ -121,23 +151,13 @@ class _StaffSignInState extends ConsumerState<StaffSignIn> {
               controller: _password,
               focusNode: _passwordFocus,
               label: l10n.password,
+              leading: const FieldIcon(Icons.lock_rounded),
               hint: AutofillHints.password,
               onChanged: (_) => _clearError(),
               onSubmitted: _signIn,
               validator: (password) =>
                   (password ?? '').isEmpty ? l10n.enterPassword : null,
             ),
-            if (_error != null)
-              FriendlyErrorBanner(
-                message: _error!,
-                icon: Icons.error_outline_rounded,
-              ),
-            if (AppConfig.showDemoCredentials)
-              Text(
-                l10n.demoCredentials,
-                textAlign: TextAlign.center,
-                style: text.bodySmall,
-              ),
           ],
         ),
       ),

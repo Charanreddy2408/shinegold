@@ -18,6 +18,9 @@ class ScenePictures extends ChangeNotifier {
   ui.Image? field;
   ui.Image? clouds;
   ui.Image? wind;
+
+  /// The crop out of focus, very small: what frosted glass lets through.
+  ui.Image? haze;
   ui.FragmentProgram? program;
   Future<void>? _loading;
 
@@ -38,7 +41,37 @@ class ScenePictures extends ChangeNotifier {
             program = await ui.FragmentProgram.fromAsset('shaders/scene.frag'),
       ),
     ]);
+    if (field case final field?) await _try(() async => haze = _blur(field));
     notifyListeners();
+  }
+
+  static ui.Image _blur(ui.Image field) {
+    const wide = 128.0, high = 48.0;
+    final recorder = ui.PictureRecorder();
+    final top = field.height * (crop + 0.02);
+    Canvas(recorder).drawImageRect(
+      field,
+      Rect.fromLTRB(0, top, field.width.toDouble(), field.height.toDouble()),
+      const Rect.fromLTWH(0, 0, wide, high),
+      Paint()
+        ..filterQuality = FilterQuality.medium
+        ..imageFilter = ui.ImageFilter.blur(
+          sigmaX: 9,
+          sigmaY: 9,
+          tileMode: TileMode.clamp,
+        )
+        // The light comes through, the shade between the rows does not.
+        ..colorFilter = const ColorFilter.matrix([
+          0.62, 0, 0, 0, 108, //
+          0, 0.62, 0, 0, 100,
+          0, 0, 0.5, 0, 24,
+          0, 0, 0, 1, 0,
+        ]),
+    );
+    final picture = recorder.endRecording();
+    final image = picture.toImageSync(wide.toInt(), high.toInt());
+    picture.dispose();
+    return image;
   }
 
   /// The scene is never worth a broken app.

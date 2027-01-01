@@ -87,7 +87,7 @@ class FriendlyErrorBanner extends StatelessWidget {
     );
     // An answer that was refused, not a page that could not load.
     return isError && button == null
-        ? Nudge(message: message, child: banner)
+        ? Nudge(on: message, child: banner)
         : banner;
   }
 }

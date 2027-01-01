@@ -133,6 +133,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signIn => 'Sign in';
 
   @override
+  String get signingIn => 'Signing in…';
+
+  @override
   String get useEmployeeCredentials =>
       'Use the employee ID your office gave you.';
 

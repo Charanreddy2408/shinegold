@@ -133,6 +133,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get signIn => 'సైన్ ఇన్';
 
   @override
+  String get signingIn => 'సైన్ ఇన్ అవుతోంది…';
+
+  @override
   String get useEmployeeCredentials => 'మీ ఆఫీసు ఇచ్చిన ఉద్యోగి ID వాడండి.';
 
   @override

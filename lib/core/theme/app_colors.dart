@@ -83,6 +83,9 @@ class AppColors {
   static const hairline = Color(0xFFE0E6D0);
   static const field = Color(0xFF7A8B80);
 
+  /// The edge of the one card of fields on glass.
+  static const fieldOnGlass = Color(0xFF7F9A6E);
+
   // State
   static const success = leaf;
   static const warning = Color(0xFF8A4600);

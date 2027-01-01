@@ -133,6 +133,9 @@ class AppLocalizationsKn extends AppLocalizations {
   String get signIn => 'ಸೈನ್ ಇನ್';
 
   @override
+  String get signingIn => 'ಸೈನ್ ಇನ್ ಆಗುತ್ತಿದೆ…';
+
+  @override
   String get useEmployeeCredentials => 'ನಿಮ್ಮ ಕಚೇರಿ ಕೊಟ್ಟ ಉದ್ಯೋಗಿ ID ಬಳಸಿ.';
 
   @override

@@ -346,6 +346,12 @@ abstract class AppLocalizations {
   /// **'Sign in'**
   String get signIn;
 
+  /// No description provided for @signingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in…'**
+  String get signingIn;
+
   /// No description provided for @useEmployeeCredentials.
   ///
   /// In en, this message translates to:

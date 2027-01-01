@@ -10,19 +10,20 @@ import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/widgets/stat_tile.dart';
+import '../../shared/motion/morph_text.dart';
 import '../../shared/utils/l10n_ext.dart';
 import '../../shared/utils/farmer_login.dart';
 import '../../shared/utils/mobile_number.dart';
 import '../../shared/widgets/shine_sheet.dart';
-import '../../shared/widgets/ux_components.dart';
 import '../account/new_password_fields.dart';
 import 'sign_in_body.dart';
 
 /// Farmers: a mobile number or a farmer ID, both on the number pad, and a
 /// password.
 class FarmerSignIn extends ConsumerStatefulWidget {
-  const FarmerSignIn({super.key, required this.onSignedIn});
+  const FarmerSignIn({super.key, required this.same, required this.onSignedIn});
 
+  final SameWords same;
   final Future<void> Function() onSignedIn;
 
   @override
@@ -36,6 +37,10 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
   final _passwordFocus = FocusNode();
   bool _busy = false;
   String? _error;
+
+  /// What was typed is wrong, not the signal or the server.
+  bool _wrong = false;
+  int _mistakes = 0;
 
   @override
   void initState() {
@@ -59,15 +64,24 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
   }
 
   void _clearError() {
-    if (_error != null) setState(() => _error = null);
+    if (_error == null) return;
+    setState(() {
+      _error = null;
+      _wrong = false;
+    });
   }
 
   Future<void> _signIn() async {
-    if (_busy || !_form.currentState!.validate()) return;
+    if (_busy) return;
+    if (!_form.currentState!.validate()) {
+      setState(() => _mistakes++);
+      return;
+    }
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       _busy = true;
       _error = null;
+      _wrong = false;
     });
     try {
       await ref
@@ -78,8 +92,12 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
     } catch (e) {
       if (!mounted) return;
       final l10n = context.l10n;
+      final status = errorStatus(e);
       setState(() {
-        _error = switch (errorStatus(e)) {
+        _busy = false;
+        _wrong = status == 401 || status == 422;
+        if (_wrong) _mistakes++;
+        _error = switch (status) {
           401 || 422 => l10n.wrongFarmerLogin,
           403 => l10n.farmerLoginOff,
           429 => l10n.tooManyPinTries,
@@ -87,7 +105,7 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
         };
       });
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted && _busy) setState(() => _busy = false);
     }
   }
 
@@ -114,10 +132,12 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
           onSignIn: _signIn,
           forgotLabel: l10n.forgotPassword,
           onForgot: _forgot,
+          same: widget.same,
+          help: l10n.farmerSignInHelp,
+          mistakes: _mistakes,
+          wrong: _wrong,
+          error: _error,
           fields: [
-            // The fields say the same, so on a small phone it gives way.
-            if (MediaQuery.sizeOf(context).height >= 760)
-              Text(l10n.farmerSignInHelp, style: text.bodyMedium),
             TextFormField(
               controller: _login,
               keyboardType: TextInputType.phone,
@@ -131,11 +151,14 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
               ],
               style: text.titleLarge,
               decoration: InputDecoration(
+                prefixIcon: FieldIcon(
+                    key: widget.same.icon, Icons.phone_android_rounded),
                 // Large letters on a small phone: smaller, never cut off.
                 label: FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
-                  child: Text(l10n.mobileOrFarmerId),
+                  child:
+                      MorphText(key: widget.same.name, l10n.mobileOrFarmerId),
                 ),
                 errorMaxLines: 3,
                 suffixIcon: _Understood(_login),
@@ -157,17 +180,13 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
               controller: _password,
               focusNode: _passwordFocus,
               label: l10n.password,
+              leading: const FieldIcon(Icons.lock_rounded),
               hint: AutofillHints.password,
               onChanged: (_) => _clearError(),
               onSubmitted: _signIn,
               validator: (typed) =>
                   (typed ?? '').isEmpty ? l10n.enterPassword : null,
             ),
-            if (_error != null)
-              FriendlyErrorBanner(
-                message: _error!,
-                icon: Icons.error_outline_rounded,
-              ),
           ],
         ),
       ),

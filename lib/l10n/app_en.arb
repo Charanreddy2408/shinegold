@@ -41,6 +41,7 @@
   "navHarvests": "Harvests",
   "navMore": "More",
   "signIn": "Sign in",
+  "signingIn": "Signing in…",
   "useEmployeeCredentials": "Use the employee ID your office gave you.",
   "employeeId": "Employee ID",
   "employeeIdHint": "EXEC001",
