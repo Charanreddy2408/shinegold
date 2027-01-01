@@ -16,6 +16,7 @@ import '../../shared/widgets/animated_loading.dart';
 import '../../shared/widgets/meadow.dart';
 import '../../shared/widgets/sky_field.dart';
 import '../auth/entry_scene.dart';
+import '../auth/role_picker.dart';
 
 /// Sunrise over the field. The light comes over the hills, the logo opens in
 /// it, and the sun runs over the crop towards the person and over the logo.
@@ -38,7 +39,15 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
   static const _onWeb = Duration(milliseconds: 600);
   static const _signedOut = Duration(milliseconds: 2400);
 
-  late final _in = AnimationController(vsync: this, duration: _signedOut);
+  // It is also the time the page stands there, so a phone that wants no
+  // movement must not run through it at once.
+  late final _in = AnimationController(
+    vsync: this,
+    duration: _signedOut,
+    animationBehavior: AnimationBehavior.preserve,
+  )..addStatusListener((status) {
+      if (status.isCompleted) _finish();
+    });
   late final _rise = CurvedAnimation(
     parent: _in,
     curve: const Interval(0, 0.9, curve: Curves.easeOutCubic),
@@ -51,19 +60,24 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     parent: _in,
     curve: const Interval(0.5, 0.72, curve: AppMotion.easeOut),
   );
-  late Timer _timer;
   bool _seen = false;
   bool _gone = false;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer(kIsWeb ? _onWeb : _signedOut, _finish);
     // In a browser web/index.html has drawn the logo while the app loaded.
-    if (kIsWeb) _in.value = 0.7;
+    if (kIsWeb) {
+      _in.value = 1 - _onWeb.inMicroseconds / _signedOut.inMicroseconds;
+    }
     unawaited(_in.forward().orCancel.catchError((_) {}));
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _hurry();
+      if (!mounted) return;
+      _hurry();
+      // The faces are there at once when the sign-in page opens.
+      if (ref.read(authProvider).valueOrNull?.user == null) {
+        unawaited(RolePicker.warmUp(context));
+      }
     });
   }
 
@@ -73,19 +87,18 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     unawaited(_goNext());
   }
 
-  /// The same sunrise, only quicker.
+  /// The same sunrise, only quicker. A still picture needs no longer either.
   void _hurry() {
-    if (_seen || ref.read(authProvider).valueOrNull?.user == null) return;
-    final left = _signedIn - (_in.lastElapsedDuration ?? Duration.zero);
+    final signedIn = ref.read(authProvider).valueOrNull?.user != null;
+    if (_seen || !signedIn && !AppMotion.reduced(context)) return;
+    final left = (kIsWeb ? _onWeb : _signedIn) -
+        (_in.lastElapsedDuration ?? Duration.zero);
     final rest = left.isNegative ? Duration.zero : left;
     unawaited(_in.animateTo(1, duration: rest).orCancel.catchError((_) {}));
-    _timer.cancel();
-    _timer = Timer(rest, _finish);
   }
 
   @override
   void dispose() {
-    _timer.cancel();
     _rise.dispose();
     _logo.dispose();
     _words.dispose();
