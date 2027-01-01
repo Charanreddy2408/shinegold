@@ -28,6 +28,7 @@ class PasswordField extends StatefulWidget {
     this.onSubmitted,
     this.action = TextInputAction.done,
     this.shown = false,
+    this.errorBuilder,
   });
 
   final TextEditingController controller;
@@ -46,6 +47,9 @@ class PasswordField extends StatefulWidget {
 
   /// Starts readable: for a new one that two people choose together.
   final bool shown;
+
+  /// How what is missing is written, when not in the usual way.
+  final FormFieldErrorBuilder? errorBuilder;
 
   @override
   State<PasswordField> createState() => _PasswordFieldState();
@@ -66,6 +70,7 @@ class _PasswordFieldState extends State<PasswordField> {
         onChanged: widget.onChanged,
         onFieldSubmitted: (_) => widget.onSubmitted?.call(),
         validator: widget.validator,
+        errorBuilder: widget.errorBuilder,
         decoration: InputDecoration(
           prefixIcon: widget.leading,
           labelText: widget.label,

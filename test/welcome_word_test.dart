@@ -16,7 +16,7 @@ void main() {
           locale: Locale(language),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const Scaffold(body: Center(child: WelcomeWord(big: true))),
+          home: const Scaffold(body: Center(child: WelcomeWord())),
         ),
       );
       await tester.pump();
@@ -25,6 +25,11 @@ void main() {
       // Written: nothing left to paint each frame.
       expect(find.byType(ShaderMask), findsNothing);
       expect(find.text(word), findsOneWidget);
+      // The layout of the page counts on it, in every script.
+      expect(
+        tester.getSize(find.byType(WelcomeWord)).height,
+        moreOrLessEquals(WelcomeWord.height, epsilon: 1),
+      );
     });
   }
 }

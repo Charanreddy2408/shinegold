@@ -6,11 +6,13 @@ import '../../shared/utils/l10n_ext.dart';
 
 /// "Welcome" in hand-drawn letters, written from left to right as the page
 /// opens, and again in the other script when the language changes.
+///
+/// It is a drawing rather than text: it takes the size of its place, up to
+/// [height].
 class WelcomeWord extends StatelessWidget {
-  const WelcomeWord({super.key, this.big = false});
+  const WelcomeWord({super.key});
 
-  /// Under the big logo. Small beside it, on a small phone or while typing.
-  final bool big;
+  static const double height = 78;
 
   @override
   Widget build(BuildContext context) {
@@ -18,19 +20,18 @@ class WelcomeWord extends StatelessWidget {
     final letters = Padding(
       // The mask stops at the edge, and some letters reach past their line:
       // Telugu and Kannada hang a letter under the word.
-      padding: EdgeInsets.fromLTRB(8, 0, 8, big ? 8 : 4),
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
       child: Text(
         word,
         maxLines: 1,
-        textScaler: big ? TextScaler.noScaling : null,
-        style: AppTypography.greeting.copyWith(fontSize: big ? 56 : 32),
+        textScaler: TextScaler.noScaling,
+        style: AppTypography.greeting.copyWith(fontSize: 56),
       ),
     );
     return Semantics(
       header: true,
       child: FittedBox(
         fit: BoxFit.scaleDown,
-        alignment: big ? Alignment.center : AlignmentDirectional.centerStart,
         child: Written(key: ValueKey(word), child: letters),
       ),
     );

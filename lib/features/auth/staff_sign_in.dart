@@ -117,7 +117,7 @@ class _StaffSignInState extends ConsumerState<StaffSignIn> {
           mistakes: _mistakes,
           wrong: _wrong,
           error: _error,
-          foot: AppConfig.showDemoCredentials
+          note: AppConfig.showDemoCredentials
               ? Text(
                   l10n.demoCredentials,
                   textAlign: TextAlign.center,
@@ -144,6 +144,7 @@ class _StaffSignInState extends ConsumerState<StaffSignIn> {
                 hintText: l10n.employeeIdHint,
               ),
               onFieldSubmitted: (_) => _passwordFocus.requestFocus(),
+              errorBuilder: missingInField,
               validator: (id) =>
                   (id ?? '').trim().isEmpty ? l10n.enterEmployeeId : null,
             ),
@@ -155,6 +156,7 @@ class _StaffSignInState extends ConsumerState<StaffSignIn> {
               hint: AutofillHints.password,
               onChanged: (_) => _clearError(),
               onSubmitted: _signIn,
+              errorBuilder: missingInField,
               validator: (password) =>
                   (password ?? '').isEmpty ? l10n.enterPassword : null,
             ),

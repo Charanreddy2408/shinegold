@@ -10,6 +10,36 @@ import '../../core/theme/app_motion.dart';
 import 'scene_pictures.dart';
 import 'sky_field.dart';
 
+/// Where the scene stands on a page whose form takes more or less room, such as
+/// while somebody types. The page's layout sets it, the scene reads it when it
+/// paints, so the hills never lag behind the form.
+class MeadowStage extends ChangeNotifier {
+  Offset _sun = Offset.zero;
+  double _hills = 0, _foot = 0;
+
+  /// The middle of the sun, in the meadow's own box.
+  Offset get sun => _sun;
+
+  /// How far down the hills begin.
+  double get hills => _hills;
+
+  /// How far down the land can be seen. Something stands in front of the rest,
+  /// so it is not painted.
+  double get foot => _foot;
+
+  void place({
+    required Offset sun,
+    required double hills,
+    required double foot,
+  }) {
+    if (sun == _sun && hills == _hills && foot == _foot) return;
+    _sun = sun;
+    _hills = hills;
+    _foot = foot;
+    notifyListeners();
+  }
+}
+
 /// The field at sunrise, alive: real clouds drift over, the wind runs through
 /// the crop in waves and the light comes up behind [sun] and then over the
 /// land towards us.
@@ -20,9 +50,9 @@ import 'sky_field.dart';
 class Meadow extends StatefulWidget {
   const Meadow({
     super.key,
-    required this.sun,
+    this.sun = Alignment.center,
     this.horizon = 0.66,
-    this.land,
+    this.stage,
     this.risen = kAlwaysCompleteAnimation,
     this.calm = false,
     this.child,
@@ -34,9 +64,8 @@ class Meadow extends StatefulWidget {
   /// How far down the land starts, as a share of the height.
   final double horizon;
 
-  /// How much of the foot is land, hills included, whatever the height. Used
-  /// instead of [horizon] where something stands right above the hills.
-  final double? land;
+  /// Instead of [sun] and [horizon], where the page's layout decides.
+  final MeadowStage? stage;
 
   /// First light at 0, the sun up at 1.
   final Animation<double> risen;
@@ -160,7 +189,7 @@ class _MeadowState extends State<Meadow> with SingleTickerProviderStateMixin {
                       pictures: _pictures,
                       sun: widget.sun,
                       horizon: widget.horizon,
-                      foot: widget.land,
+                      stage: widget.stage,
                       risen: widget.risen,
                       blown: _shaken,
                       wind: _wind,
@@ -182,18 +211,18 @@ class _MeadowPainter extends CustomPainter {
     required this.pictures,
     required this.sun,
     required this.horizon,
-    required this.foot,
+    required this.stage,
     required this.risen,
     required this.blown,
     required this.wind,
     required this.moment,
-  }) : super(repaint: Listenable.merge([risen, blown]));
+  }) : super(repaint: Listenable.merge([risen, blown, stage]));
 
   final ui.FragmentShader? shader;
   final ScenePictures pictures;
   final Alignment sun;
   final double horizon;
-  final double? foot;
+  final MeadowStage? stage;
   final Animation<double> risen;
   final ValueNotifier<double> blown;
   final ValueNotifier<double> wind;
@@ -203,9 +232,12 @@ class _MeadowPainter extends CustomPainter {
   /// little, the near land more than the sky.
   Rect _land(Size size, double up) {
     final double high, top;
-    if (foot != null) {
-      high = math.max(size.width * 1.12 / ScenePictures.shape, foot! * 1.35);
-      top = size.height - foot! - high * (ScenePictures.ridge - 0.02);
+    if (stage case final stage?) {
+      high = math.max(
+        size.width * 1.12 / ScenePictures.shape,
+        (stage.foot - stage.hills) * 1.35,
+      );
+      top = stage.hills - high * (ScenePictures.ridge - 0.02);
     } else {
       final start = size.height * horizon;
       high = math.max(
@@ -231,7 +263,7 @@ class _MeadowPainter extends CustomPainter {
     if (size.isEmpty) return;
     final up = risen.value.clamp(0.0, 1.0);
     final land = _land(size, up);
-    final rest = sun.alongSize(size);
+    final rest = stage?.sun ?? sun.alongSize(size);
     // It starts behind the hills and comes up behind the logo.
     final at = Offset(
       rest.dx,
@@ -267,7 +299,10 @@ class _MeadowPainter extends CustomPainter {
       ..setImageSampler(0, field, filterQuality: FilterQuality.medium)
       ..setImageSampler(1, clouds, filterQuality: FilterQuality.low)
       ..setImageSampler(2, noise, filterQuality: FilterQuality.low);
-    canvas.drawRect(Offset.zero & size, Paint()..shader = program);
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, size.width, stage?.foot ?? size.height),
+      Paint()..shader = program,
+    );
     _pollen(canvas, size, up, t);
   }
 
@@ -314,7 +349,7 @@ class _MeadowPainter extends CustomPainter {
       old.shader != shader ||
       old.sun != sun ||
       old.horizon != horizon ||
-      old.foot != foot ||
+      old.stage != stage ||
       old.risen != risen ||
       old.blown != blown ||
       old.moment != moment;

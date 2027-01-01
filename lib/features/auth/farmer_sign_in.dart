@@ -160,7 +160,6 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
                   child:
                       MorphText(key: widget.same.name, l10n.mobileOrFarmerId),
                 ),
-                errorMaxLines: 3,
                 suffixIcon: _Understood(_login),
                 suffixIconConstraints: const BoxConstraints(minHeight: 48),
               ),
@@ -172,6 +171,7 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
                 }
               },
               onFieldSubmitted: (_) => _passwordFocus.requestFocus(),
+              errorBuilder: missingInField,
               validator: (typed) => farmerLogin(typed ?? '') == null
                   ? l10n.enterMobileOrFarmerId
                   : null,
@@ -184,6 +184,7 @@ class _FarmerSignInState extends ConsumerState<FarmerSignIn> {
               hint: AutofillHints.password,
               onChanged: (_) => _clearError(),
               onSubmitted: _signIn,
+              errorBuilder: missingInField,
               validator: (typed) =>
                   (typed ?? '').isEmpty ? l10n.enterPassword : null,
             ),

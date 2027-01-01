@@ -14,27 +14,30 @@ import '../../shared/widgets/icon_swap.dart';
 import '../../shared/widgets/nudge.dart';
 import '../../shared/widgets/shine_buttons.dart';
 import '../../shared/widgets/ux_components.dart';
+import 'entry_scene.dart';
 
 /// What the sign-in of a farmer and that of staff both have, in their own
 /// words. Changing over, the one turns into the other.
 class SameWords {
   final help = GlobalKey();
+  final note = GlobalKey();
   final name = GlobalKey();
   final icon = GlobalKey();
 }
 
-/// The fields of a sign-in form on one card, with the button held at the
-/// bottom. Whatever the language, the text size or the keyboard does, the
-/// button stays in sight and only the fields scroll.
+/// The fields of a sign-in form on one card and the button right under them, no
+/// higher than that. Whatever the language, the text size or the keyboard does,
+/// the button stays in sight and only the fields scroll.
 ///
-/// A mistake shakes the card, the button never moves.
+/// A mistake shakes the card, and above it opens why it was one. So does word of
+/// a slow connection. The fields and the button never move.
 class SignInBody extends StatelessWidget {
   const SignInBody({
     super.key,
     required this.same,
     required this.help,
+    this.note,
     required this.fields,
-    this.foot,
     required this.mistakes,
     this.wrong = false,
     this.error,
@@ -46,8 +49,10 @@ class SignInBody extends StatelessWidget {
 
   final SameWords same;
   final String help;
+
+  /// More to know before typing, under [help].
+  final Widget? note;
   final List<Widget> fields;
-  final Widget? foot;
 
   /// How often something was wrong. One more shakes the card.
   final int mistakes;
@@ -64,68 +69,83 @@ class SignInBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
+    final room = SheetRoom.of(context);
     return Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
+        Flexible(
           child: SingleChildScrollView(
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: const EdgeInsets.all(AppSpacing.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // The fields say the same, so on a small phone it gives its
-                // room to what may be wrong.
-                if (MediaQuery.sizeOf(context).height >= 860) ...[
-                  MorphText(key: same.help, help, style: text.bodyMedium),
-                  const SizedBox(height: AppSpacing.lg),
-                ],
+                // The fields say the same, so it gives its room to the field
+                // outside, to what was wrong and to the keyboard.
+                _Opens(
+                  key: same.help,
+                  open: error == null &&
+                      room == SheetRoom.whole &&
+                      MediaQuery.sizeOf(context).height >= 900,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+                    child: MorphText(help, style: text.bodyMedium),
+                  ),
+                ),
+                _Opens(
+                  key: same.note,
+                  open: note != null,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+                    child: note,
+                  ),
+                ),
+                _Why(error),
+                _Opens(
+                  child: SlowOperationNotice(
+                    active: busy,
+                    message: l10n.stillConnecting,
+                    padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+                  ),
+                ),
                 Nudge(
                   on: mistakes,
                   atOnce: false,
                   child: _FieldCard(wrong: wrong, fields: fields),
                 ),
-                _Why(error),
-                if (foot != null) ...[
-                  const SizedBox(height: AppSpacing.lg),
-                  foot!,
-                ],
               ],
             ),
           ),
         ),
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              AppSpacing.sm,
-              AppSpacing.lg,
-              AppSpacing.sm,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ShinePrimaryButton(
-                  label: l10n.signIn,
-                  busyLabel: l10n.signingIn,
-                  isLoading: busy,
-                  onPressed: onSignIn,
-                ),
-                SlowOperationNotice(
-                  active: busy,
-                  message: l10n.stillConnecting,
-                ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            0,
+            AppSpacing.lg,
+            AppSpacing.sm,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ShinePrimaryButton(
+                label: l10n.signIn,
+                busyLabel: l10n.signingIn,
+                isLoading: busy,
+                onPressed: onSignIn,
+              ),
+              _Opens(
+                open: room != SheetRoom.short,
                 // Out of reach for a moment, without blinking grey.
-                IgnorePointer(
+                child: IgnorePointer(
                   ignoring: busy,
                   child: TextButton(
                     onPressed: onForgot,
                     child: Text(forgotLabel, textAlign: TextAlign.center),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ],
@@ -210,18 +230,21 @@ class _FieldCardState extends State<_FieldCard> {
             gap: AppSpacing.lg + _border,
             child: Material(
               type: MaterialType.transparency,
-              child: Column(
-                children: [
-                  for (final (i, field) in widget.fields.indexed) ...[
-                    if (i > 0) const Divider(indent: FieldIcon.width),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: AppSpacing.xs,
+              // A field that says what is missing is higher.
+              child: _Opens(
+                child: Column(
+                  children: [
+                    for (final (i, field) in widget.fields.indexed) ...[
+                      if (i > 0) const Divider(indent: FieldIcon.width),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AppSpacing.xs,
+                        ),
+                        child: field,
                       ),
-                      child: field,
-                    ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
@@ -230,6 +253,16 @@ class _FieldCardState extends State<_FieldCard> {
     );
   }
 }
+
+/// What is missing in a field of the card, with air between it and the line or
+/// the edge under it.
+Widget missingInField(BuildContext context, String message) => Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: Text(
+        message,
+        style: Theme.of(context).inputDecorationTheme.errorStyle,
+      ),
+    );
 
 /// What belongs in a field, in front of it. It takes the colour of the field.
 class FieldIcon extends StatelessWidget {
@@ -265,8 +298,40 @@ class FieldIcon extends StatelessWidget {
   }
 }
 
-/// Why it did not work, under the card. It comes into view by itself on a small
-/// phone.
+/// Something that comes and goes, or changes its height, without a jump. It
+/// stays alive while it is away.
+class _Opens extends StatelessWidget {
+  const _Opens({super.key, this.open = true, required this.child});
+
+  final bool open;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final time = open ? AppMotion.sheet : AppMotion.exit;
+    return AnimatedSize(
+      duration: AppMotion.reduced(context) ? Duration.zero : time,
+      curve: AppMotion.easeOut,
+      alignment: Alignment.topCenter,
+      child: Align(
+        alignment: Alignment.topCenter,
+        heightFactor: open ? 1 : 0,
+        child: ExcludeFocus(
+          excluding: !open,
+          child: AnimatedOpacity(
+            opacity: open ? 1 : 0,
+            duration: time,
+            curve: AppMotion.easeOut,
+            child: child,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Why it did not work. It comes up from behind the fields and lifts what is
+/// above them, so what has to be typed again stays under the finger.
 class _Why extends StatefulWidget {
   const _Why(this.error);
 
@@ -277,10 +342,15 @@ class _Why extends StatefulWidget {
 }
 
 class _WhyState extends State<_Why> {
+  /// Still there to be read while it goes.
+  late String? _said = widget.error;
+
   @override
   void didUpdateWidget(_Why old) {
     super.didUpdateWidget(old);
-    if (widget.error == null || widget.error == old.error) return;
+    final error = widget.error;
+    if (error == null || error == old.error) return;
+    _said = error;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(
@@ -289,28 +359,21 @@ class _WhyState extends State<_Why> {
           duration:
               AppMotion.reduced(context) ? Duration.zero : AppMotion.sheet,
           curve: AppMotion.easeOut,
-          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtStart,
         ),
       );
     });
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedSwitcher(
-        duration: AppMotion.shake,
-        reverseDuration: AppMotion.exit,
-        switchInCurve: Curves.easeOut,
-        layoutBuilder: (now, before) => Stack(
-          alignment: Alignment.topCenter,
-          children: [...before, if (now != null) now],
-        ),
-        child: widget.error == null
+  Widget build(BuildContext context) => _Opens(
+        open: widget.error != null,
+        child: _said == null
             ? const SizedBox(width: double.infinity)
             : Padding(
-                key: ValueKey(widget.error),
-                padding: const EdgeInsets.only(top: AppSpacing.lg),
+                padding: const EdgeInsets.only(bottom: AppSpacing.lg),
                 child: FriendlyErrorBanner(
-                  message: widget.error!,
+                  message: _said!,
                   icon: Icons.error_outline_rounded,
                 ),
               ),

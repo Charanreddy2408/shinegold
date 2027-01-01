@@ -180,12 +180,16 @@ class SlowOperationNotice extends StatefulWidget {
     this.threshold = const Duration(seconds: 5),
     this.message,
     this.icon = Icons.hourglass_top_rounded,
+    this.padding = const EdgeInsets.only(top: AppSpacing.sm),
   });
 
   final bool active;
   final Duration threshold;
   final String? message;
   final IconData icon;
+
+  /// Only there together with the notice.
+  final EdgeInsets padding;
 
   @override
   State<SlowOperationNotice> createState() => _SlowOperationNoticeState();
@@ -233,7 +237,7 @@ class _SlowOperationNoticeState extends State<SlowOperationNotice> {
       child: _slow
           ? Padding(
               key: const ValueKey('slow'),
-              padding: const EdgeInsets.only(top: AppSpacing.sm),
+              padding: widget.padding,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
