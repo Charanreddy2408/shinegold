@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../core/network/trouble.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
+import '../motion/dissolve.dart';
 import '../utils/l10n_ext.dart';
 import 'balanced_text.dart';
 import 'shine_buttons.dart';
@@ -130,31 +132,39 @@ class ShineSearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hintStyle = Theme.of(context).inputDecorationTheme.hintStyle;
     return Row(
       children: [
         Expanded(
           child: ValueListenableBuilder<TextEditingValue>(
             valueListenable: controller,
-            builder: (context, value, _) => TextField(
+            builder: (context, value, _) => Dissolve(
               controller: controller,
-              onChanged: onChanged,
-              onSubmitted: onSubmitted,
-              autofocus: autofocus,
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                hintText: hint,
-                hintMaxLines: 1,
-                prefixIcon: const Icon(Icons.search_rounded),
-                suffixIcon: value.text.isEmpty
-                    ? null
-                    : IconButton(
-                        tooltip: context.l10n.clearLabel,
-                        icon: const Icon(Icons.close_rounded, size: 20),
-                        onPressed: () {
-                          controller.clear();
-                          onChanged?.call('');
-                        },
-                      ),
+              hint: hint,
+              hintStyle: hintStyle,
+              builder: (context, dissolving) => TextField(
+                controller: controller,
+                onChanged: onChanged,
+                onSubmitted: onSubmitted,
+                autofocus: autofocus,
+                textInputAction: TextInputAction.search,
+                decoration: InputDecoration(
+                  hintText: hint,
+                  hintMaxLines: 1,
+                  hintStyle: dissolving
+                      ? hintStyle?.copyWith(color: Colors.transparent)
+                      : null,
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  suffixIcon: value.text.isEmpty && !dissolving
+                      ? null
+                      : _ClearCross(
+                          shown: value.text.isNotEmpty,
+                          onPressed: () {
+                            controller.clear();
+                            onChanged?.call('');
+                          },
+                        ),
+                ),
               ),
             ),
           ),
@@ -183,6 +193,36 @@ class ShineSearchBar extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Grows with the first letter and shrinks away with the last.
+class _ClearCross extends StatelessWidget {
+  const _ClearCross({required this.shown, required this.onPressed});
+
+  final bool shown;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: shown ? 1 : 0),
+        duration: AppMotion.quick,
+        curve: AppMotion.easeOut,
+        builder: (context, size, child) => Opacity(
+          opacity: size,
+          child: Transform.scale(
+            scale: AppMotion.reduced(context) ? 1 : 0.25 + 0.75 * size,
+            child: child,
+          ),
+        ),
+        child: IgnorePointer(
+          ignoring: !shown,
+          child: IconButton(
+            tooltip: context.l10n.clearLabel,
+            icon: const Icon(Icons.close_rounded, size: 20),
+            onPressed: onPressed,
+          ),
+        ),
+      );
 }
 
 /// Title of a group of content, with an optional action at the end.
