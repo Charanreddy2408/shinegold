@@ -61,68 +61,81 @@ class FarmCard extends StatelessWidget {
           onPointerDown: onTouch == null ? null : (_) => onTouch!(),
           child: ShineCard(
             onTap: onTap,
-            child: Row(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                FarmMark(
-                  farmId: farm.id,
-                  name: farm.name,
-                  boundary: farm.boundary,
-                  photoUrl: farm.photoUrls.firstOrNull,
-                  hero: hero,
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        farm.name,
-                        style: text.titleMedium,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      if (place.isNotEmpty)
-                        Text(
-                          place,
-                          style: text.bodyMedium,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      if (facts.isNotEmpty) Text(facts, style: text.bodyMedium),
-                      const SizedBox(height: AppSpacing.sm),
-                      Wrap(
-                        spacing: AppSpacing.sm,
-                        runSpacing: AppSpacing.xs,
+                Row(
+                  children: [
+                    FarmMark(
+                      farmId: farm.id,
+                      name: farm.name,
+                      boundary: farm.boundary,
+                      photoUrl: farm.photoUrls.firstOrNull,
+                      hero: hero,
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          StatusChip(status: farm.status),
-                          if (farm.healthStatus != null)
-                            HealthBadge(status: farm.healthStatus!),
+                          Text(
+                            farm.name,
+                            style: text.titleMedium,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          if (place.isNotEmpty)
+                            Text(
+                              place,
+                              style: text.bodyMedium,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          if (facts.isNotEmpty)
+                            Text(facts, style: text.bodyMedium),
                         ],
                       ),
-                      const SizedBox(height: AppSpacing.sm),
-                      if (farm.hasHarvestDate)
-                        _Line(
-                          icon: Icons.event_rounded,
-                          label: l10n.harvestDateOnly(
-                            shortDay(context, farm.harvestDate),
-                          ),
-                          strong: true,
-                        ),
+                    ),
+                  ],
+                ),
+                // From here on the whole width of the card, so two chips and
+                // two dates stand side by side in every language.
+                const SizedBox(height: AppSpacing.md),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs,
+                  children: [
+                    StatusChip(status: farm.status),
+                    if (farm.healthStatus != null)
+                      HealthBadge(status: farm.healthStatus!),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Wrap(
+                  spacing: AppSpacing.lg,
+                  runSpacing: AppSpacing.xs,
+                  children: [
+                    if (farm.hasHarvestDate)
                       _Line(
-                        icon: Icons.history_rounded,
-                        label: wait != null
-                            ? l10n.nextVisitInDays(wait < 1 ? 1 : wait)
-                            : farm.lastVisited != null
-                                ? l10n.lastVisitDate(
-                                    shortDay(context, farm.lastVisited!),
-                                  )
-                                : l10n.notVisitedYet,
+                        icon: Icons.event_rounded,
+                        label: l10n.harvestDateOnly(
+                          shortDay(context, farm.harvestDate),
+                        ),
+                        strong: true,
                       ),
-                      if (showTeam && team.isNotEmpty)
-                        _Line(icon: Icons.person_rounded, label: team),
-                    ],
-                  ),
+                    _Line(
+                      icon: Icons.history_rounded,
+                      label: wait != null
+                          ? l10n.nextVisitInDays(wait < 1 ? 1 : wait)
+                          : farm.lastVisited != null
+                              ? l10n.lastVisitDate(
+                                  shortDay(context, farm.lastVisited!),
+                                )
+                              : l10n.notVisitedYet,
+                    ),
+                    if (showTeam && team.isNotEmpty)
+                      _Line(icon: Icons.person_rounded, label: team),
+                  ],
                 ),
               ],
             ),
@@ -144,31 +157,33 @@ class FarmCardSkeleton extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.only(bottom: AppSpacing.md),
         child: ShineCard(
-          child: Row(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SkeletonBone(
-                height: 56,
-                width: 56,
-                radius: AppSpacing.radiusMd,
+              Row(
+                children: [
+                  const SkeletonBone(
+                    height: 56,
+                    width: 56,
+                    radius: AppSpacing.radiusMd,
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SkeletonLine(style: text.titleMedium, width: 160),
+                        SkeletonLine(style: text.bodyMedium, width: 140),
+                        SkeletonLine(style: text.bodyMedium, width: 120),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SkeletonLine(style: text.titleMedium, width: 160),
-                    SkeletonLine(style: text.bodyMedium, width: 140),
-                    SkeletonLine(style: text.bodyMedium, width: 120),
-                    const SizedBox(height: AppSpacing.sm),
-                    const SkeletonBone(height: 28, width: 96),
-                    const SizedBox(height: AppSpacing.md),
-                    SkeletonLine(style: text.labelMedium, width: 128),
-                    const SizedBox(height: AppSpacing.xs),
-                    SkeletonLine(style: text.labelMedium, width: 112),
-                  ],
-                ),
-              ),
+              const SizedBox(height: AppSpacing.md),
+              const SkeletonBone(height: 28, width: 160),
+              const SizedBox(height: AppSpacing.sm),
+              SkeletonLine(style: text.labelMedium, width: 220),
             ],
           ),
         ),
@@ -187,25 +202,19 @@ class _Line extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = strong ? AppColors.ink : AppColors.textMuted;
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.xs),
-      child: Row(
-        children: [
-          Icon(icon, size: 16, color: color),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelMedium
-                  ?.copyWith(color: color),
-            ),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 6,
+      children: [
+        Icon(icon, size: 16, color: color),
+        Flexible(
+          child: Text(
+            label,
+            style:
+                Theme.of(context).textTheme.labelMedium?.copyWith(color: color),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
