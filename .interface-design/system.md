@@ -5,15 +5,20 @@ and Kannada. Used outdoors, often on a small phone, often in a hurry.
 
 ## The idea
 
-You are standing in the field. The sky is the header, the hills run behind the
-page, and the page is a light sheet in front of them. The sky follows the clock
-on the phone (`SkyMoment`): blue morning, clear day, peach evening, pale blue
-night with a moon. It is always light, so dark text reads on it at any hour.
+You are standing in the field. The sky is the header, a real field runs behind
+the page, and the page is a light sheet in front of it. The sky follows the
+clock on the phone (`SkyMoment`) in the logo's own colours: fresh green by day,
+gold in the evening, soft green at night. It is always light, so dark text reads
+on it at any hour.
 
 Not allowed: dark pages, black headers, plain white and green, purple
 gradients, decoration that means nothing.
 
 ## Colour (`lib/core/theme/app_colors.dart`)
+
+Only the logo's colours: its greens, lime, yellow, gold and amber, and darker
+or paler steps of them. No blue, teal, purple or pink anywhere. Red is the one
+colour from outside.
 
 - **Gold** (`sunGradient`, ink text): the one main button of a page, and
   whatever is chosen. Nothing else is solid gold, except days and rays that are
@@ -24,7 +29,7 @@ gradients, decoration that means nothing.
 - Red only for errors and leaving. Never colour alone: an icon or word says the
   same.
 - Every pair of text and background is checked in `theme_contrast_test.dart`.
-- Hills never run behind words.
+- The field never runs behind words.
 
 ## Selection
 
@@ -37,10 +42,10 @@ first, and turns round from wherever it is. Used in the navigation, `SkyTabs`,
 
 The admin's home opens on one pane of frosted glass with every number the
 company counts (`GlassBoard`): two big, three for the company, two for what is
-coming up. The sky and the hills are really blurred behind it, so one pane on a
+coming up. The sky and the field are really blurred behind it, so one pane on a
 page and never in a list. Words on the sheet stay on solid cards.
 
-- The hills rise behind the glass (`AppBackground.hero(hillsBehind:)`).
+- The field rises behind the glass (`AppBackground.hero(hillsBehind:)`).
 - A number that is not known yet is a dash, never 0.
 - No graph on top: graphs stand further down, and only when they have
   something to say.
@@ -61,10 +66,12 @@ page and never in a list. Words on the sheet stay on solid cards.
   420, first drawing of a graph 700. Ease out, always.
 - An icon that changes its meaning swaps in place (`IconSwap`). A form that is
   refused shakes once (`Nudge`), and the words say why.
-- Only the way in is a show: sunrise, 1.5 s signed out and 0.65 s signed in, a
-  tap skips it. It covers loading and never adds to it. Wind blows about 9 s, then everything stands still and costs
-  nothing. A touch brings a new gust.
-- What is finished is kept as a picture (`Freeze`), so only what moves is drawn.
+- Only the way in is a show: the logo opens in the sunrise and light runs over
+  it, 2.4 s signed out and 0.9 s signed in. A tap skips it. It covers loading
+  and never adds to it. Then it dissolves into the sign-in page.
+- The field is a photo that moves (`Meadow`, `shaders/scene.frag`): the wind
+  runs through the crop and the clouds drift for 24 s, then everything stands
+  still and costs nothing. A touch brings a new gust.
 - Reduced motion: the finished picture, no movement.
 
 ### The motion kit (`lib/shared/motion`)
@@ -114,6 +121,19 @@ from beUI (beui.dev, MIT licence). The code is our own.
 - Never "0 farms" when the list could not be loaded (`Saved.caption`).
 - A refused weighing is kept with its reason. Nothing typed is ever lost.
 
+## Photos
+
+Real photos, not drawn scenes: the field and clouds (`ScenePictures`), and
+banners (`PhotoBanner`, `ShinePhoto`). The photo keeps to one side and melts
+into light mist, and the words stand on the mist. Sources and licence are in the
+README next to the files. A picture of the farm itself always comes first.
+
+## Letters
+
+Every Anek font file has the same line metrics, so English, Telugu and Kannada
+sit in the middle of a button alike. See `assets/fonts/README.md` before
+replacing one. A long word shrinks a little (`BalancedText`), it never breaks.
+
 ## Drawn, not borrowed
 
 A picture is used where it says something faster than words, and it always
@@ -130,7 +150,7 @@ shows the real number:
   until there is a photo.
 
 New pictures use the same flat shapes, the same greens and gold, and light from
-the top left. No stock illustrations, no emoji.
+the top left. No emoji.
 
 ## Build
 
