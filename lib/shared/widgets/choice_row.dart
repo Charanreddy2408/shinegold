@@ -9,7 +9,7 @@ import 'press_scale.dart';
 
 /// One choice out of a few, side by side, scrolling sideways when they do not
 /// fit. The first one lines up with the content below, and all are as tall as
-/// the tallest whatever the script. The gold pill slides to the chosen one.
+/// the tallest whatever the script. The pill slides to the chosen one.
 class ChoiceRow<T> extends StatelessWidget {
   const ChoiceRow({
     super.key,
@@ -33,6 +33,7 @@ class ChoiceRow<T> extends StatelessWidget {
       child: Glide(
         count: values.length,
         index: values.indexOf(selected),
+        look: PillLook.leaf,
         builder: (context, keys) => IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -71,8 +72,8 @@ class ChoiceRow<T> extends StatelessWidget {
   }
 }
 
-/// One answer out of a few, standing on its own: gold when it is the chosen
-/// one.
+/// One answer out of a few, standing on its own: soft green with a leaf edge
+/// when it is the chosen one. Gold is kept for the button under it.
 class ShineChoice extends StatelessWidget {
   const ShineChoice({
     super.key,
@@ -111,16 +112,15 @@ class _Choice extends StatelessWidget {
   final String label;
   final bool selected;
 
-  /// Paints its own gold. Without it the pill sliding behind does.
+  /// Paints its own mark. Without it the pill sliding behind does.
   final bool filled;
   final VoidCallback onTap;
   final double sides;
 
   @override
   Widget build(BuildContext context) {
-    final gold = selected && filled;
     final style = Theme.of(context).textTheme.labelLarge?.copyWith(
-          color: selected ? AppColors.ink : AppColors.textSecondary,
+          color: selected ? AppColors.leaf : AppColors.textSecondary,
         );
     return Semantics(
       button: true,
@@ -132,23 +132,19 @@ class _Choice extends StatelessWidget {
               AppMotion.reduced(context) ? Duration.zero : AppMotion.quick,
           curve: AppMotion.easeOut,
           decoration: ShapeDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: gold
-                  ? AppColors.sunGradient.colors
-                  : List.filled(
-                      3,
-                      AppColors.surfaceCard.withValues(alpha: filled ? 1 : 0),
-                    ),
-            ),
-            shadows: gold ? AppColors.chosenShadow : const [],
+            color: (selected ? AppColors.leafSoft : AppColors.surfaceCard)
+                .withValues(alpha: filled ? 1 : 0),
             shape: AppTheme.shape(
               AppSpacing.radiusMd,
               side: BorderSide(
                 color: selected
-                    ? AppColors.sunRim.withValues(alpha: filled ? 1 : 0)
+                    ? AppColors.leaf.withValues(alpha: filled ? 1 : 0)
                     : AppColors.field.withValues(alpha: filled ? 1 : 0.55),
+                width: selected && filled ? 2 : 1,
+                // Half outside, so a chosen one takes no more room.
+                strokeAlign: selected && filled
+                    ? BorderSide.strokeAlignCenter
+                    : BorderSide.strokeAlignInside,
               ),
             ),
           ),

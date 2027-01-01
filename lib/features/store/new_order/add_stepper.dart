@@ -43,11 +43,11 @@ class AddStepper extends StatelessWidget {
           width: lerpDouble(_side, _open, open)!.clamp(_side, _open + 12),
           height: _side,
           child: Material(
-            color: Color.lerp(AppColors.leafSoft, AppColors.sunSoft, t),
+            color: AppColors.leafSoft,
             shape: AppTheme.shape(
               Corners.of(context, AppSpacing.radiusMd),
               side: BorderSide(
-                color: Color.lerp(AppColors.field, AppColors.sunRim, t)!,
+                color: Color.lerp(AppColors.field, AppColors.leaf, t)!,
               ),
             ),
             clipBehavior: Clip.antiAlias,

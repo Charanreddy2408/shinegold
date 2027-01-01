@@ -178,10 +178,11 @@ class ShineSearchBar extends StatelessWidget {
             style: IconButton.styleFrom(
               fixedSize: const Size.square(56),
               backgroundColor:
-                  filterActive ? AppColors.sun : AppColors.surfaceCard,
-              foregroundColor: filterActive ? AppColors.ink : AppColors.leaf,
+                  filterActive ? AppColors.leafSoft : AppColors.surfaceCard,
+              foregroundColor: AppColors.leaf,
               side: BorderSide(
-                color: filterActive ? AppColors.sunRim : AppColors.field,
+                color: filterActive ? AppColors.leaf : AppColors.field,
+                width: filterActive ? 2 : 1,
               ),
               shape: RoundedSuperellipseBorder(
                 borderRadius: BorderRadius.circular(AppSpacing.radiusMd),

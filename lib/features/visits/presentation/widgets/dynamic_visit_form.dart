@@ -295,12 +295,12 @@ class _OptionRow extends StatelessWidget {
             vertical: AppSpacing.xs,
           ),
           decoration: ShapeDecoration(
-            color: AppColors.sunSoft.withValues(alpha: selected ? 1 : 0),
+            color: AppColors.leafSoft.withValues(alpha: selected ? 1 : 0),
             shape: AppTheme.shape(
               AppSpacing.radiusMd,
               side: BorderSide(
                 width: 1.5,
-                color: AppColors.sunDeep.withValues(alpha: selected ? 1 : 0),
+                color: AppColors.leaf.withValues(alpha: selected ? 1 : 0),
               ),
             ),
           ),

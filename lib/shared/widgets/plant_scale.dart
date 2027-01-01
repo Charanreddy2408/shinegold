@@ -49,6 +49,7 @@ class PlantScale<T> extends StatelessWidget {
           child: Glide(
             count: values.length,
             index: chosen,
+            look: PillLook.leaf,
             builder: (context, keys) => Wrap(
               children: [
                 for (final (i, value) in values.indexed)

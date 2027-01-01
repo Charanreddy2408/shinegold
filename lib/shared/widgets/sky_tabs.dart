@@ -41,7 +41,7 @@ class SkyTabs<T> extends StatelessWidget {
       child: Glide(
         count: values.length,
         index: values.indexOf(selected),
-        quiet: quiet,
+        look: quiet ? PillLook.white : PillLook.gold,
         builder: (context, keys) => Row(
           mainAxisSize: MainAxisSize.min,
           spacing: AppSpacing.xs,

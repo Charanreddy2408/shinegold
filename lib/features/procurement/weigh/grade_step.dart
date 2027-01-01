@@ -46,6 +46,7 @@ class GradeStep extends StatelessWidget {
             count: CropGrade.values.length,
             index: grade?.index ?? -1,
             radius: AppSpacing.radiusLg,
+            look: PillLook.leaf,
             builder: (context, keys) => IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

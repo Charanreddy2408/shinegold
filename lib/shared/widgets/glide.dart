@@ -7,7 +7,19 @@ import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 
-/// The one mark of a choice: a gold pill that slides behind the chosen item.
+/// What the pill of a choice looks like.
+enum PillLook {
+  /// Where you are: the navigation, and who signs in.
+  gold,
+
+  /// On the sky, for a choice that matters less than what is above it.
+  white,
+
+  /// On a page: filters and answers, so the one gold thing stays the button.
+  leaf,
+}
+
+/// The one mark of a choice: a pill that slides behind the chosen item.
 ///
 /// It stretches a little on the way, the front edge ahead of the back one, and
 /// turns round from wherever it is when somebody changes their mind. Give each
@@ -20,7 +32,7 @@ class Glide extends StatefulWidget {
     required this.index,
     required this.builder,
     this.radius = AppSpacing.radiusMd,
-    this.quiet = false,
+    this.look = PillLook.gold,
   });
 
   final int count;
@@ -29,9 +41,7 @@ class Glide extends StatefulWidget {
   final int index;
   final Widget Function(BuildContext context, List<GlobalKey> keys) builder;
   final double radius;
-
-  /// White instead of gold, for a choice that matters less than its neighbour.
-  final bool quiet;
+  final PillLook look;
 
   @override
   State<Glide> createState() => _GlideState();
@@ -105,7 +115,7 @@ class _GlideState extends State<Glide> with SingleTickerProviderStateMixin {
           _move,
           () => _rectNow(widget.index),
           radius: widget.radius,
-          quiet: widget.quiet,
+          look: widget.look,
         ),
         child: widget.builder(context, _keys),
       );
@@ -116,22 +126,35 @@ class _PillPainter extends CustomPainter {
     Listenable move,
     this.rect, {
     required this.radius,
-    required this.quiet,
+    required this.look,
   }) : super(repaint: move);
 
   final Rect? Function() rect;
   final double radius;
-  final bool quiet;
+  final PillLook look;
 
   @override
   void paint(Canvas canvas, Size size) {
     final at = rect();
     if (at == null || at.isEmpty) return;
     ShapeDecoration(
-      gradient: quiet ? null : AppColors.sunGradient,
-      color: quiet ? AppColors.surfaceCard : null,
-      shadows: quiet ? AppColors.cardShadow : AppColors.chosenShadow,
-      shape: AppTheme.shape(radius),
+      gradient: look == PillLook.gold ? AppColors.sunGradient : null,
+      color: switch (look) {
+        PillLook.gold => null,
+        PillLook.white => AppColors.surfaceCard,
+        PillLook.leaf => AppColors.leafSoft,
+      },
+      shadows: switch (look) {
+        PillLook.gold => AppColors.chosenShadow,
+        PillLook.white => AppColors.cardShadow,
+        PillLook.leaf => const [],
+      },
+      shape: AppTheme.shape(
+        radius,
+        side: look == PillLook.leaf
+            ? const BorderSide(color: AppColors.leaf, width: 2)
+            : BorderSide.none,
+      ),
     ).createBoxPainter(() {})
       ..paint(canvas, at.topLeft, ImageConfiguration(size: at.size))
       ..dispose();

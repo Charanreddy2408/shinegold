@@ -7,6 +7,7 @@ import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/utils/land_shape.dart';
 import 'package:shine_gold/shared/widgets/press_scale.dart';
 import 'package:shine_gold/shared/widgets/balanced_text.dart';
+import 'package:shine_gold/shared/widgets/choice_row.dart';
 import 'package:shine_gold/shared/widgets/day_ring.dart';
 import 'package:shine_gold/shared/widgets/shine_bottom_nav.dart';
 import 'package:shine_gold/shared/widgets/shine_buttons.dart';
@@ -279,6 +280,21 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a chosen answer takes no more room than before', (tester) async {
+    Future<Size> sizeWhen(bool selected) async {
+      await _pump(
+        tester,
+        Center(
+          child: ShineChoice(label: 'Cash', selected: selected, onTap: () {}),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return tester.getSize(find.byType(ShineChoice));
+    }
+
+    expect(await sizeWhen(true), await sizeWhen(false));
   });
 
   testWidgets('an empty state fits a very short space', (tester) async {
