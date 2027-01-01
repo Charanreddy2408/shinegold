@@ -325,6 +325,7 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
               },
               onDaySelected: (day, _) {
                 final date = DateUtils.dateOnly(day.toLocal());
+                if (!DateUtils.isSameMonth(date, _month)) return _show(date);
                 setState(() {
                   _day = DateUtils.isSameDay(date, _day) ? null : date;
                 });
@@ -345,8 +346,16 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
                   ),
                 ),
                 prioritizedBuilder: (context, day, focused) {
-                  if (!DateUtils.isSameMonth(day, focused)) return null;
                   final date = DateTime(day.year, day.month, day.day);
+                  // Empty to the eye, but a screen reader still stops here: it
+                  // names the day, and a tap goes to its month.
+                  if (!DateUtils.isSameMonth(day, focused)) {
+                    return Semantics(
+                      button: true,
+                      label: shortDay(context, date),
+                      child: const SizedBox.expand(),
+                    );
+                  }
                   return _Day(
                     date: date,
                     count: counts[date] ?? 0,
