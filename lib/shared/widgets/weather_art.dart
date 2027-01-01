@@ -23,9 +23,6 @@ enum Weather {
   /// Being worked on: a spade in fresh soil.
   digging,
 
-  /// A newer app is out: a sprout that grows.
-  growing,
-
   /// Nothing at this address: a signpost.
   lost,
 
@@ -55,7 +52,7 @@ class _WeatherArtState extends State<WeatherArt>
 
   /// One small thing moves, and only where it says something.
   bool get _moves => switch (widget.weather) {
-        Weather.cloudy || Weather.storm || Weather.growing => true,
+        Weather.cloudy || Weather.storm => true,
         _ => false,
       };
 
@@ -206,21 +203,13 @@ class _WeatherPainter extends CustomPainter {
     switch (weather) {
       case Weather.digging:
         _spade(canvas, ground, h);
-      case Weather.growing:
-        _sprout(canvas, ground, h * (0.34 + 0.05 * math.sin(t)), math.sin(t));
       case Weather.lost:
         _signpost(canvas, ground, h);
       case Weather.fenced:
         _fence(canvas, size, h);
+      // The field is a real photo. Nothing is drawn on it for decoration.
       case Weather.cloudy || Weather.storm || Weather.clear:
-        for (final (x, s) in const [
-          (0.16, 0.8),
-          (0.3, 1.0),
-          (0.72, 1.0),
-          (0.86, 0.7)
-        ]) {
-          _sprout(canvas, Offset(size.width * x, h * 0.93), h * 0.13 * s, 0);
-        }
+        break;
     }
   }
 
@@ -256,36 +245,6 @@ class _WeatherPainter extends CustomPainter {
         from,
         from.translate(-h * 0.015, h * 0.06),
         drop..color = drop.color.withValues(alpha: 1 - fall * 0.8),
-      );
-    }
-  }
-
-  void _sprout(Canvas canvas, Offset foot, double tall, double sway) {
-    final tip = foot.translate(sway * tall * 0.06, -tall);
-    canvas.drawPath(
-      Path()
-        ..moveTo(foot.dx, foot.dy)
-        ..quadraticBezierTo(foot.dx, foot.dy - tall / 2, tip.dx, tip.dy),
-      Paint()
-        ..color = AppColors.leaf
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = math.max(2, tall * 0.07)
-        ..strokeCap = StrokeCap.round,
-    );
-    for (final (side, up, long, color) in [
-      (-1.0, 0.45, 0.5, AppColors.chart3),
-      (1.0, 0.7, 0.58, AppColors.chart1),
-      (-0.7, 0.98, 0.42, AppColors.sunDeep),
-    ]) {
-      final at = Offset.lerp(foot, tip, up)!;
-      final end = at.translate(side * tall * long, -tall * long * 0.55);
-      canvas.drawPath(
-        Path()
-          ..moveTo(at.dx, at.dy)
-          ..quadraticBezierTo(
-              at.dx + side * tall * 0.08, end.dy, end.dx, end.dy)
-          ..quadraticBezierTo(end.dx - side * tall * 0.02, at.dy, at.dx, at.dy),
-        Paint()..color = color,
       );
     }
   }
@@ -330,7 +289,6 @@ class _WeatherPainter extends CustomPainter {
           ground.dx + h * 0.36, ground.dy + h * 0.08)
       ..close();
     canvas.drawPath(heap, Paint()..color = _soil);
-    _sprout(canvas, ground.translate(-h * 0.2, -h * 0.03), h * 0.15, 0);
   }
 
   void _signpost(Canvas canvas, Offset ground, double h) {

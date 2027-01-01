@@ -53,7 +53,10 @@ class ClosedPage extends ConsumerWidget {
                                 spacing: AppSpacing.lg,
                                 children: [
                                   WeatherArt(
-                                    old ? Weather.growing : Weather.digging,
+                                    old ? Weather.clear : Weather.digging,
+                                    icon: old
+                                        ? Icons.system_update_rounded
+                                        : null,
                                     height: 184,
                                   ),
                                   const SizedBox(height: AppSpacing.sm),

@@ -131,6 +131,7 @@ Real photos, not drawn scenes: the field and clouds (`ScenePictures`), and
 banners (`PhotoBanner`, `ShinePhoto`). The photo keeps to one side and melts
 into light mist, and the words stand on the mist. Sources and licence are in the
 README next to the files. A picture of the farm itself always comes first.
+Nothing is drawn on a photo for decoration: no plants on the field.
 
 ## Letters
 

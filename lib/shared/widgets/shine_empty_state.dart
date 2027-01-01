@@ -29,7 +29,8 @@ class ShineEmptyState extends StatelessWidget {
   }) =>
       ShineEmptyState(
         key: key,
-        icon: Icons.cloud_off_rounded,
+        // Only seen when there is no scene for it: the app is too old.
+        icon: Icons.system_update_rounded,
         weather: weatherOf(Trouble.of(error)),
         title: message,
         action: ShineSecondaryButton(
@@ -47,11 +48,11 @@ class ShineEmptyState extends StatelessWidget {
   /// The scene of a problem. Without one the [icon] rises over the field.
   final Weather? weather;
 
-  static Weather weatherOf(Trouble trouble) => switch (trouble) {
+  static Weather? weatherOf(Trouble trouble) => switch (trouble) {
         Trouble.offline => Weather.cloudy,
         Trouble.server || Trouble.other => Weather.storm,
         Trouble.maintenance || Trouble.notReady => Weather.digging,
-        Trouble.outdated => Weather.growing,
+        Trouble.outdated => null,
         Trouble.notAllowed => Weather.fenced,
         Trouble.gone => Weather.lost,
       };
