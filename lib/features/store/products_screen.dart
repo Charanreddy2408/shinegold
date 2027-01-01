@@ -117,6 +117,7 @@ class _ProductRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
+    final cramped = isCramped(context);
     return InkWell(
       onTap: onAvailable == null
           ? null
@@ -124,18 +125,18 @@ class _ProductRow extends StatelessWidget {
                 context.push(AppRoutes.storeProduct(id: product.id)),
               ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.lg,
+        padding: EdgeInsets.symmetric(
+          horizontal: cramped ? AppSpacing.md : AppSpacing.lg,
           vertical: AppSpacing.md,
         ),
         child: Row(
-          spacing: AppSpacing.md,
+          spacing: cramped ? AppSpacing.sm : AppSpacing.md,
           children: [
             AnimatedOpacity(
               opacity: product.available ? 1 : 0.4,
               duration: AppMotion.quick,
               child: SizedBox.square(
-                dimension: isCramped(context) ? 44 : 60,
+                dimension: cramped ? 44 : 60,
                 child: ExcludeSemantics(child: ProductPhoto(product: product)),
               ),
             ),

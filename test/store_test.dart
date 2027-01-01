@@ -8,8 +8,10 @@ import 'package:shine_gold/core/network/api_exception.dart';
 import 'package:shine_gold/core/network/saved_replies.dart';
 import 'package:shine_gold/core/router/app_router.dart';
 import 'package:shine_gold/core/theme/app_theme.dart';
+import 'package:shine_gold/data/datasources/mock/mock_farm_datasource.dart';
 import 'package:shine_gold/data/datasources/mock/mock_store_datasource.dart';
 import 'package:shine_gold/data/models/enums.dart';
+import 'package:shine_gold/data/models/farm.dart';
 import 'package:shine_gold/data/models/farmer_app.dart';
 import 'package:shine_gold/data/models/store.dart';
 import 'package:shine_gold/data/models/user.dart';
@@ -25,6 +27,7 @@ import 'package:shine_gold/features/store/store_screen.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/motion/slide_to_confirm.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
+import 'package:shine_gold/shared/providers/repository_providers.dart';
 import 'package:shine_gold/shared/providers/saved_data.dart';
 import 'package:shine_gold/shared/providers/store_data.dart';
 
@@ -76,6 +79,16 @@ class _Shop extends MockStoreDataSource {
   }
 }
 
+class _NoSignalFarms extends MockFarmDataSource {
+  @override
+  Future<List<Farm>> getFarms(
+    FarmFilter filter, {
+    double? userLat,
+    double? userLng,
+  }) async =>
+      throw ApiException('No internet connection');
+}
+
 final _refused = ApiException(
   'Only an admin can give a discount over ₹500',
   statusCode: 400,
@@ -89,6 +102,7 @@ Future<GoRouter> _pump(
   Size size = const Size(400, 1800),
   double scale = 1,
   String language = 'en',
+  bool noFarms = false,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -157,6 +171,7 @@ Future<GoRouter> _pump(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        if (noFarms) farmDataSourceProvider.overrideWithValue(_NoSignalFarms()),
         storeSourceProvider.overrideWithValue(shop),
         moneySourceProvider.overrideWithValue(shop),
         postSourceProvider.overrideWithValue(shop),
@@ -310,6 +325,12 @@ void main() {
     await _pump(tester, _Shop(), AppRoutes.storeProduct(id: 'p1'));
     expect(find.byType(ProductFormScreen), findsNothing);
     expect(find.byType(ProductsScreen), findsOneWidget);
+  });
+
+  testWidgets('no signal is not shown as no farms', (tester) async {
+    await _pump(tester, _Shop(), AppRoutes.storeNewOrder(), noFarms: true);
+    expect(find.text('No internet connection'), findsOneWidget);
+    expect(find.text('Nothing here right now'), findsNothing);
   });
 
   testWidgets('a server without the shop says so', (tester) async {

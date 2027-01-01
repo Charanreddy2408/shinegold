@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/network/api_exception.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../data/models/farm.dart';
@@ -12,6 +13,8 @@ import '../utils/l10n_ext.dart';
 import '../utils/list_search.dart';
 import 'farm_row.dart';
 import 'shine_empty_state.dart';
+import 'sun_loader.dart';
+import 'ux_components.dart';
 
 /// Which farm something is for: the chosen one, or the ones to choose from
 /// with the nearest harvest on top.
@@ -59,7 +62,8 @@ class _FarmPickerState extends ConsumerState<FarmPicker> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final farms = ref.watch(farmsProvider).data ?? const <Farm>[];
+    final saved = ref.watch(farmsProvider);
+    final farms = saved.data ?? const <Farm>[];
     final chosen = farms.where((f) => f.id == widget.farmId).firstOrNull;
     if (chosen != null) {
       return RowGroup(
@@ -73,7 +77,7 @@ class _FarmPickerState extends ConsumerState<FarmPicker> {
                   farm: chosen,
                   line: '${chosen.crop} · ${chosen.farmer.displayName}',
                   hero: false,
-                  onTap: () => widget.onChosen(null),
+                  onTap: widget.fixed ? null : () => widget.onChosen(null),
                 ),
               ),
               if (!widget.fixed)
@@ -87,6 +91,18 @@ class _FarmPickerState extends ConsumerState<FarmPicker> {
             ],
           ),
         ],
+      );
+    }
+    if (saved.data == null) {
+      final error = saved.error;
+      return _sides(
+        error == null
+            ? const Center(child: SunLoader())
+            : FriendlyErrorBanner(
+                message: formatApiError(error),
+                onRetry: () =>
+                    unawaited(ref.read(farmsProvider.notifier).refresh()),
+              ),
       );
     }
     final found = [

@@ -81,11 +81,7 @@ class FarmBuybackScreen extends ConsumerWidget {
             AppSpacing.lg,
           ),
           child: Text(
-            buyback.rate > 0
-                ? l10n.noStaffSalesHelp
-                : isAdmin
-                    ? l10n.priceForKgHelp
-                    : l10n.noPriceYet,
+            buyback.rate > 0 ? l10n.noStaffSalesHelp : l10n.noPriceYet,
             style: Theme.of(context).textTheme.bodyLarge,
           ),
         )

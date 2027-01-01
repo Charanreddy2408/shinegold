@@ -30,7 +30,7 @@ class FarmRow extends StatelessWidget {
 
   /// The number to compare down the list, such as a distance or a date.
   final String trailing;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final VoidCallback? onTouch;
   final bool hero;
 
@@ -46,7 +46,7 @@ class FarmRow extends StatelessWidget {
     return Listener(
       onPointerDown: onTouch == null ? null : (_) => onTouch!(),
       child: Semantics(
-        button: true,
+        button: onTap != null,
         child: InkWell(
           onTap: onTap,
           child: ConstrainedBox(
