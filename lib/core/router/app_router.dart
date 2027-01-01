@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../theme/app_motion.dart';
 import '../../data/models/enums.dart';
 import '../../data/models/user.dart';
 import '../../features/auth/forgot_password_screen.dart';
@@ -240,7 +241,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.login,
-        builder: (_, __) => const LoginScreen(),
+        // The opening and this page are one scene, so the one dissolves into
+        // the other while the logo flies up.
+        pageBuilder: (_, state) => CustomTransitionPage(
+          key: state.pageKey,
+          transitionDuration: AppMotion.reveal,
+          reverseTransitionDuration: AppMotion.exit,
+          transitionsBuilder: (_, animation, __, child) => FadeTransition(
+            opacity: CurvedAnimation(
+              parent: animation,
+              curve: AppMotion.easeOut,
+            ),
+            child: child,
+          ),
+          child: const LoginScreen(),
+        ),
       ),
       GoRoute(
         path: AppRoutes.forgotPassword,
