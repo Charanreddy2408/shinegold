@@ -7,6 +7,7 @@ import 'app.dart';
 import 'shared/services/app_start.dart';
 import 'shared/services/problem_log.dart';
 import 'shared/widgets/broken_part.dart';
+import 'shared/widgets/scene_pictures.dart';
 
 /// Nothing slow belongs here: until [runApp] the person looks at an empty
 /// launch screen. Sound, notifications and the server start when first used.
@@ -30,7 +31,13 @@ Future<void> main() async {
       await rootBundle.loadString('assets/fonts/OFL-Akaya.txt'),
     );
   });
-  await AppStart.load();
+  await Future.wait([
+    AppStart.load(),
+    // So the first picture is the whole scene. A slow phone starts without.
+    ScenePictures.instance
+        .load()
+        .timeout(const Duration(milliseconds: 700), onTimeout: () {}),
+  ]);
   runApp(const ProviderScope(child: ShineGoldApp()));
 }
 

@@ -155,6 +155,13 @@ enum SkyMoment {
   /// The sun, or the moon at night.
   final Color light;
 
+  /// What this light does to the colours of the land.
+  Color get onLand => switch (this) {
+        morning || day => const Color(0xFFFFFFFF),
+        evening => const Color(0xFFFFF4DC),
+        night => const Color(0xFFD3E6CF),
+      };
+
   static SkyMoment at(DateTime time) => switch (time.hour) {
         >= 5 && < 11 => morning,
         >= 11 && < 16 => day,

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -6,11 +7,12 @@ import 'package:flutter/services.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
-import 'freeze.dart';
+import 'scene_pictures.dart';
 import 'sky_field.dart';
 
-/// The field at sunrise, moving: light comes up behind [sun], seedlings stand
-/// up out of the rows and leaves tumble past on the wind.
+/// The field at sunrise, alive: real clouds drift over, the wind runs through
+/// the crop in waves and the light comes up behind [sun] and then over the
+/// land towards us.
 ///
 /// The wind drops after a while and everything holds still, so a page left open
 /// costs nothing. A touch on the field brings a new gust. With reduced motion
@@ -48,21 +50,37 @@ class Meadow extends StatefulWidget {
 }
 
 class _MeadowState extends State<Meadow> with SingleTickerProviderStateMixin {
-  static const _blows = 9.0;
-  static const _drops = 3.5;
+  static const _blows = 24.0;
+  static const _drops = 6.0;
 
   late final Ticker _ticker = createTicker(_tick);
-  final _air = ValueNotifier<_Air>(const _Air(0, 0));
-
-  /// When this gust began, on the clock every meadow shares. A leaf is in the
-  /// same place on the next page, so moving on looks like one scene.
+  final _wind = ValueNotifier<double>(0);
+  final _pictures = ScenePictures.instance;
+  ui.FragmentShader? _shader;
   double? _since;
+
+  /// How long the wind has blown, in seconds, for every meadow together. The
+  /// next page shows the same clouds in the same place, so moving on looks
+  /// like one scene.
+  static double _blown = 40;
+  static double _last = 0;
 
   static double get _now =>
       SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds /
       Duration.microsecondsPerSecond;
 
   bool get _mayMove => !widget.calm && !AppMotion.reduced(context);
+
+  @override
+  void initState() {
+    super.initState();
+    _pictures.addListener(_arrived);
+    _shader = _pictures.program?.fragmentShader();
+  }
+
+  void _arrived() => setState(
+        () => _shader ??= _pictures.program?.fragmentShader(),
+      );
 
   @override
   void didChangeDependencies() {
@@ -80,33 +98,44 @@ class _MeadowState extends State<Meadow> with SingleTickerProviderStateMixin {
     if (_mayMove) {
       if (_since == null) _gust();
     } else {
+      // Held as it stands: nothing jumps while somebody types.
       _ticker.stop();
-      _air.value = _Air(_air.value.time, 0);
+      _since = null;
     }
   }
 
   void _gust() {
     if (!_mayMove) return;
     // A second gust carries on from the first instead of starting over.
-    final blowing = _air.value.wind;
-    _since = _now - 0.7 * blowing;
+    _since = _now - 1.2 * _wind.value;
     if (!_ticker.isActive) _ticker.start();
   }
 
   void _tick(Duration _) {
     final now = _now;
     final age = now - _since!;
-    final up = (age / 0.7).clamp(0.0, 1.0);
+    final up = (age / 1.2).clamp(0.0, 1.0);
     final down = ((age - _blows) / _drops).clamp(0.0, 1.0);
-    _air.value = _Air(now,
-        Curves.easeOut.transform(up) * (1 - Curves.easeInOut.transform(down)));
+    final wind =
+        Curves.easeInOut.transform(up) * (1 - Curves.easeInOut.transform(down));
+    // Two meadows during a page change must not make it blow twice as fast.
+    final step = (now - _last).clamp(0.0, 0.05);
+    _last = now;
+    _blown += step * wind;
+    _wind.value = wind;
+    _shaken.value = _blown;
     if (down == 1) _ticker.stop();
   }
 
+  final _shaken = ValueNotifier<double>(_blown);
+
   @override
   void dispose() {
+    _pictures.removeListener(_arrived);
     _ticker.dispose();
-    _air.dispose();
+    _wind.dispose();
+    _shaken.dispose();
+    _shader?.dispose();
     super.dispose();
   }
 
@@ -123,329 +152,158 @@ class _MeadowState extends State<Meadow> with SingleTickerProviderStateMixin {
           child: Stack(
             children: [
               Positioned.fill(
-                child: Freeze(
-                  until: widget.risen,
-                  child: _layer(moving: false),
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    size: Size.infinite,
+                    painter: _MeadowPainter(
+                      shader: _shader,
+                      pictures: _pictures,
+                      sun: widget.sun,
+                      horizon: widget.horizon,
+                      foot: widget.land,
+                      risen: widget.risen,
+                      blown: _shaken,
+                      wind: _wind,
+                      moment: SkyMoment.now,
+                    ),
+                  ),
                 ),
-              ),
-              Positioned.fill(
-                child: RepaintBoundary(child: _layer(moving: true)),
               ),
               if (widget.child != null) widget.child!,
             ],
           ),
         ),
       );
-
-  Widget _layer({required bool moving}) => CustomPaint(
-        size: Size.infinite,
-        painter: _MeadowPainter(
-          moving: moving,
-          sun: widget.sun,
-          horizon: widget.horizon,
-          foot: widget.land,
-          risen: widget.risen,
-          air: _air,
-          moment: SkyMoment.now,
-        ),
-      );
-}
-
-/// The time on the meadow's clock, and how hard the wind blows from 0 to 1.
-@immutable
-class _Air {
-  const _Air(this.time, this.wind);
-
-  final double time;
-  final double wind;
 }
 
 class _MeadowPainter extends CustomPainter {
   _MeadowPainter({
-    required this.moving,
+    required this.shader,
+    required this.pictures,
     required this.sun,
     required this.horizon,
     required this.foot,
     required this.risen,
-    required this.air,
+    required this.blown,
+    required this.wind,
     required this.moment,
-  }) : super(repaint: moving ? Listenable.merge([risen, air]) : risen);
+  }) : super(repaint: Listenable.merge([risen, blown]));
 
-  /// The layer in the wind, or the land under it.
-  final bool moving;
+  final ui.FragmentShader? shader;
+  final ScenePictures pictures;
   final Alignment sun;
   final double horizon;
   final double? foot;
   final Animation<double> risen;
-  final ValueNotifier<_Air> air;
+  final ValueNotifier<double> blown;
+  final ValueNotifier<double> wind;
   final SkyMoment moment;
 
-  static final List<_Leaf> _leaves = () {
-    final random = math.Random(7);
-    return [for (var i = 0; i < 34; i++) _Leaf(random, i)]
-      ..sort((a, b) => a.near.compareTo(b.near));
-  }();
+  /// Where the field picture lies. While the sun rises the eye moves in a
+  /// little, the near land more than the sky.
+  Rect _land(Size size, double up) {
+    final double high, top;
+    if (foot != null) {
+      high = math.max(size.width * 1.12 / ScenePictures.shape, foot! * 1.35);
+      top = size.height - foot! - high * (ScenePictures.ridge - 0.02);
+    } else {
+      final start = size.height * horizon;
+      high = math.max(
+        size.width * 1.05 / ScenePictures.shape,
+        (size.height - start) / (1 - ScenePictures.crop) * 1.02,
+      );
+      top = start - high * ScenePictures.crop;
+    }
+    final closer = 1 + 0.07 * (1 - up);
+    final wide = high * ScenePictures.shape;
+    // The track through the crop leads in from the left.
+    final left = (size.width - wide) * 0.28;
+    return Rect.fromLTWH(
+      size.width / 2 + (left - size.width / 2) * closer,
+      top + high * 0.02 * (1 - up),
+      wide * closer,
+      high * closer,
+    );
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
     final up = risen.value.clamp(0.0, 1.0);
-    final _Air(:time, :wind) = air.value;
-    // The far hills reach up a tenth of the height.
-    final land =
-        foot == null ? size.height * horizon : size.height * 1.1 - foot!;
-    canvas.clipRect(Offset.zero & size);
-    if (moving) {
-      _rings(canvas, size, land, up, time);
-      _rows(canvas, size, land, up, time, wind);
-      _flutter(canvas, size, up, time, wind);
+    final land = _land(size, up);
+    final rest = sun.alongSize(size);
+    // It starts behind the hills and comes up behind the logo.
+    final at = Offset(
+      rest.dx,
+      rest.dy + (land.top + land.height * 0.16 - rest.dy) * (1 - up),
+    );
+    final reach = math.max(280.0, math.min(size.shortestSide, 700) * 0.9);
+    final program = shader;
+    final field = pictures.field, clouds = pictures.clouds;
+    final noise = pictures.wind;
+    if (program == null || field == null || clouds == null || noise == null) {
+      paintSky(canvas, size, moment, land.top);
+      paintLight(canvas, at, reach, moment, 0.35 + 0.65 * up, disc: 0);
+      pictures.paintLand(canvas, land, moment);
       return;
     }
-    paintSky(canvas, size, moment, land);
-    if (moment == SkyMoment.night) {
-      paintStars(canvas, Size(size.width, land * 0.8), 1);
-    }
-    _light(canvas, size, land, up);
-    _hills(canvas, size, land, up);
-    _soil(canvas, size, land);
-    _rows(canvas, size, land, up, 0, 0);
+    final t = blown.value;
+    var n = 0;
+    void set(double value) => program.setFloat(n++, value);
+    void setColor(Color c) => [c.r, c.g, c.b].forEach(set);
+    [
+      size.width, size.height, //
+      land.left, land.top, land.width, land.height,
+      at.dx, at.dy, reach, up, wind.value,
+      // Each runs round after a whole turn, so the numbers stay small enough
+      // for a phone to be exact with them.
+      (t / 260) % 1, (t / 420) % 1, (t / 34) % 1, (t / 190) % 1,
+      (t * 2.6) % (2 * math.pi),
+    ].forEach(set);
+    moment.colors.forEach(setColor);
+    setColor(moment.light);
+    setColor(moment.onLand);
+    program
+      ..setImageSampler(0, field, filterQuality: FilterQuality.medium)
+      ..setImageSampler(1, clouds, filterQuality: FilterQuality.low)
+      ..setImageSampler(2, noise, filterQuality: FilterQuality.low);
+    canvas.drawRect(Offset.zero & size, Paint()..shader = program);
+    _pollen(canvas, size, up, t);
   }
 
-  /// It starts below the hills and comes up behind the logo.
-  Offset _sunAt(Size size, double land, double up) {
-    final rest = sun.alongSize(size);
-    return Offset(rest.dx, rest.dy + (land + 80 - rest.dy) * (1 - up));
-  }
+  static final List<_Speck> _specks = () {
+    final random = math.Random(7);
+    return [for (var i = 0; i < 26; i++) _Speck(random)];
+  }();
 
-  static double _reach(Size size) =>
-      math.max(280, math.min(size.shortestSide, 700) * 0.9);
+  static final _spot = Paint()
+    ..shader = const RadialGradient(
+      colors: [Color(0xFFFFFDF0), Color(0xB3FFEFA8), Color(0x00FFE38A)],
+      stops: [0, 0.35, 1],
+    ).createShader(Rect.fromCircle(center: Offset.zero, radius: 1));
 
-  void _light(Canvas canvas, Size size, double land, double up) {
-    final at = _sunAt(size, land, up);
-    final reach = _reach(size);
-    paintLight(
-      canvas,
-      at,
-      reach,
-      moment,
-      0.35 + 0.65 * up,
-      disc: 0,
-    );
-    // A pale heart, so the logo stands clear of the beams.
-    final heart = Rect.fromCircle(center: at, radius: reach * 0.5);
-    canvas.drawRect(
-      heart,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            Colors.white.withValues(alpha: 0.95),
-            Colors.white.withValues(alpha: 0.7),
-            Colors.white.withValues(alpha: 0),
-          ],
-          stops: const [0, 0.5, 1],
-        ).createShader(heart),
-    );
-  }
-
-  /// Rings of light going out over the sky, as far as the hills.
-  void _rings(Canvas canvas, Size size, double land, double up, double time) {
-    final at = _sunAt(size, land, up);
-    final reach = _reach(size);
-    canvas
-      ..save()
-      ..clipRect(Rect.fromLTRB(0, 0, size.width, land - size.height * 0.1));
-    final ring = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-    for (var i = 0; i < 3; i++) {
-      final far = (i / 3 + time / 12) % 1;
-      canvas.drawCircle(
-        at,
-        reach * (0.38 + 0.6 * far),
-        ring
-          ..color = Colors.white
-              .withValues(alpha: 0.7 * up * (1 - far) * math.min(1, far * 6)),
-      );
-    }
-    canvas.restore();
-  }
-
-  void _hills(Canvas canvas, Size size, double land, double up) {
-    void hill(double lift, double phase, double lower, Color color) =>
-        canvas.drawPath(
-          hillPath(
-            size,
-            top: land - lift + lower * (1 - up),
-            lift: lift,
-            phase: phase,
-          ),
-          Paint()..color = color,
-        );
-    hill(size.height * 0.10, 0.4, 40, const Color(0xFFD3EFBE));
-    hill(size.height * 0.066, 2.2, 26, AppColors.hillFar);
-    hill(size.height * 0.032, 4.0, 14, AppColors.hillNear);
-  }
-
-  /// Furrows meeting under the sun.
-  void _soil(Canvas canvas, Size size, double land) {
-    final deep = size.height - land;
-    if (deep <= 0) return;
-    final ground = Rect.fromLTWH(0, land, size.width, deep);
-    canvas.drawRect(
-      ground,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            AppColors.hillNear,
-            const Color(0xFF52B866),
-          ],
-        ).createShader(ground),
-    );
-
-    final middle = sun.alongSize(size).dx;
-    final gap = _gap(size);
-    final across = (size.width / gap).ceil() + 1;
-
-    final furrows = Path();
-    for (var r = -across * 5; r <= across * 5; r++) {
-      final x = middle + (r + 0.5) * gap;
-      furrows
-        ..moveTo(middle + (r + 0.5) * gap * 0.04, land)
-        ..lineTo(x - gap * 0.10, size.height)
-        ..lineTo(x + gap * 0.10, size.height)
-        ..close();
-    }
-    canvas.drawPath(
-      furrows,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            AppColors.leaf.withValues(alpha: 0.05),
-            AppColors.leaf.withValues(alpha: 0.22),
-          ],
-        ).createShader(ground),
-    );
-  }
-
-  static double _gap(Size size) =>
-      math.max(62, math.min(size.width, 1400) * 0.17);
-
-  /// The crop, a seedling every step along the furrows. The far rows stand
-  /// still: at that size nobody sees them move.
-  void _rows(
-    Canvas canvas,
-    Size size,
-    double land,
-    double up,
-    double time,
-    double wind,
-  ) {
-    final deep = size.height - land;
-    if (deep <= 0) return;
-    final middle = sun.alongSize(size).dx;
-    final gap = _gap(size);
-    const swaying = 4;
-    for (var k = moving ? swaying : 9; k >= (moving ? 0 : swaying + 1); k--) {
-      final close = 1 / (1 + 0.42 * k);
-      final y = land + deep * (close * close * 0.94 + 0.04);
-      final near = (y - land) / deep;
-      // Near rows wait for the light to reach them.
-      final grown = Curves.easeOutBack
-          .transform(((up - 0.25 - 0.3 * near) / 0.45).clamp(0.0, 1.0));
-      if (grown <= 0) continue;
-      final tall = (10 + 30 * near) * grown;
-      final paint = Paint()
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = math.max(1, tall * 0.06)
-        ..color = Color.lerp(
-          const Color(0xFF5BBB62),
-          const Color(0xFF0F7A3E),
-          near,
-        )!;
-      final reach = math.min(
-        28,
-        (size.width / (gap * math.max(near, 0.05)) / 2).ceil() + 1,
-      );
-      for (var r = -reach; r <= reach; r++) {
-        final x = middle + r * gap * (0.04 + near * 0.96);
-        if (x < -30 || x > size.width + 30) continue;
-        final lean = wind *
-            (0.20 * math.sin(time * 1.7 - x * 0.013 + k * 0.5) +
-                0.07 * math.sin(time * 4.3 + r * 1.9 + k));
-        _seedling(canvas, paint, Offset(x, y), tall, lean);
-      }
-    }
-  }
-
-  /// A stem with two leaves, bending over by [lean]. Small simple shapes, which
-  /// a phone draws much faster than one large path.
-  static void _seedling(
-    Canvas canvas,
-    Paint paint,
-    Offset root,
-    double tall,
-    double lean,
-  ) {
-    final top = root + Offset(lean * tall, -tall * 0.62);
-    canvas.drawLine(root, top, paint);
-    for (final side in const [-1.0, 1.0]) {
-      final long = tall * (side < 0 ? 0.26 : 0.3);
-      canvas
-        ..save()
-        ..translate(top.dx, top.dy)
-        ..rotate(-math.pi / 2 + side * 0.82 + lean * 1.4)
-        ..scale(long)
-        ..translate(1, 0)
-        ..drawPath(_whole, paint)
-        ..restore();
-    }
-  }
-
-  static final Path _whole = Path()
-    ..moveTo(-1, 0)
-    ..cubicTo(-0.5, -0.62, 0.4, -0.52, 1, 0)
-    ..cubicTo(0.4, 0.52, -0.5, 0.62, -1, 0)
-    ..close();
-  static final Path _half = Path()
-    ..moveTo(-1, 0)
-    ..cubicTo(-0.5, -0.62, 0.4, -0.52, 1, 0)
-    ..quadraticBezierTo(0, 0.07, -1, 0)
-    ..close();
-
-  /// Leaves on the wind, each turning over as it goes.
-  void _flutter(Canvas canvas, Size size, double up, double time, double wind) {
-    final there = wind * up;
-    if (there <= 0) return;
-    // A phone needs fewer than a wide screen to look as full.
-    final many = (size.width * size.height / 14000).clamp(10, 34).round();
-    for (final leaf in _leaves.take(many)) {
-      final wide = size.width + 120;
-      final x = (leaf.x * wide + time * leaf.speed) % wide - 60;
-      final y = leaf.y * size.height +
-          math.sin(time * leaf.bob + leaf.turn) * (14 + 22 * leaf.near) +
-          (x / wide) * 40;
-      // Fades in and out at the edges, never popping up.
-      final edge = math.min(1, math.min(x + 60, wide - 60 - x) / 80);
-      if (edge <= 0) continue;
-      final flip = math.cos(time * leaf.spin + leaf.turn);
-      final long = 6 + 13 * leaf.near * leaf.near;
-      final alpha = there * edge * (0.55 + 0.45 * leaf.near);
+  /// Pollen floating in the light, out of focus.
+  void _pollen(Canvas canvas, Size size, double up, double time) {
+    if (up <= 0) return;
+    final many = (size.width * size.height / 16000).clamp(8, 26).round();
+    for (final speck in _specks.take(many)) {
+      final wide = size.width + 60;
+      final x = (speck.x * wide + time * speck.speed) % wide - 30;
+      final rise = (speck.y - time * speck.speed / 1900) % 1;
+      final y =
+          rise * size.height + math.sin(time * speck.bob + speck.turn) * 9;
+      final twinkle = 0.55 + 0.45 * math.sin(time * speck.bob * 2 + speck.turn);
+      final ends = math.min(1.0, math.min(rise, 1 - rise) * 8);
       canvas
         ..save()
         ..translate(x, y)
-        ..rotate(leaf.turn + math.sin(time * leaf.bob * 1.3 + leaf.turn) * 0.9)
-        ..scale(long, long * (0.14 + 0.86 * flip.abs()))
-        ..drawPath(
-          _whole,
-          Paint()
+        ..scale(speck.size)
+        ..drawCircle(
+          Offset.zero,
+          1,
+          _spot
             ..color =
-                (flip > 0 ? leaf.color : leaf.under).withValues(alpha: alpha),
-        )
-        ..drawPath(
-          _half,
-          Paint()..color = Colors.white.withValues(alpha: alpha * 0.3),
+                Colors.white.withValues(alpha: 0.85 * up * ends * twinkle),
         )
         ..restore();
     }
@@ -453,32 +311,23 @@ class _MeadowPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_MeadowPainter old) =>
+      old.shader != shader ||
       old.sun != sun ||
       old.horizon != horizon ||
       old.foot != foot ||
       old.risen != risen ||
-      old.air != air ||
+      old.blown != blown ||
       old.moment != moment;
 }
 
-class _Leaf {
-  _Leaf(math.Random random, int i)
+class _Speck {
+  _Speck(math.Random random)
       : x = random.nextDouble(),
-        y = 0.06 + random.nextDouble() * 0.8,
-        near = random.nextDouble(),
-        speed = 26 + random.nextDouble() * 34,
-        bob = 0.8 + random.nextDouble() * 0.9,
-        spin = 1.3 + random.nextDouble() * 2.2,
-        turn = random.nextDouble() * math.pi * 2,
-        color = _colors[i % 3].$1,
-        under = _colors[i % 3].$2;
+        y = random.nextDouble(),
+        size = 1.2 + 3.4 * math.pow(random.nextDouble(), 3),
+        speed = 5 + random.nextDouble() * 11,
+        bob = 0.4 + random.nextDouble() * 0.5,
+        turn = random.nextDouble() * math.pi * 2;
 
-  static const _colors = [
-    (AppColors.sun, AppColors.sunDeep),
-    (Color(0xFF8CCB3A), Color(0xFF4FA63F)),
-    (Color(0xFF2FA657), Color(0xFF0F7A3E)),
-  ];
-
-  final double x, y, near, speed, bob, spin, turn;
-  final Color color, under;
+  final double x, y, size, speed, bob, turn;
 }

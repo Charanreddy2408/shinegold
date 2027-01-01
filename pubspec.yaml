@@ -65,8 +65,13 @@ flutter:
   uses-material-design: true
   assets:
     - assets/maps/india_states.json
+    - assets/scene/field.webp
+    - assets/scene/clouds.webp
+    - assets/scene/wind.png
     - assets/fonts/OFL.txt
     - assets/fonts/OFL-Akaya.txt
+  shaders:
+    - shaders/scene.frag
   # Anek (SIL Open Font License): one family drawn for English, Telugu and
   # Kannada. Bundled so text is right offline. Subset to three weights.
   fonts:
