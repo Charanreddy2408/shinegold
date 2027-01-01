@@ -52,11 +52,15 @@ page and never in a list. Words on the sheet stay on solid cards.
 
 ## Shape and space
 
-- Smooth corners everywhere through `AppTheme.shape`. Sheet 28, cards 20,
-  buttons and fields 16. Radii shrink inwards.
-- Readings are small: `StatTile` is about 80 high, icon and number on one line.
+- The 8 point scale (`AppSpacing`): 8 inside a group, 16 between things and at
+  the sides, 24 between sections, 32 around the one big thing. 4 is the half
+  step, for two lines that belong together. Nothing in between.
+- Smooth corners everywhere through `AppTheme.shape`. Sheet 32, cards 24,
+  buttons and fields 16, small things 8. Radii shrink inwards.
+- Buttons and fields are 56 high, a row 72, the navigation 72.
+- Readings are small: `StatTile` is 72 to 80 high, icon and number on one line.
   A phone shows the whole set without scrolling.
-- Steps of 4, sides 16. Cards lift with a soft green shadow, never a hard line.
+- Cards lift with a soft green shadow, never a hard line.
 - Everything that can be tapped is at least 48 high, whatever its icon.
 - Numbers use tabular figures. Headlines are balanced over two lines.
 
@@ -129,6 +133,18 @@ into light mist, and the words stand on the mist. Sources and licence are in the
 README next to the files. A picture of the farm itself always comes first.
 
 ## Letters
+
+One type scale (`AppTypography`): 40, 32, 24, 20, 16, 14, 12, each line a
+multiple of 4 high. `test/design_scale_test.dart` keeps the sizes and the gaps.
+
+What matters most is seen first, by size, then weight, then colour:
+
+1. The one number or sentence the page is about: 32 or 40, bold.
+2. The title of the page 24, of a section 20.
+3. The name of a thing 16, semi-bold, in ink.
+4. What is said about it 14, in the softer colour. Captions 12.
+
+One gold button a page. Nothing else may be as loud as the first line.
 
 Every Anek font file has the same line metrics, so English, Telugu and Kannada
 sit in the middle of a button alike. See `assets/fonts/README.md` before
