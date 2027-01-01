@@ -22,6 +22,7 @@ import '../../../shared/widgets/ux_components.dart';
 import '../pickup_screen.dart';
 import '../widgets/pickup_slip.dart';
 import '../widgets/signature_pad.dart';
+import 'crate_bar.dart';
 import 'crates_step.dart';
 import 'grade_step.dart';
 import 'weigh_answers.dart';
@@ -218,6 +219,7 @@ class _WeighScreenState extends ConsumerState<WeighScreen>
                 label: _step == _last ? l10n.saveWeighing : l10n.next,
                 missing: _missing,
                 busy: _saving,
+                above: _step == 0 ? CrateBar(answers: _answers) : null,
                 onPressed: () => _next(pickup, paise),
               ),
         body: AppBackground(

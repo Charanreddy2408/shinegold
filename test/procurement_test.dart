@@ -19,6 +19,8 @@ import 'package:shine_gold/features/procurement/weigh/weigh_answers.dart';
 import 'package:shine_gold/features/procurement/weigh/weigh_screen.dart';
 import 'package:shine_gold/features/procurement/widgets/signature_pad.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
+import 'package:shine_gold/shared/motion/rolling_number.dart';
+import 'package:shine_gold/shared/motion/slide_to_confirm.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
 import 'package:shine_gold/shared/providers/procurement_data.dart';
 import 'package:shine_gold/shared/providers/saved_data.dart';
@@ -133,6 +135,20 @@ Future<void> _pump(
 Future<void> _addCrate(WidgetTester tester, String kg) async {
   await tester.enterText(find.byType(TextField).first, kg);
   await tester.tap(find.text('Add crate'));
+  await tester.pumpAndSettle();
+}
+
+/// A sum whose digits roll, each a text of its own.
+Finder _rolled(String sum) =>
+    find.byWidgetPredicate((w) => w is RollingNumber && w.text == sum);
+
+Future<void> _slide(WidgetTester tester) async {
+  final slide = find.byType(SlideToConfirm);
+  await tester.timedDragFrom(
+    tester.getTopLeft(slide) + const Offset(30, 30),
+    Offset(tester.getSize(slide).width, 0),
+    const Duration(milliseconds: 500),
+  );
   await tester.pumpAndSettle();
 }
 
@@ -281,7 +297,7 @@ void main() {
     expect(find.textContaining('The rate has changed.'), findsOneWidget);
     await tester.tap(find.text('Start weighing'));
     await tester.pumpAndSettle();
-    expect(find.text('2 crates'), findsOneWidget);
+    expect(find.text('2 crates'), findsNWidgets(2));
   });
 
   testWidgets('crates, grade, signature, slip', (tester) async {
@@ -297,13 +313,13 @@ void main() {
 
     await _addCrate(tester, '26.5');
     await _addCrate(tester, '25.1');
-    expect(find.text('2 crates'), findsOneWidget);
+    expect(find.text('2 crates'), findsNWidgets(2));
     await tester.tap(find.byTooltip('Remove crate 2'));
     await tester.pumpAndSettle();
-    expect(find.text('1 crate'), findsOneWidget);
+    expect(find.text('1 crate'), findsNWidgets(2));
     await tester.tap(find.text('Undo'));
     await tester.pumpAndSettle();
-    expect(find.text('2 crates'), findsOneWidget);
+    expect(find.text('2 crates'), findsNWidgets(2));
 
     // The last crate, typed but not added, still counts.
     await tester.tap(find.byTooltip('Remove crate 2'));
@@ -316,7 +332,7 @@ void main() {
     expect(find.text('Choose a grade'), findsWidgets);
     await tester.tap(find.text('B'));
     await tester.pumpAndSettle();
-    expect(find.text('₹1,118'), findsOneWidget);
+    expect(_rolled('₹1,118'), findsOneWidget);
     await tester.tap(find.byTooltip('Take off more'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Next'));
@@ -345,7 +361,7 @@ void main() {
     await _addCrate(tester, '26.5');
     await tester.pumpWidget(const SizedBox());
     await _pump(tester, source, '/procurement/pickup-1048/weigh');
-    expect(find.text('1 crate'), findsOneWidget);
+    expect(find.text('1 crate'), findsNWidgets(2));
     expect(find.text('Start again'), findsOneWidget);
   });
 
@@ -363,18 +379,23 @@ void main() {
     );
     await tester.tap(find.text('Mark as paid'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Mark as paid').last);
-    await tester.pumpAndSettle();
+    await _slide(tester);
     expect(find.text('Type the number'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'UTR 4471');
+    // Neither the keyboard nor a tap gets round the slide.
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.tap(find.byType(SlideToConfirm));
+    await tester.pumpAndSettle();
+    expect(source.keys, isEmpty);
 
     // The first try does not get through. The same payment is tried again.
     source.fails = _noSignal;
-    await tester.tap(find.text('Mark as paid').last);
-    await tester.pumpAndSettle();
+    await _slide(tester);
     source.fails = null;
-    await tester.tap(find.text('Mark as paid').last);
+    await _slide(tester);
+    await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
+    expect(find.byType(SlideToConfirm), findsNothing);
     expect(source.keys, hasLength(2));
     expect(source.keys.toSet(), hasLength(1));
     expect(find.text('Reference UTR 4471'), findsOneWidget);

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../shared/motion/grow_in.dart';
 import '../../../shared/utils/cramped.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/number_input.dart';
@@ -45,6 +46,9 @@ class _CratesStepState extends State<CratesStep> {
   final _grossFocus = FocusNode();
   bool _tooLight = false;
 
+  /// How many rows stood there already. Only a crate after them opens up.
+  late int _known = widget.answers.crates.length;
+
   @override
   void dispose() {
     _gross.dispose();
@@ -61,6 +65,7 @@ class _CratesStepState extends State<CratesStep> {
       return;
     }
     HapticFeedback.lightImpact();
+    _known = widget.answers.crates.length;
     widget.answers.addCrate(gross);
     _gross.clear();
     _grossFocus.requestFocus();
@@ -70,6 +75,7 @@ class _CratesStepState extends State<CratesStep> {
 
   void _remove(int index) {
     final crate = widget.answers.removeCrate(index);
+    _known = widget.answers.crates.length;
     widget.onChanged();
     showShineToast(
       context,
@@ -172,53 +178,54 @@ class _CratesStepState extends State<CratesStep> {
           ),
         ),
         if (crates.isNotEmpty) ...[
-          SectionHeader(
-            title: l10n.cratesOnTruck(crates.length),
-            subtitle: l10n.kgAmount(kilos(widget.answers.netKg)),
-          ),
+          SectionHeader(title: l10n.cratesOnTruck(crates.length)),
           RowGroup(
             indent: AppSpacing.lg,
             children: [
               // The last one first: that is the one typed wrongly.
               for (var i = crates.length - 1; i >= 0; i--)
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(
-                    AppSpacing.lg,
-                    AppSpacing.sm,
-                    AppSpacing.xs,
-                    AppSpacing.sm,
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.crateNumber(i + 1),
-                              style: text.titleSmall,
-                            ),
-                            Text(
-                              '${kilos(crates[i].gross)} − '
-                              '${kilos(crates[i].tare)}',
-                              style: text.bodyMedium,
-                            ),
-                          ],
+                GrowIn(
+                  key: ValueKey(i),
+                  isNew: i >= _known,
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      AppSpacing.lg,
+                      AppSpacing.sm,
+                      AppSpacing.xs,
+                      AppSpacing.sm,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.crateNumber(i + 1),
+                                style: text.titleSmall,
+                              ),
+                              Text(
+                                '${kilos(crates[i].gross)} − '
+                                '${kilos(crates[i].tare)}',
+                                style: text.bodyMedium,
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      Text(
-                        l10n.kgAmount(
-                          kilos((crates[i].net * 100).round() / 100),
+                        Text(
+                          l10n.kgAmount(
+                            kilos((crates[i].net * 100).round() / 100),
+                          ),
+                          style: text.titleMedium,
                         ),
-                        style: text.titleMedium,
-                      ),
-                      IconButton(
-                        onPressed: () => _remove(i),
-                        tooltip: l10n.removeCrate(i + 1),
-                        icon: const Icon(Icons.close_rounded),
-                        color: AppColors.textMuted,
-                      ),
-                    ],
+                        IconButton(
+                          onPressed: () => _remove(i),
+                          tooltip: l10n.removeCrate(i + 1),
+                          icon: const Icon(Icons.close_rounded),
+                          color: AppColors.textMuted,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
             ],

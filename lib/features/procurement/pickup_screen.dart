@@ -10,6 +10,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../data/models/enums.dart';
 import '../../data/models/pickup.dart';
+import '../../shared/motion/unroll.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/providers/procurement_data.dart';
 import '../../shared/utils/contact_launcher.dart';
@@ -49,6 +50,9 @@ class PickupScreen extends ConsumerStatefulWidget {
 }
 
 class _PickupScreenState extends ConsumerState<PickupScreen> {
+  /// This page was open before the load was weighed.
+  bool _slipIsNew = false;
+
   @override
   void initState() {
     super.initState();
@@ -66,6 +70,7 @@ class _PickupScreenState extends ConsumerState<PickupScreen> {
     final role = ref.watch(userRoleProvider);
     final pickup =
         saved.data?.where((pickup) => pickup.id == widget.id).firstOrNull;
+    if (pickup != null && pickup.weighing == null) _slipIsNew = true;
     final header = PageHeader(
       title: pickup == null || pickup.number.isEmpty
           ? l10n.procurement
@@ -150,7 +155,10 @@ class _PickupScreenState extends ConsumerState<PickupScreen> {
             AppSpacing.lg,
             AppSpacing.lg,
           ),
-          child: PickupSlip(pickup: pickup, forFarmer: isFarmer),
+          child: Unroll(
+            isNew: _slipIsNew,
+            child: PickupSlip(pickup: pickup, forFarmer: isFarmer),
+          ),
         ),
       if (_storeLine(pickup) case final line?)
         Padding(

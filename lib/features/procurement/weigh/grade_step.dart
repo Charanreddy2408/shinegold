@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/models/pickup.dart';
+import '../../../shared/motion/rolling_number.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/money.dart';
 import '../../../shared/widgets/choice_grid.dart';
@@ -239,10 +239,11 @@ class _CutStepper extends StatelessWidget {
           Expanded(
             child: Semantics(
               liveRegion: true,
-              child: Text(
-                '${kilos(cut)}%',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineMedium,
+              child: Center(
+                child: RollingNumber(
+                  '${kilos(cut)}%',
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
               ),
             ),
           ),
@@ -260,7 +261,7 @@ class _CutStepper extends StatelessWidget {
   }
 }
 
-/// What the farmer gets. The number runs from the old sum to the new one.
+/// What the farmer gets. The digits roll on with every tap.
 class _Sum extends StatelessWidget {
   const _Sum({required this.answers, required this.rate});
 
@@ -291,18 +292,12 @@ class _Sum extends StatelessWidget {
               style: text.headlineMedium,
             )
           else
-            TweenAnimationBuilder<double>(
-              tween: Tween(end: now.amount.toDouble()),
-              duration:
-                  AppMotion.reduced(context) ? Duration.zero : AppMotion.sheet,
-              curve: AppMotion.easeOut,
-              builder: (_, shown, __) => FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  rupees((shown / 100).round() * 100),
-                  style: text.displaySmall,
-                ),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: RollingNumber(
+                rupees(now.amount),
+                style: text.displaySmall,
               ),
             ),
           Text(
