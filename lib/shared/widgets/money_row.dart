@@ -63,9 +63,23 @@ class MoneyRow extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(title, style: text.titleMedium),
-                        if (stacked && figure != null) figure,
-                        Text(line, style: text.bodyMedium),
+                        Row(
+                          spacing: AppSpacing.md,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(title, style: text.titleMedium),
+                                  if (stacked && figure != null) figure,
+                                  Text(line, style: text.bodyMedium),
+                                ],
+                              ),
+                            ),
+                            if (!stacked && figure != null) figure,
+                          ],
+                        ),
+                        // Under both, so a long one stays on one line.
                         if (tag != null)
                           Padding(
                             padding: const EdgeInsets.only(top: AppSpacing.xs),
@@ -74,10 +88,6 @@ class MoneyRow extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (!stacked && figure != null) ...[
-                    const SizedBox(width: AppSpacing.md),
-                    figure,
-                  ],
                   if (onTap != null)
                     const Padding(
                       padding: EdgeInsets.only(left: AppSpacing.xs),
