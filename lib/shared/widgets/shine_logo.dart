@@ -8,7 +8,8 @@ import 'logo_shapes.dart';
 ///
 /// With [grown] it puts itself together as that runs from 0 to 1: the crescent
 /// grows from its stem, the small leaf opens, the rays come out one after the
-/// other and the name lights up along the curve.
+/// other and the name lights up along the curve. Last, light runs over the
+/// whole of it once, as over metal turned in the sun.
 class ShineLogo extends StatelessWidget {
   const ShineLogo({
     super.key,
@@ -84,25 +85,44 @@ class _LogoPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final t = grown.value.clamp(0.0, 1.0);
     if (t == 0) return;
-    canvas
-      ..save()
-      ..scale(size.shortestSide / _side);
+    final shine = (t - 0.66) / 0.34;
+    final shining = shine > 0 && shine < 1;
+    if (shining) {
+      canvas.saveLayer((Offset.zero & size).inflate(4), Paint());
+    } else {
+      canvas.save();
+    }
+    canvas.scale(size.shortestSide / _side);
 
     final body = _part(t, 0, 0.62, Curves.easeOutCubic);
-    canvas.save();
     if (body < 1) {
       canvas
-        ..clipPath(
-          Path()
-            ..addOval(Rect.fromCircle(center: _root, radius: 30 + 640 * body)),
-        )
+        ..saveLayer(const Rect.fromLTWH(-80, -80, 808, 808), Paint())
+        ..save()
         ..translate(_root.dx, _root.dy)
         ..rotate(0.32 * (1 - body))
         ..translate(-_root.dx, -_root.dy);
     }
-    canvas
-      ..drawPath(_body, Paint()..shader = _bodyLight)
-      ..restore();
+    canvas.drawPath(_body, Paint()..shader = _bodyLight);
+    if (body < 1) {
+      // Comes out of the light from its stem up, with a soft edge.
+      final reach = 1 + 860 * body;
+      canvas
+        ..restore()
+        ..drawRect(
+          const Rect.fromLTWH(-80, -80, 808, 808),
+          Paint()
+            ..blendMode = BlendMode.dstIn
+            ..shader = RadialGradient(
+              colors: [
+                Colors.white.withValues(alpha: math.min(1, body * 4)),
+                const Color(0x00FFFFFF),
+              ],
+              stops: const [0.68, 1],
+            ).createShader(Rect.fromCircle(center: _root, radius: reach)),
+        )
+        ..restore();
+    }
 
     final bud = _part(t, 0.24, 0.4, Curves.easeOutBack);
     if (bud > 0) {
@@ -148,7 +168,35 @@ class _LogoPainter extends CustomPainter {
           ..color = Colors.white.withValues(alpha: lit),
       );
     }
+    if (shining) _runLight(canvas, Curves.easeInOut.transform(shine));
     canvas.restore();
+  }
+
+  /// A band of light from the lower left to the upper right, only where the
+  /// logo is.
+  static void _runLight(Canvas canvas, double at) {
+    const whole = Rect.fromLTWH(-8, -8, _side + 16, _side + 16);
+    final middle = -0.3 + 1.6 * at;
+    canvas.drawRect(
+      whole,
+      Paint()
+        ..blendMode = BlendMode.srcATop
+        ..shader = LinearGradient(
+          begin: Alignment.bottomLeft,
+          end: Alignment.topRight,
+          colors: const [
+            Color(0x00FFF9DC),
+            Color(0x66FFF3B0),
+            Color(0xF2FFFFFF),
+            Color(0x66FFF3B0),
+            Color(0x00FFF9DC),
+          ],
+          stops: [
+            for (final off in const [-0.24, -0.08, 0.0, 0.06, 0.2])
+              (middle + off).clamp(0.0, 1.0),
+          ],
+        ).createShader(whole),
+    );
   }
 
   @override

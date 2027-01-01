@@ -17,7 +17,8 @@ import '../../shared/widgets/meadow.dart';
 import '../../shared/widgets/sky_field.dart';
 import '../../shared/widgets/shine_logo.dart';
 
-/// Sunrise over the field, with the logo growing in the light.
+/// Sunrise over the field. The light comes over the hills, the logo opens in
+/// it, and the sun runs over the crop towards the person and over the logo.
 ///
 /// Somebody who is signed in opens the app many times a day, so for them it is
 /// over in a moment. The whole of it plays before the sign-in page, and a tap
@@ -31,19 +32,24 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     with SingleTickerProviderStateMixin {
-  static const _signedIn = Duration(milliseconds: 650);
+  static const _signedIn = Duration(milliseconds: 900);
+
   /// The page itself has shown the sunrise while the app loaded.
-  static const _onWeb = Duration(milliseconds: 350);
-  static const _signedOut = Duration(milliseconds: 1500);
+  static const _onWeb = Duration(milliseconds: 600);
+  static const _signedOut = Duration(milliseconds: 2400);
 
   late final _in = AnimationController(vsync: this, duration: _signedOut);
   late final _rise = CurvedAnimation(
     parent: _in,
-    curve: const Interval(0, 0.8, curve: Curves.easeOutCubic),
+    curve: const Interval(0, 0.9, curve: Curves.easeOutCubic),
+  );
+  late final _logo = CurvedAnimation(
+    parent: _in,
+    curve: const Interval(0.12, 1),
   );
   late final _words = CurvedAnimation(
     parent: _in,
-    curve: const Interval(0.6, 0.85, curve: AppMotion.easeOut),
+    curve: const Interval(0.5, 0.72, curve: AppMotion.easeOut),
   );
   late Timer _timer;
   bool _seen = false;
@@ -54,7 +60,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     super.initState();
     _timer = Timer(kIsWeb ? _onWeb : _signedOut, _finish);
     // In a browser web/index.html has drawn the logo while the app loaded.
-    if (kIsWeb) _in.value = 0.75;
+    if (kIsWeb) _in.value = 0.7;
     unawaited(_in.forward().orCancel.catchError((_) {}));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _hurry();
@@ -81,6 +87,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
   void dispose() {
     _timer.cancel();
     _rise.dispose();
+    _logo.dispose();
     _words.dispose();
     _in.dispose();
     super.dispose();
@@ -140,7 +147,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                         tag: ShineLogo,
                         child: ShineLogo(
                           size: logo,
-                          grown: still ? kAlwaysCompleteAnimation : _in,
+                          grown: still ? kAlwaysCompleteAnimation : _logo,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.lg),
