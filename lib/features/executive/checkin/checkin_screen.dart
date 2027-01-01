@@ -11,6 +11,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../core/network/json_helpers.dart';
 import '../../../core/network/action_key.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_motion.dart';
@@ -360,7 +361,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
       template: template,
       prefill: VisitFormPrefill(
         executiveName: user.name,
-        visitDate: now.toIso8601String().split('T').first,
+        visitDate: dayToApi(now),
         checkinTime: now,
       ),
     );

@@ -243,3 +243,6 @@ Map<String, dynamic> queryParams(Map<String, dynamic> params) {
     ),
   );
 }
+
+/// A day without a time, as the server writes it: `2027-01-04`.
+String dayToApi(DateTime day) => day.toIso8601String().split('T').first;

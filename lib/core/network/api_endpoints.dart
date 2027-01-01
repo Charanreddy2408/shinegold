@@ -100,5 +100,21 @@ class ApiEndpoints {
       '$_v1/procurement/$id/$step';
   static const farmerPickups = '$_v1/farmer/procurement';
 
+  // The shop and the money, for staff
+  static const products = '$_v1/products';
+  static String productById(String id) => '$_v1/products/$id';
+  static const orders = '$_v1/orders';
+  static String orderById(String id) => '$_v1/orders/$id';
+  static const payments = '$_v1/payments';
+  static String paymentStep(String id, String step) =>
+      '$_v1/payments/$id/$step';
+  static String farmPayments(String id) => '$_v1/farms/$id/payments';
+  static String farmBuyback(String id) => '$_v1/farms/$id/buyback';
+  static String farmPayouts(String id) => '$_v1/farms/$id/buyback/payouts';
+  static String farmStanding(String id) => '$_v1/farms/$id/farmer-balance';
+  static String farmReports(String id) => '$_v1/farms/$id/reports';
+  static const buybackRate = '$_v1/buyback/rate';
+  static String mediaById(String id) => '$_v1/media/$id';
+
   static const health = '/health';
 }

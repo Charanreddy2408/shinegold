@@ -1,3 +1,4 @@
+import '../../../core/network/json_helpers.dart';
 import '../../models/enums.dart';
 import '../../models/executive.dart';
 import '../../models/farm.dart';
@@ -569,7 +570,7 @@ class MockSeedData {
         template: visitFormTemplate,
         prefill: VisitFormPrefill(
           executiveName: executiveName,
-          visitDate: DateTime.now().toIso8601String().split('T').first,
+          visitDate: dayToApi(DateTime.now()),
           farmLocation: farmLocation,
           farmerContactName: farmerName,
           checkinTime: checkinTime ?? DateTime.now(),

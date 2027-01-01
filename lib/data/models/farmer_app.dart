@@ -123,7 +123,16 @@ class FarmerBalance {
   int get toPay => (billed - paid - checking).clamp(0, billed);
 }
 
-enum ProductCategory { fertilizer, bioPesticide, other }
+enum ProductCategory {
+  fertilizer('fertilizer'),
+  bioPesticide('bio_pesticide'),
+  other('other');
+
+  const ProductCategory(this.api);
+
+  /// How the server writes it.
+  final String api;
+}
 
 class Product {
   const Product({
@@ -165,6 +174,20 @@ class Product {
   final String? about;
   final String? howToUse;
   final bool available;
+
+  /// The same product after the server was sent [fields].
+  Product withFields(Map<String, dynamic> fields) => Product.fromJson({
+        'id': id,
+        'name': name,
+        'category': category.api,
+        'pack': pack,
+        'price_paise': price,
+        'photo_url': photoUrl,
+        'about': about,
+        'how_to_use': howToUse,
+        'is_available': available,
+        ...fields,
+      });
 }
 
 enum OrderStatus { placed, delivered, cancelled }
@@ -235,6 +258,21 @@ class FarmerOrder {
   final int paid;
   final String? billUrl;
 
+  FarmerOrder withStatus(OrderStatus status) => FarmerOrder(
+        id: id,
+        number: number,
+        placedAt: placedAt,
+        status: status,
+        items: items,
+        subtotal: subtotal,
+        discount: discount,
+        pointsUsed: pointsUsed,
+        pointsValue: pointsValue,
+        total: total,
+        paid: paid,
+        billUrl: billUrl,
+      );
+
   int get due =>
       status == OrderStatus.cancelled ? 0 : (total - paid).clamp(0, total);
 }
@@ -283,6 +321,16 @@ class FarmerPayment {
 
   /// Razorpay's own page for this payment.
   final String? checkoutUrl;
+
+  FarmerPayment withStatus(PaymentStatus status) => FarmerPayment(
+        id: id,
+        amount: amount,
+        status: status,
+        method: method,
+        at: at,
+        reference: reference,
+        checkoutUrl: checkoutUrl,
+      );
 }
 
 /// Produce Shine Gold bought back.
@@ -319,6 +367,17 @@ class BuybackSale {
 
   /// The pickup it was weighed on, with its slip. Older sales have none.
   final String? pickupId;
+
+  BuybackSale asPaid() => BuybackSale(
+        id: id,
+        soldOn: soldOn,
+        crop: crop,
+        kg: kg,
+        rate: rate,
+        amount: amount,
+        paid: true,
+        pickupId: pickupId,
+      );
 }
 
 /// Money Shine Gold sent to the farmer.
@@ -371,6 +430,19 @@ class Buyback {
   final List<BuybackPayout> payouts;
 
   int get toCome => (earned - paid).clamp(0, earned);
+
+  /// After Shine Gold paid for [saleIds] with [payout].
+  Buyback withPaid(Set<String> saleIds, BuybackPayout payout) => Buyback(
+        rate: rate,
+        soldKg: soldKg,
+        earned: earned,
+        paid: paid + payout.amount,
+        payouts: [payout, ...payouts],
+        sales: [
+          for (final sale in sales)
+            saleIds.contains(sale.id) ? sale.asPaid() : sale,
+        ],
+      );
 
   /// The weight [toCome] is for.
   double get unpaidKg =>

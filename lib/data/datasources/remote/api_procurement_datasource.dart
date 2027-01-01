@@ -1,4 +1,5 @@
 import '../../../core/network/action_key.dart';
+import '../../../core/network/all_pages.dart';
 import '../../../core/network/api_endpoints.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/network/json_helpers.dart';
@@ -10,16 +11,8 @@ class ApiProcurementDataSource implements ProcurementDataSource {
 
   final DioClient _client;
 
-  Future<List<Pickup>> _all(String path) => fetchAllPages(
-        (page) async {
-          final response = await _client.dio.get(
-            path,
-            queryParameters: {'page': page, 'page_size': maxApiPageSize},
-          );
-          return parsePaginated(response.data, Pickup.fromJson);
-        },
-        idOf: (pickup) => pickup.id,
-      );
+  Future<List<Pickup>> _all(String path) =>
+      _client.allPages(path, Pickup.fromJson, (pickup) => pickup.id);
 
   @override
   Future<List<Pickup>> list() => _all(ApiEndpoints.procurement);
@@ -47,7 +40,7 @@ class ApiProcurementDataSource implements ProcurementDataSource {
       data: {
         'farm_id': farmId,
         'crop': crop,
-        'pickup_date': day.toIso8601String().split('T').first,
+        'pickup_date': dayToApi(day),
         'expected_kg': expectedKg,
         if (note.isNotEmpty) 'note': note,
       },

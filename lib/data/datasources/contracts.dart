@@ -6,6 +6,7 @@ import '../models/farmer_app.dart';
 import '../models/harvest_date_change.dart';
 import '../models/interaction.dart';
 import '../models/pickup.dart';
+import '../models/store.dart';
 import '../models/password_reset_request.dart';
 import '../models/user.dart';
 import '../models/visit.dart';
@@ -240,4 +241,73 @@ abstract class ProcurementDataSource {
 
   /// The signed-in farmer's own.
   Future<List<Pickup>> listForFarmer();
+}
+
+/// Products and orders, for staff. Described in the backend's
+/// `docs/FARMER_APP_API.md`, part B.
+abstract class StoreDataSource {
+  Future<List<Product>> products();
+  Future<Product> addProduct(ProductDraft draft, {required String actionKey});
+  Future<void> changeProduct(String id, Map<String, dynamic> fields);
+
+  /// An executive gets their own farms' orders, an admin all of them.
+  Future<List<StaffOrder>> orders();
+  Future<StaffOrder> placeOrder({
+    required String farmId,
+    required OrderDraft draft,
+    required String actionKey,
+  });
+  Future<void> setOrderStatus(String id, OrderStatus status);
+}
+
+/// Money from farmers and to farmers, for staff.
+abstract class MoneyDataSource {
+  /// Admin only.
+  Future<List<StaffPayment>> payments();
+  Future<void> recordPayment(
+    String farmId, {
+    required int amount,
+    required PaymentMethod method,
+    String? reference,
+    String? proofUrl,
+    required String actionKey,
+  });
+  Future<void> approve(String paymentId);
+  Future<void> reject(String paymentId, String reason);
+
+  Future<FarmerStanding> standing(String farmId);
+  Future<Buyback> buyback(String farmId);
+  Future<void> recordSale(
+    String farmId, {
+    required DateTime day,
+    required String crop,
+    required double kg,
+    required String actionKey,
+  });
+  Future<void> payOut(
+    String farmId, {
+    required List<String> saleIds,
+    required String reference,
+    required String actionKey,
+  });
+  Future<void> setBuybackRate(int paise);
+}
+
+/// What staff put in front of farmers: test reports, photos and videos.
+abstract class PostDataSource {
+  Future<void> addReport(
+    String farmId, {
+    required ReportKind kind,
+    required DateTime day,
+    String? note,
+    required List<String> photoUrls,
+    required String actionKey,
+  });
+  Future<void> addMedia({
+    required bool isVideo,
+    required String url,
+    String? title,
+    required String actionKey,
+  });
+  Future<void> removeMedia(String id);
 }

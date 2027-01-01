@@ -222,9 +222,9 @@ class ApiVisitDataSource implements VisitDataSource {
         if (filter.search.isNotEmpty) 'farm_name': filter.search,
         if (filter.status != null) 'status': visitStatusToApi(filter.status!),
         if (filter.fromDate != null)
-          'date_from': filter.fromDate!.toIso8601String().split('T').first,
+          'date_from': dayToApi(filter.fromDate!),
         if (filter.toDate != null)
-          'date_to': filter.toDate!.toIso8601String().split('T').first,
+          'date_to': dayToApi(filter.toDate!),
         'page': filter.page,
         'page_size': filter.pageSize,
       });

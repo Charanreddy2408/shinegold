@@ -184,7 +184,7 @@ class ApiFarmDataSource implements FarmDataSource {
     final response = await _client.dio.patch(
       ApiEndpoints.farmHarvestDate(farmId),
       data: {
-        'harvest_date': harvestDate.toIso8601String().split('T').first,
+        'harvest_date': dayToApi(harvestDate),
         if (reason != null && reason.trim().isNotEmpty) 'reason': reason.trim(),
       },
     );

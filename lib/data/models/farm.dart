@@ -1,3 +1,4 @@
+import '../../core/network/json_helpers.dart';
 import '../../core/l10n/app_text.dart';
 import '../../shared/utils/land_shape.dart';
 import 'enums.dart';
@@ -538,7 +539,7 @@ class OnboardFarmRequest {
         'location_lng': longitude,
         'location_address': location,
         'crop': crop,
-        'harvest_date': harvestDate.toIso8601String().split('T').first,
+        'harvest_date': dayToApi(harvestDate),
         'harvest_type': harvestType,
         'total_acres': totalAcres,
         'plant_count': plantCount,
