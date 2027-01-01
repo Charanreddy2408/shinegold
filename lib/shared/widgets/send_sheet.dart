@@ -5,7 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/network/api_exception.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
+import '../motion/slide_to_confirm.dart';
 import '../utils/l10n_ext.dart';
 import '../utils/number_input.dart';
 import 'choice_grid.dart';
@@ -23,6 +25,7 @@ class SendSheet extends StatefulWidget {
     this.help,
     required this.button,
     this.quiet = false,
+    this.slide = false,
     required this.problem,
     required this.send,
     this.child,
@@ -35,6 +38,9 @@ class SendSheet extends StatefulWidget {
   /// For taking something back: not in gold.
   final bool quiet;
 
+  /// For money that has left: pulled across, not tapped.
+  final bool slide;
+
   /// What is still missing. Empty when the fields say it themselves, null when
   /// it may be sent.
   final String? Function() problem;
@@ -46,27 +52,56 @@ class SendSheet extends StatefulWidget {
 }
 
 class SendSheetState extends State<SendSheet> {
+  static const _stays = Duration(milliseconds: 650);
+
   bool _busy = false;
   String? _error;
+  Timer? _leave;
 
   Future<void> submit() async {
-    if (_busy) return;
+    if (await _send() && mounted) Navigator.of(context).pop(true);
+  }
+
+  /// The tick is seen before the sheet goes.
+  Future<bool> _slid() async {
+    final worked = await _send();
+    if (worked && mounted) {
+      _leave = Timer(
+        AppMotion.reduced(context) ? Duration.zero : _stays,
+        () => Navigator.of(context).pop(true),
+      );
+    }
+    return worked;
+  }
+
+  Future<bool> _send() async {
+    if (_busy) return false;
     final problem = widget.problem();
-    if (problem != null) return setState(() => _error = problem);
+    if (problem != null) {
+      setState(() => _error = problem);
+      return false;
+    }
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
       await widget.send();
-      if (mounted) Navigator.of(context).pop(true);
+      return mounted;
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted) return false;
       setState(() {
         _busy = false;
         _error = formatApiError(e);
       });
+      return false;
     }
+  }
+
+  @override
+  void dispose() {
+    _leave?.cancel();
+    super.dispose();
   }
 
   @override
@@ -75,17 +110,19 @@ class SendSheetState extends State<SendSheet> {
     return ShineSheetBody(
       title: widget.title,
       subtitle: widget.help,
-      footer: widget.quiet
-          ? ShineSecondaryButton(
-              label: widget.button,
-              isLoading: _busy,
-              onPressed: submit,
-            )
-          : ShinePrimaryButton(
-              label: widget.button,
-              isLoading: _busy,
-              onPressed: submit,
-            ),
+      footer: widget.slide
+          ? SlideToConfirm(label: widget.button, onConfirmed: _slid)
+          : widget.quiet
+              ? ShineSecondaryButton(
+                  label: widget.button,
+                  isLoading: _busy,
+                  onPressed: submit,
+                )
+              : ShinePrimaryButton(
+                  label: widget.button,
+                  isLoading: _busy,
+                  onPressed: submit,
+                ),
       child: IgnorePointer(
         ignoring: _busy,
         child: Column(
@@ -153,6 +190,7 @@ class AskSheet extends ConsumerStatefulWidget {
     this.start = '',
     this.letters,
     String? button,
+    this.slide = false,
     required this.check,
     required this.send,
   }) : button = button ?? title;
@@ -165,6 +203,7 @@ class AskSheet extends ConsumerStatefulWidget {
   /// Only these can be typed, on the number pad. Words when left out.
   final TextInputFormatter? letters;
   final String button;
+  final bool slide;
   final String? Function(String text) check;
   final Future<void> Function(WidgetRef ref, String text) send;
 
@@ -191,6 +230,7 @@ class _AskSheetState extends ConsumerState<AskSheet> {
       title: widget.title,
       help: widget.help,
       button: widget.button,
+      slide: widget.slide,
       problem: () => _form.currentState!.validate() ? null : '',
       send: () => widget.send(ref, _text.text.trim()),
       child: Form(
@@ -205,8 +245,10 @@ class _AskSheetState extends ConsumerState<AskSheet> {
           maxLength: letters != null ? null : 60,
           style: Theme.of(context).textTheme.titleLarge,
           decoration: InputDecoration(labelText: widget.label, counterText: ''),
-          onFieldSubmitted: (_) =>
-              unawaited(_sheet.currentState!.submit()),
+          // Done on the keyboard must not get round the slide.
+          onFieldSubmitted: widget.slide
+              ? null
+              : (_) => unawaited(_sheet.currentState!.submit()),
           validator: (text) => widget.check(text ?? ''),
         ),
       ),

@@ -38,6 +38,7 @@ Future<void> showMarkPaid(BuildContext context, Pickup pickup) {
       title: l10n.markPaid,
       help: l10n.markPaidHelp(rupees(pickup.amount), pickup.farmerName),
       label: l10n.bankReference,
+      slide: true,
       check: (text) => text.trim().length < 4 ? l10n.enterReference : null,
       send: (ref, text) =>
           ref.read(procurementProvider).pay(pickup.id, text, key),

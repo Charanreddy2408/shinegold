@@ -190,6 +190,7 @@ class _PayOutSheetState extends ConsumerState<_PayOutSheet> {
       title: l10n.payFarmer,
       help: l10n.chooseSales,
       button: l10n.markPaid,
+      slide: true,
       problem: () => sales.isEmpty
           ? l10n.chooseSales
           : _reference.text.trim().length < 4
