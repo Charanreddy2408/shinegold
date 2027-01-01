@@ -13,9 +13,9 @@ class AppSpacing {
   // Corners: small tile, control, card, sheet. For something nested use
   // [inner], never a new number.
   static const double radiusSm = 8;
-  static const double radiusMd = 14;
-  static const double radiusLg = 20;
-  static const double radiusXl = 28;
+  static const double radiusMd = 16;
+  static const double radiusLg = 24;
+  static const double radiusXl = 32;
 
   /// Radius for a shape sitting [padding] inside one with radius [outer].
   static double inner(double outer, double padding) =>
