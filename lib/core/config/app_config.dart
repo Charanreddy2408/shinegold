@@ -8,15 +8,17 @@ class AppConfig {
   /// The same as in `pubspec.yaml`; a test holds them together.
   static const String version = '1.0.18';
 
-  /// Set to false to use live API at [baseUrl].
-  static const bool useMockData = false;
-
   /// Production release builds must pass `--dart-define=PRODUCTION=true`
   /// together with [API_BASE_URL].
   static const bool isProduction = bool.fromEnvironment(
     'PRODUCTION',
     defaultValue: false,
   );
+
+  /// Every page with sample data and no server, to look at the whole app:
+  /// `--dart-define=SAMPLE_DATA=true`. Never in a production build.
+  static const bool useMockData =
+      bool.fromEnvironment('SAMPLE_DATA') && !isProduction;
 
   /// Override at build time:
   /// `--dart-define=API_BASE_URL=https://your-api.onrender.com`
