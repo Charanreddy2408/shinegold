@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
 
 /// Motion tokens. Things done many times a day use [quick] or nothing at all.
 class AppMotion {
@@ -20,6 +21,9 @@ class AppMotion {
   /// Something with weight coming to rest, such as a crate on the truck.
   static const Duration land = Duration(milliseconds: 420);
 
+  /// The wait between one part of a page coming in and the next.
+  static const Duration stagger = Duration(milliseconds: 40);
+
   /// Exits are shorter than entrances.
   static const Duration exit = Duration(milliseconds: 150);
 
@@ -33,4 +37,26 @@ class AppMotion {
   /// moves, scales or loops must stop.
   static bool reduced(BuildContext context) =>
       MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+}
+
+/// Springs, for what a finger touches or what has weight. They turn round from
+/// wherever they are and keep their speed, which a duration cannot.
+///
+/// The values are those of beUI (MIT, github.com/starc007/ui-components).
+abstract final class AppSprings {
+  /// A button under a finger.
+  static const press =
+      SpringDescription(mass: 0.6, stiffness: 500, damping: 30);
+
+  /// Digits, icons and small things that take each other's place.
+  static const swap =
+      SpringDescription(mass: 0.55, stiffness: 460, damping: 30);
+
+  /// Something that changes its size or its place on the page.
+  static const layout =
+      SpringDescription(mass: 0.6, stiffness: 360, damping: 32);
+
+  /// A card or a sheet with weight. Never swings past its place.
+  static const panel =
+      SpringDescription(mass: 0.5, stiffness: 420, damping: 40);
 }

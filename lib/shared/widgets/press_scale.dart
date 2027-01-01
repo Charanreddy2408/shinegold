@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../core/theme/app_motion.dart';
+import '../motion/springy.dart';
 
 /// Press feedback for any control that takes a [WidgetStatesController].
 ///
-/// The control dips while a finger is on it and comes back from wherever it
-/// was, so quick repeated taps never jump. Reduced motion keeps only the ink.
+/// The control dips while a finger is on it and springs back from wherever it
+/// was, so quick repeated taps never jump. Reduced motion keeps
+/// only the ink.
 class PressScale extends StatefulWidget {
   const PressScale({super.key, required this.builder});
 
@@ -50,12 +52,11 @@ class _PressScaleState extends State<PressScale> {
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedScale(
-        scale: _pressed && !AppMotion.reduced(context)
-            ? AppMotion.pressScale
-            : 1,
-        duration: AppMotion.press,
-        curve: AppMotion.easeOut,
+  Widget build(BuildContext context) => Springy(
+        to: _pressed && !AppMotion.reduced(context) ? AppMotion.pressScale : 1,
+        spring: AppSprings.press,
+        builder: (_, scale, child) =>
+            Transform.scale(scale: scale, child: child),
         child: widget.builder(context, _states),
       );
 }

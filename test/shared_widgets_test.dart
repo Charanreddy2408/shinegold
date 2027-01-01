@@ -5,6 +5,7 @@ import 'package:shine_gold/core/theme/app_motion.dart';
 import 'package:shine_gold/core/theme/app_theme.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/utils/land_shape.dart';
+import 'package:shine_gold/shared/widgets/press_scale.dart';
 import 'package:shine_gold/shared/widgets/balanced_text.dart';
 import 'package:shine_gold/shared/widgets/day_ring.dart';
 import 'package:shine_gold/shared/widgets/shine_bottom_nav.dart';
@@ -77,9 +78,8 @@ void main() {
               padding: const EdgeInsets.all(16),
               child: BalancedText(
                 title,
-                style: AppTheme.forLocale(Locale(locale))
-                    .textTheme
-                    .headlineMedium,
+                style:
+                    AppTheme.forLocale(Locale(locale)).textTheme.headlineMedium,
               ),
             ),
             size: Size(width, 780),
@@ -108,21 +108,33 @@ void main() {
     });
   });
 
+  double pressed(WidgetTester tester) => tester
+      .widget<Transform>(
+        find
+            .descendant(
+              of: find.byType(PressScale),
+              matching: find.byType(Transform),
+            )
+            .first,
+      )
+      .transform
+      .storage
+      .first;
+
   testWidgets('a button dips when pressed and comes back', (tester) async {
     await _pump(
       tester,
       Center(child: ShinePrimaryButton(label: 'Start visit', onPressed: () {})),
     );
-    double scale() =>
-        tester.widget<AnimatedScale>(find.byType(AnimatedScale)).scale;
     final press = await tester.startGesture(
       tester.getCenter(find.text('Start visit')),
     );
     await tester.pump(const Duration(milliseconds: 100));
-    expect(scale(), AppMotion.pressScale);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(pressed(tester), closeTo(AppMotion.pressScale, 0.003));
     await press.up();
     await tester.pumpAndSettle();
-    expect(scale(), 1);
+    expect(pressed(tester), 1);
   });
 
   testWidgets('a button does not move with reduced motion', (tester) async {
@@ -135,7 +147,8 @@ void main() {
       tester.getCenter(find.text('Start visit')),
     );
     await tester.pump(const Duration(milliseconds: 100));
-    expect(tester.widget<AnimatedScale>(find.byType(AnimatedScale)).scale, 1);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(pressed(tester), 1);
     await press.up();
   });
 
@@ -353,7 +366,10 @@ void main() {
         null,
         'x',
         <String, dynamic>{},
-        {'type': 'Point', 'coordinates': [78, 17]},
+        {
+          'type': 'Point',
+          'coordinates': [78, 17]
+        },
         {'type': 'Polygon', 'coordinates': <Object>[]},
         {
           'type': 'Polygon',
