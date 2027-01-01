@@ -21,7 +21,7 @@ class GlassPanel extends StatelessWidget {
 
   /// The veil over what lies behind, thinner towards the foot. Never so thin
   /// that quiet text is hard to read on the hills.
-  static const veil = [Color(0x99FFFFFF), Color(0x59FFFFFF)];
+  static const veil = [Color(0xB8FFFFFF), Color(0x8FFFFFFF)];
 
   /// Colours come through the frost a little stronger, as they do in glass.
   static final _frost = ui.ImageFilter.compose(
@@ -61,21 +61,8 @@ class GlassPanel extends StatelessWidget {
       );
 }
 
-/// The light that catches the edge of a pane: bright at the top left, gone at
+/// The light that catches the edge of the pane: bright at the top left, gone at
 /// the sides, and back a little at the bottom right.
-class GlassRim extends StatelessWidget {
-  const GlassRim({super.key, required this.radius, required this.child});
-
-  final double radius;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => CustomPaint(
-        foregroundPainter: _RimPainter(radius),
-        child: child,
-      );
-}
-
 class _RimPainter extends CustomPainter {
   const _RimPainter(this.radius);
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../shared/utils/cramped.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/balanced_text.dart';
@@ -35,7 +36,8 @@ class Reading {
 }
 
 /// Everything the company counts, on one pane of glass: the two biggest
-/// numbers, the three that make up the company, and what is coming up.
+/// numbers, the three that make up the company, and what is coming up. Thin
+/// lines keep them apart, never a pane on the pane.
 class GlassBoard extends StatelessWidget {
   const GlassBoard({
     super.key,
@@ -43,6 +45,9 @@ class GlassBoard extends StatelessWidget {
     required this.company,
     required this.ahead,
   });
+
+  /// Seen on the glass without standing in front of the numbers.
+  static const _line = Color(0x33034A28);
 
   final List<Reading> main;
   final List<Reading> company;
@@ -77,18 +82,33 @@ class GlassBoard extends StatelessWidget {
                           ahead.map(_Line.new).toList(),
                         ];
               return Column(
-                spacing: AppSpacing.sm,
                 children: [
-                  for (final row in rows)
+                  for (final (i, row) in rows.indexed) ...[
+                    if (i > 0)
+                      const Divider(
+                        height: 1,
+                        color: _line,
+                        indent: AppSpacing.sm,
+                        endIndent: AppSpacing.sm,
+                      ),
                     IntrinsicHeight(
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: AppSpacing.sm,
                         children: [
-                          for (final cell in row) Expanded(child: cell)
+                          for (final (j, cell) in row.indexed) ...[
+                            if (j > 0)
+                              const VerticalDivider(
+                                width: 1,
+                                color: _line,
+                                indent: AppSpacing.sm,
+                                endIndent: AppSpacing.sm,
+                              ),
+                            Expanded(child: cell),
+                          ],
                         ],
                       ),
                     ),
+                  ],
                 ],
               );
             },
@@ -97,7 +117,7 @@ class GlassBoard extends StatelessWidget {
       );
 }
 
-/// A thinner pane on the big one, for one reading.
+/// The place of one reading, which opens what is behind its number.
 class _Pane extends StatelessWidget {
   const _Pane({required this.reading, required this.child});
 
@@ -106,30 +126,21 @@ class _Pane extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = AppSpacing.inner(GlassPanel.radius, AppSpacing.sm);
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(radius),
-    );
     return MergeSemantics(
       child: Semantics(
         button: reading.onTap != null,
         child: PressScale(
-          builder: (_, states) => GlassRim(
-            radius: radius,
-            child: Material(
-              color: const Color(0x52FFFFFF),
-              shape: shape,
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                statesController: states,
-                onTap: reading.onTap,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.sm,
-                    vertical: AppSpacing.sm,
-                  ),
-                  child: child,
-                ),
+          builder: (_, states) => Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              statesController: states,
+              customBorder: AppTheme.shape(
+                AppSpacing.inner(GlassPanel.radius, AppSpacing.sm),
+              ),
+              onTap: reading.onTap,
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.sm),
+                child: child,
               ),
             ),
           ),
@@ -161,7 +172,7 @@ class _ReadingIcon extends StatelessWidget {
         reading.icon,
         size: 20,
         // Pale gold needs some ink in it to be seen on glass.
-        color: Color.lerp(reading.color, AppColors.ink, 0.18),
+        color: Color.lerp(reading.color, AppColors.ink, 0.35),
       );
 }
 
