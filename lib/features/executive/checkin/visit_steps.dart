@@ -13,7 +13,9 @@ import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/step_form.dart';
 import '../../visits/presentation/widgets/answer_row.dart';
 import '../../visits/presentation/widgets/dynamic_visit_form.dart';
+import '../../../shared/widgets/voice_note_player.dart';
 import 'voice_recorder.dart';
+import 'voice_wave.dart';
 
 const maxVisitPhotos = 5;
 
@@ -76,7 +78,9 @@ class MediaStep extends StatelessWidget {
     required this.photos,
     required this.recording,
     required this.elapsed,
+    required this.loudness,
     required this.voice,
+    this.voicePath,
     required this.maxVoice,
     required this.onAddPhoto,
     required this.onRemovePhoto,
@@ -86,7 +90,11 @@ class MediaStep extends StatelessWidget {
   final List<XFile> photos;
   final bool recording;
   final Duration elapsed;
+  final Loudness loudness;
   final Duration? voice;
+
+  /// Where the finished note lies, to listen to it before it is sent.
+  final String? voicePath;
   final Duration maxVoice;
   final VoidCallback onAddPhoto;
   final ValueChanged<int> onRemovePhoto;
@@ -117,11 +125,20 @@ class MediaStep extends StatelessWidget {
           child: VoiceRecorder(
             recording: recording,
             elapsed: elapsed,
+            loudness: loudness,
             saved: voice,
             max: maxVoice,
             onToggle: onToggleVoice,
           ),
         ),
+        if (voice != null && voicePath != null)
+          Padding(
+            padding: _sides.copyWith(top: AppSpacing.md),
+            child: VoiceNotePlayer.recorded(
+              key: ValueKey(voicePath),
+              path: voicePath!,
+            ),
+          ),
       ],
     );
   }

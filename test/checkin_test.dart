@@ -18,6 +18,7 @@ import 'package:shine_gold/data/repositories/farm_repository.dart';
 import 'package:shine_gold/data/repositories/visit_repository.dart';
 import 'package:shine_gold/features/executive/checkin/checkin_screen.dart';
 import 'package:shine_gold/features/executive/checkin/voice_recorder.dart';
+import 'package:shine_gold/features/executive/checkin/voice_wave.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
 import 'package:shine_gold/shared/providers/repository_providers.dart';
@@ -428,6 +429,8 @@ void main() {
   }
 
   testWidgets('the recorder says what it is doing', (tester) async {
+    final loudness = Loudness();
+    addTearDown(loudness.dispose);
     Widget recorder({required bool on, Duration? saved}) => MaterialApp(
           theme: AppTheme.app,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -436,6 +439,7 @@ void main() {
             body: VoiceRecorder(
               recording: on,
               elapsed: const Duration(seconds: 65),
+              loudness: loudness,
               saved: saved,
               max: const Duration(seconds: 150),
               onToggle: () {},
@@ -445,9 +449,16 @@ void main() {
     await tester.pumpWidget(recorder(on: true));
     expect(find.text('1:05 / 2:30'), findsOneWidget);
     expect(find.byTooltip('Stop recording'), findsOneWidget);
+    expect(find.byType(VoiceWave), findsOneWidget);
+    for (final decibels in [-160.0, -25.0, 0.0, double.negativeInfinity]) {
+      loudness.hear(decibels);
+      await tester.pump(VoiceWave.beat);
+    }
+    expect(loudness.heard, [0, 0.5, 1, 0]);
     await tester
         .pumpWidget(recorder(on: false, saved: const Duration(seconds: 65)));
     expect(find.textContaining('Saved, 1:05'), findsOneWidget);
+    expect(find.byType(VoiceWave), findsNothing);
   });
 
   test('answers older than a day are not brought back', () async {

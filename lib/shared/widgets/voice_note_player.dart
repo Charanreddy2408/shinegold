@@ -66,9 +66,17 @@ class VoiceNotePlayer extends StatefulWidget {
     super.key,
     required this.url,
     this.resolveUrl,
-  });
+  }) : isOnPhone = false;
 
+  /// A note recorded just now, before it is sent.
+  const VoiceNotePlayer.recorded({super.key, required String path})
+      : url = path,
+        isOnPhone = true,
+        resolveUrl = null;
+
+  /// A link, or a path on this phone when [isOnPhone].
   final String url;
+  final bool isOnPhone;
 
   /// Optional recovery hook (e.g. mint a fresh signed Supabase URL).
   final Future<String> Function(String url)? resolveUrl;
@@ -194,7 +202,16 @@ class _VoiceNotePlayerState extends State<VoiceNotePlayer> {
 
       var played = false;
 
-      if (!kIsWeb) {
+      if (widget.isOnPhone) {
+        await _player.play(
+          kIsWeb ? UrlSource(widget.url) : DeviceFileSource(widget.url),
+          volume: 1.0,
+          mode: PlayerMode.mediaPlayer,
+        );
+        played = true;
+      }
+
+      if (!played && !kIsWeb) {
         try {
           final localPath = await VoiceAudioCache.ensureLocal(widget.url);
           await _player.play(

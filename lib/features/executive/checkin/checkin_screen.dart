@@ -41,6 +41,7 @@ import '../../../shared/widgets/step_form.dart';
 import '../../../shared/widgets/ux_components.dart';
 import '../../visits/presentation/widgets/dynamic_visit_form.dart';
 import 'visit_steps.dart';
+import 'voice_wave.dart';
 
 /// One farm visit: the report, then photos and voice, then a last look.
 ///
@@ -85,6 +86,10 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
   final List<XFile> _photos = [];
 
   AudioRecorder? _recorder;
+
+  /// How loud it is at the microphone, from 0 to 1, ten times a second.
+  final _loudness = Loudness();
+  StreamSubscription<Amplitude>? _hearing;
   AudioRecorder get _audioRecorder => _recorder ??= AudioRecorder();
   bool _recording = false;
   bool _stoppingVoice = false;
@@ -133,6 +138,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
       if (!_done) unawaited(_draft?.save(_answers));
     }
     _clearVoiceTimers();
+    _loudness.dispose();
     _pages.dispose();
     if (_recorder != null) unawaited(_recorder!.dispose());
     super.dispose();
@@ -204,6 +210,8 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
   }
 
   void _clearVoiceTimers() {
+    unawaited(_hearing?.cancel());
+    _hearing = null;
     _voiceLimitTimer?.cancel();
     _voiceLimitTimer = null;
     _voiceTickTimer?.cancel();
@@ -212,6 +220,10 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
 
   void _startVoiceTimers() {
     _clearVoiceTimers();
+    _loudness.clear();
+    _hearing = _audioRecorder
+        .onAmplitudeChanged(VoiceWave.beat)
+        .listen((heard) => _loudness.hear(heard.current), onError: (_) {});
     final startedAt = DateTime.now();
     _elapsed = Duration.zero;
     _voiceTickTimer = Timer.periodic(const Duration(seconds: 1), (_) {
@@ -839,7 +851,9 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
                             photos: _photos,
                             recording: _recording,
                             elapsed: _elapsed,
+                            loudness: _loudness,
                             voice: _voice,
+                            voicePath: _voicePath,
                             maxVoice: _maxVoice,
                             onAddPhoto: _pickPhoto,
                             onRemovePhoto: _removePhoto,
