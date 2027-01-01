@@ -289,17 +289,21 @@ class _NavButton extends StatelessWidget {
                 const SizedBox(height: 2),
                 // Shrinks instead of cutting off: a tab must stay readable in
                 // Telugu and Kannada and at large text sizes.
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    item.label,
-                    maxLines: 1,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          fontSize: 12,
-                          color: color,
-                          fontWeight:
-                              selected ? FontWeight.w700 : FontWeight.w500,
-                        ),
+                Padding(
+                  // Never against its neighbour or the edge of the screen.
+                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      item.label,
+                      maxLines: 1,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            fontSize: 12,
+                            color: color,
+                            fontWeight:
+                                selected ? FontWeight.w700 : FontWeight.w500,
+                          ),
+                    ),
                   ),
                 ),
               ],
