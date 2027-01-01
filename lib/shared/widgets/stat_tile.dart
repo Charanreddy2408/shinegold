@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../utils/cramped.dart';
 import 'press_scale.dart';
 import 'corners.dart';
+import 'status_chip.dart';
 
 /// One reading: what it is, how much, and its own colour. Opens the list behind
 /// the number when there is one.
@@ -40,67 +41,60 @@ class StatTile extends StatelessWidget {
         child: PressScale(
           builder: (_, states) => Material(
             shape: shape,
-            color: AppColors.surfaceCard,
+            color: Color.lerp(AppColors.surfaceCard, color, 0.16),
             clipBehavior: Clip.antiAlias,
-            child: Ink(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topRight,
-                  end: Alignment.bottomLeft,
-                  colors: [
-                    Color.lerp(Colors.white, color, 0.26)!,
-                    Color.lerp(Colors.white, color, 0.07)!,
-                  ],
-                ),
-              ),
-              child: InkWell(
-                statesController: states,
-                onTap: onTap,
-                child: Corners(
-                  outer: AppSpacing.radiusLg,
-                  gap: AppSpacing.lg,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.lg,
-                      vertical: AppSpacing.sm,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            TintIcon(icon: icon, color: color, size: 32),
-                            const SizedBox(width: AppSpacing.sm),
-                            Expanded(
-                              // Loose inside, or a wide box makes it taller.
-                              child: Align(
-                                alignment: AlignmentDirectional.centerStart,
-                                heightFactor: 1,
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: CountUp(
-                                    value: value,
-                                    write: write,
-                                    style: text.headlineMedium,
-                                  ),
+            child: InkWell(
+              statesController: states,
+              onTap: onTap,
+              child: Corners(
+                outer: AppSpacing.radiusLg,
+                gap: AppSpacing.lg,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.lg,
+                    vertical: AppSpacing.sm,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            icon,
+                            size: 24,
+                            // Pale gold needs ink in it to be seen.
+                            color: Color.lerp(color, AppColors.ink, 0.35),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            // Loose inside, or a wide box makes it taller.
+                            child: Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              heightFactor: 1,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: CountUp(
+                                  value: value,
+                                  write: write,
+                                  style: text.headlineMedium,
                                 ),
                               ),
                             ),
-                            if (onTap != null)
-                              const Icon(
-                                Icons.arrow_outward_rounded,
-                                size: 16,
-                                color: AppColors.textSecondary,
-                              ),
-                          ],
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        Text(
-                          label,
-                          style: text.bodyMedium,
-                        ),
-                      ],
-                    ),
+                          ),
+                          if (onTap != null)
+                            const Icon(
+                              Icons.arrow_outward_rounded,
+                              size: 16,
+                              color: AppColors.textSecondary,
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        label,
+                        style: text.bodyMedium,
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -112,42 +106,31 @@ class StatTile extends StatelessWidget {
   }
 }
 
-/// A white icon on its own colour.
+/// The icon at the start of a row: quiet, and the same in every row, so what
+/// people read is the words. A [tone] is for a row that is in a state.
 class TintIcon extends StatelessWidget {
   const TintIcon({
     super.key,
     required this.icon,
-    required this.color,
+    this.tone = ShineTone.done,
     this.size = 40,
   });
 
   final IconData icon;
-  final Color color;
+  final ShineTone tone;
   final double size;
 
   @override
-  Widget build(BuildContext context) {
-    // Pale gold cannot carry white.
-    final dark = color.computeLuminance() > 0.35;
-    return DecoratedBox(
-      decoration: ShapeDecoration(
-        shape: AppTheme.shape(Corners.of(context, size * 0.32)),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color.lerp(color, Colors.white, 0.18)!, color],
+  Widget build(BuildContext context) => DecoratedBox(
+        decoration: ShapeDecoration(
+          shape: AppTheme.shape(Corners.of(context, size * 0.32)),
+          color: tone.background,
         ),
-      ),
-      child: SizedBox.square(
-        dimension: size,
-        child: Icon(
-          icon,
-          size: size * 0.55,
-          color: dark ? AppColors.ink : Colors.white,
+        child: SizedBox.square(
+          dimension: size,
+          child: Icon(icon, size: 24, color: tone.foreground),
         ),
-      ),
-    );
-  }
+      );
 }
 
 /// A number that runs up to its value the first time, and from the old value to

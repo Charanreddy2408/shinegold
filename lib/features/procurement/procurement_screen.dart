@@ -226,7 +226,6 @@ class _ProcurementScreenState extends ConsumerState<ProcurementScreen> {
         children: [
           LinkRow(
             icon: Icons.sell_rounded,
-            color: AppColors.chart2,
             title: l10n.ratesTitle,
             line: l10n.ratesLine,
             onTap: () => unawaited(context.push(AppRoutes.procurementRates)),

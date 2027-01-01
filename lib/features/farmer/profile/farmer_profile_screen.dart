@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/farmer_app.dart';
 import '../../../shared/providers/auth_provider.dart';
@@ -49,27 +48,23 @@ class FarmerProfileScreen extends ConsumerWidget {
             children: [
               SettingRow(
                 icon: Icons.phone_rounded,
-                color: AppColors.chart1,
                 title: l10n.mobileNumber,
                 value: user.mobile,
               ),
               if (user.employeeId.isNotEmpty)
                 SettingRow(
                   icon: Icons.badge_rounded,
-                  color: AppColors.chart4,
                   title: l10n.farmerId,
                   value: showFarmerId(user.employeeId),
                 ),
               SettingRow(
                 icon: Icons.translate_rounded,
-                color: AppColors.chart3,
                 title: l10n.languageLabel,
                 value: LanguageList.nameOf(ref.watch(localeProvider)),
                 onTap: () => showLanguagePicker(context),
               ),
               SettingRow(
                 icon: Icons.lock_rounded,
-                color: AppColors.chart5,
                 title: l10n.password,
                 value: l10n.changePassword,
                 onTap: () => showChangeFarmerPassword(context),
@@ -84,7 +79,6 @@ class FarmerProfileScreen extends ConsumerWidget {
               children: [
                 SettingRow(
                   icon: Icons.call_rounded,
-                  color: AppColors.chart1,
                   title: l10n.call,
                   value: office,
                   onTap: () => ContactLauncher.callOrSnack(context, office),

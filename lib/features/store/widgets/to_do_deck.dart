@@ -86,11 +86,11 @@ class PaymentDeck extends StatelessWidget {
         items: payments,
         idOf: (payment) => payment.id,
         builder: (context, payment) {
-          final (icon, color, name) =
+          final (icon, _, name) =
               paymentLook(context.l10n, payment.payment.method);
           final reference = payment.payment.reference;
           return _ToDoCard(
-            mark: TintIcon(icon: icon, color: color, size: 48),
+            mark: TintIcon(icon: icon, size: 48),
             who: payment.farmerName,
             what: reference == null ? name : '$name · $reference',
             amount: rupees(payment.payment.amount),

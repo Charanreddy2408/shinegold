@@ -118,13 +118,11 @@ class _ExecutiveProfileScreenState
             if (mobile.isNotEmpty)
               SettingRow(
                 icon: Icons.phone_rounded,
-                color: AppColors.chart1,
                 title: l10n.mobile,
                 value: mobile,
               ),
             SettingRow(
               icon: Icons.home_rounded,
-              color: AppColors.chart2,
               title: l10n.homeLocation,
               value: !hasHome
                   ? l10n.notSetNearbyFarms
@@ -141,7 +139,6 @@ class _ExecutiveProfileScreenState
           children: [
             SettingRow(
               icon: Icons.translate_rounded,
-              color: AppColors.chart3,
               title: l10n.languageLabel,
               value: LanguageList.nameOf(ref.watch(localeProvider)),
               onTap: () => showLanguagePicker(context),
@@ -150,7 +147,6 @@ class _ExecutiveProfileScreenState
             if (!kIsWeb)
               SettingRow(
                 icon: Icons.notifications_rounded,
-                color: AppColors.chart4,
                 title: l10n.syncHarvestReminders,
                 value: l10n.testRemindersHelp,
                 busy: _checkingReminders,
@@ -158,7 +154,6 @@ class _ExecutiveProfileScreenState
               ),
             SettingRow(
               icon: Icons.lock_rounded,
-              color: AppColors.chart5,
               title: l10n.password,
               value: l10n.changePassword,
               onTap: () => showPasswordResetSheet(context, user.employeeId),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import 'stat_tile.dart';
+import 'status_chip.dart';
 import 'sun_loader.dart';
 
 /// One thing about you or the app, on one line inside a `RowGroup`. With
@@ -13,7 +14,7 @@ class SettingRow extends StatelessWidget {
     required this.icon,
     required this.title,
     this.value,
-    this.color = AppColors.chart1,
+    this.tone = ShineTone.done,
     this.onTap,
     this.busy = false,
     this.danger = false,
@@ -26,8 +27,8 @@ class SettingRow extends StatelessWidget {
   final String title;
   final String? value;
 
-  /// Behind the icon, so a setting is found again at a glance.
-  final Color color;
+  /// Only for a row that says something is wrong.
+  final ShineTone tone;
   final VoidCallback? onTap;
   final bool busy;
   final bool danger;
@@ -52,8 +53,7 @@ class SettingRow extends StatelessWidget {
                 children: [
                   TintIcon(
                     icon: icon,
-                    color: danger ? AppColors.error : color,
-                    size: 40,
+                    tone: danger ? ShineTone.problem : tone,
                   ),
                   Expanded(
                     child: Column(

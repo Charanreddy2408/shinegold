@@ -91,7 +91,7 @@ class PaymentCheckScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final bill = payment.payment;
-    final (icon, color, method) = paymentLook(l10n, bill.method);
+    final (icon, _, method) = paymentLook(l10n, bill.method);
     final proof = payment.proofUrl;
     final isMine = payment.writtenById == me;
     return [
@@ -142,7 +142,6 @@ class PaymentCheckScreen extends ConsumerWidget {
         children: [
           MoneyRow(
             icon: icon,
-            color: color,
             title: method,
             line: shortDay(context, bill.at),
           ),

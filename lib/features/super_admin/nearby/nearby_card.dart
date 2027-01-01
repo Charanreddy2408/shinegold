@@ -55,16 +55,7 @@ class NearbyCard extends ConsumerWidget {
           ),
           child: Row(
             children: [
-              const SizedBox(
-                width: 48,
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TintIcon(
-                    icon: Icons.near_me_rounded,
-                    color: AppColors.chart3,
-                  ),
-                ),
-              ),
+              const TintIcon(icon: Icons.near_me_rounded, size: 48),
               const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: Column(

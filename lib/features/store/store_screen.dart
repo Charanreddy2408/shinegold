@@ -142,7 +142,6 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
         children: [
           LinkRow(
             icon: Icons.account_balance_wallet_rounded,
-            color: AppColors.chart3,
             title: isAdmin ? l10n.paymentsTitle : l10n.recordPayment,
             line: isAdmin ? l10n.paymentsLine : null,
             onTap: () => unawaited(
@@ -153,14 +152,12 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
           ),
           LinkRow(
             icon: Icons.sell_rounded,
-            color: AppColors.chart2,
             title: l10n.productsAndPrices,
             line: l10n.productsLine,
             onTap: () => unawaited(context.push(AppRoutes.storeProducts)),
           ),
           LinkRow(
             icon: Icons.photo_library_rounded,
-            color: AppColors.chart5,
             title: l10n.photosAndVideos,
             line: l10n.mediaLine,
             onTap: () => unawaited(context.push(AppRoutes.storeMedia)),

@@ -17,6 +17,7 @@ import '../password_reset/admin_password_reset_screen.dart';
 import '../profile/admin_profile_screen.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/widgets/stat_tile.dart';
+import '../../../shared/widgets/status_chip.dart';
 
 /// The rest of the admin app. The sheet closes first and only then opens the
 /// chosen page, so going back lands on the tab and not on the sheet.
@@ -30,52 +31,45 @@ Future<void> showAdminMoreSheet(BuildContext context, WidgetRef ref) async {
     title: l10n.moreOptions,
     builder: (sheet) => Column(
       children: [
-        for (final (icon, color, title, subtitle, action) in [
+        for (final (icon, title, subtitle, action) in [
           (
             Icons.near_me_rounded,
-            AppColors.chart3,
             l10n.nearbyFarms,
             l10n.nearbyFarmsWithinKm,
             () => open(const AdminNearbyFarmsScreen()),
           ),
           (
             Icons.agriculture_rounded,
-            AppColors.chart4,
             l10n.farmers,
             l10n.farmersSubtitle,
             () => open(const FarmersScreen()),
           ),
           (
             Icons.storefront_rounded,
-            AppColors.chart1,
             l10n.storeTitle,
             l10n.storeLine,
             () => unawaited(context.push(AppRoutes.store)),
           ),
           (
             Icons.local_shipping_rounded,
-            AppColors.chart2,
             l10n.procurement,
             l10n.procurementLine,
             () => unawaited(context.push(AppRoutes.procurement)),
           ),
           (
             Icons.lock_reset_rounded,
-            AppColors.chart5,
             l10n.passwordResets,
             l10n.passwordResetsSubtitle,
             () => open(const AdminPasswordResetScreen()),
           ),
           (
             Icons.person_rounded,
-            AppColors.chart1,
             l10n.profile,
             l10n.profileSubtitle,
             () => open(const AdminProfileScreen()),
           ),
           (
             Icons.language_rounded,
-            AppColors.chart6,
             l10n.changeLanguage,
             l10n.changeLanguageSubtitle,
             () => unawaited(showLanguagePicker(context)),
@@ -83,7 +77,6 @@ Future<void> showAdminMoreSheet(BuildContext context, WidgetRef ref) async {
         ])
           _MoreTile(
             icon: icon,
-            color: color,
             title: title,
             subtitle: subtitle,
             onTap: () => Navigator.pop(sheet, action),
@@ -93,7 +86,6 @@ Future<void> showAdminMoreSheet(BuildContext context, WidgetRef ref) async {
           icon: Icons.logout_rounded,
           title: l10n.logout,
           subtitle: l10n.logoutSubtitle,
-          color: AppColors.error,
           danger: true,
           onTap: () => Navigator.pop(sheet, () => unawaited(logOut(context))),
         ),
@@ -109,7 +101,6 @@ class _MoreTile extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
-    required this.color,
     this.danger = false,
   });
 
@@ -117,21 +108,23 @@ class _MoreTile extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback onTap;
-  final Color color;
   final bool danger;
 
   @override
   Widget build(BuildContext context) => ListTile(
         minTileHeight: 64,
         contentPadding: EdgeInsets.zero,
-        leading: TintIcon(icon: icon, color: color, size: 40),
+        leading: TintIcon(
+          icon: icon,
+          tone: danger ? ShineTone.problem : ShineTone.done,
+        ),
         horizontalTitleGap: AppSpacing.lg,
         title: Text(
           title,
           style: Theme.of(context)
               .textTheme
               .titleMedium
-              ?.copyWith(color: danger ? color : null),
+              ?.copyWith(color: danger ? AppColors.error : null),
         ),
         subtitle: Text(subtitle),
         onTap: onTap,

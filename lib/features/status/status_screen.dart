@@ -11,7 +11,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/config/app_config.dart';
 import '../../core/network/trouble.dart';
 import '../../core/router/app_router.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../shared/providers/app_health.dart';
 import '../../shared/providers/app_remote_config_provider.dart';
@@ -24,6 +23,7 @@ import '../../shared/widgets/app_background.dart';
 import '../../shared/widgets/balanced_text.dart';
 import '../../shared/widgets/farm_row.dart';
 import '../../shared/widgets/setting_row.dart';
+import '../../shared/widgets/status_chip.dart';
 import '../../shared/widgets/shine_buttons.dart';
 import '../../shared/widgets/shine_empty_state.dart';
 import '../../shared/widgets/weather_art.dart';
@@ -131,7 +131,9 @@ class _StatusScreenState extends ConsumerState<StatusScreen> {
             children: [
               SettingRow(
                 icon: Icons.signal_cellular_alt_rounded,
-                color: AppColors.chart3,
+                tone: health.trouble == Trouble.offline
+                    ? ShineTone.attention
+                    : ShineTone.done,
                 title: l10n.statusSignal,
                 value: health.trouble == Trouble.offline
                     ? l10n.statusSignalOff
@@ -141,9 +143,9 @@ class _StatusScreenState extends ConsumerState<StatusScreen> {
                 icon: health.trouble == null
                     ? Icons.cloud_done_rounded
                     : Icons.thunderstorm_rounded,
-                color: health.trouble == null
-                    ? AppColors.chart1
-                    : AppColors.chart4,
+                tone: health.trouble == null
+                    ? ShineTone.done
+                    : ShineTone.attention,
                 title: l10n.statusAnswers,
                 value: health.trouble != null
                     ? (answered == null
@@ -161,7 +163,6 @@ class _StatusScreenState extends ConsumerState<StatusScreen> {
                 valueListenable: OfflineVisitStore.instance.pendingCount,
                 builder: (context, waiting, _) => SettingRow(
                   icon: Icons.outbox_rounded,
-                  color: AppColors.chart2,
                   title: l10n.statusWaiting,
                   value: waiting == 0
                       ? l10n.statusNothingWaiting
@@ -170,7 +171,6 @@ class _StatusScreenState extends ConsumerState<StatusScreen> {
               ),
               SettingRow(
                 icon: Icons.verified_rounded,
-                color: AppColors.chart5,
                 title: l10n.statusVersion,
                 value: config.hasUpdate
                     ? l10n.statusOld(version)
@@ -188,7 +188,6 @@ class _StatusScreenState extends ConsumerState<StatusScreen> {
               if (office != null)
                 SettingRow(
                   icon: Icons.call_rounded,
-                  color: AppColors.chart6,
                   title: l10n.shineGoldOffice,
                   value: office,
                   onTap: () => ContactLauncher.callOrSnack(context, office),
@@ -249,7 +248,7 @@ class _RecentProblems extends StatelessWidget {
                     icon: problem.isOurs
                         ? Icons.thunderstorm_rounded
                         : Icons.extension_off_rounded,
-                    color: AppColors.chart4,
+                    tone: ShineTone.attention,
                     title:
                         problem.isOurs ? l10n.problemServer : l10n.problemApp,
                     value: '${dayName(context, problem.at)}, '
@@ -258,7 +257,6 @@ class _RecentProblems extends StatelessWidget {
               if (problems.isNotEmpty)
                 SettingRow(
                   icon: Icons.ios_share_rounded,
-                  color: AppColors.chart1,
                   title: l10n.sendToOffice,
                   value: l10n.sendToOfficeHelp,
                   onTap: () => unawaited(Share.share(_report(problems))),

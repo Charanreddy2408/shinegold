@@ -55,7 +55,6 @@ class ShopScreen extends ConsumerWidget {
           RowGroup(
             children: [
               MoneyRow(
-                color: AppColors.chart2,
                 icon: Icons.stars_rounded,
                 title: l10n.pointsCount(points.balance),
                 line: l10n.pointsOffNextOrder(rupees(points.value)),

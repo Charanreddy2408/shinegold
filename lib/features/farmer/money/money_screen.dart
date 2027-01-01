@@ -48,13 +48,11 @@ class MoneyScreen extends ConsumerWidget {
           children: [
             LinkRow(
               icon: Icons.receipt_long_rounded,
-              color: AppColors.chart3,
               title: l10n.ordersAndBills,
               onTap: () => unawaited(context.push(AppRoutes.farmerOrders)),
             ),
             LinkRow(
               icon: Icons.agriculture_rounded,
-              color: AppColors.chart4,
               title: l10n.soldToShineGold,
               line: buyback != null && buyback.toCome > 0
                   ? l10n.amountToCome(rupees(buyback.toCome))
@@ -63,7 +61,6 @@ class MoneyScreen extends ConsumerWidget {
             ),
             LinkRow(
               icon: Icons.stars_rounded,
-              color: AppColors.chart2,
               title: l10n.pointsLabel,
               line: points == null ? null : l10n.pointsCount(points.balance),
               onTap: () => unawaited(context.push(AppRoutes.farmerPoints)),
@@ -225,7 +222,6 @@ class _Passbook extends ConsumerWidget {
       PaymentMethod.other => null,
     };
     return MoneyRow(
-      color: AppColors.chart5,
       icon: Icons.north_east_rounded,
       title: l10n.youPaid,
       line: [

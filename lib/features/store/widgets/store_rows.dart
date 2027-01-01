@@ -18,6 +18,7 @@ import '../../../shared/widgets/status_chip.dart';
 String itemsLine(FarmerOrder order) =>
     [for (final item in order.items) '${item.count} × ${item.name}'].join(', ');
 
+/// The colour is for the graph of who paid how.
 (IconData, Color, String) paymentLook(
   AppLocalizations l10n,
   PaymentMethod method,
@@ -62,7 +63,6 @@ class StaffOrderRow extends StatelessWidget {
     final packs = bill.items.fold(0, (sum, item) => sum + item.count);
     return MoneyRow(
       icon: Icons.shopping_bag_rounded,
-      color: inFarm ? AppColors.chart3 : AppColors.identity(order.farmId),
       title: inFarm ? day : order.farmerName,
       line: inFarm
           ? [for (final item in bill.items) item.name].join(', ')
@@ -90,10 +90,9 @@ class StaffPaymentRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final (icon, color, name) = paymentLook(l10n, payment.payment.method);
+    final (icon, _, name) = paymentLook(l10n, payment.payment.method);
     return MoneyRow(
       icon: icon,
-      color: color,
       title: payment.farmerName,
       line: '${dayName(context, payment.payment.at)} · $name',
       amount: rupees(payment.payment.amount),

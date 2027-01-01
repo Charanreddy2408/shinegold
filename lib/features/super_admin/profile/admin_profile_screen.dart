@@ -111,7 +111,6 @@ class AdminProfileScreen extends ConsumerWidget {
             children: [
               SettingRow(
                 icon: Icons.phone_rounded,
-                color: AppColors.chart1,
                 title: l10n.mobileNumber,
                 value: mobile.isEmpty ? l10n.enterMobileNumber : mobile,
                 onTap: () => _edit(
@@ -132,7 +131,6 @@ class AdminProfileScreen extends ConsumerWidget {
               ),
               SettingRow(
                 icon: Icons.location_on_rounded,
-                color: AppColors.chart4,
                 title: l10n.officeAddress,
                 value: address.isEmpty ? l10n.enterYourAddress : address,
                 onTap: () => _edit(
@@ -157,14 +155,12 @@ class AdminProfileScreen extends ConsumerWidget {
             children: [
               SettingRow(
                 icon: Icons.translate_rounded,
-                color: AppColors.chart3,
                 title: l10n.languageLabel,
                 value: LanguageList.nameOf(ref.watch(localeProvider)),
                 onTap: () => showLanguagePicker(context),
               ),
               SettingRow(
                 icon: Icons.lock_rounded,
-                color: AppColors.chart5,
                 title: l10n.password,
                 value: l10n.changePassword,
                 onTap: () => _changePassword(context, ref),

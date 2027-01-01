@@ -8,8 +8,9 @@ import '../../core/network/api_exception.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_theme.dart';
 import '../../shared/providers/auth_provider.dart';
-import '../../shared/widgets/stat_tile.dart';
+import '../../shared/widgets/corners.dart';
 import '../../shared/motion/morph_text.dart';
 import '../../shared/utils/l10n_ext.dart';
 import '../../shared/utils/farmer_login.dart';
@@ -229,10 +230,34 @@ class _Understood extends StatelessWidget {
               ),
               child: icon == null
                   ? const SizedBox.square(dimension: 32)
-                  : TintIcon(
-                      key: ValueKey(icon), icon: icon, color: color, size: 32),
+                  : _Badge(
+                      key: ValueKey(icon), icon: icon, color: color),
             ),
           );
         },
+      );
+}
+
+/// A white icon on its own colour. Only here: in the app icons are quiet.
+class _Badge extends StatelessWidget {
+  const _Badge({super.key, required this.icon, required this.color});
+
+  final IconData icon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+        decoration: ShapeDecoration(
+          shape: AppTheme.shape(Corners.of(context, 32 * 0.32)),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color.lerp(color, Colors.white, 0.18)!, color],
+          ),
+        ),
+        child: SizedBox.square(
+          dimension: 32,
+          child: Icon(icon, size: 32 * 0.55, color: Colors.white),
+        ),
       );
 }

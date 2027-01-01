@@ -120,7 +120,6 @@ class StaffOrderScreen extends ConsumerWidget {
               if (!order.cancelled && order.bill.due > 0)
                 LinkRow(
                   icon: Icons.payments_rounded,
-                  color: AppColors.chart2,
                   title: l10n.recordPayment,
                   line: l10n.amountToPay(rupees(order.bill.due)),
                   onTap: () => unawaited(

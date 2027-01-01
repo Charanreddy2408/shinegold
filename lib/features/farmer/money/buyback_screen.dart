@@ -17,7 +17,6 @@ import '../../../shared/widgets/status_chip.dart';
 import '../../../shared/widgets/saved_page.dart';
 import '../../../shared/widgets/money_row.dart';
 import '../../../shared/widgets/sum_card.dart';
-import '../../../core/theme/app_colors.dart';
 
 /// What Shine Gold bought back: sold, earned, paid, and still to come.
 class BuybackScreen extends StatelessWidget {
@@ -58,7 +57,6 @@ class BuybackScreen extends StatelessWidget {
             children: [
               for (final sale in buyback.sales)
                 MoneyRow(
-                  color: AppColors.chart4,
                   icon: Icons.agriculture_rounded,
                   title: shortDay(context, sale.soldOn),
                   line: l10n.kgAt(kilos(sale.kg), rupees(sale.rate)),

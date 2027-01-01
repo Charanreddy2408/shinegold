@@ -152,7 +152,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           children: [
             LinkRow(
               icon: Icons.cloud_upload_rounded,
-              color: AppColors.chart4,
               title: l10n.visitsWaitingToSend(queued),
               line: l10n.visitsWaitingHint,
               onTap: () => switchExecutiveTab(ref, 2),
@@ -215,14 +214,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         children: [
           LinkRow(
             icon: Icons.storefront_rounded,
-            color: AppColors.chart2,
             title: l10n.storeTitle,
             line: l10n.storeLine,
             onTap: () => unawaited(context.push(AppRoutes.store)),
           ),
           LinkRow(
             icon: Icons.forum_rounded,
-            color: AppColors.chart3,
             title: l10n.interactions,
             line: l10n.recordConversations,
             onTap: () => unawaited(context.push(AppRoutes.interactions)),
@@ -231,7 +228,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           if (!hasPickups)
             LinkRow(
               icon: Icons.local_shipping_rounded,
-              color: AppColors.chart1,
               title: l10n.procurement,
               line: l10n.procurementLine,
               onTap: () => unawaited(context.push(AppRoutes.procurement)),

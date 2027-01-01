@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import 'stat_tile.dart';
 
@@ -12,11 +11,9 @@ class LinkRow extends StatelessWidget {
     required this.title,
     required this.onTap,
     this.line,
-    this.color = AppColors.chart1,
   });
 
   final IconData icon;
-  final Color color;
   final String title;
   final String? line;
   final VoidCallback onTap;
@@ -28,7 +25,7 @@ class LinkRow extends StatelessWidget {
           horizontal: AppSpacing.lg,
           vertical: AppSpacing.sm,
         ),
-        leading: TintIcon(icon: icon, color: color, size: 48),
+        leading: TintIcon(icon: icon, size: 48),
         horizontalTitleGap: AppSpacing.lg,
         title: Text(title, style: Theme.of(context).textTheme.titleMedium),
         subtitle: line == null ? null : Text(line!),

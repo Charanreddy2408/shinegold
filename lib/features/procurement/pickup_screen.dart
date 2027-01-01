@@ -168,7 +168,6 @@ class _PickupScreenState extends ConsumerState<PickupScreen> {
             children: [
               SettingRow(
                 icon: Icons.warehouse_rounded,
-                color: AppColors.chart3,
                 title: '${l10n.stageReceived}: '
                     '${l10n.kgAmount(kilos(pickup.receivedKg!))}',
                 value: line,
@@ -217,13 +216,11 @@ class _PickupScreenState extends ConsumerState<PickupScreen> {
         children: [
           SettingRow(
             icon: Icons.event_rounded,
-            color: AppColors.chart1,
             title: pickupDay(context, pickup.day),
             value: l10n.aboutKg(kilos(pickup.expectedKg)),
           ),
           SettingRow(
             icon: Icons.location_on_rounded,
-            color: AppColors.chart4,
             title: pickup.farmName,
             value: pickup.place,
             onTap: isFarmer
@@ -237,14 +234,12 @@ class _PickupScreenState extends ConsumerState<PickupScreen> {
           if (pickup.executiveName.isNotEmpty)
             SettingRow(
               icon: Icons.badge_rounded,
-              color: AppColors.chart5,
               title: pickup.executiveName,
               value: l10n.fieldExecutive,
             ),
           if (pickup.note.isNotEmpty)
             SettingRow(
               icon: Icons.sticky_note_2_rounded,
-              color: AppColors.chart2,
               title: l10n.notes,
               value: pickup.note,
             ),

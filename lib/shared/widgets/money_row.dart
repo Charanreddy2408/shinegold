@@ -14,15 +14,11 @@ class MoneyRow extends StatelessWidget {
     required this.line,
     this.amount,
     this.isIn = false,
-    this.color = AppColors.chart1,
     this.tag,
     this.onTap,
   });
 
   final IconData icon;
-
-  /// Each kind of row keeps its own colour everywhere.
-  final Color color;
   final String title;
   final String line;
   final String? amount;
@@ -58,15 +54,19 @@ class MoneyRow extends StatelessWidget {
                 vertical: tag == null ? AppSpacing.sm : AppSpacing.lg,
               ),
               child: Row(
+                // The icon stands beside the two lines, not beside the tag.
+                crossAxisAlignment: tag == null
+                    ? CrossAxisAlignment.center
+                    : CrossAxisAlignment.start,
                 children: [
-                  TintIcon(icon: icon, color: color, size: 48),
+                  TintIcon(icon: icon, size: 48),
                   const SizedBox(width: AppSpacing.lg),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
-                          spacing: AppSpacing.lg,
+                          spacing: AppSpacing.sm,
                           children: [
                             Expanded(
                               child: Column(
@@ -79,6 +79,11 @@ class MoneyRow extends StatelessWidget {
                               ),
                             ),
                             if (!stacked && figure != null) figure,
+                            if (onTap != null)
+                              const Icon(
+                                Icons.chevron_right_rounded,
+                                color: AppColors.textMuted,
+                              ),
                           ],
                         ),
                         // Under both, so a long one stays on one line.
@@ -90,14 +95,6 @@ class MoneyRow extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (onTap != null)
-                    const Padding(
-                      padding: EdgeInsets.only(left: AppSpacing.xs),
-                      child: Icon(
-                        Icons.chevron_right_rounded,
-                        color: AppColors.textMuted,
-                      ),
-                    ),
                 ],
               ),
             ),

@@ -251,7 +251,6 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           if (toCheck.isNotEmpty)
             LinkRow(
               icon: Icons.account_balance_wallet_rounded,
-              color: AppColors.chart3,
               title: l10n.paymentsToCheck(toCheck.length),
               line: rupees(
                 toCheck.fold(0, (sum, p) => sum + p.payment.amount),
@@ -261,7 +260,6 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           if (owed.isNotEmpty)
             LinkRow(
               icon: Icons.currency_rupee_rounded,
-              color: AppColors.chart2,
               title: l10n.pickupsToPay(owed.length),
               line: rupees(owed.fold(0, (sum, p) => sum + p.amount)),
               onTap: () => unawaited(context.push(AppRoutes.procurement)),
@@ -269,7 +267,6 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           if (resets > 0)
             LinkRow(
               icon: Icons.lock_reset_rounded,
-              color: AppColors.chart4,
               title: l10n.passwordRequestsWaiting(resets),
               line: l10n.waitingForApproval,
               onTap: () => _open(const AdminPasswordResetScreen()),
@@ -277,7 +274,6 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           if (alone > 0)
             LinkRow(
               icon: Icons.person_add_alt_1_rounded,
-              color: AppColors.chart4,
               title: l10n.farmsWithoutExecutive(alone),
               line: l10n.tapToAssign,
               onTap: () => _openFarms(QuickFarmFilter.unassigned),
@@ -287,11 +283,11 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     ];
   }
 
-    final text = Theme.of(context).textTheme;
   Widget _states(List<Farm> farms) {
     final l10n = context.l10n;
     final map = ref.watch(indiaMapProvider).valueOrNull;
     final groups = map?.group(farms);
+    final text = Theme.of(context).textTheme;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.lg,

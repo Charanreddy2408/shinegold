@@ -14,7 +14,6 @@ import '../../../shared/widgets/order_status_tag.dart';
 import '../../../shared/widgets/saved_page.dart';
 import '../../../shared/widgets/money_row.dart';
 import '../../../shared/widgets/sum_card.dart';
-import '../../../core/theme/app_colors.dart';
 
 /// One order: what was bought, and how the bill adds up.
 class OrderScreen extends StatelessWidget {
@@ -67,7 +66,6 @@ class OrderScreen extends StatelessWidget {
             children: [
               for (final item in order.items)
                 MoneyRow(
-                  color: AppColors.chart3,
                   icon: Icons.inventory_2_rounded,
                   title: item.name,
                   line: '${item.count} × ${item.pack}',

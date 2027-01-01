@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/enums.dart';
 import '../../../data/models/farm.dart';
@@ -115,7 +114,6 @@ class FarmBuybackScreen extends ConsumerWidget {
         children: [
           SettingRow(
             icon: Icons.sell_rounded,
-            color: AppColors.chart2,
             title: l10n.priceForKg,
             value: buyback.rate > 0 ? rupees(buyback.rate) : '–',
             onTap: isAdmin
@@ -137,7 +135,6 @@ class FarmBuybackScreen extends ConsumerWidget {
             for (final sale in buyback.sales)
               MoneyRow(
                 key: ValueKey(sale.id),
-                color: AppColors.chart4,
                 icon: Icons.agriculture_rounded,
                 title: sale.crop.isEmpty
                     ? shortDay(context, sale.soldOn)
@@ -163,7 +160,6 @@ class FarmBuybackScreen extends ConsumerWidget {
             for (final payout in buyback.payouts)
               MoneyRow(
                 icon: Icons.north_east_rounded,
-                color: AppColors.chart3,
                 title: shortDay(context, payout.paidAt),
                 line: payout.reference == null
                     ? l10n.farmerWasPaid

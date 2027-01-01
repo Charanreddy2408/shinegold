@@ -10,7 +10,6 @@ import '../../../shared/widgets/farm_row.dart';
 import '../widgets/balance_card.dart';
 import '../../../shared/widgets/saved_page.dart';
 import '../../../shared/widgets/money_row.dart';
-import '../../../core/theme/app_colors.dart';
 
 /// Points from bringing other farmers in, and what they are worth.
 class PointsScreen extends StatelessWidget {
@@ -48,9 +47,6 @@ class PointsScreen extends StatelessWidget {
             children: [
               for (final entry in wallet.entries)
                 MoneyRow(
-                  color: entry.reason == PointReason.referral
-                      ? AppColors.chart5
-                      : AppColors.chart3,
                   icon: switch (entry.reason) {
                     PointReason.referral => Icons.person_add_rounded,
                     PointReason.usedOnOrder => Icons.receipt_long_rounded,
