@@ -15,7 +15,6 @@ class IndiaFarmMap extends StatelessWidget {
     required this.groups,
     this.selected,
     this.onSelected,
-    this.onSky = false,
   });
 
   final IndiaMap map;
@@ -24,9 +23,6 @@ class IndiaFarmMap extends StatelessWidget {
 
   /// Null when the map is only a picture.
   final ValueChanged<String?>? onSelected;
-
-  /// Gold farms on a dark country, for the sky.
-  final bool onSky;
 
   /// What part of the sheet is in view, in the shape of the box it is shown in.
   Rect _view(double aspect) {
@@ -85,7 +81,6 @@ class IndiaFarmMap extends StatelessWidget {
                     groups: groups,
                     selected: selected,
                     view: view!,
-                    onSky: onSky,
                   ),
                 ),
               ),
@@ -103,14 +98,12 @@ class _MapPainter extends CustomPainter {
     required this.groups,
     required this.selected,
     required this.view,
-    required this.onSky,
   });
 
   final IndiaMap map;
   final List<(String?, List<Farm>)> groups;
   final String? selected;
   final Rect view;
-  final bool onSky;
 
   static final _farmed = Color.lerp(AppColors.leafSoft, AppColors.leaf, 0.3)!;
 
@@ -129,17 +122,15 @@ class _MapPainter extends CustomPainter {
     final edge = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1 / scale
-      ..color = onSky
-          ? AppColors.leaf.withValues(alpha: 0.28)
-          : AppColors.surfaceCard;
-    final land =
-        onSky ? Colors.white.withValues(alpha: 0.72) : AppColors.hairline;
-    final farmed = onSky ? AppColors.hillNear : _farmed;
+      ..color = AppColors.surfaceCard;
     for (final state in map.states) {
       canvas
         ..drawPath(
           state.path,
-          Paint()..color = farming.contains(state.name) ? farmed : land,
+          Paint()
+            ..color = farming.contains(state.name)
+                ? _farmed
+                : AppColors.hairline,
         )
         ..drawPath(state.path, edge);
     }
@@ -160,23 +151,16 @@ class _MapPainter extends CustomPainter {
       for (final farm in farms) {
         if (farm.latitude == 0 && farm.longitude == 0) continue;
         final at = IndiaMap.place(farm.latitude, farm.longitude);
-        if (onSky) {
-          canvas.drawCircle(
-            at,
-            radius * 2.4,
-            Paint()..color = AppColors.sun.withValues(alpha: 0.4),
-          );
-        }
         canvas
           ..drawCircle(
             at,
             radius + 1.5 / scale,
-            Paint()..color = onSky ? AppColors.leafDeep : Colors.white,
+            Paint()..color = Colors.white,
           )
           ..drawCircle(
             at,
             radius,
-            Paint()..color = onSky ? AppColors.sun : AppColors.leaf,
+            Paint()..color = AppColors.leaf,
           );
       }
     }
@@ -185,7 +169,6 @@ class _MapPainter extends CustomPainter {
   @override
   bool shouldRepaint(_MapPainter old) =>
       old.view != view ||
-      old.onSky != onSky ||
       old.selected != selected ||
       old.groups != groups ||
       old.map != map;

@@ -28,9 +28,9 @@ import '../../../shared/widgets/charts.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/greeting_header.dart';
 import '../../../shared/widgets/link_row.dart';
-import '../../../shared/widgets/sky_field.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
+import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/user_avatar.dart';
 import '../executives/admin_executive_profile_screen.dart';
@@ -287,6 +287,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     ];
   }
 
+    final text = Theme.of(context).textTheme;
   Widget _states(List<Farm> farms) {
     final l10n = context.l10n;
     final map = ref.watch(indiaMapProvider).valueOrNull;
@@ -298,51 +299,33 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         AppSpacing.lg,
         0,
       ),
-      child: ClipRSuperellipse(
-        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        child: SkyField(
-          child: OnSky(
-            child: Material(
-              type: MaterialType.transparency,
-              child: InkWell(
-                onTap: () => _open(const FarmsByStateScreen()),
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: AppSpacing.sm,
-                    children: [
-                      Builder(
-                        builder: (context) => Text(
-                          l10n.farmsByState,
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                      ),
-                      // The room is kept while the outlines are read.
-                      SizedBox(
-                        height: 256,
-                        child: map == null || groups == null
-                            ? null
-                            : IndiaFarmMap(
-                                map: map,
-                                groups: groups,
-                                onSky: true,
-                              ),
-                      ),
-                      for (final (state, list)
-                          in (groups ?? const []).take(_shown))
-                        Row(
-                          children: [
-                            Expanded(child: Text(state ?? l10n.placeUnknown)),
-                            Text('${list.length}'),
-                          ],
-                        ),
-                    ],
-                  ),
-                ),
-              ),
+      child: ShineCard(
+        onTap: () => _open(const FarmsByStateScreen()),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.sm,
+          children: [
+            Text(l10n.farmsByState, style: text.titleMedium),
+            // The room is kept while the outlines are read.
+            SizedBox(
+              height: 256,
+              child: map == null || groups == null
+                  ? null
+                  : IndiaFarmMap(map: map, groups: groups),
             ),
-          ),
+            for (final (state, list) in (groups ?? const []).take(_shown))
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      state ?? l10n.placeUnknown,
+                      style: text.bodyMedium,
+                    ),
+                  ),
+                  Text('${list.length}', style: text.titleSmall),
+                ],
+              ),
+          ],
         ),
       ),
     );
