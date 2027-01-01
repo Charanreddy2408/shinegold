@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shine_gold/core/config/app_config.dart';
 import 'package:shine_gold/core/network/saved_replies.dart';
 import 'package:shine_gold/core/theme/app_theme.dart';
 import 'package:shine_gold/data/datasources/mock/mock_farm_datasource.dart';
@@ -155,7 +156,8 @@ void main() {
       await pump(
         tester,
         farm: () async => _farm(
-          name: 'శ్రీ వెంకటేశ్వర స్వామి సేంద్రియ పనస తోట మరియు వ్యవసాయ క్షేత్రం',
+          name:
+              'శ్రీ వెంకటేశ్వర స్వామి సేంద్రియ పనస తోట మరియు వ్యవసాయ క్షేత్రం',
           visits: [for (var i = 1; i < 9; i++) _log(i)],
           team: const [
             AssignedExecutive(id: 'a', name: 'Narasimhamurthy Charan Reddy'),
@@ -185,6 +187,9 @@ void main() {
         await tester.pump();
         expect(tester.takeException(), isNull);
       }
+      // The shop's answers are still on their way.
+      await tester.pump(AppConfig.mockNetworkDelay);
+      expect(tester.takeException(), isNull);
     });
   }
 

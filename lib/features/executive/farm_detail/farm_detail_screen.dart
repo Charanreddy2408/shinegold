@@ -13,6 +13,7 @@ import '../../../data/models/enums.dart';
 import '../../../data/models/farm.dart';
 import '../../../data/models/visit_form.dart';
 import '../../procurement/widgets/pickup_section.dart';
+import '../../store/widgets/store_section.dart';
 import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/farm_data.dart';
@@ -296,6 +297,7 @@ class _FarmDetailScreenState extends ConsumerState<FarmDetailScreen> {
         ),
       ),
       PickupSection(farmId: _id),
+      StoreSection(farmId: _id, farmer: farm.farmer.displayName),
       SectionHeader(title: l10n.navVisits),
       if (!whole)
         const _Padded(child: _VisitsSkeleton())

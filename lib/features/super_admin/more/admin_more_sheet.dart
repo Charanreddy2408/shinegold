@@ -46,6 +46,13 @@ Future<void> showAdminMoreSheet(BuildContext context, WidgetRef ref) async {
             () => open(const FarmersScreen()),
           ),
           (
+            Icons.storefront_rounded,
+            AppColors.chart1,
+            l10n.storeTitle,
+            l10n.storeLine,
+            () => unawaited(context.push(AppRoutes.store)),
+          ),
+          (
             Icons.local_shipping_rounded,
             AppColors.chart2,
             l10n.procurement,

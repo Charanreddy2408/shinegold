@@ -31,6 +31,16 @@ import '../../features/procurement/plan_pickup_screen.dart';
 import '../../features/procurement/procurement_screen.dart';
 import '../../features/procurement/rates_screen.dart';
 import '../../features/procurement/weigh/weigh_screen.dart';
+import '../../features/store/add_report_screen.dart';
+import '../../features/store/buyback/farm_buyback_screen.dart';
+import '../../features/store/new_order/new_order_screen.dart';
+import '../../features/store/payment_check_screen.dart';
+import '../../features/store/payments_screen.dart';
+import '../../features/store/product_form_screen.dart';
+import '../../features/store/products_screen.dart';
+import '../../features/store/record_payment_screen.dart';
+import '../../features/store/staff_order_screen.dart';
+import '../../features/store/store_screen.dart';
 import '../../features/language/language_selection_screen.dart';
 import '../../features/status/status_screen.dart';
 import '../../features/super_admin/shell/admin_shell.dart';
@@ -71,6 +81,21 @@ class AppRoutes {
   static const procurementRates = '/procurement/rates';
   static String pickup(String id) => '/procurement/$id';
   static String weighPickup(String id) => '/procurement/$id/weigh';
+  static const store = '/store';
+  static const storePayments = '/store/payments';
+  static const storeProducts = '/store/products';
+  static const storeMedia = '/store/media';
+  static String storeNewOrder({String? farmId}) => _forFarm('new', farmId);
+  static String storePay({String? farmId}) => _forFarm('pay', farmId);
+  static String storeReport({String? farmId}) => _forFarm('report', farmId);
+  static String storeBuyback(String farmId) => '/store/buyback/$farmId';
+  static String storeOrder(String id, {bool isNew = false}) =>
+      '/store/orders/$id${isNew ? '?new=1' : ''}';
+  static String storePayment(String id) => '/store/payments/$id';
+  static String storeProduct({String? id}) =>
+      '/store/products/form${id == null ? '' : '?id=$id'}';
+  static String _forFarm(String page, String? farmId) =>
+      '/store/$page${farmId == null ? '' : '?farm=$farmId'}';
   static const farmer = '/farmer';
   static const farmerOrders = '/farmer/orders';
   static const farmerPay = '/farmer/pay';
@@ -138,6 +163,7 @@ String? redirectFor(String loc, AsyncValue<AuthSession?> authState) {
         loc.startsWith('/checkin') ||
         loc.startsWith('/visit') ||
         loc.startsWith(AppRoutes.procurement) ||
+        loc.startsWith(AppRoutes.store) ||
         loc == AppRoutes.languageSetup) {
       return AppRoutes.login;
     }
@@ -359,6 +385,65 @@ final routerProvider = Provider<GoRouter>((ref) {
                     WeighScreen(id: state.pathParameters['id']!),
               ),
             ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.store,
+        builder: (_, __) => const StoreScreen(),
+        routes: [
+          GoRoute(
+            path: 'new',
+            builder: (_, state) =>
+                NewOrderScreen(farmId: state.uri.queryParameters['farm']),
+          ),
+          GoRoute(
+            path: 'pay',
+            builder: (_, state) =>
+                RecordPaymentScreen(farmId: state.uri.queryParameters['farm']),
+          ),
+          GoRoute(
+            path: 'report',
+            builder: (_, state) =>
+                AddReportScreen(farmId: state.uri.queryParameters['farm']),
+          ),
+          GoRoute(
+            path: 'buyback/:farmId',
+            builder: (_, state) =>
+                FarmBuybackScreen(farmId: state.pathParameters['farmId']!),
+          ),
+          GoRoute(
+            path: 'orders/:id',
+            builder: (_, state) => StaffOrderScreen(
+              id: state.pathParameters['id']!,
+              isNew: state.uri.queryParameters.containsKey('new'),
+            ),
+          ),
+          GoRoute(
+            path: 'payments',
+            builder: (_, __) => const PaymentsScreen(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, state) =>
+                    PaymentCheckScreen(id: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'products',
+            builder: (_, __) => const ProductsScreen(),
+            routes: [
+              GoRoute(
+                path: 'form',
+                builder: (_, state) =>
+                    ProductFormScreen(id: state.uri.queryParameters['id']),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'media',
+            builder: (_, __) => const MediaScreen(isStaff: true),
           ),
         ],
       ),

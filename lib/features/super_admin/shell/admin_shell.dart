@@ -130,6 +130,11 @@ class _AdminShellState extends ConsumerState<AdminShell>
           run: () => open(const AdminPasswordResetScreen()),
         ),
         SearchAction(
+          icon: Icons.storefront_rounded,
+          label: l10n.storeTitle,
+          run: () => unawaited(context.push(AppRoutes.store)),
+        ),
+        SearchAction(
           icon: Icons.local_shipping_rounded,
           label: l10n.procurement,
           run: () => unawaited(context.push(AppRoutes.procurement)),

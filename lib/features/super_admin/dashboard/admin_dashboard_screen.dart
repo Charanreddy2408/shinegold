@@ -16,6 +16,7 @@ import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/nearby_farms_provider.dart';
 import '../../../shared/providers/procurement_data.dart';
+import '../../../shared/providers/store_data.dart';
 import '../../../shared/utils/acres_format.dart';
 import '../../../shared/utils/farm_filters.dart';
 import '../../../shared/utils/india_map.dart';
@@ -65,6 +66,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       unawaited(ref.read(teamProvider.notifier).ensure());
       unawaited(ref.read(passwordResetsProvider.notifier).ensure());
       unawaited(ref.read(pickupsProvider.notifier).ensure());
+      unawaited(ref.read(staffPaymentsProvider.notifier).ensure());
     });
   }
 
@@ -74,6 +76,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         ref.read(teamProvider.notifier).refresh(),
         ref.read(passwordResetsProvider.notifier).refresh(),
         ref.read(pickupsProvider.notifier).refresh(),
+        ref.read(staffPaymentsProvider.notifier).refresh(),
         for (final span in TrendSpan.values)
           if (ref.read(adminTrendProvider(span).notifier).hasStarted)
             ref.read(adminTrendProvider(span).notifier).refresh(),
@@ -226,11 +229,26 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     final owed = (ref.watch(pickupsProvider).data ?? const [])
         .where((p) => p.isOwed)
         .toList();
-    if (resets == 0 && alone == 0 && owed.isEmpty) return const [];
+    final toCheck = (ref.watch(staffPaymentsProvider).data ?? const [])
+        .where((p) => p.toCheck)
+        .toList();
+    if (resets == 0 && alone == 0 && owed.isEmpty && toCheck.isEmpty) {
+      return const [];
+    }
     return [
       SectionHeader(title: l10n.needsYou),
       RowGroup(
         children: [
+          if (toCheck.isNotEmpty)
+            LinkRow(
+              icon: Icons.account_balance_wallet_rounded,
+              color: AppColors.chart3,
+              title: l10n.paymentsToCheck(toCheck.length),
+              line: rupees(
+                toCheck.fold(0, (sum, p) => sum + p.payment.amount),
+              ),
+              onTap: () => unawaited(context.push(AppRoutes.storePayments)),
+            ),
           if (owed.isNotEmpty)
             LinkRow(
               icon: Icons.currency_rupee_rounded,

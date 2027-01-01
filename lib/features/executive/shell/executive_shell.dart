@@ -133,6 +133,11 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
           run: () => unawaited(context.push(AppRoutes.farmInvitations)),
         ),
         SearchAction(
+          icon: Icons.storefront_rounded,
+          label: l10n.storeTitle,
+          run: () => unawaited(context.push(AppRoutes.store)),
+        ),
+        SearchAction(
           icon: Icons.local_shipping_rounded,
           label: l10n.procurement,
           run: () => unawaited(context.push(AppRoutes.procurement)),

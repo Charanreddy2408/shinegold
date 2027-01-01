@@ -212,6 +212,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       RowGroup(
         children: [
           LinkRow(
+            icon: Icons.storefront_rounded,
+            color: AppColors.chart2,
+            title: l10n.storeTitle,
+            line: l10n.storeLine,
+            onTap: () => unawaited(context.push(AppRoutes.store)),
+          ),
+          LinkRow(
             icon: Icons.forum_rounded,
             color: AppColors.chart3,
             title: l10n.interactions,
