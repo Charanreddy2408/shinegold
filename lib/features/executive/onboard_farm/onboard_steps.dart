@@ -357,7 +357,7 @@ class _LandCard extends StatelessWidget {
         ] else
           DecoratedBox(
             decoration: ShapeDecoration(
-              color: AppColors.leafSoft,
+              gradient: AppColors.leafGradient,
               shape: AppTheme.shape(
                 AppSpacing.radiusLg,
                 side: error == null
