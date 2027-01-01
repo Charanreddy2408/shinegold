@@ -32,9 +32,12 @@
       width: 120vmin; height: 120vmin; transform: translate(-50%, -50%);
       background: radial-gradient(closest-side, #fff, #ffffffb3 40%, #fff0);
     }
-    #sky::after {
-      content: ""; position: absolute; inset: 66% 0 0;
-      background: linear-gradient(#A9CF6A, #5E9F3A);
+    /* The field of lib/shared/widgets/meadow.dart, in the same place. */
+    #land {
+      --h: max(63.1vw, 47.3vh);
+      position: absolute; height: var(--h); max-width: none;
+      top: calc(66vh - .266 * var(--h));
+      left: calc((100vw - 1.663 * var(--h)) * .28);
     }
     #sky svg {
       position: absolute; left: 50%; top: 35%;
@@ -59,6 +62,7 @@
 </head>
 <body>
   <div id="sky" role="img" aria-label="Shine Gold">
+    <img id="land" src="assets/assets/scene/field.webp" alt="">
     <svg viewBox="0 0 648 648" aria-hidden="true">
       <defs>
         <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="60" x2="460">
