@@ -30,10 +30,12 @@ class _LogOutSheetState extends ConsumerState<_LogOutSheet> {
   Future<void> _leave() async {
     setState(() => _busy = true);
     final router = GoRouter.of(context);
-    final sheet = Navigator.of(context);
-    await ref.read(authProvider.notifier).logout();
-    if (sheet.mounted) sheet.pop();
-    router.go(AppRoutes.login);
+    // The opening again, and then the sign-in page. This sheet goes with the
+    // page under it. Closing it here as well would close the new page, and
+    // leave nothing but black.
+    await ref
+        .read(authProvider.notifier)
+        .logout(leave: () => router.go(AppRoutes.welcome));
   }
 
   @override

@@ -212,7 +212,9 @@ class AuthNotifier extends StateNotifier<AsyncValue<AuthSession?>> {
     }
   }
 
-  Future<void> logout() async {
+  /// [leave] runs right before nobody is signed in any more, to choose where to
+  /// go. Without it the router sends them straight to the sign-in page.
+  Future<void> logout({void Function()? leave}) async {
     final refreshToken = state.valueOrNull?.refreshToken;
     await _repository.logout(refreshToken: refreshToken);
     // Deliberate logout (not a dropped session): re-arm the first-run language
@@ -223,6 +225,7 @@ class AuthNotifier extends StateNotifier<AsyncValue<AuthSession?>> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_sessionKey);
     _dio.updateToken(null);
+    leave?.call();
     state = const AsyncValue.data(null);
     try {
       await NotificationService.instance.clearAll();

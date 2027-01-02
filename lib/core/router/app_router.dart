@@ -237,7 +237,14 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: AppRoutes.welcome,
-        builder: (_, __) => const WelcomeScreen(),
+        // Only seen on the way out of the app: the field comes up softly.
+        pageBuilder: (_, state) => CustomTransitionPage(
+          key: state.pageKey,
+          transitionDuration: AppMotion.sheet,
+          transitionsBuilder: (_, animation, __, child) =>
+              FadeTransition(opacity: animation, child: child),
+          child: const WelcomeScreen(),
+        ),
       ),
       GoRoute(
         path: AppRoutes.login,
