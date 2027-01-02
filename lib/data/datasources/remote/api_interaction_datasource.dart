@@ -12,6 +12,21 @@ class ApiInteractionDataSource implements InteractionDataSource {
   final DioClient _client;
 
   @override
+  Future<List<FarmerInteraction>> listAll() => fetchAllPages(
+        (page) async {
+          final response = await _client.dio.get(
+            ApiEndpoints.interactions,
+            queryParameters: queryParams({
+              'page': page,
+              'page_size': maxApiPageSize,
+            }),
+          );
+          return parsePaginated(response.data, FarmerInteraction.fromJson);
+        },
+        idOf: (lead) => lead.id,
+      );
+
+  @override
   Future<List<FarmerInteraction>> listMine({
     String? search,
     InteractionStatus? status,

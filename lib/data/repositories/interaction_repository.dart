@@ -7,6 +7,9 @@ class InteractionRepository {
 
   final InteractionDataSource _dataSource;
 
+  /// The leads of the whole team, for an admin.
+  Future<List<FarmerInteraction>> listAll() => _dataSource.listAll();
+
   Future<List<FarmerInteraction>> listMine({
     String? search,
     InteractionStatus? status,

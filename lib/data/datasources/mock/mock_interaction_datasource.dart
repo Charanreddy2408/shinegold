@@ -4,6 +4,11 @@ import '../contracts.dart';
 
 /// In-memory mock used only when [AppConfig.useMockData] is true.
 class MockInteractionDataSource implements InteractionDataSource {
+  MockInteractionDataSource({String? Function()? userId})
+      : _userId = userId ?? (() => 'exec-1');
+
+  final String? Function() _userId;
+
   static FarmerInteraction _lead(
     int n,
     String name,
@@ -12,12 +17,13 @@ class MockInteractionDataSource implements InteractionDataSource {
     String crop,
     InteractionTimeline timeline,
     InteractionStatus status, {
+    String by = 'exec-1',
     String? notes,
   }) {
     final at = DateTime.now().subtract(Duration(days: n * 3));
     return FarmerInteraction(
       id: 'lead-$n',
-      executiveId: 'exec-1',
+      executiveId: by,
       farmerName: name,
       phoneNumber: '+91 90000 1000$n',
       landLocation: place,
@@ -60,14 +66,39 @@ class MockInteractionDataSource implements InteractionDataSource {
       InteractionTimeline.fourPlusMonths,
       InteractionStatus.uncertain,
     ),
+    _lead(
+      3,
+      'Savitri Bai',
+      'Zaheerabad, Sangareddy',
+      6,
+      'Turmeric',
+      InteractionTimeline.oneWeek,
+      InteractionStatus.readyToOnboard,
+      by: 'exec-2',
+    ),
+    _lead(
+      4,
+      'Basavaraj Patil',
+      'Humnabad, Bidar',
+      9,
+      'Maize',
+      InteractionTimeline.twoMonths,
+      InteractionStatus.takingTime,
+      by: 'exec-2',
+      notes: 'Call after the maize is sold.',
+    ),
   ];
+
+  @override
+  Future<List<FarmerInteraction>> listAll() async => [..._items]
+    ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
   @override
   Future<List<FarmerInteraction>> listMine({
     String? search,
     InteractionStatus? status,
   }) async {
-    var items = List<FarmerInteraction>.from(_items);
+    var items = _items.where((e) => e.executiveId == _userId()).toList();
     if (status != null) {
       items = items.where((e) => e.status == status).toList();
     }
@@ -94,7 +125,7 @@ class MockInteractionDataSource implements InteractionDataSource {
     final now = DateTime.now();
     final item = FarmerInteraction(
       id: 'mock-${now.millisecondsSinceEpoch}',
-      executiveId: 'mock-exec',
+      executiveId: _userId() ?? '',
       farmerName: request.farmerName,
       phoneNumber: request.phoneNumber,
       landLocation: request.landLocation,

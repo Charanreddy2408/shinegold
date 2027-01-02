@@ -194,6 +194,9 @@ abstract class FarmerAppDataSource {
 }
 
 abstract class InteractionDataSource {
+  /// Of everybody, for an admin.
+  Future<List<FarmerInteraction>> listAll();
+
   Future<List<FarmerInteraction>> listMine({
     String? search,
     InteractionStatus? status,

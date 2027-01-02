@@ -25,6 +25,7 @@ import '../../data/repositories/farm_repository.dart';
 import '../../data/repositories/farmer_repository.dart';
 import '../../data/repositories/interaction_repository.dart';
 import '../../data/repositories/visit_repository.dart';
+import 'auth_provider.dart';
 
 final uploadServiceProvider = Provider<UploadService>((ref) {
   return UploadService(ref.watch(dioClientProvider));
@@ -66,7 +67,11 @@ final farmerDataSourceProvider = Provider<FarmerDataSource>((ref) {
 });
 
 final interactionDataSourceProvider = Provider<InteractionDataSource>((ref) {
-  if (AppConfig.useMockData) return MockInteractionDataSource();
+  if (AppConfig.useMockData) {
+    return MockInteractionDataSource(
+      userId: () => ref.read(currentUserProvider)?.id,
+    );
+  }
   return ApiInteractionDataSource(ref.watch(dioClientProvider));
 });
 

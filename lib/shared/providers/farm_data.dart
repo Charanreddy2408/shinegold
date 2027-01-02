@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/models/enums.dart';
 import '../../data/models/executive.dart';
 import '../../data/models/farm.dart';
 import '../../data/models/harvest_date_change.dart';
@@ -131,12 +132,17 @@ final visitFormProvider = StateNotifierProvider.family<
   ),
 );
 
-/// Farmers this person hopes to bring in.
+/// Farmers this person hopes to bring in. An admin sees those of everybody.
 final SavedProvider<List<FarmerInteraction>> leadsProvider =
     StateNotifierProvider(
   (ref) => savedNotifier(
     ref,
-    (_) => ref.read(interactionRepositoryProvider).listMine(),
+    (_) {
+      final leads = ref.read(interactionRepositoryProvider);
+      return ref.read(currentUserProvider)?.role == UserRole.superAdmin
+          ? leads.listAll()
+          : leads.listMine();
+    },
   ),
 );
 
