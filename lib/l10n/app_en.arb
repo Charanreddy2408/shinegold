@@ -2212,5 +2212,13 @@
   "leadsOfEverybody": "Everybody",
   "you": "You",
   "leadsOfTeamLine": "Farmers your team has spoken to",
-  "leadsNotOn": "Leads for admins are not switched on yet"
+  "leadsNotOn": "Leads for admins are not switched on yet",
+  "addSomething": "Add",
+  "plusFarmLine": "Owner, land and place on the map",
+  "plusExecutiveLine": "Name, ID and first password",
+  "plusLeadLine": "A farmer you spoke to",
+  "plusOrderLine": "Sell products to a farmer",
+  "plusPickupLine": "Day, crates and truck",
+  "plusVisitLine": "Choose the farm",
+  "yourAccount": "Your account and more"
 }

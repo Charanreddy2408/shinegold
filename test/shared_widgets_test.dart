@@ -5,6 +5,7 @@ import 'package:shine_gold/core/theme/app_motion.dart';
 import 'package:shine_gold/core/theme/app_theme.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/utils/land_shape.dart';
+import 'package:shine_gold/shared/widgets/plus_menu.dart';
 import 'package:shine_gold/shared/widgets/press_scale.dart';
 import 'package:shine_gold/shared/widgets/balanced_text.dart';
 import 'package:shine_gold/shared/widgets/choice_row.dart';
@@ -314,11 +315,14 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final (name, size, scale) in const [
-    ('small phone, large text', Size(320, 640), 1.3),
-    ('laptop', Size(1280, 800), 1.0),
+  for (final (name, size, scale, plus) in const [
+    ('small phone, large text', Size(320, 640), 1.3, false),
+    ('laptop', Size(1280, 800), 1.0, false),
+    ('small phone with a plus', Size(320, 640), 1.3, true),
+    ('laptop with a plus', Size(1280, 800), 1.0, true),
   ]) {
     testWidgets('navigation fits: $name', (tester) async {
+      final started = <int>[];
       await _pump(
         tester,
         ShineShell(
@@ -327,12 +331,23 @@ void main() {
           currentIndex: 0,
           onTap: (_) {},
           tabs: const [Text('page')],
+          plus: !plus
+              ? null
+              : () => [
+                    for (var i = 0; i < 5; i++)
+                      PlusAction(
+                        icon: Icons.storefront_rounded,
+                        title: 'కొత్త ఆర్డర్ $i',
+                        line: 'రైతుకు ఉత్పత్తులు అమ్మండి',
+                        run: () => started.add(i),
+                      ),
+                  ],
           items: [
             for (final label in [
               'డాష్‌బోర్డ్',
               'ఫారమ్‌లు',
               'సందర్శనలు',
-              'ఆన్‌బోర్డ్',
+              if (!plus) 'ఆన్‌బోర్డ్',
               'ప్రొఫైల్',
             ])
               ShineNavItem(
@@ -352,6 +367,33 @@ void main() {
         expect(target.width, greaterThanOrEqualTo(48));
         expect(target.height, greaterThanOrEqualTo(48));
       }
+      if (!plus) return;
+
+      // Back closes the bubble and starts nothing.
+      await tester.tap(find.byType(PlusButton));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final first = find.text('కొత్త ఆర్డర్ 0');
+      expect(first.hitTestable(), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(first, findsNothing);
+      // So does the cross, which lies exactly on the plus.
+      final at = tester.getRect(find.byType(PlusButton));
+      await tester.tap(find.byType(PlusButton));
+      await tester.pumpAndSettle();
+      expect(tester.getRect(find.byType(PlusButton).last), at);
+      await tester.tapAt(at.center);
+      await tester.pumpAndSettle();
+      expect(first, findsNothing);
+      expect(started, isEmpty);
+
+      await tester.tap(find.byType(PlusButton));
+      await tester.pumpAndSettle();
+      await tester.tap(first);
+      await tester.pumpAndSettle();
+      expect(started, [0]);
+      expect(first, findsNothing);
     });
   }
 

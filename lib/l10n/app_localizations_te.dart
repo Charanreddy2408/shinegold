@@ -3776,4 +3776,28 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get leadsNotOn => 'అడ్మిన్‌ల కోసం లీడ్‌లు ఇంకా ఆన్ కాలేదు';
+
+  @override
+  String get addSomething => 'చేర్చండి';
+
+  @override
+  String get plusFarmLine => 'యజమాని, భూమి, మ్యాప్‌లో స్థలం';
+
+  @override
+  String get plusExecutiveLine => 'పేరు, ID, మొదటి పాస్‌వర్డ్';
+
+  @override
+  String get plusLeadLine => 'మీరు మాట్లాడిన రైతు';
+
+  @override
+  String get plusOrderLine => 'రైతుకు ఉత్పత్తులు అమ్మండి';
+
+  @override
+  String get plusPickupLine => 'రోజు, క్రేట్‌లు, ట్రక్';
+
+  @override
+  String get plusVisitLine => 'పొలాన్ని ఎంచుకోండి';
+
+  @override
+  String get yourAccount => 'మీ ఖాతా, ఇంకా మరిన్ని';
 }

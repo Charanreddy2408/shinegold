@@ -1035,5 +1035,13 @@
   "leadsOfEverybody": "ಎಲ್ಲರೂ",
   "you": "ನೀವು",
   "leadsOfTeamLine": "ನಿಮ್ಮ ತಂಡ ಮಾತನಾಡಿದ ರೈತರು",
-  "leadsNotOn": "ಅಡ್ಮಿನ್‌ಗಳಿಗೆ ಲೀಡ್‌ಗಳು ಇನ್ನೂ ಆನ್ ಆಗಿಲ್ಲ"
+  "leadsNotOn": "ಅಡ್ಮಿನ್‌ಗಳಿಗೆ ಲೀಡ್‌ಗಳು ಇನ್ನೂ ಆನ್ ಆಗಿಲ್ಲ",
+  "addSomething": "ಸೇರಿಸಿ",
+  "plusFarmLine": "ಮಾಲೀಕರು, ಜಮೀನು, ನಕ್ಷೆಯಲ್ಲಿ ಸ್ಥಳ",
+  "plusExecutiveLine": "ಹೆಸರು, ID, ಮೊದಲ ಪಾಸ್‌ವರ್ಡ್",
+  "plusLeadLine": "ನೀವು ಮಾತನಾಡಿದ ರೈತರು",
+  "plusOrderLine": "ರೈತರಿಗೆ ಉತ್ಪನ್ನಗಳನ್ನು ಮಾರಿ",
+  "plusPickupLine": "ದಿನ, ಕ್ರೇಟ್‌ಗಳು, ಟ್ರಕ್",
+  "plusVisitLine": "ಜಮೀನನ್ನು ಆರಿಸಿ",
+  "yourAccount": "ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಇನ್ನಷ್ಟು"
 }

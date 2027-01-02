@@ -3771,4 +3771,28 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get leadsNotOn => 'ಅಡ್ಮಿನ್‌ಗಳಿಗೆ ಲೀಡ್‌ಗಳು ಇನ್ನೂ ಆನ್ ಆಗಿಲ್ಲ';
+
+  @override
+  String get addSomething => 'ಸೇರಿಸಿ';
+
+  @override
+  String get plusFarmLine => 'ಮಾಲೀಕರು, ಜಮೀನು, ನಕ್ಷೆಯಲ್ಲಿ ಸ್ಥಳ';
+
+  @override
+  String get plusExecutiveLine => 'ಹೆಸರು, ID, ಮೊದಲ ಪಾಸ್‌ವರ್ಡ್';
+
+  @override
+  String get plusLeadLine => 'ನೀವು ಮಾತನಾಡಿದ ರೈತರು';
+
+  @override
+  String get plusOrderLine => 'ರೈತರಿಗೆ ಉತ್ಪನ್ನಗಳನ್ನು ಮಾರಿ';
+
+  @override
+  String get plusPickupLine => 'ದಿನ, ಕ್ರೇಟ್‌ಗಳು, ಟ್ರಕ್';
+
+  @override
+  String get plusVisitLine => 'ಜಮೀನನ್ನು ಆರಿಸಿ';
+
+  @override
+  String get yourAccount => 'ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಇನ್ನಷ್ಟು';
 }

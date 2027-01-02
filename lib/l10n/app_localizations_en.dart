@@ -3778,4 +3778,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leadsNotOn => 'Leads for admins are not switched on yet';
+
+  @override
+  String get addSomething => 'Add';
+
+  @override
+  String get plusFarmLine => 'Owner, land and place on the map';
+
+  @override
+  String get plusExecutiveLine => 'Name, ID and first password';
+
+  @override
+  String get plusLeadLine => 'A farmer you spoke to';
+
+  @override
+  String get plusOrderLine => 'Sell products to a farmer';
+
+  @override
+  String get plusPickupLine => 'Day, crates and truck';
+
+  @override
+  String get plusVisitLine => 'Choose the farm';
+
+  @override
+  String get yourAccount => 'Your account and more';
 }

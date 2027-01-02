@@ -10,9 +10,13 @@ import '../../core/theme/app_theme.dart';
 import '../utils/l10n_ext.dart';
 import 'glide.dart';
 import 'key_hint.dart';
+import 'plus_menu.dart';
 
 /// The one main navigation: a bar at the bottom of a phone, a rail at the side
 /// of a wide screen.
+///
+/// With [plus] the bar floats over the page, and a gold plus in its middle
+/// starts something new. Pages in the tabs end with a [BarSpace].
 ///
 /// [onSearch] opens the universal search. It gets a button in every tab header on
 /// a phone, a place on the rail on a wide screen, and Ctrl+K, Cmd+K or /. The
@@ -27,6 +31,7 @@ class ShineShell extends StatefulWidget {
     required this.onBackHome,
     this.onSearch,
     this.busy,
+    this.plus,
   });
 
   static const double railBreakpoint = 840;
@@ -57,6 +62,9 @@ class ShineShell extends StatefulWidget {
   /// Thin line across the top while something syncs.
   final Widget? busy;
 
+  /// What the plus can start, asked for each time it opens.
+  final List<PlusAction> Function()? plus;
+
   /// Starts with the given words, which may be none. Left out where there is
   /// little enough to see at a glance.
   final Future<void> Function(String words)? onSearch;
@@ -67,6 +75,19 @@ class ShineShell extends StatefulWidget {
 
 class _ShineShellState extends State<ShineShell> {
   bool _searching = false;
+  final _plus = GlobalKey();
+
+  void _openPlus() {
+    final wide = MediaQuery.sizeOf(context).width >= ShineShell.railBreakpoint;
+    unawaited(
+      showPlusMenu(
+        context,
+        plus: _plus,
+        actions: widget.plus!(),
+        beside: wide,
+      ),
+    );
+  }
 
   @override
   void initState() {
@@ -90,6 +111,10 @@ class _ShineShellState extends State<ShineShell> {
     if (!here || event is! KeyDownEvent || !isPlainKey()) return false;
     if (event.character == '/' && widget.onSearch != null) {
       _search();
+      return true;
+    }
+    if (event.character == '+' && widget.plus != null) {
+      _openPlus();
       return true;
     }
     final number = int.tryParse(event.character ?? '') ?? 0;
@@ -131,14 +156,21 @@ class _ShineShellState extends State<ShineShell> {
           ),
       ],
     );
+    final hasPlus = widget.plus != null;
     Widget buttons(Axis axis) => Glide(
           count: items.length,
           index: currentIndex,
           radius: AppSpacing.radiusLg,
+          // The plus is the one gold thing, where there is one.
+          look: hasPlus ? PillLook.soft : PillLook.gold,
           builder: (context, keys) => Flex(
             direction: axis,
             children: [
-              for (final (i, item) in items.indexed)
+              for (final (i, item) in items.indexed) ...[
+                if (hasPlus &&
+                    axis == Axis.horizontal &&
+                    i == items.length ~/ 2)
+                  const SizedBox(width: PlusButton.size + AppSpacing.sm),
                 _sized(
                   axis,
                   _NavButton(
@@ -146,15 +178,18 @@ class _ShineShellState extends State<ShineShell> {
                     hint: axis == Axis.vertical ? '${i + 1}' : null,
                     pillKey: keys[i],
                     selected: i == currentIndex,
+                    onLeaf: hasPlus,
                     onTap: () => onTap(i),
                   ),
                 ),
+              ],
             ],
           ),
         );
 
     final page = Scaffold(
       backgroundColor: AppColors.canvas,
+      extendBody: hasPlus && !wide,
       body: !wide
           ? content
           : Row(
@@ -173,6 +208,10 @@ class _ShineShellState extends State<ShineShell> {
                       child: Column(
                         children: [
                           const SizedBox(height: AppSpacing.lg),
+                          if (hasPlus) ...[
+                            PlusButton(key: _plus, onPressed: _openPlus),
+                            const SizedBox(height: AppSpacing.lg),
+                          ],
                           if (widget.onSearch != null) ...[
                             _RailSearch(onTap: _search),
                             const SizedBox(height: AppSpacing.sm),
@@ -188,22 +227,27 @@ class _ShineShellState extends State<ShineShell> {
             ),
       bottomNavigationBar: wide
           ? null
-          : DecoratedBox(
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceCard,
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(AppSpacing.radiusXl),
+          : hasPlus
+              ? _FloatingBar(
+                  tabs: buttons(Axis.horizontal),
+                  plus: PlusButton(key: _plus, onPressed: _openPlus),
+                )
+              : DecoratedBox(
+                  decoration: const BoxDecoration(
+                    color: AppColors.surfaceCard,
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(AppSpacing.radiusXl),
+                    ),
+                    boxShadow: AppColors.barShadow,
+                  ),
+                  child: SafeArea(
+                    top: false,
+                    child: SizedBox(
+                      height: AppSpacing.navBarHeight,
+                      child: buttons(Axis.horizontal),
+                    ),
+                  ),
                 ),
-                boxShadow: AppColors.barShadow,
-              ),
-              child: SafeArea(
-                top: false,
-                child: SizedBox(
-                  height: AppSpacing.navBarHeight,
-                  child: buttons(Axis.horizontal),
-                ),
-              ),
-            ),
     );
     return PopScope(
       canPop: currentIndex == 0,
@@ -220,6 +264,104 @@ class _ShineShellState extends State<ShineShell> {
           height: AppSpacing.navBarHeight,
           width: double.infinity,
           child: button);
+}
+
+/// A white capsule over the page, with the plus standing a little out of it.
+/// What is beside and under the capsule still belongs to the page.
+class _FloatingBar extends StatelessWidget {
+  const _FloatingBar({required this.tabs, required this.plus});
+
+  /// How far the plus stands out at the top.
+  static const double _out = AppSpacing.lg;
+
+  final Widget tabs;
+  final Widget plus;
+
+  @override
+  Widget build(BuildContext context) {
+    final edge = MediaQuery.viewPaddingOf(context).bottom;
+    final small = MediaQuery.sizeOf(context).width < 360;
+    final bar = Padding(
+      padding: EdgeInsets.fromLTRB(
+        small ? AppSpacing.sm : AppSpacing.lg,
+        0,
+        small ? AppSpacing.sm : AppSpacing.lg,
+        // Clear of the phone's own bar, and never on the edge of the screen.
+        edge > 0 ? edge + AppSpacing.xs : AppSpacing.lg,
+      ),
+      child: Center(
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: SizedBox(
+            width: double.infinity,
+            height: AppSpacing.navBarHeight + _out,
+            child: Stack(
+              alignment: Alignment.topCenter,
+              children: [
+                Positioned.fill(
+                  top: _out,
+                  child: DecoratedBox(
+                    decoration: const ShapeDecoration(
+                      color: AppColors.surfaceCard,
+                      shape: StadiumBorder(),
+                      shadows: AppColors.floatShadow,
+                    ),
+                    child: ClipPath(
+                      clipper: const ShapeBorderClipper(shape: StadiumBorder()),
+                      child: Padding(
+                        // The first and the last clear of the round ends.
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.sm,
+                        ),
+                        child: tabs,
+                      ),
+                    ),
+                  ),
+                ),
+                plus,
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    return Stack(
+      children: [
+        // The page fades out on its way under the bar, and can still be tapped
+        // beside it.
+        const Positioned.fill(
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    AppColors.canvasClear,
+                    AppColors.canvas,
+                    AppColors.canvas,
+                  ],
+                  stops: [0, 0.75, 1],
+                ),
+              ),
+            ),
+          ),
+        ),
+        bar,
+      ],
+    );
+  }
+}
+
+/// The end of a page that scrolls under the floating navigation, so its last
+/// line can be read and tapped. On other pages it only clears the phone's edge.
+class BarSpace extends StatelessWidget {
+  const BarSpace({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      SizedBox(height: MediaQuery.paddingOf(context).bottom);
 }
 
 class _SearchScope extends InheritedWidget {
@@ -278,6 +420,7 @@ class _NavButton extends StatelessWidget {
     required this.hint,
     required this.pillKey,
     required this.selected,
+    required this.onLeaf,
     required this.onTap,
   });
 
@@ -287,25 +430,33 @@ class _NavButton extends StatelessWidget {
   final String? hint;
   final GlobalKey pillKey;
   final bool selected;
+
+  /// On the soft green pill instead of the gold one.
+  final bool onLeaf;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? AppColors.ink : AppColors.textMuted;
+    final color = !selected
+        ? AppColors.textMuted
+        : onLeaf
+            ? AppColors.leaf
+            : AppColors.ink;
+    final touch = onLeaf ? AppColors.lime : AppColors.sun;
     return Semantics(
       selected: selected,
       button: true,
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
-          splashColor: AppColors.sun.withValues(alpha: 0.16),
-          highlightColor: AppColors.sun.withValues(alpha: 0.08),
+          splashColor: touch.withValues(alpha: 0.16),
+          highlightColor: touch.withValues(alpha: 0.08),
           onTap: onTap,
           child: _hinted(
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Only holds the place: the gold pill slides in behind it.
+                // Only holds the place: the pill slides in behind it.
                 SizedBox(
                   key: pillKey,
                   width: 56,

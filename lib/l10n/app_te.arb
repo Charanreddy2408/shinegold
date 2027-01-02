@@ -1035,5 +1035,13 @@
   "leadsOfEverybody": "అందరూ",
   "you": "మీరు",
   "leadsOfTeamLine": "మీ టీమ్ మాట్లాడిన రైతులు",
-  "leadsNotOn": "అడ్మిన్‌ల కోసం లీడ్‌లు ఇంకా ఆన్ కాలేదు"
+  "leadsNotOn": "అడ్మిన్‌ల కోసం లీడ్‌లు ఇంకా ఆన్ కాలేదు",
+  "addSomething": "చేర్చండి",
+  "plusFarmLine": "యజమాని, భూమి, మ్యాప్‌లో స్థలం",
+  "plusExecutiveLine": "పేరు, ID, మొదటి పాస్‌వర్డ్",
+  "plusLeadLine": "మీరు మాట్లాడిన రైతు",
+  "plusOrderLine": "రైతుకు ఉత్పత్తులు అమ్మండి",
+  "plusPickupLine": "రోజు, క్రేట్‌లు, ట్రక్",
+  "plusVisitLine": "పొలాన్ని ఎంచుకోండి",
+  "yourAccount": "మీ ఖాతా, ఇంకా మరిన్ని"
 }

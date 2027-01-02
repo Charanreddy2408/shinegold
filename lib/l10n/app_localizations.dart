@@ -6317,6 +6317,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leads for admins are not switched on yet'**
   String get leadsNotOn;
+
+  /// No description provided for @addSomething.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addSomething;
+
+  /// No description provided for @plusFarmLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner, land and place on the map'**
+  String get plusFarmLine;
+
+  /// No description provided for @plusExecutiveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, ID and first password'**
+  String get plusExecutiveLine;
+
+  /// No description provided for @plusLeadLine.
+  ///
+  /// In en, this message translates to:
+  /// **'A farmer you spoke to'**
+  String get plusLeadLine;
+
+  /// No description provided for @plusOrderLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell products to a farmer'**
+  String get plusOrderLine;
+
+  /// No description provided for @plusPickupLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Day, crates and truck'**
+  String get plusPickupLine;
+
+  /// No description provided for @plusVisitLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the farm'**
+  String get plusVisitLine;
+
+  /// No description provided for @yourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and more'**
+  String get yourAccount;
 }
 
 class _AppLocalizationsDelegate
