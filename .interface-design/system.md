@@ -113,8 +113,9 @@ page and never in a list. Words on the sheet stay on solid cards.
 - An icon that changes its meaning swaps in place (`IconSwap`). A form that is
   refused shakes once (`Nudge`), and the words say why.
 - Only the way in is a show: the logo opens in the sunrise and light runs over
-  it, 2.4 s signed out and 0.9 s signed in. A tap skips it. It covers loading
-  and never adds to it. Then the same field glides on to the sign-in page.
+  it, 2.4 s for everybody, signed in or not. A tap skips it. What the first page
+  needs is loaded behind it. Signed out, the same field glides on to the sign-in
+  page, and after logging out the opening plays again.
 - The field is a photo that moves (`Meadow`, `shaders/scene.frag`): gusts run
   through the crop as waves of light and the clouds drift. All meadows are one
   scene with one wind. It drops while somebody types, and three minutes after

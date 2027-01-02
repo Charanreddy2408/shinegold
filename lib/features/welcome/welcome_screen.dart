@@ -9,7 +9,11 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../data/models/enums.dart';
+import '../../shared/providers/admin_data.dart';
 import '../../shared/providers/auth_provider.dart';
+import '../../shared/providers/farm_data.dart';
+import '../../shared/providers/farmer_data.dart';
 import '../../shared/providers/locale_provider.dart';
 import '../../shared/utils/l10n_ext.dart';
 import '../../shared/widgets/animated_loading.dart';
@@ -21,9 +25,9 @@ import '../auth/role_picker.dart';
 /// Sunrise over the field. The light comes over the hills, the logo opens in
 /// it, and the sun runs over the crop towards the person and over the logo.
 ///
-/// Somebody who is signed in opens the app many times a day, so for them it is
-/// over in a moment. The whole of it plays before the sign-in page, and a tap
-/// skips the rest.
+/// It takes the same time for everybody, signed in or not, and comes again after
+/// logging out. A tap skips the rest. What the first page needs is loaded while
+/// it plays.
 class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
 
@@ -33,17 +37,22 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     with SingleTickerProviderStateMixin {
-  static const _signedIn = Duration(milliseconds: 900);
+  static const _whole = Duration(milliseconds: 2400);
+
+  /// A still picture needs less.
+  static const _still = Duration(milliseconds: 900);
 
   /// The page itself has shown the sunrise while the app loaded.
   static const _onWeb = Duration(milliseconds: 600);
-  static const _signedOut = Duration(milliseconds: 2400);
+
+  /// Whether it has played since the app was started.
+  static bool _played = false;
 
   // It is also the time the page stands there, so a phone that wants no
   // movement must not run through it at once.
   late final _in = AnimationController(
     vsync: this,
-    duration: _signedOut,
+    duration: _whole,
     animationBehavior: AnimationBehavior.preserve,
   )..addStatusListener((status) {
       if (status.isCompleted) _finish();
@@ -67,18 +76,34 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
   void initState() {
     super.initState();
     // In a browser web/index.html has drawn the logo while the app loaded.
-    if (kIsWeb) {
-      _in.value = 1 - _onWeb.inMicroseconds / _signedOut.inMicroseconds;
+    if (kIsWeb && !_played) {
+      _in.value = 1 - _onWeb.inMicroseconds / _whole.inMicroseconds;
     }
+    _played = true;
     unawaited(_in.forward().orCancel.catchError((_) {}));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _hurry();
-      // The faces are there at once when the sign-in page opens.
-      if (ref.read(authProvider).valueOrNull?.user == null) {
-        unawaited(RolePicker.warmUp(context));
+      if (AppMotion.reduced(context)) _shorten();
+      switch (ref.read(authProvider).valueOrNull?.user.role) {
+        // The faces are there at once when the sign-in page opens.
+        case null:
+          unawaited(RolePicker.warmUp(context));
+        case UserRole.superAdmin:
+          _load([farmsProvider, adminStatsProvider, teamProvider]);
+        case UserRole.executive:
+          _load([farmsProvider, myVisitsProvider, executiveDashboardProvider]);
+        case UserRole.farmer:
+          _load([farmerBalanceProvider, farmerAccountProvider]);
       }
     });
+  }
+
+  /// So the first page has something to show when it opens. It finds the answer
+  /// there, or still on its way, and does not ask twice.
+  void _load(List<SavedProvider<Object?>> first) {
+    for (final provider in first) {
+      unawaited(ref.read(provider.notifier).ensure());
+    }
   }
 
   void _finish() {
@@ -87,14 +112,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     unawaited(_goNext());
   }
 
-  /// The same sunrise, only quicker. A still picture needs no longer either.
-  void _hurry() {
-    final signedIn = ref.read(authProvider).valueOrNull?.user != null;
-    if (_seen || !signedIn && !AppMotion.reduced(context)) return;
-    final left = (kIsWeb ? _onWeb : _signedIn) -
-        (_in.lastElapsedDuration ?? Duration.zero);
-    final rest = left.isNegative ? Duration.zero : left;
-    unawaited(_in.animateTo(1, duration: rest).orCancel.catchError((_) {}));
+  void _shorten() {
+    if (_seen) return;
+    unawaited(_in.animateTo(1, duration: _still).orCancel.catchError((_) {}));
   }
 
   @override
@@ -127,10 +147,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(authProvider, (_, __) {
-      _hurry();
-      unawaited(_goNext());
-    });
+    ref.listen(authProvider, (_, __) => unawaited(_goNext()));
     final waiting = _seen && ref.watch(authProvider).isLoading;
     final text = Theme.of(context).textTheme;
     final still = AppMotion.reduced(context);
