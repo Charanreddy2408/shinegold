@@ -22,6 +22,7 @@ import 'package:shine_gold/data/repositories/executive_repository.dart';
 import 'package:shine_gold/data/repositories/farm_repository.dart';
 import 'package:shine_gold/features/executive/farm_detail/farm_detail_screen.dart';
 import 'package:shine_gold/features/super_admin/dashboard/admin_dashboard_screen.dart';
+import 'package:shine_gold/features/super_admin/dashboard/farm_graphs.dart';
 import 'package:shine_gold/features/super_admin/dashboard/glass_board.dart';
 import 'package:shine_gold/features/super_admin/executives/admin_executive_profile_screen.dart';
 import 'package:shine_gold/features/super_admin/farmers/farmers_screen.dart';
@@ -665,6 +666,64 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(DateFormat.yMMMM('en').format(next)), findsOneWidget);
     expect(find.text('Hilltop'), findsOneWidget);
+  });
+
+  testWidgets('a column of harvests ahead opens its own month',
+      (tester) async {
+    DateTime month(int ahead) => DateTime(_now.year, _now.month + ahead, 12);
+    farms = [
+      _farm('1', name: 'Hilltop', harvest: month(2)),
+      _farm('2', name: 'Riverside', harvest: month(4)),
+    ];
+    await pump(
+      tester,
+      const AdminShell(),
+      overrides: [
+        harvestReminderSyncProvider.overrideWith((_) => _NoReminders()),
+      ],
+    );
+    final ref = ProviderScope.containerOf(
+      tester.element(find.byType(AdminShell)),
+    );
+    Future<void> settle() async {
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    Future<void> open(int ahead) async {
+      ref.read(adminTabIndexProvider.notifier).state = 0;
+      await settle();
+      tester
+          .widget<HarvestsAheadCard>(
+            find.byType(HarvestsAheadCard, skipOffstage: false),
+          )
+          .onOpen(DateTime(_now.year, _now.month + ahead));
+      await settle();
+      expect(ref.read(adminTabIndexProvider), 3);
+      expect(
+        find.text(DateFormat.yMMMM('en').format(month(ahead))),
+        findsOneWidget,
+      );
+    }
+
+    await open(2);
+    expect(find.text('Hilltop'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'zzz');
+    await settle();
+    // From another month, and with a forgotten search.
+    await open(4);
+    expect(find.text('Riverside'), findsOneWidget);
+    expect(find.text('Hilltop'), findsNothing);
+
+    // From the bottom bar it stays where it was.
+    ref.read(adminTabIndexProvider.notifier).state = 0;
+    await settle();
+    ref.read(adminTabIndexProvider.notifier).state = 3;
+    await settle();
+    expect(find.text('Riverside'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
   });
 
   testWidgets('a new password is approved only after the warning',

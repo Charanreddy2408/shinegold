@@ -91,6 +91,11 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     _switchTab(1);
   }
 
+  void _openHarvests(DateTime month) {
+    ref.read(harvestMonthProvider.notifier).state = HarvestMonth(month);
+    _switchTab(3);
+  }
+
   @override
   Widget build(BuildContext context) {
     final farms = ref.watch(farmsProvider);
@@ -139,7 +144,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               _states(all),
             ],
             right: [
-              HarvestsAheadCard(all, () => _switchTab(3)),
+              HarvestsAheadCard(all, _openHarvests),
               FarmHealthCard(all),
               _team(),
             ],

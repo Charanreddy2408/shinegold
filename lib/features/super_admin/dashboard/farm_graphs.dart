@@ -99,7 +99,9 @@ class HarvestsAheadCard extends StatelessWidget {
   static const _months = 6;
 
   final List<Farm> farms;
-  final VoidCallback onOpen;
+
+  /// Gets the month of the column that was tapped.
+  final ValueChanged<DateTime> onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -133,7 +135,7 @@ class HarvestsAheadCard extends StatelessWidget {
                   .toDouble(),
           ],
         ],
-        onTap: (_) => onOpen(),
+        onTap: (i) => onOpen(months[i]),
       ),
     );
   }

@@ -12,6 +12,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/farm.dart';
+import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/back_home_provider.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/utils/date_text.dart';
@@ -40,6 +41,7 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
   static final _last = DateTime(2035, 12, 31);
 
   final _search = TextEditingController();
+  final _scroll = ScrollController();
   DateTime _month = DateUtils.dateOnly(DateTime.now());
 
   /// Null while the whole month is listed.
@@ -49,13 +51,26 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) unawaited(ref.read(farmsProvider.notifier).ensure());
+      if (!mounted) return;
+      unawaited(ref.read(farmsProvider.notifier).ensure());
+      _openAsked();
     });
+  }
+
+  /// The month that was tapped on the dashboard, all of it.
+  void _openAsked() {
+    final asked = ref.read(harvestMonthProvider);
+    if (asked == null) return;
+    ref.read(harvestMonthProvider.notifier).state = null;
+    _search.clear();
+    _show(asked.month);
+    if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
   @override
   void dispose() {
     _search.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -77,7 +92,11 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(backHomeProvider, (_, __) => _clear());
+    ref
+      ..listen(backHomeProvider, (_, __) => _clear())
+      ..listen(harvestMonthProvider, (_, asked) {
+        if (asked != null) _openAsked();
+      });
     final l10n = context.l10n;
     final saved = ref.watch(farmsProvider);
     final farms = [
@@ -94,6 +113,7 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
       child: RefreshIndicator(
         onRefresh: _refresh,
         child: CustomScrollView(
+          controller: _scroll,
           physics: const AlwaysScrollableScrollPhysics(),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [

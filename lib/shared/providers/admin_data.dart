@@ -19,6 +19,16 @@ final adminFarmFilterProvider = StateProvider.autoDispose<QuickFarmFilter>(
   (ref) => QuickFarmFilter.all,
 );
 
+/// A month the dashboard asks the Harvests tab to open on. Each tap is a new
+/// one, so the same month can be asked for twice.
+class HarvestMonth {
+  HarvestMonth(this.month);
+
+  final DateTime month;
+}
+
+final harvestMonthProvider = StateProvider<HarvestMonth?>((ref) => null);
+
 /// Counts for the whole company.
 final SavedProvider<DashboardStats> adminStatsProvider = StateNotifierProvider(
   (ref) => savedNotifier(
