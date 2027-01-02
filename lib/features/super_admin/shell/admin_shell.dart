@@ -119,6 +119,11 @@ class _AdminShellState extends ConsumerState<AdminShell>
           run: () => unawaited(context.push(AppRoutes.adminCreateFarm)),
         ),
         SearchAction(
+          icon: Icons.forum_rounded,
+          label: l10n.recordInteractionButton,
+          run: () => unawaited(context.push(AppRoutes.interactionNew)),
+        ),
+        SearchAction(
           icon: Icons.agriculture_rounded,
           label: l10n.farmers,
           run: () => open(const FarmersScreen()),
