@@ -115,6 +115,7 @@ class ShineSearchBar extends StatelessWidget {
     required this.hint,
     this.onFilterTap,
     this.filterActive = false,
+    this.filterCount = 0,
     this.onChanged,
     this.onSubmitted,
     this.autofocus = false,
@@ -126,6 +127,9 @@ class ShineSearchBar extends StatelessWidget {
 
   /// Shows on the filter button that the list below is narrowed.
   final bool filterActive;
+
+  /// How many filters are on, written on the button.
+  final int filterCount;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
   final bool autofocus;
@@ -173,7 +177,9 @@ class ShineSearchBar extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           IconButton.outlined(
             onPressed: onFilterTap,
-            tooltip: context.l10n.filters,
+            tooltip: filterCount == 0
+                ? context.l10n.filters
+                : context.l10n.filtersOn(filterCount),
             isSelected: filterActive,
             style: IconButton.styleFrom(
               fixedSize: const Size.square(56),
@@ -188,7 +194,13 @@ class ShineSearchBar extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
               ),
             ),
-            icon: const Icon(Icons.tune_rounded),
+            icon: Badge.count(
+              count: filterCount,
+              isLabelVisible: filterCount > 0,
+              backgroundColor: AppColors.leaf,
+              textColor: Colors.white,
+              child: const Icon(Icons.tune_rounded),
+            ),
           ),
         ],
       ],

@@ -2172,5 +2172,50 @@
       }
     }
   },
-  "searchEverythingHintNoTeam": "Farm, farmer, crop or phone"
+  "searchEverythingHintNoTeam": "Farm, farmer, crop or phone",
+  "farmSizeAcres": "Farm size in acres",
+  "anySize": "Any size",
+  "acresUnder": "Under {acres}",
+  "@acresUnder": {
+    "placeholders": {
+      "acres": {
+        "type": "int"
+      }
+    }
+  },
+  "acresOver": "Over {acres}",
+  "@acresOver": {
+    "placeholders": {
+      "acres": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceFromYou": "Distance from you",
+  "anyDistance": "Any distance",
+  "withinKm": "Within {km} km",
+  "@withinKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "showFarmsCount": "{count, plural, =0{No farm fits} =1{Show 1 farm} other{Show {count} farms}}",
+  "@showFarmsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersOn": "{count, plural, =1{Filters, 1 on} other{Filters, {count} on}}",
+  "@filtersOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sortBy": "Sort by"
 }

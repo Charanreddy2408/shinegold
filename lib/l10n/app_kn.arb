@@ -1020,5 +1020,15 @@
   "searchInHarvests": "ಕೊಯ್ಲುಗಳಲ್ಲಿ ಹುಡುಕಿ",
   "searchInVisits": "ಭೇಟಿಗಳಲ್ಲಿ ಹುಡುಕಿ",
   "searchWholeAppFor": "“{query}” ಗಾಗಿ ಇಡೀ ಆ್ಯಪ್‌ನಲ್ಲಿ ಹುಡುಕಿ",
-  "searchEverythingHintNoTeam": "ಫಾರ್ಮ್, ರೈತ, ಬೆಳೆ ಅಥವಾ ಫೋನ್"
+  "searchEverythingHintNoTeam": "ಫಾರ್ಮ್, ರೈತ, ಬೆಳೆ ಅಥವಾ ಫೋನ್",
+  "farmSizeAcres": "ಫಾರ್ಮ್ ಗಾತ್ರ, ಎಕರೆಗಳಲ್ಲಿ",
+  "anySize": "ಯಾವುದೇ ಗಾತ್ರ",
+  "acresUnder": "{acres} ಕ್ಕಿಂತ ಕಡಿಮೆ",
+  "acresOver": "{acres} ಕ್ಕಿಂತ ಹೆಚ್ಚು",
+  "distanceFromYou": "ನಿಮ್ಮಿಂದ ದೂರ",
+  "anyDistance": "ಎಷ್ಟೇ ದೂರ",
+  "withinKm": "{km} ಕಿ.ಮೀ. ಒಳಗೆ",
+  "showFarmsCount": "{count, plural, =0{ಯಾವ ಫಾರ್ಮ್ ಹೊಂದುವುದಿಲ್ಲ} =1{1 ಫಾರ್ಮ್ ತೋರಿಸಿ} other{{count} ಫಾರ್ಮ್‌ಗಳನ್ನು ತೋರಿಸಿ}}",
+  "filtersOn": "ಫಿಲ್ಟರ್‌ಗಳು, {count} ಆನ್",
+  "sortBy": "ಕ್ರಮ"
 }

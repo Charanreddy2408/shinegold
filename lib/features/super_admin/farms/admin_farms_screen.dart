@@ -14,13 +14,16 @@ import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/app_remote_config_provider.dart';
 import '../../../shared/providers/back_home_provider.dart';
 import '../../../shared/providers/farm_data.dart';
+import '../../../shared/providers/farm_distance_provider.dart';
 import '../../../shared/utils/enum_l10n.dart';
 import '../../../shared/utils/farm_filters.dart';
+import '../../../shared/utils/farm_narrow.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/bottom_action.dart';
 import '../../../shared/widgets/choice_row.dart';
 import '../../../shared/widgets/farm_card.dart';
+import '../../../shared/widgets/farm_filter_sheet.dart';
 import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/search_wider.dart';
@@ -47,6 +50,7 @@ class _AdminFarmsScreenState extends ConsumerState<AdminFarmsScreen> {
 
   final _search = TextEditingController();
   final _scroll = ScrollController();
+  FarmNarrow _narrow = const FarmNarrow();
 
   @override
   void initState() {
@@ -74,8 +78,27 @@ class _AdminFarmsScreenState extends ConsumerState<AdminFarmsScreen> {
       ref.read(adminFarmFilterProvider.notifier).state = filter;
 
   void _clear() {
-    setState(_search.clear);
+    setState(() {
+      _search.clear();
+      _narrow = const FarmNarrow();
+    });
     _choose(QuickFarmFilter.all);
+    _toTop();
+  }
+
+  Future<void> _openFilters(FarmListQuery query, List<Farm> farms) async {
+    final chosen = await showFarmFilters(
+      context,
+      now: (narrow: _narrow, order: null),
+      farms: farms,
+      // Where the phone is may become known while the sheet is open.
+      count: (narrow) => query
+          .narrowed(narrow, ref.read(farmDistancesProvider))
+          .run(farms)
+          .length,
+    );
+    if (chosen == null || !mounted) return;
+    setState(() => _narrow = chosen.narrow);
     _toTop();
   }
 
@@ -92,6 +115,8 @@ class _AdminFarmsScreenState extends ConsumerState<AdminFarmsScreen> {
       text: _search.text,
       filter: ref.watch(adminFarmFilterProvider),
       order: SortOrder.nameAsc,
+      narrow: _narrow,
+      distances: ref.watch(farmDistancesProvider),
       recentDays: ref.watch(
         appRemoteConfigProvider.select((c) => c.farmVisitCooldownDays),
       ),
@@ -157,6 +182,9 @@ class _AdminFarmsScreenState extends ConsumerState<AdminFarmsScreen> {
                 setState(() {});
                 _toTop();
               },
+              onFilterTap: () => unawaited(_openFilters(query, all)),
+              filterCount: _narrow.count,
+              filterActive: _narrow.count > 0,
             ),
           ),
           ChoiceRow<QuickFarmFilter>(

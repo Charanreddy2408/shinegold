@@ -15,20 +15,22 @@ import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/back_home_provider.dart';
 import '../../../shared/providers/executive_tab_provider.dart';
 import '../../../shared/providers/farm_data.dart';
+import '../../../shared/providers/farm_distance_provider.dart';
 import '../../../shared/providers/location_provider.dart';
 import '../../../shared/utils/enum_l10n.dart';
 import '../../../shared/utils/farm_filters.dart';
+import '../../../shared/utils/farm_narrow.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/location_coords.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/choice_row.dart';
 import '../../../shared/widgets/farm_card.dart';
+import '../../../shared/widgets/farm_filter_sheet.dart';
 import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/search_wider.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
-import '../../../shared/widgets/shine_sheet.dart';
 import '../../../shared/widgets/ux_components.dart';
 
 class FarmsScreen extends ConsumerStatefulWidget {
@@ -43,6 +45,7 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
   final _scroll = ScrollController();
   QuickFarmFilter _filter = QuickFarmFilter.all;
   SortOrder _order = SortOrder.nearbyToFarthest;
+  FarmNarrow _only = const FarmNarrow();
 
   @override
   void initState() {
@@ -70,44 +73,26 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
   void _clear() => _narrow(() {
         _search.clear();
         _filter = QuickFarmFilter.all;
+        _only = const FarmNarrow();
       });
 
-  Future<void> _chooseOrder() async {
-    // Chosen in the sheet and applied only by its button.
-    var order = _order;
-    final applied = await showShineSheet<bool>(
-      context: context,
-      title: context.l10n.filters,
-      builder: (_) => StatefulBuilder(
-        builder: (context, setSheet) => RadioGroup<SortOrder>(
-          groupValue: order,
-          onChanged: (value) => setSheet(() => order = value ?? order),
-          child: Column(
-            children: [
-              for (final option in SortOrder.values)
-                RadioListTile<SortOrder>(
-                  value: option,
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(_orderLabel(option)),
-                ),
-            ],
-          ),
-        ),
-      ),
-      footer: (sheet) => ShinePrimaryButton(
-        label: context.l10n.apply,
-        onPressed: () => Navigator.pop(sheet, true),
-      ),
+  Future<void> _openFilters(FarmListQuery query, List<Farm> farms) async {
+    final chosen = await showFarmFilters(
+      context,
+      now: (narrow: _only, order: _order),
+      farms: farms,
+      // Where the phone is may become known while the sheet is open.
+      count: (narrow) => query
+          .narrowed(narrow, ref.read(farmDistancesProvider))
+          .run(farms)
+          .length,
     );
-    if (applied != true || !mounted || order == _order) return;
-    _narrow(() => _order = order);
+    if (chosen == null || !mounted) return;
+    _narrow(() {
+      _only = chosen.narrow;
+      _order = chosen.order!;
+    });
   }
-
-  String _orderLabel(SortOrder order) => switch (order) {
-        SortOrder.nearbyToFarthest => context.l10n.sortNearby,
-        SortOrder.farthestToNearby => context.l10n.sortFarthest,
-        SortOrder.nameAsc => context.l10n.sortName,
-      };
 
   @override
   Widget build(BuildContext context) {
@@ -118,6 +103,8 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
     final query = FarmListQuery(
       text: _search.text,
       filter: _filter,
+      narrow: _only,
+      distances: ref.watch(farmDistancesProvider),
       order: _order,
       queued: {for (final v in ref.watch(queuedVisitsProvider)) v.farmId},
       recentDays: ref.watch(
@@ -174,8 +161,10 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
               controller: _search,
               hint: context.l10n.searchInFarms,
               onChanged: (_) => _narrow(() {}),
-              onFilterTap: _chooseOrder,
-              filterActive: _order != SortOrder.nearbyToFarthest,
+              onFilterTap: () => unawaited(_openFilters(query, all)),
+              filterCount: _only.count,
+              filterActive:
+                  _only.count > 0 || _order != SortOrder.nearbyToFarthest,
             ),
           ),
           ChoiceRow<QuickFarmFilter>(

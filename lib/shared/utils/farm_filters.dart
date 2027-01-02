@@ -1,6 +1,7 @@
 import '../../data/models/enums.dart';
 import '../../data/models/farm.dart';
 import '../../features/search/search_match.dart';
+import 'farm_narrow.dart';
 
 /// Harvest from today up to 14 days ahead.
 bool harvestIsSoon(Farm farm, DateTime now) {
@@ -21,6 +22,8 @@ class FarmListQuery {
     this.order = SortOrder.nearbyToFarthest,
     this.queued = const {},
     this.recentDays = 30,
+    this.narrow = const FarmNarrow(),
+    this.distances = const FarmDistances(),
     required this.now,
   });
 
@@ -31,9 +34,29 @@ class FarmListQuery {
   /// Farms whose visit is finished but still waiting to be sent.
   final Set<String> queued;
   final int recentDays;
+
+  /// From the filter button, on top of [filter] and [text].
+  final FarmNarrow narrow;
+  final FarmDistances distances;
   final DateTime now;
 
-  bool matches(Farm farm, QuickFarmFilter filter) => switch (filter) {
+  /// The same list, narrowed to something else.
+  FarmListQuery narrowed(FarmNarrow narrow, FarmDistances distances) =>
+      FarmListQuery(
+        text: text,
+        filter: filter,
+        order: order,
+        queued: queued,
+        recentDays: recentDays,
+        narrow: narrow,
+        distances: distances,
+        now: now,
+      );
+
+  bool matches(Farm farm, QuickFarmFilter filter) =>
+      _fits(farm, filter) && narrow.matches(farm, distances);
+
+  bool _fits(Farm farm, QuickFarmFilter filter) => switch (filter) {
         QuickFarmFilter.all => true,
         QuickFarmFilter.toVisit =>
           farm.needsVisit && !queued.contains(farm.id),

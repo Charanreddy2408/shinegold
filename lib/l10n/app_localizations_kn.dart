@@ -3711,4 +3711,51 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get searchEverythingHintNoTeam => 'ಫಾರ್ಮ್, ರೈತ, ಬೆಳೆ ಅಥವಾ ಫೋನ್';
+
+  @override
+  String get farmSizeAcres => 'ಫಾರ್ಮ್ ಗಾತ್ರ, ಎಕರೆಗಳಲ್ಲಿ';
+
+  @override
+  String get anySize => 'ಯಾವುದೇ ಗಾತ್ರ';
+
+  @override
+  String acresUnder(int acres) {
+    return '$acres ಕ್ಕಿಂತ ಕಡಿಮೆ';
+  }
+
+  @override
+  String acresOver(int acres) {
+    return '$acres ಕ್ಕಿಂತ ಹೆಚ್ಚು';
+  }
+
+  @override
+  String get distanceFromYou => 'ನಿಮ್ಮಿಂದ ದೂರ';
+
+  @override
+  String get anyDistance => 'ಎಷ್ಟೇ ದೂರ';
+
+  @override
+  String withinKm(String km) {
+    return '$km ಕಿ.ಮೀ. ಒಳಗೆ';
+  }
+
+  @override
+  String showFarmsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಫಾರ್ಮ್‌ಗಳನ್ನು ತೋರಿಸಿ',
+      one: '1 ಫಾರ್ಮ್ ತೋರಿಸಿ',
+      zero: 'ಯಾವ ಫಾರ್ಮ್ ಹೊಂದುವುದಿಲ್ಲ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String filtersOn(int count) {
+    return 'ಫಿಲ್ಟರ್‌ಗಳು, $count ಆನ್';
+  }
+
+  @override
+  String get sortBy => 'ಕ್ರಮ';
 }

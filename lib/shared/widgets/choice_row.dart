@@ -80,12 +80,16 @@ class ShineChoice extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.many = false,
     this.sides = AppSpacing.lg,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
+
+  /// More than one of them can be chosen.
+  final bool many;
 
   /// Space left and right of the label.
   final double sides;
@@ -95,6 +99,7 @@ class ShineChoice extends StatelessWidget {
         label: label,
         selected: selected,
         filled: true,
+        many: many,
         sides: sides,
         onTap: onTap,
       );
@@ -106,11 +111,13 @@ class _Choice extends StatelessWidget {
     required this.selected,
     required this.filled,
     required this.onTap,
+    this.many = false,
     this.sides = AppSpacing.lg,
   });
 
   final String label;
   final bool selected;
+  final bool many;
 
   /// Paints its own mark. Without it the pill sliding behind does.
   final bool filled;
@@ -124,8 +131,9 @@ class _Choice extends StatelessWidget {
         );
     return Semantics(
       button: true,
-      selected: selected,
-      inMutuallyExclusiveGroup: true,
+      selected: many ? null : selected,
+      checked: many ? selected : null,
+      inMutuallyExclusiveGroup: !many,
       child: PressScale(
         builder: (_, states) => AnimatedContainer(
           duration:

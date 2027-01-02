@@ -1020,5 +1020,15 @@
   "searchInHarvests": "కోతలలో వెతకండి",
   "searchInVisits": "సందర్శనలలో వెతకండి",
   "searchWholeAppFor": "“{query}” కోసం యాప్ అంతా వెతకండి",
-  "searchEverythingHintNoTeam": "ఫారమ్, రైతు, పంట లేదా ఫోన్"
+  "searchEverythingHintNoTeam": "ఫారమ్, రైతు, పంట లేదా ఫోన్",
+  "farmSizeAcres": "ఫారమ్ పరిమాణం, ఎకరాల్లో",
+  "anySize": "ఏ పరిమాణమైనా",
+  "acresUnder": "{acres} కంటే తక్కువ",
+  "acresOver": "{acres} కంటే ఎక్కువ",
+  "distanceFromYou": "మీ నుండి దూరం",
+  "anyDistance": "ఎంత దూరమైనా",
+  "withinKm": "{km} కి.మీ. లోపు",
+  "showFarmsCount": "{count, plural, =0{ఏ ఫారమ్ సరిపోలేదు} =1{1 ఫారమ్ చూపించు} other{{count} ఫారమ్‌లు చూపించు}}",
+  "filtersOn": "ఫిల్టర్‌లు, {count} ఆన్",
+  "sortBy": "క్రమం"
 }

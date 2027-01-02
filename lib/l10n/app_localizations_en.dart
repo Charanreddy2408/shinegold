@@ -3712,4 +3712,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchEverythingHintNoTeam => 'Farm, farmer, crop or phone';
+
+  @override
+  String get farmSizeAcres => 'Farm size in acres';
+
+  @override
+  String get anySize => 'Any size';
+
+  @override
+  String acresUnder(int acres) {
+    return 'Under $acres';
+  }
+
+  @override
+  String acresOver(int acres) {
+    return 'Over $acres';
+  }
+
+  @override
+  String get distanceFromYou => 'Distance from you';
+
+  @override
+  String get anyDistance => 'Any distance';
+
+  @override
+  String withinKm(String km) {
+    return 'Within $km km';
+  }
+
+  @override
+  String showFarmsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count farms',
+      one: 'Show 1 farm',
+      zero: 'No farm fits',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String filtersOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filters, $count on',
+      one: 'Filters, 1 on',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sortBy => 'Sort by';
 }

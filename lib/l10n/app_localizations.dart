@@ -6227,6 +6227,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Farm, farmer, crop or phone'**
   String get searchEverythingHintNoTeam;
+
+  /// No description provided for @farmSizeAcres.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm size in acres'**
+  String get farmSizeAcres;
+
+  /// No description provided for @anySize.
+  ///
+  /// In en, this message translates to:
+  /// **'Any size'**
+  String get anySize;
+
+  /// No description provided for @acresUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'Under {acres}'**
+  String acresUnder(int acres);
+
+  /// No description provided for @acresOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over {acres}'**
+  String acresOver(int acres);
+
+  /// No description provided for @distanceFromYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance from you'**
+  String get distanceFromYou;
+
+  /// No description provided for @anyDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Any distance'**
+  String get anyDistance;
+
+  /// No description provided for @withinKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Within {km} km'**
+  String withinKm(String km);
+
+  /// No description provided for @showFarmsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No farm fits} =1{Show 1 farm} other{Show {count} farms}}'**
+  String showFarmsCount(int count);
+
+  /// No description provided for @filtersOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Filters, 1 on} other{Filters, {count} on}}'**
+  String filtersOn(int count);
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortBy;
 }
 
 class _AppLocalizationsDelegate

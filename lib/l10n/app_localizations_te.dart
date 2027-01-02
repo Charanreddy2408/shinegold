@@ -3716,4 +3716,51 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get searchEverythingHintNoTeam => 'ఫారమ్, రైతు, పంట లేదా ఫోన్';
+
+  @override
+  String get farmSizeAcres => 'ఫారమ్ పరిమాణం, ఎకరాల్లో';
+
+  @override
+  String get anySize => 'ఏ పరిమాణమైనా';
+
+  @override
+  String acresUnder(int acres) {
+    return '$acres కంటే తక్కువ';
+  }
+
+  @override
+  String acresOver(int acres) {
+    return '$acres కంటే ఎక్కువ';
+  }
+
+  @override
+  String get distanceFromYou => 'మీ నుండి దూరం';
+
+  @override
+  String get anyDistance => 'ఎంత దూరమైనా';
+
+  @override
+  String withinKm(String km) {
+    return '$km కి.మీ. లోపు';
+  }
+
+  @override
+  String showFarmsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ఫారమ్‌లు చూపించు',
+      one: '1 ఫారమ్ చూపించు',
+      zero: 'ఏ ఫారమ్ సరిపోలేదు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String filtersOn(int count) {
+    return 'ఫిల్టర్‌లు, $count ఆన్';
+  }
+
+  @override
+  String get sortBy => 'క్రమం';
 }
