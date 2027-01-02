@@ -10,6 +10,7 @@ import 'package:shine_gold/shared/widgets/press_scale.dart';
 import 'package:shine_gold/shared/widgets/balanced_text.dart';
 import 'package:shine_gold/shared/widgets/choice_row.dart';
 import 'package:shine_gold/shared/widgets/day_ring.dart';
+import 'package:shine_gold/shared/widgets/floating_bar.dart';
 import 'package:shine_gold/shared/widgets/shine_bottom_nav.dart';
 import 'package:shine_gold/shared/widgets/shine_buttons.dart';
 import 'package:shine_gold/shared/widgets/shine_empty_state.dart';
@@ -456,6 +457,122 @@ void main() {
       expect(find.text('page').hitTestable(), findsOneWidget);
     });
   }
+
+  group('the page behind the floating bar', () {
+    const names = ['Home', 'Farms', 'History', 'Profile'];
+    final tapped = <int>[];
+
+    /// A list longer than the screen, on a phone with a bar of its own. Says
+    /// where the shell's bar is.
+    Future<Rect> pump(WidgetTester tester) async {
+      tapped.clear();
+      tester.view
+        ..physicalSize = const Size(360, 780)
+        ..devicePixelRatio = 1
+        ..padding = const FakeViewPadding(bottom: 24)
+        ..viewPadding = const FakeViewPadding(bottom: 24);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.forLocale(const Locale('en')),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ShineShell(
+            currentIndex: 0,
+            onTap: (_) {},
+            onBackHome: () {},
+            plus: () => const PlusMenu(add: [], open: []),
+            items: [
+              for (final name in names)
+                ShineNavItem(
+                  icon: Icons.eco_outlined,
+                  activeIcon: Icons.eco_rounded,
+                  label: name,
+                ),
+            ],
+            tabs: [
+              CustomScrollView(
+                slivers: [
+                  SliverList.builder(
+                    itemCount: 20,
+                    itemBuilder: (_, i) => InkWell(
+                      key: ValueKey(i),
+                      onTap: () => tapped.add(i),
+                      child: const SizedBox(height: 72),
+                    ),
+                  ),
+                  const SliverToBoxAdapter(child: BarSpace()),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final bar = tester.getRect(find.byType(PlusButton));
+      expect(bar.bottom, 780 - 24 - 8);
+      return bar;
+    }
+
+    testWidgets('every tab has its name under its icon', (tester) async {
+      final bar = await pump(tester);
+      for (final (i, name) in names.indexed) {
+        final word = find.text(name);
+        final icon =
+            find.byIcon(i == 0 ? Icons.eco_rounded : Icons.eco_outlined);
+        final above = tester.getRect(i == 0 ? icon : icon.at(i - 1));
+        final at = tester.getRect(word);
+        expect(at.top, greaterThanOrEqualTo(above.bottom));
+        expect(at.bottom, lessThan(bar.bottom));
+        expect(at.center.dx, closeTo(above.center.dx, 0.5));
+        for (final fade in tester.widgetList<FadeTransition>(
+          find.ancestor(of: word, matching: find.byType(FadeTransition)),
+        )) {
+          expect(fade.opacity.value, 1, reason: '$name cannot be seen');
+        }
+      }
+    });
+
+    testWidgets('it fades into its own colour and is never blurred',
+        (tester) async {
+      final bar = await pump(tester);
+      expect(find.byType(BackdropFilter), findsNothing);
+      expect(
+        tester.getRect(find.byType(BarFade)),
+        Rect.fromLTRB(0, bar.top - 32, 360, 780),
+      );
+      // A tap goes through the fade, and nowhere beside the bar, where the
+      // page cannot be seen.
+      await tester.tapAt(Offset(180, bar.top - 4));
+      expect(tapped, hasLength(1));
+      await tester.tapAt(bar.centerLeft - const Offset(4, 0));
+      await tester.tapAt(const Offset(4, 740));
+      await tester.tapAt(const Offset(180, 776));
+      expect(tapped, hasLength(1));
+    });
+
+    testWidgets('its last row and a message stay clear', (tester) async {
+      final bar = await pump(tester);
+      final list = tester.state<ScrollableState>(find.byType(Scrollable).first);
+      list.position.jumpTo(list.position.maxScrollExtent);
+      await tester.pumpAndSettle();
+      final last = find.byKey(const ValueKey(19));
+      expect(tester.getRect(last).bottom, bar.top - 24);
+
+      showShineToast(tester.element(last), 'Saved');
+      await tester.pumpAndSettle();
+      final message = find.descendant(
+        of: find.byType(SnackBar),
+        matching: find.byType(Material),
+      );
+      expect(
+        tester.getRect(message.first).bottom,
+        lessThanOrEqualTo(tester.getRect(find.byType(BarFade)).top),
+      );
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pumpAndSettle();
+    });
+  });
 
   group('boundary', () {
     const square = {

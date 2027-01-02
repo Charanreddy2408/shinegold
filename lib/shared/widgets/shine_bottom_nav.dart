@@ -308,7 +308,7 @@ class _ShineShellState extends State<ShineShell>
             ),
           ),
         ),
-        const Positioned(left: 0, right: 0, bottom: 0, child: BarMist()),
+        const Positioned(left: 0, right: 0, bottom: 0, child: BarFade()),
         if (_menu != null)
           Positioned.fill(
             key: const ValueKey('scrim'),
@@ -341,7 +341,6 @@ class _ShineShellState extends State<ShineShell>
                           key: keys[i],
                           item: item,
                           selected: i == widget.currentIndex,
-                          open: open,
                           onTap: () => _onTab(i),
                         ),
                       ),
@@ -357,7 +356,7 @@ class _ShineShellState extends State<ShineShell>
   }
 
   /// Between the end of a page and the floating bar.
-  static const double _clear = AppSpacing.lg;
+  static const double _clear = AppSpacing.xxl;
 
   Widget _standing(Widget content) => Scaffold(
         backgroundColor: AppColors.canvas,
@@ -559,13 +558,12 @@ class _RailSearch extends StatelessWidget {
   }
 }
 
-/// A tab in the floating pill: an icon, and its name while the card is open.
+/// A tab in the floating pill: an icon with its name under it.
 class _PillTab extends StatelessWidget {
   const _PillTab({
     super.key,
     required this.item,
     required this.selected,
-    required this.open,
     required this.onTap,
   });
 
@@ -574,7 +572,6 @@ class _PillTab extends StatelessWidget {
 
   final ShineNavItem item;
   final bool selected;
-  final Animation<double> open;
   final VoidCallback onTap;
 
   @override
@@ -598,42 +595,26 @@ class _PillTab extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              AnimatedBuilder(
-                animation: open,
-                // In the middle of the pill until the name needs the room.
-                builder: (_, child) => Transform.translate(
-                  offset: Offset(
-                    0,
-                    _name / 2 * (1 - Curves.easeInOut.transform(open.value)),
-                  ),
-                  child: child,
-                ),
-                child: Icon(
-                  selected ? item.activeIcon : item.icon,
-                  color: color,
-                  size: 24,
-                ),
+              Icon(
+                selected ? item.activeIcon : item.icon,
+                color: color,
+                size: 24,
               ),
               SizedBox(
                 height: _name,
-                child: FadeTransition(
-                  opacity: open.drive(
-                    CurveTween(curve: const Interval(0.5, 1)),
-                  ),
-                  child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        item.label,
-                        maxLines: 1,
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                              color: color,
-                              fontWeight:
-                                  selected ? FontWeight.w700 : FontWeight.w500,
-                            ),
-                      ),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      item.label,
+                      maxLines: 1,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: color,
+                            fontWeight:
+                                selected ? FontWeight.w700 : FontWeight.w500,
+                          ),
                     ),
                   ),
                 ),

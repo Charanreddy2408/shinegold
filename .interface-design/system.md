@@ -217,18 +217,19 @@ from beUI (beui.dev, MIT licence). The code is our own.
 
 ## Finding the way
 
-- Executives and admins have a white pill with four icons that floats over the
-  page, and the gold plus beside it as a circle of its own (`FloatingBar`). The
-  page runs on behind and grows softly blurred towards the foot (`BarMist`).
+- Executives and admins have a white pill with four tabs that floats over the
+  page, each an icon with its name under it, and the gold plus beside it as a
+  circle of its own (`FloatingBar`). Over the 32 above the bar the page fades
+  into its own colour, and the bar stands on that (`BarFade`). No blur there.
 - The plus and the pill grow together into one white card (`PlusMenu`): the
   circles under "Add" start something, the rows under "Open" lead somewhere,
-  and the tabs stand at its foot, now with their names. The plus turns into a
+  and the tabs stand at its foot, where they were. The plus turns into a
   cross and the page behind is blurred. The card follows the finger, so it can
   be pulled up and thrown down again. Back, Esc, the cross or a tap beside it
   closes it. On a wide screen the plus stands at the top of the rail and the
   card comes out beside it.
-- Pages in the tabs end with a `BarSpace`, and have no button of their own at
-  the bottom for what the plus already starts.
+- Pages in the tabs end with a `BarSpace`, 24 above the bar, and have no button
+  of their own at the bottom for what the plus already starts.
 - The admin's photo in the corner of the dashboard opens their profile, where
   they also log out. An executive's profile is a tab.
 - Everybody's leads open at `/leads`. An admin sees who added each one, and

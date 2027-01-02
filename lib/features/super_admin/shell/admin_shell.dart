@@ -50,7 +50,7 @@ class _AdminShellState extends ConsumerState<AdminShell>
       ShineNavItem(
         icon: Icons.dashboard_outlined,
         activeIcon: Icons.dashboard_rounded,
-        label: context.l10n.navDashboard,
+        label: context.l10n.navHome,
       ),
       ShineNavItem(
         icon: Icons.eco_outlined,

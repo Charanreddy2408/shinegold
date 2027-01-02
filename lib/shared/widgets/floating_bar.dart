@@ -210,62 +210,43 @@ class _CardClipper extends CustomClipper<RRect> {
   bool shouldReclip(_CardClipper old) => old.shape.open != shape.open;
 }
 
-/// The page on its way under the bar: it goes out of focus and into the light,
-/// a little more with every band.
-class BarMist extends StatelessWidget {
-  const BarMist({super.key});
+/// Above the bar the page fades into its own colour, and the bar stands on it.
+class BarFade extends StatelessWidget {
+  const BarFade({super.key});
 
-  /// How strong, and how high. The last one reaches down to the edge.
-  static const _bands = [(1.0, 12.0), (2.5, 12.0), (5.0, 16.0)];
+  /// From the clear page to the top of the bar.
+  static const double height = AppSpacing.xxxl;
 
   @override
-  Widget build(BuildContext context) => IgnorePointer(
-        child: SizedBox(
-          height: FloatingBar.foot(context) + FloatingBar.height + 24,
-          child: BackdropGroup(
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Column(
-                  children: [
-                    for (final (sigma, height) in _bands)
-                      SizedBox(height: height, child: _Blurred(sigma)),
-                    const Expanded(child: _Blurred(9)),
-                  ],
+  Widget build(BuildContext context) {
+    final ground = FloatingBar.foot(context) + FloatingBar.height;
+    return SizedBox(
+      height: height + ground,
+      child: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          // Painted in one go: two boxes could show a thin line between them.
+          IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: const [AppColors.canvasClear, AppColors.canvas],
+                  stops: [0, height / (height + ground)],
                 ),
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [AppColors.canvasClear, AppColors.canvas],
-                      stops: [0, 0.9],
-                    ),
-                  ),
-                ),
-              ],
+              ),
+              child: const SizedBox.expand(),
             ),
           ),
-        ),
-      );
-}
-
-class _Blurred extends StatelessWidget {
-  const _Blurred(this.sigma);
-
-  final double sigma;
-
-  @override
-  Widget build(BuildContext context) => ClipRect(
-        child: BackdropFilter.grouped(
-          filter: ui.ImageFilter.blur(
-            sigmaX: sigma,
-            sigmaY: sigma,
-            tileMode: TileMode.mirror,
+          // Beside the bar the page cannot be seen, so it cannot be tapped.
+          AbsorbPointer(
+            child: SizedBox(height: ground, width: double.infinity),
           ),
-          child: const SizedBox.expand(),
-        ),
-      );
+        ],
+      ),
+    );
+  }
 }
 
 /// The page behind the open card: out of focus and a little darker, so the eye

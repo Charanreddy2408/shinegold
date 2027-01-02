@@ -23,6 +23,7 @@ import 'package:shine_gold/data/repositories/farm_repository.dart';
 import 'package:shine_gold/features/executive/farm_detail/farm_detail_screen.dart';
 import 'package:shine_gold/features/super_admin/dashboard/admin_dashboard_screen.dart';
 import 'package:shine_gold/shared/widgets/farm_graphs.dart';
+import 'package:shine_gold/shared/widgets/floating_bar.dart';
 import 'package:shine_gold/shared/widgets/glass_board.dart';
 import 'package:shine_gold/features/super_admin/executives/admin_executive_profile_screen.dart';
 import 'package:shine_gold/features/super_admin/farmers/farmers_screen.dart';
@@ -971,6 +972,20 @@ void main() {
 
       final l10n = lookupAppLocalizations(Locale(locale));
       await settle();
+      for (final name in [
+        l10n.navHome,
+        l10n.navFarms,
+        l10n.navTeam,
+        l10n.navHarvests,
+      ]) {
+        expect(
+          find.descendant(
+            of: find.byType(FloatingBar),
+            matching: find.text(name),
+          ),
+          findsOneWidget,
+        );
+      }
       await tester.tap(find.byType(PlusButton));
       await settle();
       final card = find.byType(PlusMenuList);

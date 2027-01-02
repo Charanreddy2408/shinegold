@@ -291,7 +291,7 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
         ShineNavItem(
           icon: Icons.history_outlined,
           activeIcon: Icons.history_rounded,
-          label: context.l10n.navVisits,
+          label: context.l10n.history,
         ),
         ShineNavItem(
           icon: Icons.person_outline_rounded,

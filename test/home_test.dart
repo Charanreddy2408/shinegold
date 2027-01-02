@@ -11,18 +11,26 @@ import 'package:shine_gold/data/models/pickup.dart';
 import 'package:shine_gold/data/models/visit.dart';
 import 'package:shine_gold/features/executive/home/home_screen.dart';
 import 'package:shine_gold/features/executive/home/today.dart';
+import 'package:shine_gold/features/executive/shell/executive_shell.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/motion/card_deck.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
 import 'package:shine_gold/shared/providers/farm_data.dart';
+import 'package:shine_gold/shared/providers/harvest_reminder_provider.dart';
 import 'package:shine_gold/shared/providers/procurement_data.dart';
 import 'package:shine_gold/shared/providers/saved_data.dart';
 import 'package:shine_gold/shared/utils/distance_format.dart';
+import 'package:shine_gold/shared/widgets/floating_bar.dart';
 import 'package:shine_gold/shared/widgets/glass_board.dart';
 import 'package:shine_gold/shared/widgets/quick_action.dart';
 import 'package:shine_gold/shared/widgets/shine_buttons.dart';
 
 final _now = DateTime.now();
+
+class _NoReminders implements HarvestReminderSync {
+  @override
+  Future<int> sync() async => 0;
+}
 
 Farm _farm(
   String id, {
@@ -175,6 +183,7 @@ void main() {
       double height = 2400,
       double letters = 1.3,
       List<Pickup> pickups = const [],
+      Widget home = const Scaffold(body: HomeScreen()),
     }) async {
       final replies = SavedReplies(folder: () async => null);
       tester.view.physicalSize = Size(width, height);
@@ -187,6 +196,7 @@ void main() {
           key: UniqueKey(),
           overrides: [
             currentUserProvider.overrideWithValue(null),
+            harvestReminderSyncProvider.overrideWith((_) => _NoReminders()),
             farmsProvider.overrideWith((_) => SavedNotifier(replies, load)),
             myVisitsProvider.overrideWith(
               (_) => SavedNotifier(replies, () async => <Visit>[]),
@@ -229,7 +239,7 @@ void main() {
             locale: Locale(locale),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: const Scaffold(body: HomeScreen()),
+            home: home,
           ),
         ),
       );
@@ -250,6 +260,37 @@ void main() {
         expect(find.text(longName), findsWidgets);
         expect(find.text('0/41'), findsOneWidget);
         expect(tester.takeException(), isNull);
+      });
+    }
+
+    for (final (locale, names) in const [
+      ('en', ['Home', 'Farms', 'History', 'Profile']),
+      ('te', ['హోమ్', 'ఫారమ్\u200cలు', 'చరిత్ర', 'ప్రొఫైల్']),
+      ('kn', ['ಹೋಮ್', 'ಫಾರ್ಮ್\u200cಗಳು', 'ಇತಿಹಾಸ', 'ಪ್ರೊಫೈಲ್']),
+    ]) {
+      testWidgets('the bar names its tabs, $locale', (tester) async {
+        await pump(
+          tester,
+          locale: locale,
+          height: 640,
+          load: () async => [_farm('a')],
+          home: const ExecutiveShell(),
+        );
+        for (var i = 0; i < 20; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        for (final name in names) {
+          expect(
+            find.descendant(
+              of: find.byType(FloatingBar),
+              matching: find.text(name),
+            ),
+            findsOneWidget,
+          );
+        }
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 5));
       });
     }
 
