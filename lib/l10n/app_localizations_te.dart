@@ -3691,4 +3691,9 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get locationNotFound => 'మీరు ఎక్కడ ఉన్నారో ఫోన్ కనుగొనలేకపోయింది.';
+
+  @override
+  String photoOf(String name) {
+    return '$name ఫోటో';
+  }
 }

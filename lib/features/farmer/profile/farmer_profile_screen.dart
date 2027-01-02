@@ -11,10 +11,10 @@ import '../../../shared/utils/farmer_login.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/language_picker.dart';
+import '../../../shared/widgets/person_photo.dart';
 import '../../../shared/widgets/profile_page.dart';
 import '../../../shared/widgets/setting_row.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
-import '../../../shared/widgets/user_avatar.dart';
 import '../../account/log_out.dart';
 import '../../status/status_row.dart';
 import 'change_farmer_password.dart';
@@ -36,7 +36,7 @@ class FarmerProfileScreen extends ConsumerWidget {
       body: ProfilePage(
         name: user.name,
         role: l10n.farmer,
-        photo: UserAvatar(
+        photo: PersonPhoto(
           name: user.name,
           photoUrl: user.profilePhotoUrl,
           radius: 48,

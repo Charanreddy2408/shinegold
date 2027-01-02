@@ -3686,4 +3686,9 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get locationNotFound => 'ನೀವು ಎಲ್ಲಿದ್ದೀರಿ ಎಂದು ಫೋನ್‌ಗೆ ತಿಳಿಯಲಿಲ್ಲ.';
+
+  @override
+  String photoOf(String name) {
+    return '$name ಅವರ ಫೋಟೋ';
+  }
 }

@@ -22,6 +22,7 @@ import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/choice_row.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/person_photo.dart';
 import '../../../shared/widgets/profile_page.dart';
 import '../../../shared/widgets/quick_action.dart';
 import '../../../shared/widgets/saved_notice.dart';
@@ -31,7 +32,6 @@ import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_sheet.dart';
 import '../../../shared/widgets/shine_toast.dart';
 import '../../../shared/widgets/status_chip.dart';
-import '../../../shared/widgets/user_avatar.dart';
 import '../../visits/presentation/widgets/my_visit_rows.dart';
 import '../../../shared/widgets/stat_tile.dart';
 
@@ -185,7 +185,7 @@ class _AdminExecutiveProfileScreenState
           name: person.name,
           role: '${l10n.fieldExecutive} · ${person.employeeId}',
           line: person.mobile,
-          photo: UserAvatar(
+          photo: PersonPhoto(
             name: person.name,
             photoUrl: person.profilePhotoUrl,
             radius: 56,

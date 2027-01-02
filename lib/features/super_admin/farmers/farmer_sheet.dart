@@ -15,8 +15,8 @@ import '../../../shared/utils/enum_l10n.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/aadhar_number_text.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/person_photo.dart';
 import '../../../shared/widgets/shine_sheet.dart';
-import '../../../shared/widgets/user_avatar.dart';
 
 /// Everything about one farmer. Choosing a farm closes the sheet first, so
 /// going back lands on the list.
@@ -74,7 +74,7 @@ class _FarmerSheetState extends ConsumerState<_FarmerSheet> {
           Row(
             spacing: AppSpacing.lg,
             children: [
-              UserAvatar(
+              PersonPhoto(
                 name: brief.name,
                 photoUrl: full?.photoUrl ?? brief.photoUrl,
                 radius: 36,

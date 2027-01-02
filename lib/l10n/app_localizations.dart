@@ -6185,6 +6185,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The phone could not find where you are.'**
   String get locationNotFound;
+
+  /// No description provided for @photoOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of {name}'**
+  String photoOf(String name);
 }
 
 class _AppLocalizationsDelegate

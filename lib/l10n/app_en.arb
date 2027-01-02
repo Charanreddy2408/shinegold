@@ -2151,5 +2151,13 @@
   "continueRecording": "Continue recording",
   "locationIsOff": "Location is off on this phone.",
   "locationNotAllowed": "The app may not use your location.",
-  "locationNotFound": "The phone could not find where you are."
+  "locationNotFound": "The phone could not find where you are.",
+  "photoOf": "Photo of {name}",
+  "@photoOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -3687,4 +3687,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationNotFound => 'The phone could not find where you are.';
+
+  @override
+  String photoOf(String name) {
+    return 'Photo of $name';
+  }
 }
