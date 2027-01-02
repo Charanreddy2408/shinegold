@@ -20,13 +20,13 @@ import '../../../shared/utils/farm_filters.dart';
 import '../../../shared/utils/farm_narrow.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/app_background.dart';
-import '../../../shared/widgets/bottom_action.dart';
 import '../../../shared/widgets/choice_row.dart';
 import '../../../shared/widgets/farm_card.dart';
 import '../../../shared/widgets/farm_filter_sheet.dart';
 import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/search_wider.dart';
+import '../../../shared/widgets/shine_bottom_nav.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 
@@ -145,20 +145,11 @@ class _AdminFarmsScreenState extends ConsumerState<AdminFarmsScreen> {
               if (saved.isFirstLoad || all.isNotEmpty)
                 SliverFloatingHeader(child: _controls(all, query)),
               _body(saved.isFirstLoad, saved.error, all, query),
+              const SliverToBoxAdapter(child: BarSpace()),
             ],
           ),
         ),
       ),
-      // An empty list already offers it in the middle of the page.
-      bottomNavigationBar: all.isEmpty
-          ? null
-          : BottomAction(
-              child: ShinePrimaryButton(
-                label: l10n.createFarm,
-                icon: Icons.add_location_alt_rounded,
-                onPressed: _create,
-              ),
-            ),
     );
   }
 

@@ -20,13 +20,15 @@ class BrandGreetingHeader extends StatelessWidget {
     super.key,
     required this.name,
     this.date,
-    this.trailing,
+    this.corner,
   });
 
   /// Already-formatted name line, e.g. `G. Muddugangappa` or `Hi, Priya`.
   final String name;
   final DateTime? date;
-  final Widget? trailing;
+
+  /// See [PageHeader.corner].
+  final Widget? corner;
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +64,7 @@ class BrandGreetingHeader extends StatelessWidget {
           ),
         ],
       ),
-      trailing: trailing,
+      corner: corner,
     );
   }
 }

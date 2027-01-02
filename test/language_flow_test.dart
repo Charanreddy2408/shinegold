@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shine_gold/core/theme/app_theme.dart';
 import 'package:shine_gold/features/language/language_selection_screen.dart';
-import 'package:shine_gold/features/super_admin/more/admin_more_sheet.dart';
+import 'package:shine_gold/features/super_admin/more/account_sheet.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/providers/locale_provider.dart';
 import 'package:shine_gold/shared/widgets/language_picker.dart';
@@ -43,7 +43,7 @@ void main() {
             builder: (context, ref, _) => Scaffold(
               body: Center(
                 child: ElevatedButton(
-                  onPressed: () => showAdminMoreSheet(context, ref),
+                  onPressed: () => showAccountSheet(context, ref),
                   child: const Text('open'),
                 ),
               ),
@@ -90,7 +90,7 @@ void main() {
               builder: (context, ref, _) => Scaffold(
                 body: Center(
                   child: ElevatedButton(
-                    onPressed: () => showAdminMoreSheet(context, ref),
+                    onPressed: () => showAccountSheet(context, ref),
                     child: const Text('open'),
                   ),
                 ),

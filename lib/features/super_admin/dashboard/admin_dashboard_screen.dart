@@ -39,6 +39,7 @@ import '../executives/admin_executive_profile_screen.dart';
 import '../farmers/farmers_screen.dart';
 import '../farms/farms_by_state_screen.dart';
 import '../farms/india_farm_map.dart';
+import '../more/account_sheet.dart';
 import '../nearby/nearby_card.dart';
 import '../password_reset/admin_password_reset_screen.dart';
 import 'farm_graphs.dart';
@@ -116,7 +117,10 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
   Widget build(BuildContext context) {
     final farms = ref.watch(farmsProvider);
     final name = ref.watch(currentUserProvider.select((u) => u?.name)) ?? '';
-    final header = BrandGreetingHeader(name: name);
+    final header = BrandGreetingHeader(
+      name: name,
+      corner: const AccountButton(),
+    );
     final all = farms.data;
     if (all == null && !farms.isFirstLoad) {
       return AppBackground(

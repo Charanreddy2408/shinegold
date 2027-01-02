@@ -14,13 +14,12 @@ import '../../../shared/utils/list_search.dart';
 import '../../../shared/widgets/admin_ui.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
-import '../../../shared/widgets/bottom_action.dart';
 import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/search_wider.dart';
+import '../../../shared/widgets/shine_bottom_nav.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
-import '../../../shared/widgets/shine_toast.dart';
 import '../../../shared/widgets/sliver_row_group.dart';
 import 'add_executive_sheet.dart';
 import 'admin_executive_profile_screen.dart';
@@ -53,20 +52,6 @@ class _ExecutivesScreenState extends ConsumerState<ExecutivesScreen> {
 
   Future<void> _refresh() => ref.read(teamProvider.notifier).refresh();
 
-  Future<void> _add() async {
-    final created = await showAddExecutiveSheet(context, ref);
-    if (created == null || !mounted) return;
-    unawaited(_refresh());
-    unawaited(ref.read(adminStatsProvider.notifier).refresh());
-    final l10n = context.l10n;
-    showShineToast(
-      context,
-      created.employeeId.isEmpty
-          ? l10n.executiveCreated
-          : l10n.shareIdAndPassword(created.employeeId),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     ref.listen(backHomeProvider, (_, __) => setState(_search.clear));
@@ -81,7 +66,7 @@ class _ExecutivesScreenState extends ConsumerState<ExecutivesScreen> {
     final add = ShinePrimaryButton(
       label: l10n.addExecutive,
       icon: Icons.person_add_alt_1_rounded,
-      onPressed: _add,
+      onPressed: () => unawaited(addExecutive(context, ref)),
     );
     Widget fill(Widget child) =>
         SliverFillRemaining(hasScrollBody: false, child: child);
@@ -165,11 +150,11 @@ class _ExecutivesScreenState extends ConsumerState<ExecutivesScreen> {
               const SliverToBoxAdapter(
                 child: SizedBox(height: AppSpacing.xxl),
               ),
+              const SliverToBoxAdapter(child: BarSpace()),
             ],
           ),
         ),
       ),
-      bottomNavigationBar: team.isEmpty ? null : BottomAction(child: add),
     );
   }
 }

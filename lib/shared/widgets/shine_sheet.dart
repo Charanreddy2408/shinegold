@@ -60,6 +60,7 @@ Future<T?> showShineSheetBody<T>({
 class ShineSheetBody extends StatelessWidget {
   const ShineSheetBody({
     super.key,
+    this.leading,
     required this.title,
     this.subtitle,
     this.footer,
@@ -67,6 +68,8 @@ class ShineSheetBody extends StatelessWidget {
     required this.child,
   });
 
+  /// Before the title, such as the photo of the person it is about.
+  final Widget? leading;
   final String title;
   final String? subtitle;
   final Widget? footer;
@@ -96,6 +99,11 @@ class ShineSheetBody extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (leading != null)
+                    Padding(
+                      padding: const EdgeInsets.only(right: AppSpacing.lg),
+                      child: leading,
+                    ),
                   Expanded(
                     child: Padding(
                       // Level with the cross.

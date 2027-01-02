@@ -28,6 +28,7 @@ import 'package:shine_gold/features/super_admin/executives/admin_executive_profi
 import 'package:shine_gold/features/super_admin/farmers/farmers_screen.dart';
 import 'package:shine_gold/features/super_admin/farms/farms_by_state_screen.dart';
 import 'package:shine_gold/features/super_admin/harvests/harvests_screen.dart';
+import 'package:shine_gold/features/super_admin/more/account_sheet.dart';
 import 'package:shine_gold/features/super_admin/nearby/nearby_card.dart';
 import 'package:shine_gold/features/super_admin/password_reset/admin_password_reset_screen.dart';
 import 'package:shine_gold/features/super_admin/shell/admin_shell.dart';
@@ -46,6 +47,7 @@ import 'package:shine_gold/shared/utils/india_map.dart';
 import 'package:shine_gold/shared/utils/location_coords.dart';
 import 'package:shine_gold/shared/widgets/animated_loading.dart';
 import 'package:shine_gold/shared/widgets/balanced_text.dart';
+import 'package:shine_gold/shared/widgets/plus_menu.dart';
 import 'package:shine_gold/shared/widgets/profile_page.dart';
 import 'package:shine_gold/shared/widgets/refresh_mark.dart';
 import 'package:shine_gold/shared/widgets/shine_card.dart';
@@ -945,6 +947,52 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
   });
+
+  for (final locale in ['en', 'te', 'kn']) {
+    testWidgets('the plus and the photo fit a small phone ($locale)',
+        (tester) async {
+      farms = [_farm('1', name: 'Hilltop')];
+      await pump(
+        tester,
+        const AdminShell(),
+        width: 320,
+        textScale: 1.3,
+        locale: locale,
+        overrides: [
+          harvestReminderSyncProvider.overrideWith((_) => _NoReminders()),
+        ],
+      );
+      Future<void> settle() async {
+        for (var i = 0; i < 12; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+      }
+
+      final l10n = lookupAppLocalizations(Locale(locale));
+      await settle();
+      await tester.tap(find.byType(PlusButton));
+      await settle();
+      for (final title in [
+        l10n.createFarm,
+        l10n.addExecutive,
+        l10n.recordInteractionButton,
+        l10n.newOrder,
+        l10n.planPickup,
+      ]) {
+        expect(find.text(title), findsOneWidget);
+      }
+      await tester.binding.handlePopRoute();
+      await settle();
+      expect(find.text(l10n.planPickup), findsNothing);
+
+      await tester.tap(find.byType(AccountButton));
+      await settle();
+      expect(find.text(l10n.leadsOfTeamLine), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 5));
+    });
+  }
 
   testWidgets('a list that finds nothing offers the whole app',
       (tester) async {

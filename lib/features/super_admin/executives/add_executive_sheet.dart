@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
@@ -5,12 +7,14 @@ import 'package:latlong2/latlong.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/executive.dart';
+import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/repository_providers.dart';
 import '../../../shared/utils/geocoding_service.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/address_autocomplete_field.dart';
 import '../../../shared/widgets/admin_ui.dart';
 import '../../../shared/widgets/farm_map_preview.dart';
+import '../../../shared/widgets/shine_toast.dart';
 
 /// Creates an executive. Returns them with their new employee ID, or null.
 Future<Executive?> showAddExecutiveSheet(
@@ -204,4 +208,20 @@ Future<LatLng?> _findHome(
     if (found.isNotEmpty) return found.first.point;
   }
   return null;
+}
+
+/// The sheet, and what follows it: the list is asked for again, and the admin
+/// is told what to pass on.
+Future<void> addExecutive(BuildContext context, WidgetRef ref) async {
+  final created = await showAddExecutiveSheet(context, ref);
+  if (created == null || !context.mounted) return;
+  unawaited(ref.read(teamProvider.notifier).refresh());
+  unawaited(ref.read(adminStatsProvider.notifier).refresh());
+  final l10n = context.l10n;
+  showShineToast(
+    context,
+    created.employeeId.isEmpty
+        ? l10n.executiveCreated
+        : l10n.shareIdAndPassword(created.employeeId),
+  );
 }

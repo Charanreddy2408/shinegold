@@ -13,15 +13,16 @@ import '../../../shared/providers/nearby_farms_provider.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/admin_ui.dart';
 import '../../../shared/widgets/language_picker.dart';
+import '../../../shared/widgets/plus_menu.dart';
 import '../../../shared/widgets/shine_bottom_nav.dart';
 import '../../search/search_sheet.dart';
 import '../dashboard/admin_dashboard_screen.dart';
+import '../executives/add_executive_sheet.dart';
 import '../executives/admin_executive_profile_screen.dart';
 import '../executives/executives_screen.dart';
 import '../farmers/farmers_screen.dart';
 import '../farms/admin_farms_screen.dart';
 import '../harvests/harvests_screen.dart';
-import '../more/admin_more_sheet.dart';
 import '../nearby/admin_nearby_farms_screen.dart';
 import '../password_reset/admin_password_reset_screen.dart';
 
@@ -64,11 +65,6 @@ class _AdminShellState extends ConsumerState<AdminShell>
         icon: Icons.calendar_month_outlined,
         activeIcon: Icons.calendar_month_rounded,
         label: context.l10n.navHarvests,
-      ),
-      ShineNavItem(
-        icon: Icons.more_horiz,
-        activeIcon: Icons.more_horiz,
-        label: context.l10n.navMore,
       ),
     ];
   }
@@ -157,8 +153,41 @@ class _AdminShellState extends ConsumerState<AdminShell>
     );
   }
 
-  void _openMore() {
-    unawaited(showAdminMoreSheet(context, ref));
+  List<PlusAction> _plus() {
+    final l10n = context.l10n;
+    void go(String page) => unawaited(context.push(page));
+    return [
+      PlusAction(
+        icon: Icons.add_location_alt_rounded,
+        title: l10n.createFarm,
+        line: l10n.plusFarmLine,
+        run: () => go(AppRoutes.adminCreateFarm),
+      ),
+      PlusAction(
+        icon: Icons.person_add_alt_1_rounded,
+        title: l10n.addExecutive,
+        line: l10n.plusExecutiveLine,
+        run: () => unawaited(addExecutive(context, ref)),
+      ),
+      PlusAction(
+        icon: Icons.forum_rounded,
+        title: l10n.recordInteractionButton,
+        line: l10n.plusLeadLine,
+        run: () => go(AppRoutes.interactionNew),
+      ),
+      PlusAction(
+        icon: Icons.storefront_rounded,
+        title: l10n.newOrder,
+        line: l10n.plusOrderLine,
+        run: () => go(AppRoutes.storeNewOrder()),
+      ),
+      PlusAction(
+        icon: Icons.local_shipping_rounded,
+        title: l10n.planPickup,
+        line: l10n.plusPickupLine,
+        run: () => go(AppRoutes.procurementNew),
+      ),
+    ];
   }
 
   void _backHome() {
@@ -172,13 +201,8 @@ class _AdminShellState extends ConsumerState<AdminShell>
       currentIndex: ref.watch(adminTabIndexProvider),
       onSearch: _openSearch,
       onBackHome: _backHome,
-      onTap: (i) {
-        if (i == 4) {
-          _openMore();
-        } else {
-          ref.read(adminTabIndexProvider.notifier).state = i;
-        }
-      },
+      onTap: (i) => ref.read(adminTabIndexProvider.notifier).state = i,
+      plus: _plus,
       items: _buildNavItems(context),
       tabs: _screens,
     );
