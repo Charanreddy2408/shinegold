@@ -439,6 +439,8 @@ The soil and water reports of a farm, newest first, as the farmer gets them. Sta
 | What | Why |
 |---|---|
 | `preview_url` on photos and videos in `GET /media`, about 40 pixels wide | The app shows it, out of focus, until the picture has loaded. Without it there is a plain coloured one |
+| Leads for admins: put `GET /interactions` live (it is on the branch `farmer-app`), and let super admins use `POST /interactions`, `GET /interactions/{id}` and `PATCH /interactions/{id}` too | Admins now add leads in the app and read those of every executive. Save the admin's own id as `executive_id`. An admin changes only the leads they added. Until then the app says "Leads for admins are not switched on yet" |
+| `executive_name` on each lead in `GET /interactions` | The app looks the name up in the team. Somebody who has left the team has no name there |
 | Gzip on all JSON answers | Farm lists get about ten times smaller on a slow line. `GZipMiddleware`, `minimum_size=1000` |
 | `ETag` or `Cache-Control` on `GET /config` and `GET /procurement/rates` | They are asked for often and hardly ever change |
 | The visit questions in Telugu and Kannada | They are stored in English only, so half of the form stays English. The app now sends `Accept-Language: en`, `te` or `kn` with every request. Add `label_te` and `label_kn` beside each `label` (questions, options, matrix rows and columns), and answer with the one that was asked for in the same `label` field. Keep `value` and `key` as they are: the app draws a plant for `excellent`, `good`, `fair` and `poor`. Words in brackets at the end of a label, as in `Good (Minor issues, full growth)`, are shown smaller on a second line |
