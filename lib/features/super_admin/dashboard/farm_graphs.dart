@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/enums.dart';
+import '../../../shared/motion/behind_opening.dart';
 import '../../../data/models/farm.dart';
 import '../../../shared/utils/acres_format.dart';
 import '../../../shared/utils/enum_l10n.dart';
@@ -22,8 +23,7 @@ class TwoColumns extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
         builder: (context, box) => box.maxWidth < 760
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+            ? InTurn(
                 children: [
                   for (var i = 0;
                       i < math.max(left.length, right.length);
@@ -38,10 +38,7 @@ class TwoColumns extends StatelessWidget {
                 children: [
                   for (final column in [left, right])
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: column,
-                      ),
+                      child: InTurn(children: column),
                     ),
                 ],
               ),

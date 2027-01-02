@@ -41,7 +41,7 @@ class BrandGreetingHeader extends StatelessWidget {
     return PageHeader(
       titleWidget: Row(
         children: [
-          const ShineLogo(size: 56),
+          const FlyingLogo(size: 56, way: FlyingLogo.home),
           const SizedBox(width: AppSpacing.lg),
           Expanded(
             child: Column(

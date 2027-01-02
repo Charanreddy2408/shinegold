@@ -72,6 +72,20 @@ see these pages for seconds, and one picture can be finished properly.
   sheet rises, then the languages, the farmer, and 100 ms later the colleague.
   The greeting is written last.
 
+The phone's own launch screen comes before all of it, and cannot be left out. It
+is the same sky with the logo on it, never an empty card, and the logo goes up
+into the sunrise.
+
+## The first page (`BehindOpening`)
+
+Whoever is signed in gets their page from under the opening. It is made while
+the sunrise plays, one part between two frames (`InTurn`), and painted once where
+nobody sees it. Then the field lifts and the logo flies into its corner, and
+nothing else moves. So a new part of a home page goes into its `sheet`, looks
+after its own data (`Consumer`), and waits its turn. What may ask the person
+something waits until the page is open (`BehindOpening.whenOpen`). The other
+tabs are made when nobody has touched the page for a moment.
+
 ## Glass (`GlassPanel`)
 
 The admin's home opens on one pane of frosted glass with every number the
@@ -193,15 +207,20 @@ from beUI (beui.dev, MIT licence). The code is our own.
 
 ## Finding the way
 
-- Executives and admins have a white capsule that floats over the page, with two
-  tabs on each side of a gold plus. The plus turns into a cross, the page goes
-  dim, and a small bubble grows out of it with what can be started
-  (`showPlusMenu`). Back, the cross or a tap beside it closes it. On a wide
-  screen the plus stands at the top of the rail. Pages in the tabs end with a
-  `BarSpace`, and have no button of their own at the bottom for what the plus
-  already starts.
-- The admin's photo in the corner of the dashboard opens their account and the
-  rest of the app (`showAccountSheet`). An executive's profile is a tab.
+- Executives and admins have a white pill with four icons that floats over the
+  page, and the gold plus beside it as a circle of its own (`FloatingBar`). The
+  page runs on behind and grows softly blurred towards the foot (`BarMist`).
+- The plus and the pill grow together into one white card (`PlusMenu`): the
+  circles under "Add" start something, the rows under "Open" lead somewhere,
+  and the tabs stand at its foot, now with their names. The plus turns into a
+  cross and the page behind is blurred. The card follows the finger, so it can
+  be pulled up and thrown down again. Back, Esc, the cross or a tap beside it
+  closes it. On a wide screen the plus stands at the top of the rail and the
+  card comes out beside it.
+- Pages in the tabs end with a `BarSpace`, and have no button of their own at
+  the bottom for what the plus already starts.
+- The admin's photo in the corner of the dashboard opens their profile, where
+  they also log out. An executive's profile is a tab.
 - Everybody's leads open at `/leads`. An admin sees who added each one, and
   changes only their own.
 - Every farm has a harvest message of its own, for admins and executives. Each

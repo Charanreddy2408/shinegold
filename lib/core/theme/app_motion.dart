@@ -9,6 +9,9 @@ class AppMotion {
   static const Duration quick = Duration(milliseconds: 200);
   static const Duration sheet = Duration(milliseconds: 300);
 
+  /// The opening lifts off the first page.
+  static const Duration lift = Duration(milliseconds: 520);
+
   /// The gold pill on its way to another choice.
   static const Duration glide = Duration(milliseconds: 280);
 

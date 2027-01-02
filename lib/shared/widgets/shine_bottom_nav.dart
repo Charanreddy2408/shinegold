@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../motion/behind_opening.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
@@ -768,21 +769,36 @@ class _TabStackState extends State<_TabStack>
     Tween(begin: 0.4, end: 1.0).chain(CurveTween(curve: AppMotion.easeOut)),
   );
   late final _built = {widget.index};
-  late Timer _next = Timer(_settled, _buildOne);
+  Timer? _next;
 
-  @override
-  void initState() {
-    super.initState();
-    _next;
+  /// The other tabs are made while nothing moves and nobody touches the page:
+  /// a tab takes more than a frame, which would be felt under a finger.
+  void _wait([Duration pause = _settled]) {
+    _next?.cancel();
+    _next = null;
+    if (_built.length < widget.children.length &&
+        !BehindOpening.isCovered(context)) {
+      _next = Timer(pause, _buildOne);
+    }
   }
 
   void _buildOne() {
     for (var i = 0; i < widget.children.length; i++) {
       if (_built.contains(i)) continue;
       setState(() => _built.add(i));
-      _next = Timer(_apart, _buildOne);
-      return;
+      return _wait(_apart);
     }
+  }
+
+  bool _onScroll(ScrollNotification _) {
+    if (_next != null) _wait();
+    return false;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _wait();
   }
 
   @override
@@ -794,28 +810,36 @@ class _TabStackState extends State<_TabStack>
 
   @override
   void dispose() {
-    _next.cancel();
+    _next?.cancel();
     _fade.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return FadeTransition(
-      opacity: _opacity,
-      child: IndexedStack(
-        index: widget.index,
-        children: [
-          for (final (i, tab) in widget.children.indexed)
-            if (_built.contains(i))
-              TickerMode(
-                enabled: i == widget.index,
-                // A farm can be listed in two tabs; only the visible one flies.
-                child: HeroMode(enabled: i == widget.index, child: tab),
-              )
-            else
-              const SizedBox.shrink(),
-        ],
+    return Listener(
+      onPointerDown: (_) => _next?.cancel(),
+      onPointerUp: (_) => _wait(),
+      onPointerCancel: (_) => _wait(),
+      child: NotificationListener<ScrollNotification>(
+        onNotification: _onScroll,
+        child: FadeTransition(
+          opacity: _opacity,
+          child: IndexedStack(
+            index: widget.index,
+            children: [
+              for (final (i, tab) in widget.children.indexed)
+                if (_built.contains(i))
+                  TickerMode(
+                    enabled: i == widget.index,
+                    // A farm can be listed in two tabs; only the visible one flies.
+                    child: HeroMode(enabled: i == widget.index, child: tab),
+                  )
+                else
+                  const SizedBox.shrink(),
+            ],
+          ),
+        ),
       ),
     );
   }

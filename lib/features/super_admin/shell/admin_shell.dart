@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
+import '../../../shared/motion/behind_opening.dart';
 import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/back_home_provider.dart';
 import '../../../shared/providers/harvest_reminder_provider.dart';
@@ -35,7 +36,7 @@ class AdminShell extends ConsumerStatefulWidget {
 
 class _AdminShellState extends ConsumerState<AdminShell>
     with WidgetsBindingObserver {
-  late final _location = ref.read(locationProvider.notifier);
+  late final LocationNotifier _location;
 
   late final _screens = [
     const AdminDashboardScreen(),
@@ -72,11 +73,18 @@ class _AdminShellState extends ConsumerState<AdminShell>
   @override
   void initState() {
     super.initState();
+    _location = ref.read(locationProvider.notifier);
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _track();
-      unawaited(ref.read(harvestReminderSyncProvider).sync());
+      // Asking for leave has no place in the opening.
+      unawaited(
+        BehindOpening.withLeave(context, _location.isAllowed(), _track),
+      );
+      BehindOpening.whenOpen(context, () {
+        if (!mounted) return;
+        unawaited(ref.read(harvestReminderSyncProvider).sync());
+      });
     });
   }
 

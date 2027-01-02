@@ -59,6 +59,17 @@ class LocationNotifier extends StateNotifier<LocationState> {
   Timer? _trackingTimer;
   Future<void>? _inFlightRequest;
 
+  /// Whether the phone would say it without asking the person first.
+  Future<bool> isAllowed() async {
+    try {
+      final permission = await Geolocator.checkPermission();
+      return permission == LocationPermission.always ||
+          permission == LocationPermission.whileInUse;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<void> requestLocation() async {
     // Coalesce concurrent callers (admin shell + nearby refresh) so one prompt
     // / fix is shared instead of the second call exiting while loading.

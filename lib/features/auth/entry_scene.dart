@@ -538,35 +538,6 @@ class _Comes extends StatelessWidget {
   }
 }
 
-/// The logo, flying from its place on one page to its place on the next.
-class FlyingLogo extends StatelessWidget {
-  const FlyingLogo({
-    super.key,
-    required this.size,
-    this.grown = kAlwaysCompleteAnimation,
-  });
-
-  final double size;
-  final Animation<double> grown;
-
-  @override
-  Widget build(BuildContext context) => Hero(
-        tag: FlyingLogo,
-        // When the page it flies to is replaced on the way, such as by a
-        // sign-in that is already answered, nobody takes the copy away. So it
-        // goes by itself.
-        flightShuttleBuilder: (_, __, ___, ____, _____) =>
-            TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0, end: 1),
-          duration: AppMotion.reveal + AppMotion.quick,
-          builder: (_, done, child) =>
-              done < 1 ? child! : const SizedBox.shrink(),
-          child: FittedBox(child: ShineLogo(size: size)),
-        ),
-        child: ShineLogo(size: size, grown: grown),
-      );
-}
-
 class _Title extends StatelessWidget {
   const _Title(this.title, {this.big = false});
 

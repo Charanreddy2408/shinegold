@@ -116,6 +116,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return AppBackground.hero(
       header: header,
       onRefresh: _refresh,
+      inTurn: today == null,
       hero: today == null
           ? const HeroSkeleton()
           : DayCard(

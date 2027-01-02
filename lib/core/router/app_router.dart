@@ -48,6 +48,7 @@ import '../../features/super_admin/shell/admin_shell.dart';
 import '../../features/visits/presentation/visit_report_screen.dart';
 import '../../features/welcome/welcome_screen.dart';
 import '../../data/models/interaction.dart';
+import '../../shared/motion/behind_opening.dart';
 import '../../shared/models/farm_boundary.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/providers/locale_provider.dart';
@@ -119,6 +120,13 @@ class AppRoutes {
         UserRole.farmer => farmer,
         _ => executive,
       };
+
+  /// The opening in front of that page, while the page is made behind it.
+  static String openingOver(UserRole? role) => '${homeFor(role)}/$_opening';
+
+  static const _opening = 'opening';
+  static bool _isOpening(GoRouterState state) =>
+      state.uri.path.endsWith('/$_opening');
 }
 
 /// Opens the status page once, however often it is asked for.
@@ -218,12 +226,44 @@ String? redirectFor(String loc, AsyncValue<AuthSession?> authState) {
   return null;
 }
 
+/// Whoever is signed in gets their own page, with the opening in front of it.
+String _firstPage(Ref ref) {
+  final user = ref.read(authProvider).valueOrNull?.user;
+  return user != null && LocaleNotifier.languagePromptDoneCached == true
+      ? AppRoutes.openingOver(user.role)
+      : AppRoutes.welcome;
+}
+
+/// The opening over the first page. It lifts off it: the field goes, and the
+/// logo flies to its place in the corner.
+GoRoute _openingRoute() => GoRoute(
+      path: AppRoutes._opening,
+      parentNavigatorKey: rootNavigatorKey,
+      pageBuilder: (_, state) => CustomTransitionPage(
+        key: state.pageKey,
+        opaque: false,
+        transitionDuration: Duration.zero,
+        reverseTransitionDuration: AppMotion.lift,
+        transitionsBuilder: (_, animation, __, child) => FadeTransition(
+          opacity: animation.drive(
+            CurveTween(curve: const Interval(0.3, 1, curve: Curves.easeInOut)),
+          ),
+          child: child,
+        ),
+        child: const WelcomeScreen(overHome: true),
+      ),
+    );
+
+/// [home], made behind the opening when that is in front.
+Widget _home(GoRouterState state, Widget home) =>
+    BehindOpening(covered: AppRoutes._isOpening(state), child: home);
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = _RouterRefreshNotifier(ref);
 
   final router = GoRouter(
     navigatorKey: rootNavigatorKey,
-    initialLocation: AppRoutes.welcome,
+    initialLocation: _firstPage(ref),
     refreshListenable: refresh,
     redirect: (context, state) =>
         redirectFor(state.matchedLocation, ref.read(authProvider)),
@@ -285,8 +325,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.executive,
-        builder: (_, __) => const ExecutiveShell(),
+        builder: (_, state) => _home(state, const ExecutiveShell()),
         routes: [
+          _openingRoute(),
           GoRoute(
             path: 'boundary-picker',
             parentNavigatorKey: rootNavigatorKey,
@@ -339,12 +380,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.admin,
-        builder: (_, __) => const AdminShell(),
+        builder: (_, state) => _home(state, const AdminShell()),
+        routes: [_openingRoute()],
       ),
       GoRoute(
         path: AppRoutes.farmer,
-        builder: (_, __) => const FarmerShell(),
+        builder: (_, state) => _home(state, const FarmerShell()),
         routes: [
+          _openingRoute(),
           GoRoute(
             path: 'orders',
             builder: (_, __) => const OrdersScreen(),

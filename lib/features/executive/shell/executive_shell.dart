@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
 import '../../../data/models/farm.dart';
+import '../../../shared/motion/behind_opening.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/language_picker.dart';
@@ -44,12 +45,23 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       // Keep the coordinator alive so connectivity changes drain the queue.
       ref.read(visitSyncCoordinatorProvider);
-      unawaited(_bootstrapLocation());
-      unawaited(_syncHarvestReminders(showSnack: true));
-      unawaited(_syncOfflineVisits(showSnack: true));
-      unawaited(ref.read(procurementProvider).sendWaiting());
+      // Asking for leave or saying something has no place in the opening.
+      unawaited(
+        BehindOpening.withLeave(
+          context,
+          ref.read(locationProvider.notifier).isAllowed(),
+          () => unawaited(_bootstrapLocation()),
+        ),
+      );
+      BehindOpening.whenOpen(context, () {
+        if (!mounted) return;
+        unawaited(_syncHarvestReminders(showSnack: true));
+        unawaited(_syncOfflineVisits(showSnack: true));
+        unawaited(ref.read(procurementProvider).sendWaiting());
+      });
     });
   }
 

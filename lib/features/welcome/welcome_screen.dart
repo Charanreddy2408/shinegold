@@ -10,6 +10,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../data/models/enums.dart';
+import '../../shared/motion/behind_opening.dart';
 import '../../shared/providers/admin_data.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/providers/farm_data.dart';
@@ -18,8 +19,8 @@ import '../../shared/providers/locale_provider.dart';
 import '../../shared/utils/l10n_ext.dart';
 import '../../shared/widgets/animated_loading.dart';
 import '../../shared/widgets/meadow.dart';
+import '../../shared/widgets/shine_logo.dart';
 import '../../shared/widgets/sky_field.dart';
-import '../auth/entry_scene.dart';
 import '../auth/role_picker.dart';
 
 /// Sunrise over the field. The light comes over the hills, the logo opens in
@@ -29,7 +30,10 @@ import '../auth/role_picker.dart';
 /// logging out. A tap skips the rest. What the first page needs is loaded while
 /// it plays.
 class WelcomeScreen extends ConsumerStatefulWidget {
-  const WelcomeScreen({super.key});
+  const WelcomeScreen({super.key, this.overHome = false});
+
+  /// The first page is being made behind it, and it lifts when that stands.
+  final bool overHome;
 
   @override
   ConsumerState<WelcomeScreen> createState() => _WelcomeScreenState();
@@ -41,6 +45,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
 
   /// A still picture needs less.
   static const _still = Duration(milliseconds: 900);
+
+  /// The longest that the first page may keep it standing.
+  static const _patience = Duration(milliseconds: 1200);
 
   /// The page itself has shown the sunrise while the app loaded.
   static const _onWeb = Duration(milliseconds: 600);
@@ -127,9 +134,12 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
   }
 
   Future<void> _goNext() async {
+    if (!mounted) return;
     final auth = ref.read(authProvider);
     if (!_seen || _gone || auth.isLoading) return;
     _gone = true;
+    if (widget.overHome) await _homeStands();
+    if (!mounted) return;
     final user = auth.hasError ? null : auth.valueOrNull?.user;
     // A live session skips the language screen, unless the app was closed
     // before it was answered.
@@ -143,6 +153,21 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
               ? AppRoutes.languageSetup
               : AppRoutes.homeFor(user.role),
     );
+  }
+
+  /// Mostly it does already. A slow phone holds the finished picture a little
+  /// longer, which nobody sees, instead of stumbling into the page.
+  Future<void> _homeStands() async {
+    final ready = BehindOpening.ready;
+    if (ready.value) return;
+    final stands = Completer<void>();
+    void look() {
+      if (ready.value && !stands.isCompleted) stands.complete();
+    }
+
+    ready.addListener(look);
+    await stands.future.timeout(_patience, onTimeout: () {});
+    ready.removeListener(look);
   }
 
   @override
@@ -175,6 +200,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                     children: [
                       FlyingLogo(
                         size: logo,
+                        way: widget.overHome ? FlyingLogo.home : FlyingLogo,
                         grown: still ? kAlwaysCompleteAnimation : _logo,
                       ),
                       const SizedBox(height: AppSpacing.lg),

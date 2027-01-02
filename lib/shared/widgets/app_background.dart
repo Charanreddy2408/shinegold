@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../motion/behind_opening.dart';
 import '../motion/skeleton_reveal.dart';
 import '../utils/l10n_ext.dart';
 import 'balanced_text.dart';
@@ -28,6 +29,7 @@ class AppBackground extends StatelessWidget {
         sheetSlivers = const [],
         controller = null,
         showsWork = false,
+        inTurn = null,
         onRefresh = null;
 
   const AppBackground.hero({
@@ -40,6 +42,7 @@ class AppBackground extends StatelessWidget {
     this.sheetSlivers = const [],
     this.controller,
     this.showsWork = false,
+    this.inTurn,
     this.maxWidth = 760,
   }) : child = const SizedBox.shrink();
 
@@ -55,6 +58,11 @@ class AppBackground extends StatelessWidget {
   final List<Widget> sheetSlivers;
   final ScrollController? controller;
   final Future<void> Function()? onRefresh;
+
+  /// For a [sheet] too much for one frame: its parts come [InTurn], those on
+  /// the first screen at once. They do so again when this changes, such as when
+  /// the page takes the place of its grey shapes.
+  final Object? inTurn;
 
   /// See [QuietRefresh.showsWork].
   final bool showsWork;
@@ -132,7 +140,13 @@ class AppBackground extends StatelessWidget {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [...sheet, if (sheetSlivers.isEmpty) const BarSpace()],
+          children: [
+            if (inTurn == null)
+              ...sheet
+            else
+              InTurn(key: ValueKey(inTurn), atOnce: 4, children: sheet),
+            if (sheetSlivers.isEmpty) const BarSpace(),
+          ],
         ),
       ),
     );

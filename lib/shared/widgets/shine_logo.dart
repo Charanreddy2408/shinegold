@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_motion.dart';
 import 'logo_shapes.dart';
 
 /// The logo as shapes, sharp at any size: crescent, leaf, rays and name.
@@ -30,6 +31,42 @@ class ShineLogo extends StatelessWidget {
             painter: _LogoPainter(grown),
           ),
         ),
+      );
+}
+
+/// The logo, flying from its place on one page to its place on the next.
+class FlyingLogo extends StatelessWidget {
+  const FlyingLogo({
+    super.key,
+    required this.size,
+    this.grown = kAlwaysCompleteAnimation,
+    this.way = FlyingLogo,
+  });
+
+  final double size;
+  final Animation<double> grown;
+
+  /// It flies between two pages that name the same one.
+  final Object way;
+
+  /// From the opening into the corner of the first page.
+  static const Object home = (FlyingLogo, 'home');
+
+  @override
+  Widget build(BuildContext context) => Hero(
+        tag: way,
+        // When the page it flies to is replaced on the way, such as by a
+        // sign-in that is already answered, nobody takes the copy away. So it
+        // goes by itself.
+        flightShuttleBuilder: (_, __, ___, ____, _____) =>
+            TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: AppMotion.reveal + AppMotion.quick,
+          builder: (_, done, child) =>
+              done < 1 ? child! : const SizedBox.shrink(),
+          child: FittedBox(child: ShineLogo(size: size)),
+        ),
+        child: ShineLogo(size: size, grown: grown),
       );
 }
 

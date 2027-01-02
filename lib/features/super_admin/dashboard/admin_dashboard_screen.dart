@@ -115,14 +115,17 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final farms = ref.watch(farmsProvider);
+    // Only what changes the whole page. Each part below looks after its own, so
+    // one answer does not make everything again.
+    final all = ref.watch(farmsProvider.select((s) => s.data));
+    final isFirstLoad = ref.watch(farmsProvider.select((s) => s.isFirstLoad));
     final name = ref.watch(currentUserProvider.select((u) => u?.name)) ?? '';
     final header = BrandGreetingHeader(
       name: name,
       corner: const AccountButton(),
     );
-    final all = farms.data;
-    if (all == null && !farms.isFirstLoad) {
+    if (all == null && !isFirstLoad) {
+      final farms = ref.watch(farmsProvider);
       return AppBackground(
         header: header,
         child: ShineEmptyState.error(
@@ -133,49 +136,47 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         ),
       );
     }
-    if (all == null) {
-      return AppBackground.hero(
-        header: header,
-        hero: _board(all),
-        hillsBehind: 110,
-        onRefresh: _refresh,
-        maxWidth: 1120,
-        sheet: const [_Skeleton()],
-      );
-    }
     return AppBackground.hero(
       header: header,
-      hero: _board(all),
+      hero: Consumer(builder: (_, ref, __) => _board(ref, all)),
       hillsBehind: 110,
       onRefresh: _refresh,
       maxWidth: 1120,
-      sheet: [
-        SavedNotice(saved: farms, onRetry: _refresh),
-        if (all.isNotEmpty)
-          HeroMode(enabled: !_marksStay, child: const NearbyCard()),
-        ..._needsYou(all),
-        const SizedBox(height: AppSpacing.xs),
-        if (all.isEmpty)
-          _firstFarm()
-        else
-          TwoColumns(
-            left: [
-              FarmStatusCard(all, _openFarms),
-              CropLandCard(all),
-              _states(all),
+      inTurn: all == null,
+      sheet: all == null
+          ? const [_Skeleton()]
+          : [
+              Consumer(
+                builder: (_, ref, __) => SavedNotice(
+                  saved: ref.watch(farmsProvider),
+                  onRetry: _refresh,
+                ),
+              ),
+              if (all.isNotEmpty)
+                HeroMode(enabled: !_marksStay, child: const NearbyCard()),
+              Consumer(builder: (_, ref, __) => _needsYou(ref, all)),
+              const SizedBox(height: AppSpacing.xs),
+              if (all.isEmpty)
+                _firstFarm()
+              else
+                TwoColumns(
+                  left: [
+                    FarmStatusCard(all, _openFarms),
+                    CropLandCard(all),
+                    Consumer(builder: (_, ref, __) => _states(ref, all)),
+                  ],
+                  right: [
+                    HarvestsAheadCard(all, _openHarvests),
+                    FarmHealthCard(all),
+                    Consumer(builder: (_, ref, __) => _team(ref)),
+                  ],
+                ),
             ],
-            right: [
-              HarvestsAheadCard(all, _openHarvests),
-              FarmHealthCard(all),
-              _team(),
-            ],
-          ),
-      ],
     );
   }
 
   /// Everything the company counts, each number opening its own list.
-  Widget _board(List<Farm>? farms) {
+  Widget _board(WidgetRef ref, List<Farm>? farms) {
     final l10n = context.l10n;
     final savedStats = ref.watch(adminStatsProvider);
     final stats = savedStats.data;
@@ -266,7 +267,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         ),
       );
 
-  List<Widget> _needsYou(List<Farm> farms) {
+  Widget _needsYou(WidgetRef ref, List<Farm> farms) {
     final l10n = context.l10n;
     final resets = (ref.watch(passwordResetsProvider).data ?? const [])
         .where((r) => r.isPending)
@@ -279,48 +280,51 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         .where((p) => p.toCheck)
         .toList();
     if (resets == 0 && alone == 0 && owed.isEmpty && toCheck.isEmpty) {
-      return const [];
+      return const SizedBox.shrink();
     }
-    return [
-      SectionHeader(title: l10n.needsYou),
-      RowGroup(
-        children: [
-          if (toCheck.isNotEmpty)
-            LinkRow(
-              icon: Icons.account_balance_wallet_rounded,
-              title: l10n.paymentsToCheck(toCheck.length),
-              line: rupees(
-                toCheck.fold(0, (sum, p) => sum + p.payment.amount),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(title: l10n.needsYou),
+        RowGroup(
+          children: [
+            if (toCheck.isNotEmpty)
+              LinkRow(
+                icon: Icons.account_balance_wallet_rounded,
+                title: l10n.paymentsToCheck(toCheck.length),
+                line: rupees(
+                  toCheck.fold(0, (sum, p) => sum + p.payment.amount),
+                ),
+                onTap: () => unawaited(context.push(AppRoutes.storePayments)),
               ),
-              onTap: () => unawaited(context.push(AppRoutes.storePayments)),
-            ),
-          if (owed.isNotEmpty)
-            LinkRow(
-              icon: Icons.currency_rupee_rounded,
-              title: l10n.pickupsToPay(owed.length),
-              line: rupees(owed.fold(0, (sum, p) => sum + p.amount)),
-              onTap: () => unawaited(context.push(AppRoutes.procurement)),
-            ),
-          if (resets > 0)
-            LinkRow(
-              icon: Icons.lock_reset_rounded,
-              title: l10n.passwordRequestsWaiting(resets),
-              line: l10n.waitingForApproval,
-              onTap: () => _open(const AdminPasswordResetScreen()),
-            ),
-          if (alone > 0)
-            LinkRow(
-              icon: Icons.person_add_alt_1_rounded,
-              title: l10n.farmsWithoutExecutive(alone),
-              line: l10n.tapToAssign,
-              onTap: () => _openFarms(QuickFarmFilter.unassigned),
-            ),
-        ],
-      ),
-    ];
+            if (owed.isNotEmpty)
+              LinkRow(
+                icon: Icons.currency_rupee_rounded,
+                title: l10n.pickupsToPay(owed.length),
+                line: rupees(owed.fold(0, (sum, p) => sum + p.amount)),
+                onTap: () => unawaited(context.push(AppRoutes.procurement)),
+              ),
+            if (resets > 0)
+              LinkRow(
+                icon: Icons.lock_reset_rounded,
+                title: l10n.passwordRequestsWaiting(resets),
+                line: l10n.waitingForApproval,
+                onTap: () => _open(const AdminPasswordResetScreen()),
+              ),
+            if (alone > 0)
+              LinkRow(
+                icon: Icons.person_add_alt_1_rounded,
+                title: l10n.farmsWithoutExecutive(alone),
+                line: l10n.tapToAssign,
+                onTap: () => _openFarms(QuickFarmFilter.unassigned),
+              ),
+          ],
+        ),
+      ],
+    );
   }
 
-  Widget _states(List<Farm> farms) {
+  Widget _states(WidgetRef ref, List<Farm> farms) {
     final l10n = context.l10n;
     final map = ref.watch(indiaMapProvider).valueOrNull;
     final groups = map?.group(farms);
@@ -365,7 +369,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
   }
 
   /// Who is out there most, longest bar first.
-  Widget _team() {
+  Widget _team(WidgetRef ref) {
     final l10n = context.l10n;
     final team = [...ref.watch(teamProvider).data ?? const <Executive>[]]
       ..sort((a, b) => b.totalVisits.compareTo(a.totalVisits));
