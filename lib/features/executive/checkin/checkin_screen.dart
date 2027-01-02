@@ -28,6 +28,7 @@ import '../../../shared/providers/location_provider.dart';
 import '../../../shared/providers/repository_providers.dart';
 import '../../../shared/providers/visit_sync_provider.dart';
 import '../../../shared/services/farm_brief_cache.dart';
+import '../../../shared/services/keep_awake.dart';
 import '../../../shared/services/offline_visit_store.dart';
 import '../../../shared/services/answers_draft.dart';
 import '../../../shared/services/visit_form_cache.dart';
@@ -214,7 +215,9 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
     );
   }
 
+  /// Runs at every end of a recording, also when the page is left.
   void _clearVoiceTimers() {
+    KeepAwake.off();
     unawaited(_hearing?.cancel());
     _hearing = null;
     unawaited(_recorderState?.cancel());
@@ -225,6 +228,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
 
   void _startVoiceTimers() {
     _clearVoiceTimers();
+    KeepAwake.on();
     _loudness.clear();
     _hearing = _audioRecorder
         .onAmplitudeChanged(VoiceWave.beat)

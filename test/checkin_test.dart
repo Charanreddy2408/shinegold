@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -428,6 +429,59 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('the screen stays on while a voice note is recorded',
+      (tester) async {
+    final messenger = tester.binding.defaultBinaryMessenger;
+    final awake = <bool>[];
+    const toggle = 'dev.flutter.pigeon.wakelock_plus_platform_interface'
+        '.WakelockPlusApi.toggle';
+    messenger.setMockMessageHandler(toggle, (message) async {
+      // Its last byte is the answer to "on?": 1 for yes, 2 for no.
+      awake.add(message!.getUint8(message.lengthInBytes - 1) == 1);
+      return const StandardMessageCodec().encodeMessage([null]);
+    });
+    const recorder = MethodChannel('com.llfbandit.record/messages');
+    messenger.setMockMethodCallHandler(
+      recorder,
+      (call) async => switch (call.method) {
+        'hasPermission' => true,
+        'stop' => '',
+        _ => null,
+      },
+    );
+    addTearDown(() {
+      messenger
+        ..setMockMessageHandler(toggle, null)
+        ..setMockMethodCallHandler(recorder, null);
+    });
+
+    await _open(tester, saved: _done);
+    await tester.tap(find.text('Next: photos'));
+    await tester.pumpAndSettle();
+    Future<void> beat() async {
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    awake.clear();
+    await tester.tap(find.byTooltip('Record audio'));
+    await beat();
+    expect(find.byTooltip('Stop recording'), findsOneWidget);
+    expect(awake.last, isTrue);
+    await tester.tap(find.byTooltip('Stop recording'));
+    await beat();
+    expect(awake.last, isFalse);
+
+    // Left in the middle of a recording, it is let go as well.
+    await tester.tap(find.byTooltip('Record audio'));
+    await beat();
+    expect(awake.last, isTrue);
+    await tester.pumpWidget(const SizedBox());
+    expect(awake.last, isFalse);
+    await tester.pump(const Duration(seconds: 5));
+  });
 
   testWidgets('the recorder says what it is doing', (tester) async {
     final loudness = Loudness();
