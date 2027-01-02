@@ -92,6 +92,8 @@ class SkeletonBone extends StatelessWidget {
         radius = null;
 
   final double height;
+
+  /// As wide as there is room when left out.
   final double? width;
   final double? radius;
 
@@ -100,6 +102,9 @@ class SkeletonBone extends StatelessWidget {
         height: height,
         width: width,
         child: CustomPaint(
+          // Without a size of its own it is 0 wide in a column, and the page
+          // stays empty while it loads.
+          size: Size.infinite,
           painter: _BonePainter(
             _Pulse.of(context),
             radius ?? Corners.of(context, AppSpacing.radiusMd),

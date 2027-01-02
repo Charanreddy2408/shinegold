@@ -221,6 +221,20 @@ void main() {
   });
 
   group('the shapes of a page', () {
+    testWidgets('are as wide as their place', (tester) async {
+      await _pump(
+        tester,
+        const ShineShimmer(
+          child: Column(children: [SkeletonBone(height: 80)]),
+        ),
+      );
+      final shape = find.descendant(
+        of: find.byType(SkeletonBone),
+        matching: find.byType(CustomPaint),
+      );
+      expect(tester.getSize(shape), const Size(800, 80));
+    });
+
     var taps = 0;
     setUp(() => taps = 0);
 
