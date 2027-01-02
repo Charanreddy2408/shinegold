@@ -1014,5 +1014,10 @@
   "locationIsOff": "ಈ ಫೋನ್‌ನಲ್ಲಿ ಲೊಕೇಶನ್ ಆಫ್ ಆಗಿದೆ.",
   "locationNotAllowed": "ನಿಮ್ಮ ಲೊಕೇಶನ್ ಬಳಸಲು ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿ ಇಲ್ಲ.",
   "locationNotFound": "ನೀವು ಎಲ್ಲಿದ್ದೀರಿ ಎಂದು ಫೋನ್‌ಗೆ ತಿಳಿಯಲಿಲ್ಲ.",
-  "photoOf": "{name} ಅವರ ಫೋಟೋ"
+  "photoOf": "{name} ಅವರ ಫೋಟೋ",
+  "searchInFarms": "ಫಾರ್ಮ್‌ಗಳಲ್ಲಿ ಹುಡುಕಿ",
+  "searchInTeam": "ತಂಡದಲ್ಲಿ ಹುಡುಕಿ",
+  "searchInHarvests": "ಕೊಯ್ಲುಗಳಲ್ಲಿ ಹುಡುಕಿ",
+  "searchInVisits": "ಭೇಟಿಗಳಲ್ಲಿ ಹುಡುಕಿ",
+  "searchWholeAppFor": "“{query}” ಗಾಗಿ ಇಡೀ ಆ್ಯಪ್‌ನಲ್ಲಿ ಹುಡುಕಿ"
 }

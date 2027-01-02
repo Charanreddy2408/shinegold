@@ -6191,6 +6191,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photo of {name}'**
   String photoOf(String name);
+
+  /// No description provided for @searchInFarms.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in farms'**
+  String get searchInFarms;
+
+  /// No description provided for @searchInTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in team'**
+  String get searchInTeam;
+
+  /// No description provided for @searchInHarvests.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in harvests'**
+  String get searchInHarvests;
+
+  /// No description provided for @searchInVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in visits'**
+  String get searchInVisits;
+
+  /// No description provided for @searchWholeAppFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the whole app for “{query}”'**
+  String searchWholeAppFor(String query);
 }
 
 class _AppLocalizationsDelegate

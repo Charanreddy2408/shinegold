@@ -39,6 +39,7 @@ Future<void> showSearchEverything(
   BuildContext context, {
   required List<SearchAction> actions,
   required bool withVisits,
+  String words = '',
 }) async {
   final chosen = await showShineSheet<VoidCallback>(
     context: context,
@@ -47,6 +48,7 @@ Future<void> showSearchEverything(
     builder: (_) => _SearchBody(
       actions: actions,
       withVisits: withVisits,
+      words: words,
       openPage: (path) => unawaited(context.push(path)),
     ),
   );
@@ -73,11 +75,15 @@ class _SearchBody extends ConsumerStatefulWidget {
   const _SearchBody({
     required this.actions,
     required this.withVisits,
+    required this.words,
     required this.openPage,
   });
 
   final List<SearchAction> actions;
   final bool withVisits;
+
+  /// What was already typed elsewhere.
+  final String words;
   final ValueChanged<String> openPage;
 
   @override
@@ -87,7 +93,7 @@ class _SearchBody extends ConsumerStatefulWidget {
 class _SearchBodyState extends ConsumerState<_SearchBody> {
   static const _perGroup = 8;
 
-  final _query = TextEditingController();
+  late final _query = TextEditingController(text: widget.words);
   final _selectedKey = GlobalKey();
   int _selected = 0;
 

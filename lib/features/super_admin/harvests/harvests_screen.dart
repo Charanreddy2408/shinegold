@@ -24,9 +24,11 @@ import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
+import '../../../shared/widgets/search_wider.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
+import '../../search/search_match.dart';
 
 /// When each farm is ready, month by month. Read from the saved farms, so
 /// changing month never waits.
@@ -161,10 +163,11 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
     final shown = searching
         ? [
             for (final f in farms)
-              if (matchesListSearch(
-                _search.text,
-                [f.name, f.crop, f.farmer.name, f.location],
-              ))
+              if (matchesPhone(_search.text, f.farmer.mobile) ||
+                  matchesListSearch(
+                    _search.text,
+                    [f.name, f.crop, f.farmer.name, f.location],
+                  ))
                 f,
           ]
         : [
@@ -185,7 +188,7 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
           ),
           child: ShineSearchBar(
             controller: _search,
-            hint: l10n.searchFarmFarmerMobile,
+            hint: l10n.searchInHarvests,
             onChanged: (_) => setState(() {}),
           ),
         ),
@@ -275,6 +278,7 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
               icon: Icons.search_off_rounded,
               title: l10n.noMatches,
               subtitle: l10n.tryDifferentSearch,
+              action: SearchWider(query: _search.text),
             )
           : ShineEmptyState(
               icon: Icons.event_available_rounded,

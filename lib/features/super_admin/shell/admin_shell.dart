@@ -102,12 +102,13 @@ class _AdminShellState extends ConsumerState<AdminShell>
     }
   }
 
-  Future<void> _openSearch() {
+  Future<void> _openSearch(String words) {
     final l10n = context.l10n;
     void open(Widget page) =>
         unawaited(Navigator.of(context).push(adminPageRoute<void>(page)));
     return showSearchEverything(
       context,
+      words: words,
       withVisits: false,
       actions: [
         SearchAction(

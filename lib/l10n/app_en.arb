@@ -2159,5 +2159,17 @@
         "type": "String"
       }
     }
+  },
+  "searchInFarms": "Search in farms",
+  "searchInTeam": "Search in team",
+  "searchInHarvests": "Search in harvests",
+  "searchInVisits": "Search in visits",
+  "searchWholeAppFor": "Search the whole app for “{query}”",
+  "@searchWholeAppFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
   }
 }

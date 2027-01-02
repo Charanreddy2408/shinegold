@@ -1014,5 +1014,10 @@
   "locationIsOff": "ఈ ఫోన్‌లో లొకేషన్ ఆఫ్‌లో ఉంది.",
   "locationNotAllowed": "మీ లొకేషన్ వాడటానికి యాప్‌కు అనుమతి లేదు.",
   "locationNotFound": "మీరు ఎక్కడ ఉన్నారో ఫోన్ కనుగొనలేకపోయింది.",
-  "photoOf": "{name} ఫోటో"
+  "photoOf": "{name} ఫోటో",
+  "searchInFarms": "ఫారమ్‌లలో వెతకండి",
+  "searchInTeam": "టీమ్‌లో వెతకండి",
+  "searchInHarvests": "కోతలలో వెతకండి",
+  "searchInVisits": "సందర్శనలలో వెతకండి",
+  "searchWholeAppFor": "“{query}” కోసం యాప్ అంతా వెతకండి"
 }

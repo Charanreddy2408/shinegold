@@ -17,6 +17,7 @@ import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/bottom_action.dart';
 import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
+import '../../../shared/widgets/search_wider.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_toast.dart';
@@ -113,7 +114,7 @@ class _ExecutivesScreenState extends ConsumerState<ExecutivesScreen> {
                     ),
                     child: ShineSearchBar(
                       controller: _search,
-                      hint: l10n.searchByNameIdMobile,
+                      hint: l10n.searchInTeam,
                       onChanged: (_) => setState(() {}),
                     ),
                   ),
@@ -144,6 +145,7 @@ class _ExecutivesScreenState extends ConsumerState<ExecutivesScreen> {
                     icon: Icons.search_off_rounded,
                     title: l10n.noMatches,
                     subtitle: l10n.tryDifferentSearch,
+                    action: SearchWider(query: _search.text),
                   ),
                 )
               else

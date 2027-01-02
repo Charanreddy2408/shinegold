@@ -3696,4 +3696,21 @@ class AppLocalizationsTe extends AppLocalizations {
   String photoOf(String name) {
     return '$name ఫోటో';
   }
+
+  @override
+  String get searchInFarms => 'ఫారమ్‌లలో వెతకండి';
+
+  @override
+  String get searchInTeam => 'టీమ్‌లో వెతకండి';
+
+  @override
+  String get searchInHarvests => 'కోతలలో వెతకండి';
+
+  @override
+  String get searchInVisits => 'సందర్శనలలో వెతకండి';
+
+  @override
+  String searchWholeAppFor(String query) {
+    return '“$query” కోసం యాప్ అంతా వెతకండి';
+  }
 }

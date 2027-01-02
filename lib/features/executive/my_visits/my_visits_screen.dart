@@ -23,6 +23,7 @@ import '../../../shared/widgets/choice_row.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
+import '../../../shared/widgets/search_wider.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_toast.dart';
@@ -167,7 +168,7 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
             ),
             child: ShineSearchBar(
               controller: _search,
-              hint: l10n.searchByFarmName,
+              hint: l10n.searchInVisits,
               onChanged: (_) => _narrow(() {}),
             ),
           ),
@@ -279,10 +280,7 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
             icon: Icons.search_off_rounded,
             title: l10n.noVisitsFound,
             subtitle: l10n.tryAdjustingFilters,
-            action: ShineSecondaryButton(
-              label: l10n.clearFilters,
-              onPressed: _clear,
-            ),
+            action: SearchWider(query: _search.text, onClear: _clear),
           ),
         ),
       ];

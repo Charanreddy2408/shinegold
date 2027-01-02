@@ -23,6 +23,7 @@ import '../../../shared/widgets/choice_row.dart';
 import '../../../shared/widgets/farm_card.dart';
 import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
+import '../../../shared/widgets/search_wider.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 
@@ -151,7 +152,7 @@ class _AdminFarmsScreenState extends ConsumerState<AdminFarmsScreen> {
             ),
             child: ShineSearchBar(
               controller: _search,
-              hint: context.l10n.searchFarmFarmerMobile,
+              hint: context.l10n.searchInFarms,
               onChanged: (_) {
                 setState(() {});
                 _toTop();
@@ -228,10 +229,7 @@ class _AdminFarmsScreenState extends ConsumerState<AdminFarmsScreen> {
           icon: Icons.search_off_rounded,
           title: l10n.noFarmsFound,
           subtitle: l10n.tryAdjustingFilters,
-          action: ShineSecondaryButton(
-            label: l10n.clearFilters,
-            onPressed: _clear,
-          ),
+          action: SearchWider(query: _search.text, onClear: _clear),
         ),
       );
     }

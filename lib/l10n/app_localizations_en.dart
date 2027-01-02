@@ -3692,4 +3692,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String photoOf(String name) {
     return 'Photo of $name';
   }
+
+  @override
+  String get searchInFarms => 'Search in farms';
+
+  @override
+  String get searchInTeam => 'Search in team';
+
+  @override
+  String get searchInHarvests => 'Search in harvests';
+
+  @override
+  String get searchInVisits => 'Search in visits';
+
+  @override
+  String searchWholeAppFor(String query) {
+    return 'Search the whole app for “$query”';
+  }
 }

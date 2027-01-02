@@ -946,6 +946,53 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
   });
 
+  testWidgets('a list that finds nothing offers the whole app',
+      (tester) async {
+    farms = [
+      _farm('1', name: 'Hilltop', farmer: 'Srinivas', mobile: '9911223344'),
+    ];
+    await pump(
+      tester,
+      const AdminShell(),
+      overrides: [
+        harvestReminderSyncProvider.overrideWith((_) => _NoReminders()),
+      ],
+    );
+    final ref = ProviderScope.containerOf(
+      tester.element(find.byType(AdminShell)),
+    );
+    Future<void> settle() async {
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    for (final (tab, hint) in [
+      (1, 'Search in farms'),
+      (2, 'Search in team'),
+      (3, 'Search in harvests'),
+    ]) {
+      ref.read(adminTabIndexProvider.notifier).state = tab;
+      await settle();
+      expect(find.text(hint), findsOneWidget);
+    }
+    // Harvests are found by the farmer's number, as it is written.
+    await tester.enterText(find.byType(TextField), '99112 23');
+    await settle();
+    expect(find.text('Hilltop'), findsOneWidget);
+
+    ref.read(adminTabIndexProvider.notifier).state = 2;
+    await settle();
+    await tester.enterText(find.byType(TextField), 'Hilltop');
+    await settle();
+    await tester.tap(find.text('Search the whole app for “Hilltop”'));
+    await settle();
+    expect(find.text('Search everything'), findsOneWidget);
+    expect(find.widgetWithText(ListTile, 'Hilltop'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
+  });
+
   testWidgets('a new password is approved only after the warning',
       (tester) async {
     resets = [

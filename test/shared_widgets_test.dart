@@ -322,7 +322,7 @@ void main() {
       await _pump(
         tester,
         ShineShell(
-          onSearch: () async {},
+          onSearch: (_) async {},
           onBackHome: () {},
           currentIndex: 0,
           onTap: (_) {},

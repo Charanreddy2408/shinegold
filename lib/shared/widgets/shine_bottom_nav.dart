@@ -33,7 +33,13 @@ class ShineShell extends StatefulWidget {
 
   /// The search button's action for a page inside a tab, or null when the page
   /// is not in a tab or the rail already shows it.
-  static VoidCallback? searchOf(BuildContext context) =>
+  static VoidCallback? searchOf(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<_SearchScope>();
+    return scope == null || !scope.button ? null : () => scope.onSearch!('');
+  }
+
+  /// Searches the whole app for some words, from a page inside a tab.
+  static ValueChanged<String>? searchFor(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_SearchScope>()?.onSearch;
 
   final int currentIndex;
@@ -51,8 +57,9 @@ class ShineShell extends StatefulWidget {
   /// Thin line across the top while something syncs.
   final Widget? busy;
 
-  /// Left out where there is little enough to see at a glance.
-  final Future<void> Function()? onSearch;
+  /// Starts with the given words, which may be none. Left out where there is
+  /// little enough to see at a glance.
+  final Future<void> Function(String words)? onSearch;
 
   @override
   State<ShineShell> createState() => _ShineShellState();
@@ -91,12 +98,12 @@ class _ShineShellState extends State<ShineShell> {
     return true;
   }
 
-  Future<void> _search() async {
+  Future<void> _search([String words = '']) async {
     final search = widget.onSearch;
     if (_searching || search == null) return;
     _searching = true;
     try {
-      await search();
+      await search(words);
     } finally {
       _searching = false;
     }
@@ -110,7 +117,8 @@ class _ShineShellState extends State<ShineShell> {
       children: [
         Positioned.fill(
           child: _SearchScope(
-            onSearch: wide || widget.onSearch == null ? null : _search,
+            onSearch: widget.onSearch == null ? null : _search,
+            button: !wide && widget.onSearch != null,
             child: _TabStack(index: currentIndex, children: tabs),
           ),
         ),
@@ -215,13 +223,20 @@ class _ShineShellState extends State<ShineShell> {
 }
 
 class _SearchScope extends InheritedWidget {
-  const _SearchScope({required this.onSearch, required super.child});
+  const _SearchScope({
+    required this.onSearch,
+    required this.button,
+    required super.child,
+  });
 
-  final VoidCallback? onSearch;
+  final ValueChanged<String>? onSearch;
+
+  /// Whether the pages show the button. Beside a rail they do not: it is there.
+  final bool button;
 
   @override
   bool updateShouldNotify(_SearchScope old) =>
-      (old.onSearch == null) != (onSearch == null);
+      (old.onSearch == null) != (onSearch == null) || old.button != button;
 }
 
 class _RailSearch extends StatelessWidget {

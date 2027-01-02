@@ -112,10 +112,11 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
     }
   }
 
-  Future<void> _openSearch() {
+  Future<void> _openSearch(String words) {
     final l10n = context.l10n;
     return showSearchEverything(
       context,
+      words: words,
       withVisits: true,
       actions: [
         SearchAction(

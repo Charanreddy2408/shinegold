@@ -3691,4 +3691,21 @@ class AppLocalizationsKn extends AppLocalizations {
   String photoOf(String name) {
     return '$name ಅವರ ಫೋಟೋ';
   }
+
+  @override
+  String get searchInFarms => 'ಫಾರ್ಮ್‌ಗಳಲ್ಲಿ ಹುಡುಕಿ';
+
+  @override
+  String get searchInTeam => 'ತಂಡದಲ್ಲಿ ಹುಡುಕಿ';
+
+  @override
+  String get searchInHarvests => 'ಕೊಯ್ಲುಗಳಲ್ಲಿ ಹುಡುಕಿ';
+
+  @override
+  String get searchInVisits => 'ಭೇಟಿಗಳಲ್ಲಿ ಹುಡುಕಿ';
+
+  @override
+  String searchWholeAppFor(String query) {
+    return '“$query” ಗಾಗಿ ಇಡೀ ಆ್ಯಪ್‌ನಲ್ಲಿ ಹುಡುಕಿ';
+  }
 }

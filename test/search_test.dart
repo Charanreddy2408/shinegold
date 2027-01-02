@@ -79,8 +79,9 @@ void main() {
                 currentIndex: 0,
                 onBackHome: () {},
                 onTap: (_) {},
-                onSearch: () => showSearchEverything(
+                onSearch: (words) => showSearchEverything(
                   context,
+                  words: words,
                   withVisits: false,
                   actions: [
                     SearchAction(
