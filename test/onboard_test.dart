@@ -11,8 +11,6 @@ import 'package:shine_gold/data/repositories/farm_repository.dart';
 import 'package:shine_gold/features/executive/onboard_farm/onboard_farm_screen.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
-import 'package:shine_gold/shared/providers/back_home_provider.dart';
-import 'package:shine_gold/shared/providers/executive_tab_provider.dart';
 import 'package:shine_gold/shared/providers/repository_providers.dart';
 import 'package:shine_gold/shared/services/answers_draft.dart';
 
@@ -73,26 +71,17 @@ void main() {
       'action_key': 'k1',
     });
     final farms = _Farms();
-    late WidgetRef back;
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           currentUserProvider.overrideWithValue(_user),
           farmRepositoryProvider.overrideWithValue(farms),
-          executiveTabIndexProvider.overrideWith((_) => 3),
         ],
         child: MaterialApp(
           theme: AppTheme.app,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: Consumer(
-            builder: (context, ref, child) {
-              back = ref;
-              ref.watch(onboardUsesBackProvider);
-              return child!;
-            },
-            child: const OnboardFarmScreen(),
-          ),
+          home: const OnboardFarmScreen(),
         ),
       ),
     );
@@ -108,13 +97,18 @@ void main() {
         tester.enterText(find.widgetWithText(TextField, label), text);
 
     // On the first step back leaves the form, and after it goes one step back.
-    expect(back.read(onboardUsesBackProvider), isFalse);
+    bool leaves() => tester
+        .widget<PopScope>(
+          find.byWidgetPredicate((w) => w is PopScope).first,
+        )
+        .canPop;
+    expect(leaves(), isTrue);
     await tap('Next: crop');
-    expect(back.read(onboardUsesBackProvider), isTrue);
+    expect(leaves(), isFalse);
     await tester.binding.handlePopRoute();
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(back.read(onboardUsesBackProvider), isFalse);
+    expect(leaves(), isTrue);
     expect(find.text('Lakshmi Farm'), findsOneWidget);
     await tap('Next: crop');
     await tap('Next: farmer');

@@ -66,6 +66,7 @@ class AppRoutes {
   static const forgotPassword = '/forgot-password';
   static const languageSetup = '/language';
   static const executive = '/executive';
+  static const onboardFarm = '/executive/onboard';
   static const boundaryPicker = '/executive/boundary-picker';
   static const admin = '/admin';
   static const farmDetail = '/farm/:id';
@@ -298,6 +299,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                     )
                   : const FarmBoundaryPickerScreen();
             },
+          ),
+          GoRoute(
+            path: 'onboard',
+            parentNavigatorKey: rootNavigatorKey,
+            builder: (_, __) => const OnboardFarmScreen(),
           ),
           GoRoute(
             path: 'invitations',

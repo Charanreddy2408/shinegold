@@ -17,8 +17,6 @@ import '../../../data/models/farm.dart';
 import '../../../shared/models/farm_boundary.dart';
 import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
-import '../../../shared/providers/back_home_provider.dart';
-import '../../../shared/providers/executive_tab_provider.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/location_provider.dart';
 import '../../../shared/providers/repository_providers.dart';
@@ -41,7 +39,8 @@ import 'onboard_steps.dart';
 class OnboardFarmScreen extends ConsumerStatefulWidget {
   const OnboardFarmScreen({super.key, this.isAdminCreate = false});
 
-  /// An admin opens this as a page of its own. For an executive it is a tab.
+  /// An admin goes back to where they were when the farm is in. An executive
+  /// sees the farm first, and may bring the next one in.
   final bool isAdminCreate;
 
   @override
@@ -50,7 +49,6 @@ class OnboardFarmScreen extends ConsumerStatefulWidget {
 
 class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen>
     with WidgetsBindingObserver {
-  static const _tab = 3;
   static const _saveDelay = Duration(milliseconds: 400);
 
   final _form = OnboardForm();
@@ -172,17 +170,9 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen>
       ? _form.problem(field, context.l10n)
       : null;
 
-  /// Tells the tabs whether back belongs to the form: one step back, or
-  /// nothing at all while the farm is being saved.
-  void _claimBack() {
-    if (widget.isAdminCreate) return;
-    ref.read(onboardUsesBackProvider.notifier).state = _saving || _step > 0;
-  }
-
   void _goTo(int step, {bool animate = true}) {
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _step = step);
-    _claimBack();
     if (!_pages.hasClients) return;
     if (!animate || AppMotion.reduced(context)) {
       _pages.jumpToPage(step);
@@ -312,7 +302,6 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen>
       _saving = true;
       _error = null;
     });
-    _claimBack();
     try {
       final photos = [
         for (final photo in _form.photos)
@@ -357,7 +346,6 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen>
         _saving = false;
         _error = l10n.farmNotSaved(formatApiError(e));
       });
-      _claimBack();
       unawaited(_keep());
     }
   }
@@ -376,12 +364,6 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final inFront = widget.isAdminCreate ||
-        ref.watch(executiveTabIndexProvider) == _tab;
-    // Coming back to the tab later starts a new farm.
-    ref.listen(executiveTabIndexProvider, (_, tab) {
-      if (tab != _tab && _added != null) setState(() => _added = null);
-    });
     final added = _added;
     if (added != null && !widget.isAdminCreate) {
       return _Added(
@@ -398,7 +380,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen>
     final crops = _knownCrops();
     final canGoBack = _step > 0;
     return PopScope(
-      canPop: !_saving && (!canGoBack || !inFront),
+      canPop: !_saving && !canGoBack,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop && !_saving) _goTo(_step - 1);
       },
@@ -418,18 +400,15 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               PageHeader(
-                leading: canGoBack || widget.isAdminCreate
-                    ? IconButton(
-                        onPressed: _saving
-                            ? null
-                            : canGoBack
-                                ? () => _goTo(_step - 1)
-                                : () => Navigator.of(context).maybePop(),
-                        tooltip: MaterialLocalizations.of(context)
-                            .backButtonTooltip,
-                        icon: const Icon(Icons.arrow_back_rounded),
-                      )
-                    : null,
+                leading: IconButton(
+                  onPressed: _saving
+                      ? null
+                      : canGoBack
+                          ? () => _goTo(_step - 1)
+                          : () => Navigator.of(context).maybePop(),
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  icon: const Icon(Icons.arrow_back_rounded),
+                ),
                 title:
                     widget.isAdminCreate ? l10n.createFarm : l10n.onboardFarm,
                 subtitle: l10n.stepOf(_step + 1, names.length, names[_step]),
@@ -522,6 +501,10 @@ class _Added extends StatelessWidget {
     final still = AppMotion.reduced(context);
     return Scaffold(
       backgroundColor: AppColors.canvas,
+      appBar: AppBar(
+        backgroundColor: AppColors.canvas,
+        leading: const BackButton(),
+      ),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(

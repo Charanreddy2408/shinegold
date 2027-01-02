@@ -13,7 +13,6 @@ import '../../../data/models/farm.dart';
 import '../../../shared/providers/app_remote_config_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/back_home_provider.dart';
-import '../../../shared/providers/executive_tab_provider.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/farm_distance_provider.dart';
 import '../../../shared/providers/location_provider.dart';
@@ -238,7 +237,8 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
                   action: ShinePrimaryButton(
                     label: l10n.onboardFarm,
                     icon: Icons.add_location_alt_rounded,
-                    onPressed: () => switchExecutiveTab(ref, 3),
+                    onPressed: () =>
+                        unawaited(context.push(AppRoutes.onboardFarm)),
                   ),
                 ),
         ),

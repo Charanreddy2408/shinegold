@@ -70,6 +70,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   void _openFarm(String id) =>
       unawaited(context.push(AppRoutes.farmDetail.replaceFirst(':id', id)));
 
+  void _onboard() => unawaited(context.push(AppRoutes.onboardFarm));
+
   Future<void> _startVisit(Farm farm) async {
     final done = await context.push<bool>(
       AppRoutes.checkin.replaceFirst(':farmId', farm.id),
@@ -121,7 +123,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               hasFarms: all!.isNotEmpty,
               onStart: (farm) => unawaited(_startVisit(farm)),
               onOpen: (farm) => _openFarm(farm.id),
-              onAddFarm: () => switchExecutiveTab(ref, 3),
+              onAddFarm: _onboard,
             ),
       sheet: today == null ? const [_HomeSkeleton()] : _content(all!, today),
     );
@@ -244,7 +246,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           label: l10n.onboarded,
           value: (dashboard?.onboardedFarmsCount ?? 0).toDouble(),
           color: AppColors.chart3,
-          onTap: () => switchExecutiveTab(ref, 3),
+          onTap: _onboard,
         ),
       ],
     );

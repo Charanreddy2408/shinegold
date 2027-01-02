@@ -11,7 +11,6 @@ import '../../search/search_sheet.dart';
 import '../farms/farms_screen.dart';
 import '../home/home_screen.dart';
 import '../my_visits/my_visits_screen.dart';
-import '../onboard_farm/onboard_farm_screen.dart';
 import '../profile/executive_profile_screen.dart';
 import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
@@ -122,7 +121,7 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
         SearchAction(
           icon: Icons.add_location_alt_rounded,
           label: l10n.onboardFarm,
-          run: () => _onTabSelected(3),
+          run: () => unawaited(context.push(AppRoutes.onboardFarm)),
         ),
         SearchAction(
           icon: Icons.forum_rounded,
@@ -160,23 +159,20 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
     ref.read(executiveTabIndexProvider.notifier).state = index;
   }
 
-  void _backHome(int from) {
-    if (from == 3 && ref.read(onboardUsesBackProvider)) return;
+  void _backHome() {
     _onTabSelected(0);
     ref.read(backHomeProvider.notifier).state++;
   }
 
   @override
   Widget build(BuildContext context) {
-    // Kept while the shell is there, and forgotten with it.
-    ref.listen(onboardUsesBackProvider, (_, __) {});
     final tabIndex = ref.watch(executiveTabIndexProvider);
 
     return ShineShell(
       currentIndex: tabIndex,
       onTap: _onTabSelected,
       onSearch: _openSearch,
-      onBackHome: () => _backHome(tabIndex),
+      onBackHome: _backHome,
       busy: ValueListenableBuilder<bool>(
         valueListenable: ref.watch(visitSyncCoordinatorProvider).isSyncing,
         builder: (_, syncing, __) => SoftRefreshBar(visible: syncing),
@@ -185,7 +181,6 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
         HomeScreen(),
         FarmsScreen(),
         MyVisitsScreen(),
-        OnboardFarmScreen(),
         ExecutiveProfileScreen(),
       ],
       items: [
@@ -203,11 +198,6 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
           icon: Icons.history_outlined,
           activeIcon: Icons.history_rounded,
           label: context.l10n.navVisits,
-        ),
-        ShineNavItem(
-          icon: Icons.add_location_alt_outlined,
-          activeIcon: Icons.add_location_alt_rounded,
-          label: context.l10n.navOnboard,
         ),
         ShineNavItem(
           icon: Icons.person_outline_rounded,
