@@ -304,12 +304,6 @@ abstract class AppLocalizations {
   /// **'Visits'**
   String get navVisits;
 
-  /// No description provided for @navOnboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Onboard'**
-  String get navOnboard;
-
   /// No description provided for @navProfile.
   ///
   /// In en, this message translates to:
@@ -333,12 +327,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Harvests'**
   String get navHarvests;
-
-  /// No description provided for @navMore.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get navMore;
 
   /// No description provided for @signIn.
   ///

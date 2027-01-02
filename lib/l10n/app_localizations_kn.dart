@@ -112,9 +112,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get navVisits => 'ಭೇಟಿಗಳು';
 
   @override
-  String get navOnboard => 'ಆನ್‌ಬೋರ್ಡ್';
-
-  @override
   String get navProfile => 'ಪ್ರೊಫೈಲ್';
 
   @override
@@ -125,9 +122,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get navHarvests => 'ಬೆಳೆಗಳು';
-
-  @override
-  String get navMore => 'ಇನ್ನಷ್ಟು';
 
   @override
   String get signIn => 'ಸೈನ್ ಇನ್';

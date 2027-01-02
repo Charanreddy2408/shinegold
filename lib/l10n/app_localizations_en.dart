@@ -112,9 +112,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navVisits => 'Visits';
 
   @override
-  String get navOnboard => 'Onboard';
-
-  @override
   String get navProfile => 'Profile';
 
   @override
@@ -125,9 +122,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navHarvests => 'Harvests';
-
-  @override
-  String get navMore => 'More';
 
   @override
   String get signIn => 'Sign in';

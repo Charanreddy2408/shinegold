@@ -112,9 +112,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get navVisits => 'సందర్శనలు';
 
   @override
-  String get navOnboard => 'ఆన్‌బోర్డ్';
-
-  @override
   String get navProfile => 'ప్రొఫైల్';
 
   @override
@@ -125,9 +122,6 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get navHarvests => 'పంటలు';
-
-  @override
-  String get navMore => 'మరిన్ని';
 
   @override
   String get signIn => 'సైన్ ఇన్';
