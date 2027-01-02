@@ -22,6 +22,7 @@ import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/choice_row.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/link_row.dart';
 import '../../../shared/widgets/person_photo.dart';
 import '../../../shared/widgets/profile_page.dart';
 import '../../../shared/widgets/quick_action.dart';
@@ -72,6 +73,7 @@ class _AdminExecutiveProfileScreenState
       unawaited(ref.read(teamProvider.notifier).ensure());
       unawaited(ref.read(farmsProvider.notifier).ensure());
       unawaited(ref.read(executiveVisitsProvider(_id).notifier).ensure());
+      unawaited(ref.read(leadsProvider.notifier).ensure());
     });
   }
 
@@ -86,6 +88,7 @@ class _AdminExecutiveProfileScreenState
         ref.read(teamProvider.notifier).refresh(),
         ref.read(farmsProvider.notifier).refresh(),
         ref.read(executiveVisitsProvider(_id).notifier).refresh(),
+        ref.read(leadsProvider.notifier).refresh(),
       ]);
 
   Future<void> _more(Executive person) async {
@@ -203,6 +206,7 @@ class _AdminExecutiveProfileScreenState
           if (person.mobile.isNotEmpty) _reach(person),
           _counts(person),
           _farms(farms, person),
+          _leads(),
         ],
         sheetSlivers: _visits(visits.isFirstLoad, visits.error, visits.data, {
           for (final f in farms) f.id: f,
@@ -314,6 +318,29 @@ class _AdminExecutiveProfileScreenState
             ],
           ),
       ],
+    );
+  }
+
+  /// The farmers this person hopes to bring in.
+  Widget _leads() {
+    final l10n = context.l10n;
+    final count = ref.watch(
+      leadsProvider.select(
+        (s) => s.data?.where((lead) => lead.executiveId == _id).length,
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.lg),
+      child: RowGroup(
+        children: [
+          LinkRow(
+            icon: Icons.forum_rounded,
+            title: l10n.interactions,
+            line: count == null ? null : l10n.leadCount(count),
+            onTap: () => unawaited(context.push(AppRoutes.leadsOf(_id))),
+          ),
+        ],
+      ),
     );
   }
 
