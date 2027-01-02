@@ -41,9 +41,8 @@ void main() {
       _farm('3', DateTime(2027, 1, 6)),
     ];
     final first = open(noon, farms);
-    expect(first.messages, hasLength(1));
-    expect(first.messages.single.at, isNull);
-    expect(first.messages.single.farms, hasLength(3));
+    expect(first.messages.map((m) => m.farm.farmId), ['1', '2', '3']);
+    expect(first.messages.map((m) => m.at), everyElement(isNull));
     expect(first.added, 3);
     for (var i = 1; i <= 10; i++) {
       final again = open(noon.add(Duration(minutes: i)), farms);
@@ -62,13 +61,39 @@ void main() {
     expect(open(DateTime(2027, 1, 15, 10), farms).messages, isEmpty);
   });
 
-  test('farms of the same morning share one message', () {
-    final plan = open(noon, [
-      _farm('1', DateTime(2027, 1, 20)),
-      _farm('2', DateTime(2027, 1, 20)),
-      _farm('3', DateTime(2027, 1, 21)),
-    ]);
-    expect([for (final m in plan.messages) m.farms.length], [2, 1]);
+  test('every farm has a message of its own, also on the same morning', () {
+    final farms = [
+      for (var i = 0; i < 40; i++) _farm('farm-$i', DateTime(2027, 1, 20)),
+    ];
+    final plan = open(noon, farms);
+    expect(plan.messages, hasLength(40));
+    expect(
+      plan.messages.map((m) => m.at),
+      everyElement(DateTime(2027, 1, 15, 9)),
+    );
+    // One number each, or the phone would put one in the place of another.
+    final ids = {for (final m in plan.messages) m.id};
+    expect(ids, hasLength(40));
+    expect(ids.every((id) => id >= 0 && id <= 0x7fffffff), isTrue);
+    // The same numbers the next time, so nothing is there twice.
+    final again = open(noon.add(const Duration(hours: 1)), farms);
+    expect({for (final m in again.messages) m.id}, ids);
+  });
+
+  test('more than a phone can hold: the soonest first, the rest later', () {
+    final farms = [
+      _farm('now', DateTime(2027, 1, 3)),
+      for (var i = 89; i >= 0; i--)
+        _farm('$i', DateTime(2027, 2).add(Duration(days: i))),
+    ];
+    final plan = open(noon, farms);
+    expect(plan.messages, hasLength(91));
+    expect(plan.due, hasLength(HarvestPlan.mostWaiting + 1));
+    expect(plan.due.first.farm.farmId, 'now');
+    expect(plan.due[1].farm.farmId, '0');
+    // Ten weeks on, those that had to wait are handed over as well.
+    final later = open(DateTime(2027, 3, 20, 12), farms);
+    expect(later.due.last.farm.farmId, '89');
   });
 
   test('a new harvest date gives one new message', () {
@@ -87,35 +112,27 @@ void main() {
     told = HarvestPlan.shown(told, noon.add(const Duration(hours: 1)));
     final later = DateTime(2027, 1, 16);
     final plan = open(later, farms);
-    expect(plan.messages.single.farms.single.farmId, 'later');
+    expect(plan.messages.single.farm.farmId, 'later');
   });
 
   test('a harvest that is over is never told', () {
     expect(open(noon, [_farm('1', DateTime(2027))]).messages, isEmpty);
   });
 
-  test('says how many, and which, in every language', () async {
+  test('says which farm and when, in every language', () async {
     for (final code in ['en', 'te', 'kn']) {
       await initializeDateFormatting(code);
-      final text = lookupAppLocalizations(Locale(code));
-      final farms = [
-        for (var i = 1; i < 6; i++) _farm('$i', DateTime(2027, 1, 6)),
-      ];
-      final many = NotificationService.harvestWords(
-        HarvestMessage(at: null, farms: farms),
+      final words = NotificationService.harvestWords(
+        _farm('1', DateTime(2027, 1, 6)),
         noon,
-        text,
+        lookupAppLocalizations(Locale(code)),
       );
-      expect(many.title, contains('5'));
-      expect(many.body, contains('Farm 1, Farm 2, Farm 3'));
+      expect(words.title, startsWith('Farm 1 · '));
+      expect(words.title, contains('4'));
+      expect(words.body, startsWith('Jackfruit · '));
       if (code == 'en') {
-        expect(many.title, '5 farms are ready to harvest this week');
-        final one = NotificationService.harvestWords(
-          HarvestMessage(at: null, farms: [farms.first]),
-          noon,
-          text,
-        );
-        expect(one.title, 'Harvest in 4 days');
+        expect(words.title, 'Farm 1 · Harvest in 4 days');
+        expect(words.body, 'Jackfruit · Jan 6, 2027');
       }
     }
   });

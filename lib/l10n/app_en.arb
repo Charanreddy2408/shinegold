@@ -2127,25 +2127,6 @@
       }
     }
   },
-  "farmsReadyThisWeek": "{count} farms are ready to harvest this week",
-  "@farmsReadyThisWeek": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "namesAndMore": "{names} and {count} more",
-  "@namesAndMore": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "recordingPaused": "Paused",
   "recordingPausedWhy": "The phone stopped it for a moment, such as for a call. Nothing is lost.",
   "continueRecording": "Continue recording",

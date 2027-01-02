@@ -3664,16 +3664,6 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String farmsReadyThisWeek(int count) {
-    return 'ఈ వారం $count ఫారమ్‌లు కోతకు సిద్ధం';
-  }
-
-  @override
-  String namesAndMore(String names, int count) {
-    return '$names, ఇంకా $count';
-  }
-
-  @override
   String get recordingPaused => 'ఆగింది';
 
   @override

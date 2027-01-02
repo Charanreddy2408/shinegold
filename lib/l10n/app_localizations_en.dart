@@ -3660,16 +3660,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String farmsReadyThisWeek(int count) {
-    return '$count farms are ready to harvest this week';
-  }
-
-  @override
-  String namesAndMore(String names, int count) {
-    return '$names and $count more';
-  }
-
-  @override
   String get recordingPaused => 'Paused';
 
   @override

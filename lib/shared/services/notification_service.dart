@@ -25,7 +25,6 @@ class NotificationService {
   static const _channelId = 'harvest_reminders';
   static const _notificationHour = 9;
   static const _toldKey = 'harvests_told';
-  static const _overdueId = 0x7ffffffd;
 
   Future<void> initialize() async {
     if (_initialized) return;
@@ -132,7 +131,7 @@ class NotificationService {
     );
     // Those already on the screen stay there until they are read.
     await _plugin.cancelAllPendingNotifications();
-    for (final message in plan.messages) {
+    for (final message in plan.due) {
       await _tell(message, now);
     }
     await prefs.setString(_toldKey, jsonEncode(plan.told));
@@ -141,11 +140,11 @@ class NotificationService {
 
   Future<void> _tell(HarvestMessage message, tz.TZDateTime now) async {
     final at = message.at as tz.TZDateTime?;
-    final (:title, :body) = harvestWords(message, at ?? now, AppText.now);
-    final payload = message.farms.first.toPayload();
+    final (:title, :body) = harvestWords(message.farm, at ?? now, AppText.now);
+    final payload = message.farm.toPayload();
     if (at == null) {
       await _plugin.show(
-        id: _overdueId,
+        id: message.id,
         title: title,
         body: body,
         notificationDetails: _details(),
@@ -155,7 +154,7 @@ class NotificationService {
     }
 
     Future<void> schedule(AndroidScheduleMode mode) => _plugin.zonedSchedule(
-          id: at.year * 10000 + at.month * 100 + at.day,
+          id: message.id,
           title: title,
           body: body,
           scheduledDate: at,
@@ -175,24 +174,14 @@ class NotificationService {
     }
   }
 
-  /// One farm by its name, more of them by their number.
+  /// The farm comes first, so that several messages under each other can be
+  /// told apart at a glance.
   @visibleForTesting
   static ({String title, String body}) harvestWords(
-    HarvestMessage message,
+    HarvestReminder farm,
     DateTime shown,
     AppLocalizations text,
   ) {
-    final farms = message.farms;
-    if (farms.length > 1) {
-      final names = farms.take(3).map((f) => f.farmName).join(', ');
-      return (
-        title: text.farmsReadyThisWeek(farms.length),
-        body: farms.length > 3
-            ? text.namesAndMore(names, farms.length - 3)
-            : names,
-      );
-    }
-    final farm = farms.single;
     final harvest = farm.harvestDate;
     // Counted from the day it is shown, not the day it is set.
     final days = DateTime.utc(harvest.year, harvest.month, harvest.day)
@@ -200,9 +189,9 @@ class NotificationService {
         .inDays;
     final crop = farm.crop.trim();
     return (
-      title: text.harvestReminderTitle(days < 0 ? 0 : days),
+      title:
+          '${farm.farmName} · ${text.harvestReminderTitle(days < 0 ? 0 : days)}',
       body: [
-        farm.farmName,
         if (crop.isNotEmpty) crop,
         DateFormat.yMMMd(text.localeName).format(harvest),
       ].join(' · '),

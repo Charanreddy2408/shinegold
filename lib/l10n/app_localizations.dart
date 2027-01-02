@@ -6138,18 +6138,6 @@ abstract class AppLocalizations {
   /// **'+{count} this week'**
   String newThisWeek(int count);
 
-  /// No description provided for @farmsReadyThisWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} farms are ready to harvest this week'**
-  String farmsReadyThisWeek(int count);
-
-  /// No description provided for @namesAndMore.
-  ///
-  /// In en, this message translates to:
-  /// **'{names} and {count} more'**
-  String namesAndMore(String names, int count);
-
   /// No description provided for @recordingPaused.
   ///
   /// In en, this message translates to:

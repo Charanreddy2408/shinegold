@@ -1,13 +1,26 @@
 import '../../data/models/harvest_reminder.dart';
 
-/// One message about the farms that come up at the same moment.
+/// One message about the harvest of one farm. Farms never share a message: a
+/// farm that is only one name in a list is soon forgotten.
 class HarvestMessage {
-  const HarvestMessage({required this.at, required this.farms});
+  const HarvestMessage({required this.at, required this.farm});
 
   /// Null to say it now: the day of the reminder was over before the phone knew
   /// of the harvest.
   final DateTime? at;
-  final List<HarvestReminder> farms;
+  final HarvestReminder farm;
+
+  /// The phone keeps one message for each number. The same harvest always has
+  /// the same one, so a message takes its own place and never that of another.
+  int get id {
+    var hash = 0x811c9dc5;
+    for (final unit in HarvestPlan.keyOf(farm).codeUnits) {
+      hash = ((hash ^ unit) * 0x01000193) & 0xffffffff;
+    }
+    // Android takes 31 bits. The highest numbers are for messages that are not
+    // about a farm.
+    return hash & 0x3fffffff;
+  }
 }
 
 /// What to tell about the coming harvests, and what has been told.
@@ -32,10 +45,12 @@ class HarvestPlan {
     required DateTime Function(DateTime day) morningOf,
   }) {
     final next = <String, int>{};
-    final groups = <DateTime?, List<HarvestReminder>>{};
+    final messages = <HarvestMessage>[];
     var added = 0;
     final today = DateTime.utc(now.year, now.month, now.day);
-    for (final reminder in reminders) {
+    final soonest = [...reminders]
+      ..sort((a, b) => a.harvestDate.compareTo(b.harvestDate));
+    for (final reminder in soonest) {
       final day = reminder.harvestDate;
       if (reminder.farmId.isEmpty ||
           DateTime.utc(day.year, day.month, day.day).isBefore(today)) {
@@ -52,23 +67,28 @@ class HarvestPlan {
       final morning = morningOf(reminder.remindOn);
       final at = morning.isAfter(now) ? morning : null;
       next[key] = (at ?? now).millisecondsSinceEpoch;
-      (groups[at] ??= []).add(reminder);
+      messages.add(HarvestMessage(at: at, farm: reminder));
     }
-    return HarvestPlan(
-      messages: [
-        for (final MapEntry(key: at, value: farms) in groups.entries)
-          HarvestMessage(at: at, farms: farms),
-      ],
-      told: next,
-      added: added,
-    );
+    return HarvestPlan(messages: messages, told: next, added: added);
   }
 
+  /// One for each farm, the soonest harvest first.
   final List<HarvestMessage> messages;
   final Map<String, int> told;
 
   /// Harvests heard of for the first time.
   final int added;
+
+  /// An iPhone holds 64 waiting messages and drops the rest. Those further away
+  /// are set when the app is opened again.
+  static const mostWaiting = 60;
+
+  /// What to hand to the phone now.
+  List<HarvestMessage> get due => [
+        for (final message in messages)
+          if (message.at == null) message,
+        ...messages.where((message) => message.at != null).take(mostWaiting),
+      ];
 
   static String keyOf(HarvestReminder reminder) {
     final day = reminder.harvestDate;
