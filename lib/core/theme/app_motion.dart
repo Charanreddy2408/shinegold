@@ -70,6 +70,10 @@ abstract final class AppSprings {
   static const layout =
       SpringDescription(mass: 0.6, stiffness: 360, damping: 32);
 
+  /// The navigation growing into a card: most of the way at once, and then a
+  /// soft landing.
+  static const unfold = SpringDescription(mass: 1, stiffness: 300, damping: 34);
+
   /// A card or a sheet with weight. Never swings past its place.
   static const panel =
       SpringDescription(mass: 0.5, stiffness: 420, damping: 40);

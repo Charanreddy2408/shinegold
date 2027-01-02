@@ -7,7 +7,9 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
+import '../motion/springy.dart';
 import '../utils/l10n_ext.dart';
+import 'floating_bar.dart';
 import 'glide.dart';
 import 'key_hint.dart';
 import 'plus_menu.dart';
@@ -15,8 +17,9 @@ import 'plus_menu.dart';
 /// The one main navigation: a bar at the bottom of a phone, a rail at the side
 /// of a wide screen.
 ///
-/// With [plus] the bar floats over the page, and a gold plus in its middle
-/// starts something new. Pages in the tabs end with a [BarSpace].
+/// With [plus] the bar floats over the page as a white pill with a gold plus
+/// beside it, and grows into a card with everything that is not a tab
+/// ([FloatingBar]). Pages in the tabs end with a [BarSpace].
 ///
 /// [onSearch] opens the universal search. It gets a button in every tab header on
 /// a phone, a place on the rail on a wide screen, and Ctrl+K, Cmd+K or /. The
@@ -62,8 +65,8 @@ class ShineShell extends StatefulWidget {
   /// Thin line across the top while something syncs.
   final Widget? busy;
 
-  /// What the plus can start, asked for each time it opens.
-  final List<PlusAction> Function()? plus;
+  /// What is behind the plus, asked for each time it opens.
+  final PlusMenu Function()? plus;
 
   /// Starts with the given words, which may be none. Left out where there is
   /// little enough to see at a glance.
@@ -73,31 +76,84 @@ class ShineShell extends StatefulWidget {
   State<ShineShell> createState() => _ShineShellState();
 }
 
-class _ShineShellState extends State<ShineShell> {
+class _ShineShellState extends State<ShineShell>
+    with SingleTickerProviderStateMixin {
   bool _searching = false;
-  final _plus = GlobalKey();
 
-  void _openPlus() {
-    final wide = MediaQuery.sizeOf(context).width >= ShineShell.railBreakpoint;
-    unawaited(
-      showPlusMenu(
-        context,
-        plus: _plus,
-        actions: widget.plus!(),
-        beside: wide,
-      ),
-    );
+  /// How far the card of the plus is open, from 0 to 1.
+  late final AnimationController _card;
+
+  /// Where the card is going.
+  bool _open = false;
+
+  /// What is in the card, as long as any of it can be seen.
+  PlusMenu? _menu;
+
+  bool get _still => AppMotion.reduced(context);
+
+  void _unfold(bool open, {double? speed}) {
+    if (open && !_open) {
+      unawaited(HapticFeedback.selectionClick());
+      // The keyboard would lie over the card, and a message under it.
+      FocusManager.instance.primaryFocus?.unfocus();
+      ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
+    }
+    if (open) _menu ??= widget.plus!();
+    setState(() => _open = open);
+    final end = open ? 1.0 : 0.0;
+    final going = _still
+        ? _card.animateTo(end, duration: AppMotion.exit)
+        : _card.animateWith(
+            springTo(
+              open ? AppSprings.unfold : AppSprings.layout,
+              _card,
+              end,
+              velocity: speed,
+            ),
+          );
+    going.whenCompleteOrCancel(() {
+      if (mounted && !_open && _card.value == 0 && _menu != null) {
+        setState(() => _menu = null);
+      }
+    });
+  }
+
+  void _pull(double by) {
+    if (_menu == null) {
+      if (by <= 0) return;
+      setState(() => _menu = widget.plus!());
+    }
+    _card.value += by;
+  }
+
+  void _letGo(double speed) {
+    if (_menu == null) return;
+    // A flick is enough. Otherwise it goes to where it is nearer.
+    _unfold(speed.abs() > 0.8 ? speed > 0 : _card.value > 0.5, speed: speed);
+  }
+
+  /// The card closes while what was chosen opens.
+  void _choose(VoidCallback run) {
+    _unfold(false);
+    run();
+  }
+
+  void _onTab(int index) {
+    if (_open) _unfold(false);
+    widget.onTap(index);
   }
 
   @override
   void initState() {
     super.initState();
+    _card = AnimationController(vsync: this);
     HardwareKeyboard.instance.addHandler(_onKey);
   }
 
   @override
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_onKey);
+    _card.dispose();
     super.dispose();
   }
 
@@ -108,24 +164,30 @@ class _ShineShellState extends State<ShineShell> {
       if (here) _search();
       return true;
     }
-    if (!here || event is! KeyDownEvent || !isPlainKey()) return false;
+    if (!here || event is! KeyDownEvent) return false;
+    if (_open && event.logicalKey == LogicalKeyboardKey.escape) {
+      _unfold(false);
+      return true;
+    }
+    if (!isPlainKey()) return false;
     if (event.character == '/' && widget.onSearch != null) {
       _search();
       return true;
     }
     if (event.character == '+' && widget.plus != null) {
-      _openPlus();
+      _unfold(!_open);
       return true;
     }
     final number = int.tryParse(event.character ?? '') ?? 0;
     if (number < 1 || number > widget.items.length) return false;
-    widget.onTap(number - 1);
+    _onTab(number - 1);
     return true;
   }
 
   Future<void> _search([String words = '']) async {
     final search = widget.onSearch;
     if (_searching || search == null) return;
+    if (_open) _unfold(false);
     _searching = true;
     try {
       await search(words);
@@ -136,9 +198,10 @@ class _ShineShellState extends State<ShineShell> {
 
   @override
   Widget build(BuildContext context) {
-    final ShineShell(:currentIndex, :onTap, :items, :tabs, :busy) = widget;
+    final ShineShell(:currentIndex, :items, :tabs, :busy) = widget;
     final wide = MediaQuery.sizeOf(context).width >= ShineShell.railBreakpoint;
-    final content = Stack(
+    final hasPlus = widget.plus != null;
+    final Widget content = Stack(
       children: [
         Positioned.fill(
           child: _SearchScope(
@@ -156,107 +219,231 @@ class _ShineShellState extends State<ShineShell> {
           ),
       ],
     );
-    final hasPlus = widget.plus != null;
-    Widget buttons(Axis axis) => Glide(
-          count: items.length,
-          index: currentIndex,
-          radius: AppSpacing.radiusLg,
-          // The plus is the one gold thing, where there is one.
-          look: hasPlus ? PillLook.soft : PillLook.gold,
-          builder: (context, keys) => Flex(
-            direction: axis,
-            children: [
-              for (final (i, item) in items.indexed) ...[
-                if (hasPlus &&
-                    axis == Axis.horizontal &&
-                    i == items.length ~/ 2)
-                  const SizedBox(width: PlusButton.size + AppSpacing.sm),
-                _sized(
-                  axis,
-                  _NavButton(
-                    item: item,
-                    hint: axis == Axis.vertical ? '${i + 1}' : null,
-                    pillKey: keys[i],
-                    selected: i == currentIndex,
-                    onLeaf: hasPlus,
-                    onTap: () => onTap(i),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        );
 
-    final page = Scaffold(
-      backgroundColor: AppColors.canvas,
-      extendBody: hasPlus && !wide,
-      body: !wide
-          ? content
-          : Row(
-              children: [
-                DecoratedBox(
-                  decoration: const BoxDecoration(
-                    color: AppColors.surfaceCard,
-                    border: BorderDirectional(
-                      end: BorderSide(color: AppColors.hairline),
-                    ),
-                  ),
-                  child: SafeArea(
-                    right: false,
-                    child: SizedBox(
-                      width: 104,
-                      child: Column(
-                        children: [
-                          const SizedBox(height: AppSpacing.lg),
-                          if (hasPlus) ...[
-                            PlusButton(key: _plus, onPressed: _openPlus),
-                            const SizedBox(height: AppSpacing.lg),
-                          ],
-                          if (widget.onSearch != null) ...[
-                            _RailSearch(onTap: _search),
-                            const SizedBox(height: AppSpacing.sm),
-                          ],
-                          buttons(Axis.vertical),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                Expanded(child: content),
-              ],
-            ),
-      bottomNavigationBar: wide
-          ? null
-          : hasPlus
-              ? _FloatingBar(
-                  tabs: buttons(Axis.horizontal),
-                  plus: PlusButton(key: _plus, onPressed: _openPlus),
-                )
-              : DecoratedBox(
-                  decoration: const BoxDecoration(
-                    color: AppColors.surfaceCard,
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(AppSpacing.radiusXl),
-                    ),
-                    boxShadow: AppColors.barShadow,
-                  ),
-                  child: SafeArea(
-                    top: false,
-                    child: SizedBox(
-                      height: AppSpacing.navBarHeight,
-                      child: buttons(Axis.horizontal),
-                    ),
-                  ),
-                ),
-    );
+    final page = wide
+        ? _wide(content)
+        : hasPlus
+            ? _floating(content)
+            : _standing(content);
     return PopScope(
-      canPop: currentIndex == 0,
+      canPop: currentIndex == 0 && !_open,
       onPopInvokedWithResult: (left, _) {
-        if (!left) widget.onBackHome();
+        if (left) return;
+        _open ? _unfold(false) : widget.onBackHome();
       },
       child: page,
     );
   }
+
+  /// The tabs with their names, in a rail or in the bar of a phone.
+  Widget _named(Axis axis) => Glide(
+        count: widget.items.length,
+        index: widget.currentIndex,
+        radius: AppSpacing.radiusLg,
+        // The plus is the one gold thing, where there is one.
+        look: widget.plus == null ? PillLook.gold : PillLook.soft,
+        builder: (context, keys) => Flex(
+          direction: axis,
+          children: [
+            for (final (i, item) in widget.items.indexed)
+              _sized(
+                axis,
+                _NavButton(
+                  item: item,
+                  hint: axis == Axis.vertical ? '${i + 1}' : null,
+                  pillKey: keys[i],
+                  selected: i == widget.currentIndex,
+                  onLeaf: widget.plus != null,
+                  onTap: () => _onTab(i),
+                ),
+              ),
+          ],
+        ),
+      );
+
+  /// While the card is open nothing on the page moves, listens or is read out.
+  /// Standing still it also costs nothing to keep out of focus.
+  Widget _behind(Widget content) => TickerMode(
+        enabled: !_open,
+        child: ExcludeFocus(
+          excluding: _open,
+          child: RepaintBoundary(child: content),
+        ),
+      );
+
+  Widget _asMenu(Widget card) => BlockSemantics(
+        blocking: _open,
+        child: Semantics(
+          scopesRoute: _open,
+          namesRoute: _open,
+          explicitChildNodes: true,
+          label: _open ? context.l10n.menu : null,
+          onDismiss: _open ? () => _unfold(false) : null,
+          child: RepaintBoundary(child: card),
+        ),
+      );
+
+  PlusButton _plusButton() => PlusButton(
+        open: _open,
+        turn: _still ? AlwaysStoppedAnimation(_open ? 1 : 0) : _card,
+        onPressed: () => _unfold(!_open),
+      );
+
+  Widget _floating(Widget content) {
+    final Animation<double> open =
+        _still ? AlwaysStoppedAnimation(_open ? 1.0 : 0.0) : _card;
+    return Stack(
+      children: [
+        _behind(
+          Scaffold(
+            backgroundColor: AppColors.canvas,
+            extendBody: true,
+            body: content,
+            // Only holds the place, for the end of the pages and for messages.
+            bottomNavigationBar: IgnorePointer(
+              child: SizedBox(
+                height: FloatingBar.foot(context) + FloatingBar.height + _clear,
+              ),
+            ),
+          ),
+        ),
+        const Positioned(left: 0, right: 0, bottom: 0, child: BarMist()),
+        if (_menu != null)
+          Positioned.fill(
+            key: const ValueKey('scrim'),
+            child: PlusScrim(open: _card, onTap: () => _unfold(false)),
+          ),
+        Positioned.fill(
+          key: const ValueKey('bar'),
+          child: _asMenu(
+            FloatingBar(
+              open: open,
+              onPull: _pull,
+              onLetGo: _letGo,
+              menu: switch (_menu) {
+                null => null,
+                final menu => PlusMenuList(
+                    menu: menu,
+                    shown: _card,
+                    onChosen: _choose,
+                  ),
+              },
+              tabs: Glide(
+                count: widget.items.length,
+                index: widget.currentIndex,
+                look: PillLook.soft,
+                builder: (context, keys) => Row(
+                  children: [
+                    for (final (i, item) in widget.items.indexed)
+                      Expanded(
+                        child: _PillTab(
+                          key: keys[i],
+                          item: item,
+                          selected: i == widget.currentIndex,
+                          open: open,
+                          onTap: () => _onTab(i),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              plus: _plusButton(),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Between the end of a page and the floating bar.
+  static const double _clear = AppSpacing.lg;
+
+  Widget _standing(Widget content) => Scaffold(
+        backgroundColor: AppColors.canvas,
+        body: content,
+        bottomNavigationBar: DecoratedBox(
+          decoration: const BoxDecoration(
+            color: AppColors.surfaceCard,
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(AppSpacing.radiusXl),
+            ),
+            boxShadow: AppColors.barShadow,
+          ),
+          child: SafeArea(
+            top: false,
+            child: SizedBox(
+              height: AppSpacing.navBarHeight,
+              child: _named(Axis.horizontal),
+            ),
+          ),
+        ),
+      );
+
+  Widget _wide(Widget content) => Scaffold(
+        backgroundColor: AppColors.canvas,
+        body: Row(
+          children: [
+            DecoratedBox(
+              decoration: const BoxDecoration(
+                color: AppColors.surfaceCard,
+                border: BorderDirectional(
+                  end: BorderSide(color: AppColors.hairline),
+                ),
+              ),
+              child: SafeArea(
+                right: false,
+                child: SizedBox(
+                  width: 104,
+                  child: Column(
+                    children: [
+                      const SizedBox(height: AppSpacing.lg),
+                      if (widget.plus != null) ...[
+                        _plusButton(),
+                        const SizedBox(height: AppSpacing.lg),
+                      ],
+                      if (widget.onSearch != null) ...[
+                        _RailSearch(onTap: _search),
+                        const SizedBox(height: AppSpacing.sm),
+                      ],
+                      _named(Axis.vertical),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: widget.plus == null
+                  ? content
+                  : Stack(
+                      children: [
+                        _behind(content),
+                        if (_menu case final menu?) ...[
+                          Positioned.fill(
+                            child: PlusScrim(
+                              open: _card,
+                              onTap: () => _unfold(false),
+                            ),
+                          ),
+                          Positioned.fill(
+                            child: _asMenu(
+                              _SideCard(
+                                open: _card,
+                                child: PlusMenuList(
+                                  menu: menu,
+                                  shown: _card,
+                                  fromBottom: false,
+                                  onChosen: _choose,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+            ),
+          ],
+        ),
+      );
 
   static Widget _sized(Axis axis, Widget button) => axis == Axis.horizontal
       ? Expanded(child: button)
@@ -266,90 +453,47 @@ class _ShineShellState extends State<ShineShell> {
           child: button);
 }
 
-/// A white capsule over the page, with the plus standing a little out of it.
-/// What is beside and under the capsule still belongs to the page.
-class _FloatingBar extends StatelessWidget {
-  const _FloatingBar({required this.tabs, required this.plus});
+/// The card of the plus on a wide screen. It comes out of the plus in the rail.
+class _SideCard extends StatelessWidget {
+  const _SideCard({required this.open, required this.child});
 
-  /// How far the plus stands out at the top.
-  static const double _out = AppSpacing.lg;
-
-  final Widget tabs;
-  final Widget plus;
+  final Animation<double> open;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final edge = MediaQuery.viewPaddingOf(context).bottom;
-    final small = MediaQuery.sizeOf(context).width < 360;
-    final bar = Padding(
-      padding: EdgeInsets.fromLTRB(
-        small ? AppSpacing.sm : AppSpacing.lg,
-        0,
-        small ? AppSpacing.sm : AppSpacing.lg,
-        // Clear of the phone's own bar, and never on the edge of the screen.
-        edge > 0 ? edge + AppSpacing.xs : AppSpacing.lg,
+    final card = Container(
+      constraints: const BoxConstraints(maxWidth: 376),
+      decoration: const BoxDecoration(
+        color: AppColors.surfaceCard,
+        borderRadius: BorderRadius.all(Radius.circular(AppSpacing.radiusXl)),
+        boxShadow: AppColors.floatShadow,
       ),
-      child: Center(
-        heightFactor: 1,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
-          child: SizedBox(
-            width: double.infinity,
-            height: AppSpacing.navBarHeight + _out,
-            child: Stack(
-              alignment: Alignment.topCenter,
-              children: [
-                Positioned.fill(
-                  top: _out,
-                  child: DecoratedBox(
-                    decoration: const ShapeDecoration(
-                      color: AppColors.surfaceCard,
-                      shape: StadiumBorder(),
-                      shadows: AppColors.floatShadow,
-                    ),
-                    child: ClipPath(
-                      clipper: const ShapeBorderClipper(shape: StadiumBorder()),
-                      child: Padding(
-                        // The first and the last clear of the round ends.
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.sm,
-                        ),
-                        child: tabs,
-                      ),
-                    ),
-                  ),
-                ),
-                plus,
-              ],
-            ),
-          ),
-        ),
+      child: Material(
+        type: MaterialType.transparency,
+        clipBehavior: Clip.antiAlias,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+        child: child,
       ),
     );
-    return Stack(
-      children: [
-        // The page fades out on its way under the bar, and can still be tapped
-        // beside it.
-        const Positioned.fill(
-          child: IgnorePointer(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    AppColors.canvasClear,
-                    AppColors.canvas,
-                    AppColors.canvas,
-                  ],
-                  stops: [0, 0.75, 1],
-                ),
-              ),
-            ),
+    return SafeArea(
+      left: false,
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Align(
+          alignment: Alignment.topLeft,
+          child: FadeTransition(
+            opacity: open,
+            child: AppMotion.reduced(context)
+                ? card
+                : ScaleTransition(
+                    scale: open.drive(Tween(begin: 0.96, end: 1)),
+                    alignment: Alignment.topLeft,
+                    child: card,
+                  ),
           ),
         ),
-        bar,
-      ],
+      ),
     );
   }
 }
@@ -406,6 +550,93 @@ class _RailSearch extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.xs),
               KeyHint([commandKeyName, 'K']),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A tab in the floating pill: an icon, and its name while the card is open.
+class _PillTab extends StatelessWidget {
+  const _PillTab({
+    super.key,
+    required this.item,
+    required this.selected,
+    required this.open,
+    required this.onTap,
+  });
+
+  /// Room for the name, also for the taller letters of Telugu and Kannada.
+  static const double _name = 20;
+
+  final ShineNavItem item;
+  final bool selected;
+  final Animation<double> open;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = selected ? AppColors.leaf : AppColors.textSecondary;
+    return Tooltip(
+      message: item.label,
+      preferBelow: false,
+      excludeFromSemantics: true,
+      child: Semantics(
+        selected: selected,
+        button: true,
+        label: item.label,
+        excludeSemantics: true,
+        onTap: onTap,
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          splashColor: AppColors.lime.withValues(alpha: 0.16),
+          highlightColor: AppColors.lime.withValues(alpha: 0.08),
+          onTap: onTap,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AnimatedBuilder(
+                animation: open,
+                // In the middle of the pill until the name needs the room.
+                builder: (_, child) => Transform.translate(
+                  offset: Offset(
+                    0,
+                    _name / 2 * (1 - Curves.easeInOut.transform(open.value)),
+                  ),
+                  child: child,
+                ),
+                child: Icon(
+                  selected ? item.activeIcon : item.icon,
+                  color: color,
+                  size: 24,
+                ),
+              ),
+              SizedBox(
+                height: _name,
+                child: FadeTransition(
+                  opacity: open.drive(
+                    CurveTween(curve: const Interval(0.5, 1)),
+                  ),
+                  child: Padding(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        item.label,
+                        maxLines: 1,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                              color: color,
+                              fontWeight:
+                                  selected ? FontWeight.w700 : FontWeight.w500,
+                            ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
         ),

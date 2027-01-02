@@ -28,9 +28,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get changeLanguage => 'ಭಾಷೆ ಬದಲಾಯಿಸಿ';
 
   @override
-  String get changeLanguageSubtitle => 'ಇಂಗ್ಲಿಷ್, ತೆಲುಗು ಅಥವಾ ಕನ್ನಡ';
-
-  @override
   String get english => 'English';
 
   @override
@@ -92,9 +89,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get logout => 'ಲಾಗ್ ಔಟ್ ಮಾಡಿ';
-
-  @override
-  String get logoutSubtitle => 'ಶೈನ್ ಗೋಲ್ಡ್‌ನಿಂದ ಸೈನ್ ಔಟ್';
 
   @override
   String get profile => 'ಪ್ರೊಫೈಲ್';
@@ -170,16 +164,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get farmers => 'ರೈತರು';
 
   @override
-  String get farmersSubtitle => 'ಶೈನ್ ಗೋಲ್ಡ್‌ನಲ್ಲಿ ಫಾರ್ಮ್ ಇರುವ ಎಲ್ಲರೂ';
-
-  @override
   String get passwordResets => 'ಹೊಸ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು';
 
   @override
   String get passwordResetsSubtitle => 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆತ ಎಕ್ಸಿಕ್ಯೂಟಿವ್‌ಗಳು';
-
-  @override
-  String get profileSubtitle => 'ನಿಮ್ಮ ಅಡ್ಮಿನ್ ಖಾತೆ ವಿವರಗಳು';
 
   @override
   String get fieldExecutive => 'ಫೀಲ್ಡ್ ಎಕ್ಸಿಕ್ಯೂಟಿವ್';
@@ -568,9 +556,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get passwordTooShort => 'ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳನ್ನು ಬಳಸಿ';
-
-  @override
-  String get nearbyFarmsWithinKm => 'ಪ್ರಯಾಣದಲ್ಲಿ 25 ಕಿ.ಮೀ ಒಳಗಿನ ಫಾರ್ಮ್‌ಗಳು';
 
   @override
   String get contactDetails => 'ನಿಮ್ಮ ವಿವರಗಳು';
@@ -3761,32 +3746,32 @@ class AppLocalizationsKn extends AppLocalizations {
   String get you => 'ನೀವು';
 
   @override
-  String get leadsOfTeamLine => 'ನಿಮ್ಮ ತಂಡ ಮಾತನಾಡಿದ ರೈತರು';
-
-  @override
   String get leadsNotOn => 'ಅಡ್ಮಿನ್‌ಗಳಿಗೆ ಲೀಡ್‌ಗಳು ಇನ್ನೂ ಆನ್ ಆಗಿಲ್ಲ';
 
   @override
   String get addSomething => 'ಸೇರಿಸಿ';
 
   @override
-  String get plusFarmLine => 'ಮಾಲೀಕರು, ಜಮೀನು, ನಕ್ಷೆಯಲ್ಲಿ ಸ್ಥಳ';
+  String get menu => 'ಮೆನು';
 
   @override
-  String get plusExecutiveLine => 'ಹೆಸರು, ID, ಮೊದಲ ಪಾಸ್‌ವರ್ಡ್';
+  String get openSomething => 'ತೆರೆಯಿರಿ';
 
   @override
-  String get plusLeadLine => 'ನೀವು ಮಾತನಾಡಿದ ರೈತರು';
+  String get plusFarm => 'ಫಾರ್ಮ್';
 
   @override
-  String get plusOrderLine => 'ರೈತರಿಗೆ ಉತ್ಪನ್ನಗಳನ್ನು ಮಾರಿ';
+  String get plusExecutive => 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್';
 
   @override
-  String get plusPickupLine => 'ದಿನ, ಕ್ರೇಟ್‌ಗಳು, ಟ್ರಕ್';
+  String get plusLead => 'ಲೀಡ್';
 
   @override
-  String get plusVisitLine => 'ಜಮೀನನ್ನು ಆರಿಸಿ';
+  String get plusOrder => 'ಆರ್ಡರ್';
 
   @override
-  String get yourAccount => 'ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಇನ್ನಷ್ಟು';
+  String get plusPickup => 'ಸಂಗ್ರಹ';
+
+  @override
+  String get plusVisit => 'ಭೇಟಿ';
 }

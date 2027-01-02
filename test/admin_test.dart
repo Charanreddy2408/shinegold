@@ -28,7 +28,8 @@ import 'package:shine_gold/features/super_admin/executives/admin_executive_profi
 import 'package:shine_gold/features/super_admin/farmers/farmers_screen.dart';
 import 'package:shine_gold/features/super_admin/farms/farms_by_state_screen.dart';
 import 'package:shine_gold/features/super_admin/harvests/harvests_screen.dart';
-import 'package:shine_gold/features/super_admin/more/account_sheet.dart';
+import 'package:shine_gold/features/super_admin/profile/account_button.dart';
+import 'package:shine_gold/features/super_admin/profile/admin_profile_screen.dart';
 import 'package:shine_gold/features/super_admin/nearby/nearby_card.dart';
 import 'package:shine_gold/features/super_admin/password_reset/admin_password_reset_screen.dart';
 import 'package:shine_gold/features/super_admin/shell/admin_shell.dart';
@@ -972,30 +973,54 @@ void main() {
       await settle();
       await tester.tap(find.byType(PlusButton));
       await settle();
-      for (final title in [
-        l10n.createFarm,
-        l10n.addExecutive,
-        l10n.recordInteractionButton,
-        l10n.newOrder,
-        l10n.planPickup,
+      final card = find.byType(PlusMenuList);
+      for (final word in [
+        l10n.plusFarm,
+        l10n.plusExecutive,
+        l10n.plusLead,
+        l10n.plusOrder,
+        l10n.plusPickup,
+        l10n.nearbyFarms,
+        l10n.farmers,
+        l10n.interactions,
+        l10n.storeTitle,
+        l10n.procurement,
+        l10n.passwordResets,
       ]) {
-        expect(find.text(title), findsOneWidget);
+        expect(
+          find.descendant(of: card, matching: find.text(word)),
+          findsOneWidget,
+        );
       }
       await tester.binding.handlePopRoute();
       await settle();
-      expect(find.text(l10n.planPickup), findsNothing);
+      expect(card, findsNothing);
 
       await tester.tap(find.byType(AccountButton));
       await settle();
-      expect(find.text(l10n.leadsOfTeamLine), findsOneWidget);
+      // Straight to the profile, with the way out on it.
+      expect(find.byType(AdminProfileScreen), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text(l10n.logout),
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(AdminProfileScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await settle();
+      await tester.tap(find.text(l10n.logout));
+      await settle();
+      expect(find.text(l10n.logoutQuestion), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 5));
     });
   }
 
-  testWidgets('a list that finds nothing offers the whole app',
-      (tester) async {
+  testWidgets('a list that finds nothing offers the whole app', (tester) async {
     farms = [
       _farm('1', name: 'Hilltop', farmer: 'Srinivas', mobile: '9911223344'),
     ];

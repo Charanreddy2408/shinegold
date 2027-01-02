@@ -323,25 +323,36 @@ void main() {
   ]) {
     testWidgets('navigation fits: $name', (tester) async {
       final started = <int>[];
+      final tabs = <int>[];
       await _pump(
         tester,
         ShineShell(
           onSearch: (_) async {},
           onBackHome: () {},
           currentIndex: 0,
-          onTap: (_) {},
+          onTap: tabs.add,
           tabs: const [Text('page')],
           plus: !plus
               ? null
-              : () => [
-                    for (var i = 0; i < 5; i++)
-                      PlusAction(
-                        icon: Icons.storefront_rounded,
-                        title: 'కొత్త ఆర్డర్ $i',
-                        line: 'రైతుకు ఉత్పత్తులు అమ్మండి',
-                        run: () => started.add(i),
-                      ),
-                  ],
+              : () => PlusMenu(
+                    add: [
+                      for (var i = 0; i < 5; i++)
+                        PlusAction(
+                          icon: Icons.storefront_rounded,
+                          word: 'ఎగ్జిక్యూటివ్ $i',
+                          title: 'కొత్త ఆర్డర్ $i',
+                          run: () => started.add(i),
+                        ),
+                    ],
+                    open: [
+                      for (var i = 5; i < 11; i++)
+                        PlusPlace(
+                          icon: Icons.agriculture_rounded,
+                          title: 'ఆర్డర్‌లు, చెల్లింపులు $i',
+                          run: () => started.add(i),
+                        ),
+                    ],
+                  ),
           items: [
             for (final label in [
               'డాష్‌బోర్డ్',
@@ -369,11 +380,15 @@ void main() {
       }
       if (!plus) return;
 
-      // Back closes the bubble and starts nothing.
+      // Back closes the card and starts nothing.
       await tester.tap(find.byType(PlusButton));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      final first = find.text('కొత్త ఆర్డర్ 0');
+      final first = find.text('ఎగ్జిక్యూటివ్ 0');
+      for (final element in find.byType(InkResponse).evaluate()) {
+        expect(element.size!.width, greaterThanOrEqualTo(48));
+        expect(element.size!.height, greaterThanOrEqualTo(48));
+      }
       expect(first.hitTestable(), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
@@ -382,7 +397,7 @@ void main() {
       final at = tester.getRect(find.byType(PlusButton));
       await tester.tap(find.byType(PlusButton));
       await tester.pumpAndSettle();
-      expect(tester.getRect(find.byType(PlusButton).last), at);
+      expect(tester.getRect(find.byType(PlusButton)), at);
       await tester.tapAt(at.center);
       await tester.pumpAndSettle();
       expect(first, findsNothing);
@@ -394,6 +409,51 @@ void main() {
       await tester.pumpAndSettle();
       expect(started, [0]);
       expect(first, findsNothing);
+
+      // A page further down, and a tap beside the card.
+      await tester.tap(find.byType(PlusButton));
+      await tester.pumpAndSettle();
+      final last = find.text('ఆర్డర్‌లు, చెల్లింపులు 10');
+      await tester.ensureVisible(last);
+      await tester.pumpAndSettle();
+      await tester.tap(last);
+      await tester.pumpAndSettle();
+      expect(started, [0, 10]);
+      await tester.tap(find.byType(PlusButton));
+      await tester.pumpAndSettle();
+      await tester.tapAt(Offset(size.width - 2, 2));
+      await tester.pumpAndSettle();
+      expect(first, findsNothing);
+      expect(started, [0, 10]);
+
+      // Caught half way it turns round, and a tab closes it.
+      await tester.tap(find.byType(PlusButton));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      await tester.tap(find.byType(PlusButton));
+      await tester.pumpAndSettle();
+      expect(first, findsNothing);
+      await tester.tap(find.byType(PlusButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.home_outlined).first);
+      await tester.pumpAndSettle();
+      expect(tabs, [1]);
+      expect(first, findsNothing);
+
+      if (size.width > 840) return;
+      // Up with the finger, and down again with a flick.
+      await tester.timedDragFrom(
+        at.center,
+        const Offset(0, -400),
+        const Duration(milliseconds: 400),
+      );
+      await tester.pumpAndSettle();
+      expect(first, findsOneWidget);
+      await tester.flingFrom(at.center, const Offset(0, 60), 1200);
+      await tester.pumpAndSettle();
+      expect(first, findsNothing);
+      // The page is free again beside the bar.
+      expect(find.text('page').hitTestable(), findsOneWidget);
     });
   }
 

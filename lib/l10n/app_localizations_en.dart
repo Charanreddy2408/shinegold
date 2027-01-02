@@ -28,9 +28,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changeLanguage => 'Change language';
 
   @override
-  String get changeLanguageSubtitle => 'English, Telugu, or Kannada';
-
-  @override
   String get english => 'English';
 
   @override
@@ -92,9 +89,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logout => 'Log out';
-
-  @override
-  String get logoutSubtitle => 'Sign out of Shine Gold';
 
   @override
   String get profile => 'Profile';
@@ -171,16 +165,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get farmers => 'Farmers';
 
   @override
-  String get farmersSubtitle => 'Everyone whose farm is with Shine Gold';
-
-  @override
   String get passwordResets => 'New passwords';
 
   @override
   String get passwordResetsSubtitle => 'Executives who forgot their password';
-
-  @override
-  String get profileSubtitle => 'Your admin account details';
 
   @override
   String get fieldExecutive => 'Field executive';
@@ -567,9 +555,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwordTooShort => 'Use at least 6 characters';
-
-  @override
-  String get nearbyFarmsWithinKm => 'Farms within 25 km while travelling';
 
   @override
   String get contactDetails => 'Your details';
@@ -3768,32 +3753,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get you => 'You';
 
   @override
-  String get leadsOfTeamLine => 'Farmers your team has spoken to';
-
-  @override
   String get leadsNotOn => 'Leads for admins are not switched on yet';
 
   @override
   String get addSomething => 'Add';
 
   @override
-  String get plusFarmLine => 'Owner, land and place on the map';
+  String get menu => 'Menu';
 
   @override
-  String get plusExecutiveLine => 'Name, ID and first password';
+  String get openSomething => 'Open';
 
   @override
-  String get plusLeadLine => 'A farmer you spoke to';
+  String get plusFarm => 'Farm';
 
   @override
-  String get plusOrderLine => 'Sell products to a farmer';
+  String get plusExecutive => 'Executive';
 
   @override
-  String get plusPickupLine => 'Day, crates and truck';
+  String get plusLead => 'Lead';
 
   @override
-  String get plusVisitLine => 'Choose the farm';
+  String get plusOrder => 'Order';
 
   @override
-  String get yourAccount => 'Your account and more';
+  String get plusPickup => 'Pickup';
+
+  @override
+  String get plusVisit => 'Visit';
 }

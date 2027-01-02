@@ -152,12 +152,15 @@ class _PillPainter extends CustomPainter {
         PillLook.white => AppColors.cardShadow,
         PillLook.leaf || PillLook.soft => const [],
       },
-      shape: AppTheme.shape(
-        radius,
-        side: look == PillLook.leaf
-            ? const BorderSide(color: AppColors.leaf, width: 2)
-            : BorderSide.none,
-      ),
+      shape: look == PillLook.soft
+          // Round like the capsule it lies in.
+          ? const StadiumBorder()
+          : AppTheme.shape(
+              radius,
+              side: look == PillLook.leaf
+                  ? const BorderSide(color: AppColors.leaf, width: 2)
+                  : BorderSide.none,
+            ),
     ).createBoxPainter(() {})
       ..paint(canvas, at.topLeft, ImageConfiguration(size: at.size))
       ..dispose();

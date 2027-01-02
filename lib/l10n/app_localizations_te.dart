@@ -28,9 +28,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get changeLanguage => 'భాష మార్చండి';
 
   @override
-  String get changeLanguageSubtitle => 'ఇంగ్లీష్, తెలుగు లేదా కన్నడ';
-
-  @override
   String get english => 'English';
 
   @override
@@ -92,9 +89,6 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get logout => 'లాగౌట్ చేయండి';
-
-  @override
-  String get logoutSubtitle => 'షైన్ గోల్డ్ నుండి సైన్ అవుట్';
 
   @override
   String get profile => 'ప్రొఫైల్';
@@ -170,16 +164,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get farmers => 'రైతులు';
 
   @override
-  String get farmersSubtitle => 'షైన్ గోల్డ్‌లో ఫారమ్ ఉన్న అందరూ';
-
-  @override
   String get passwordResets => 'కొత్త పాస్‌వర్డ్‌లు';
 
   @override
   String get passwordResetsSubtitle => 'పాస్‌వర్డ్ మర్చిపోయిన ఎగ్జిక్యూటివ్‌లు';
-
-  @override
-  String get profileSubtitle => 'మీ అడ్మిన్ ఖాతా వివరాలు';
 
   @override
   String get fieldExecutive => 'ఫీల్డ్ ఎగ్జిక్యూటివ్';
@@ -567,9 +555,6 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get passwordTooShort => 'కనీసం 6 అక్షరాలు వాడండి';
-
-  @override
-  String get nearbyFarmsWithinKm => 'ప్రయాణంలో 25 కి.మీ లోపల ఫారమ్‌లు';
 
   @override
   String get contactDetails => 'మీ వివరాలు';
@@ -3766,32 +3751,32 @@ class AppLocalizationsTe extends AppLocalizations {
   String get you => 'మీరు';
 
   @override
-  String get leadsOfTeamLine => 'మీ టీమ్ మాట్లాడిన రైతులు';
-
-  @override
   String get leadsNotOn => 'అడ్మిన్‌ల కోసం లీడ్‌లు ఇంకా ఆన్ కాలేదు';
 
   @override
   String get addSomething => 'చేర్చండి';
 
   @override
-  String get plusFarmLine => 'యజమాని, భూమి, మ్యాప్‌లో స్థలం';
+  String get menu => 'మెనూ';
 
   @override
-  String get plusExecutiveLine => 'పేరు, ID, మొదటి పాస్‌వర్డ్';
+  String get openSomething => 'తెరవండి';
 
   @override
-  String get plusLeadLine => 'మీరు మాట్లాడిన రైతు';
+  String get plusFarm => 'ఫారమ్';
 
   @override
-  String get plusOrderLine => 'రైతుకు ఉత్పత్తులు అమ్మండి';
+  String get plusExecutive => 'ఎగ్జిక్యూటివ్';
 
   @override
-  String get plusPickupLine => 'రోజు, క్రేట్‌లు, ట్రక్';
+  String get plusLead => 'లీడ్';
 
   @override
-  String get plusVisitLine => 'పొలాన్ని ఎంచుకోండి';
+  String get plusOrder => 'ఆర్డర్';
 
   @override
-  String get yourAccount => 'మీ ఖాతా, ఇంకా మరిన్ని';
+  String get plusPickup => 'సేకరణ';
+
+  @override
+  String get plusVisit => 'సందర్శన';
 }

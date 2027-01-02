@@ -136,12 +136,6 @@ abstract class AppLocalizations {
   /// **'Change language'**
   String get changeLanguage;
 
-  /// No description provided for @changeLanguageSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'English, Telugu, or Kannada'**
-  String get changeLanguageSubtitle;
-
   /// No description provided for @english.
   ///
   /// In en, this message translates to:
@@ -267,12 +261,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log out'**
   String get logout;
-
-  /// No description provided for @logoutSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign out of Shine Gold'**
-  String get logoutSubtitle;
 
   /// No description provided for @profile.
   ///
@@ -418,12 +406,6 @@ abstract class AppLocalizations {
   /// **'Farmers'**
   String get farmers;
 
-  /// No description provided for @farmersSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Everyone whose farm is with Shine Gold'**
-  String get farmersSubtitle;
-
   /// No description provided for @passwordResets.
   ///
   /// In en, this message translates to:
@@ -435,12 +417,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Executives who forgot their password'**
   String get passwordResetsSubtitle;
-
-  /// No description provided for @profileSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your admin account details'**
-  String get profileSubtitle;
 
   /// No description provided for @fieldExecutive.
   ///
@@ -1161,12 +1137,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use at least 6 characters'**
   String get passwordTooShort;
-
-  /// No description provided for @nearbyFarmsWithinKm.
-  ///
-  /// In en, this message translates to:
-  /// **'Farms within 25 km while travelling'**
-  String get nearbyFarmsWithinKm;
 
   /// No description provided for @contactDetails.
   ///
@@ -6294,12 +6264,6 @@ abstract class AppLocalizations {
   /// **'You'**
   String get you;
 
-  /// No description provided for @leadsOfTeamLine.
-  ///
-  /// In en, this message translates to:
-  /// **'Farmers your team has spoken to'**
-  String get leadsOfTeamLine;
-
   /// No description provided for @leadsNotOn.
   ///
   /// In en, this message translates to:
@@ -6312,47 +6276,53 @@ abstract class AppLocalizations {
   /// **'Add'**
   String get addSomething;
 
-  /// No description provided for @plusFarmLine.
+  /// No description provided for @menu.
   ///
   /// In en, this message translates to:
-  /// **'Owner, land and place on the map'**
-  String get plusFarmLine;
+  /// **'Menu'**
+  String get menu;
 
-  /// No description provided for @plusExecutiveLine.
+  /// No description provided for @openSomething.
   ///
   /// In en, this message translates to:
-  /// **'Name, ID and first password'**
-  String get plusExecutiveLine;
+  /// **'Open'**
+  String get openSomething;
 
-  /// No description provided for @plusLeadLine.
+  /// No description provided for @plusFarm.
   ///
   /// In en, this message translates to:
-  /// **'A farmer you spoke to'**
-  String get plusLeadLine;
+  /// **'Farm'**
+  String get plusFarm;
 
-  /// No description provided for @plusOrderLine.
+  /// No description provided for @plusExecutive.
   ///
   /// In en, this message translates to:
-  /// **'Sell products to a farmer'**
-  String get plusOrderLine;
+  /// **'Executive'**
+  String get plusExecutive;
 
-  /// No description provided for @plusPickupLine.
+  /// No description provided for @plusLead.
   ///
   /// In en, this message translates to:
-  /// **'Day, crates and truck'**
-  String get plusPickupLine;
+  /// **'Lead'**
+  String get plusLead;
 
-  /// No description provided for @plusVisitLine.
+  /// No description provided for @plusOrder.
   ///
   /// In en, this message translates to:
-  /// **'Choose the farm'**
-  String get plusVisitLine;
+  /// **'Order'**
+  String get plusOrder;
 
-  /// No description provided for @yourAccount.
+  /// No description provided for @plusPickup.
   ///
   /// In en, this message translates to:
-  /// **'Your account and more'**
-  String get yourAccount;
+  /// **'Pickup'**
+  String get plusPickup;
+
+  /// No description provided for @plusVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit'**
+  String get plusVisit;
 }
 
 class _AppLocalizationsDelegate

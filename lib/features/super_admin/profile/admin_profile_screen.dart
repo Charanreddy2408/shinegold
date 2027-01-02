@@ -18,6 +18,7 @@ import '../../../shared/widgets/shine_toast.dart';
 import '../../account/log_out.dart';
 import '../../account/new_password_fields.dart';
 import '../../status/status_row.dart';
+import 'account_button.dart';
 
 class AdminProfileScreen extends ConsumerWidget {
   const AdminProfileScreen({super.key});
@@ -96,7 +97,7 @@ class AdminProfileScreen extends ConsumerWidget {
         name: user.name,
         role: l10n.superAdminId(user.employeeId),
         leading: const BackButton(),
-        photo: const ProfilePhotoEditor(radius: 48),
+        photo: const OwnPhoto(child: ProfilePhotoEditor(radius: 48)),
         onRefresh: () async {
           try {
             await auth.refreshUser();

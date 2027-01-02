@@ -1,6 +1,3 @@
-import 'dart:async';
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -10,20 +7,44 @@ import '../utils/l10n_ext.dart';
 import 'press_scale.dart';
 import 'stat_tile.dart';
 
+/// Everything behind the plus: what can be added, and the pages that are not a
+/// tab.
+class PlusMenu {
+  const PlusMenu({required this.add, required this.open});
+
+  final List<PlusAction> add;
+  final List<PlusPlace> open;
+}
+
 /// One thing the plus can start.
 class PlusAction {
   const PlusAction({
     required this.icon,
+    required this.word,
     required this.title,
-    required this.line,
+    required this.run,
+  });
+
+  final IconData icon;
+
+  /// One word, under the circle.
+  final String word;
+
+  /// What it does in full, for a screen reader and a long press.
+  final String title;
+  final VoidCallback run;
+}
+
+/// A page that is not a tab.
+class PlusPlace {
+  const PlusPlace({
+    required this.icon,
+    required this.title,
     required this.run,
   });
 
   final IconData icon;
   final String title;
-
-  /// What it asks for, or which one it is about.
-  final String line;
   final VoidCallback run;
 }
 
@@ -43,41 +64,38 @@ class PlusButton extends StatelessWidget {
   final bool open;
 
   @override
-  Widget build(BuildContext context) => TooltipVisibility(
-        // Open, it would cover the bubble.
-        visible: !open,
-        child: Tooltip(
-          message: context.l10n.addSomething,
-          preferBelow: false,
-          excludeFromSemantics: true,
-          child: Semantics(
-            button: true,
-            expanded: open,
-            label: open ? context.l10n.close : context.l10n.addSomething,
-            child: PressScale(
-              builder: (_, states) => DecoratedBox(
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: AppColors.sunGradient,
-                  boxShadow: AppColors.sunShadow,
-                ),
-                child: Material(
-                  type: MaterialType.transparency,
-                  child: InkWell(
-                    customBorder: const CircleBorder(),
-                    statesController: states,
-                    onTap: onPressed,
-                    child: SizedBox.square(
-                      dimension: size,
-                      child: RotationTransition(
-                        // An eighth of a turn makes a cross of a plus.
-                        turns: turn.drive(Tween(begin: 0, end: 0.125)),
-                        child: const Icon(
-                          Icons.add_rounded,
-                          size: 32,
-                          color: AppColors.ink,
-                        ),
-                      ),
+  Widget build(BuildContext context) {
+    final label = open ? context.l10n.close : context.l10n.menu;
+    return Tooltip(
+      message: label,
+      preferBelow: false,
+      excludeFromSemantics: true,
+      child: Semantics(
+        button: true,
+        expanded: open,
+        label: label,
+        child: PressScale(
+          builder: (_, states) => DecoratedBox(
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: AppColors.sunGradient,
+              boxShadow: AppColors.sunShadow,
+            ),
+            child: Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                statesController: states,
+                onTap: onPressed,
+                child: SizedBox.square(
+                  dimension: size,
+                  child: RotationTransition(
+                    // An eighth of a turn makes a cross of a plus.
+                    turns: turn.drive(Tween(begin: 0, end: 0.125)),
+                    child: const Icon(
+                      Icons.add_rounded,
+                      size: 32,
+                      color: AppColors.ink,
                     ),
                   ),
                 ),
@@ -85,311 +103,220 @@ class PlusButton extends StatelessWidget {
             ),
           ),
         ),
-      );
-}
-
-/// Opens a small bubble out of the plus at [plus], with [actions] in it. The
-/// bubble stands above the plus, or [beside] it when the plus is in a rail. It
-/// closes first, so going back from what was started lands on the page.
-Future<void> showPlusMenu(
-  BuildContext context, {
-  required GlobalKey plus,
-  required List<PlusAction> actions,
-  bool beside = false,
-}) async {
-  final navigator = Navigator.of(context, rootNavigator: true);
-  final button = plus.currentContext?.findRenderObject() as RenderBox?;
-  if (button == null || !button.hasSize) return;
-  final at = button.localToGlobal(
-        Offset.zero,
-        ancestor: navigator.context.findRenderObject(),
-      ) &
-      button.size;
-  // A message from the page would lie half under the bubble.
-  ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
-  final chosen = await navigator.push(
-    _PlusRoute(
-      at: at,
-      actions: actions,
-      beside: beside,
-      label: context.l10n.close,
-      still: AppMotion.reduced(context),
-    ),
-  );
-  if (context.mounted) chosen?.run();
-}
-
-class _PlusRoute extends PopupRoute<PlusAction> {
-  _PlusRoute({
-    required this.at,
-    required this.actions,
-    required this.beside,
-    required this.label,
-    required this.still,
-  });
-
-  final Rect at;
-  final List<PlusAction> actions;
-  final bool beside;
-  final String label;
-  final bool still;
-
-  @override
-  Color get barrierColor => AppColors.ink.withValues(alpha: 0.4);
-
-  @override
-  bool get barrierDismissible => true;
-
-  @override
-  String get barrierLabel => label;
-
-  @override
-  Duration get transitionDuration => AppMotion.quick;
-
-  @override
-  Duration get reverseTransitionDuration => AppMotion.exit;
-
-  @override
-  Widget buildPage(
-    BuildContext context,
-    Animation<double> animation,
-    Animation<double> secondaryAnimation,
-  ) =>
-      _PlusMenu(
-        at: at,
-        actions: actions,
-        beside: beside,
-        still: still,
-        animation: CurvedAnimation(
-          parent: animation,
-          curve: AppMotion.easeOut,
-          reverseCurve: AppMotion.easeOut.flipped,
-        ),
-      );
-}
-
-class _PlusMenu extends StatefulWidget {
-  const _PlusMenu({
-    required this.at,
-    required this.actions,
-    required this.beside,
-    required this.still,
-    required this.animation,
-  });
-
-  final Rect at;
-  final List<PlusAction> actions;
-  final bool beside;
-  final bool still;
-  final Animation<double> animation;
-
-  @override
-  State<_PlusMenu> createState() => _PlusMenuState();
-}
-
-class _PlusMenuState extends State<_PlusMenu> {
-  static const double _width = 320;
-
-  /// Between the plus and the bubble. The tip reaches into it.
-  static const double _gap = AppSpacing.lg;
-  static const double _tip = 20;
-
-  Size? _size;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final size = MediaQuery.sizeOf(context);
-    // A phone was turned or a window resized: the plus is somewhere else now.
-    if (_size != null && _size != size) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        if (ModalRoute.of(context)?.isCurrent ?? false) Navigator.pop(context);
-      });
-    }
-    _size ??= size;
+      ),
+    );
   }
+}
+
+/// What the card of the plus shows: a row of circles for what can be added, and
+/// under it the pages to open.
+///
+/// The parts come into sight as the edge of the card passes them: [shown] goes
+/// from 0 to 1 with the card. [fromBottom] says which end shows first.
+class PlusMenuList extends StatelessWidget {
+  const PlusMenuList({
+    super.key,
+    required this.menu,
+    required this.shown,
+    required this.onChosen,
+    this.fromBottom = true,
+  });
+
+  final PlusMenu menu;
+  final Animation<double> shown;
+  final ValueChanged<VoidCallback> onChosen;
+  final bool fromBottom;
+
+  /// From the edge of the card to its words.
+  static const double side = AppSpacing.lg + AppSpacing.xs;
 
   @override
   Widget build(BuildContext context) {
-    final at = widget.at;
-    final screen = _size!;
-    final safe = MediaQuery.viewPaddingOf(context);
-    const side = AppSpacing.lg;
-    final double left;
-    final double? top;
-    final double? bottom;
-    final double width;
-    final double height;
-    final Alignment origin;
-    final Widget tip;
-    if (widget.beside) {
-      left = at.right + _gap;
-      top = math.max(safe.top + side, at.top - AppSpacing.sm);
-      bottom = null;
-      width = math.min(_width, screen.width - left - side);
-      height = screen.height - top - safe.bottom - side;
-      origin = Alignment.topLeft;
-      tip = Positioned(
-        left: -_tip / 2 + 2,
-        top: at.center.dy - top - _tip / 2,
-        child: const _Tip(),
-      );
-    } else {
-      width = math.min(_width, screen.width - 2 * side);
-      left = (at.center.dx - width / 2)
-          .clamp(side, screen.width - width - side)
-          .toDouble();
-      top = null;
-      bottom = screen.height - at.top + _gap;
-      height = at.top - _gap - safe.top - side;
-      origin = Alignment((at.center.dx - left) / width * 2 - 1, 1);
-      tip = Positioned(
-        left: at.center.dx - left - _tip / 2,
-        bottom: -_tip / 2 + 2,
-        child: const _Tip(),
-      );
-    }
-
-    final bubble = Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Positioned.fill(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-              boxShadow: AppColors.floatShadow,
-            ),
-          ),
+    final l10n = context.l10n;
+    final parts = [
+      _Title(l10n.addSomething),
+      Padding(
+        padding: const EdgeInsets.only(
+          top: AppSpacing.sm,
+          bottom: AppSpacing.lg,
         ),
-        tip,
-        Material(
-          color: AppColors.surfaceCard,
-          borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-          clipBehavior: Clip.antiAlias,
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            child: Column(
-              children: [
-                for (final (i, action) in widget.actions.indexed) ...[
-                  if (i > 0)
-                    const Divider(
-                      height: 1,
-                      indent: _Row.indent,
-                      endIndent: AppSpacing.lg,
-                    ),
-                  _Row(
-                    action: action,
-                    onTap: () => Navigator.pop(context, action),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-
-    return Semantics(
-      scopesRoute: true,
-      namesRoute: true,
-      explicitChildNodes: true,
-      label: context.l10n.addSomething,
-      child: Stack(
+        child: _AddRow(actions: menu.add, onChosen: onChosen),
+      ),
+      _Title(l10n.openSomething),
+      const SizedBox(height: AppSpacing.xs),
+      for (final place in menu.open)
+        _PlaceRow(place: place, onTap: () => onChosen(place.run)),
+    ];
+    return SingleChildScrollView(
+      // The last row stays in sight where not all of them fit.
+      padding: const EdgeInsets.only(top: side, bottom: AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Positioned(
-            left: left,
-            top: top,
-            bottom: bottom,
-            width: width,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: math.max(0, height)),
-              child: FadeTransition(
-                opacity: widget.animation,
-                child: widget.still
-                    ? bubble
-                    : ScaleTransition(
-                        scale:
-                            widget.animation.drive(Tween(begin: 0.92, end: 1)),
-                        alignment: origin,
-                        child: bubble,
-                      ),
-              ),
+          for (final (i, part) in parts.indexed)
+            _Passed(
+              shown: shown,
+              at: (fromBottom ? parts.length - 1 - i : i) / parts.length,
+              rise: fromBottom ? AppSpacing.lg : -AppSpacing.sm,
+              child: part,
             ),
-          ),
-          // Lies exactly on the one in the navigation, and is not dimmed.
-          Positioned.fromRect(
-            rect: at,
-            child: PlusButton(
-              open: true,
-              turn: widget.still
-                  ? const AlwaysStoppedAnimation(1)
-                  : widget.animation,
-              onPressed: () => unawaited(Navigator.maybePop(context)),
-            ),
-          ),
         ],
       ),
     );
   }
 }
 
-/// The corner of the bubble that points at the plus.
-class _Tip extends StatelessWidget {
-  const _Tip();
+/// Comes into sight when the edge of the card has reached [at] of its way.
+class _Passed extends StatelessWidget {
+  const _Passed({
+    required this.shown,
+    required this.at,
+    required this.rise,
+    required this.child,
+  });
+
+  final Animation<double> shown;
+  final double at;
+  final double rise;
+  final Widget child;
 
   @override
-  Widget build(BuildContext context) => Transform.rotate(
-        angle: math.pi / 4,
-        child: const DecoratedBox(
-          decoration: BoxDecoration(
-            color: AppColors.surfaceCard,
-            borderRadius: BorderRadius.all(Radius.circular(4)),
-          ),
-          child: SizedBox.square(dimension: _PlusMenuState._tip),
+  Widget build(BuildContext context) {
+    if (AppMotion.reduced(context)) {
+      return FadeTransition(opacity: shown, child: child);
+    }
+    // The last ones are there a little before the card has come to rest.
+    final start = at * 0.64;
+    final part = shown.drive(
+      CurveTween(curve: Interval(start, start + 0.32, curve: Curves.easeOut)),
+    );
+    return FadeTransition(
+      opacity: part,
+      child: AnimatedBuilder(
+        animation: part,
+        builder: (_, child) => Transform.translate(
+          offset: Offset(0, rise * (1 - part.value)),
+          child: child,
+        ),
+        child: child,
+      ),
+    );
+  }
+}
+
+class _Title extends StatelessWidget {
+  const _Title(this.words);
+
+  final String words;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: PlusMenuList.side),
+        child: Semantics(
+          header: true,
+          child: Text(words, style: Theme.of(context).textTheme.headlineSmall),
         ),
       );
 }
 
-class _Row extends StatelessWidget {
-  const _Row({required this.action, required this.onTap});
+/// The circles, the first and the last in line with the words above them.
+class _AddRow extends StatelessWidget {
+  const _AddRow({required this.actions, required this.onChosen});
 
-  static const double indent = 72;
+  final List<PlusAction> actions;
+  final ValueChanged<VoidCallback> onChosen;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) {
+          final circle =
+              box.maxWidth < 340 ? AppSpacing.touchTarget : _AddCircle.full;
+          final step = (box.maxWidth - 2 * PlusMenuList.side - circle) /
+              (actions.length - 1);
+          return Padding(
+            // Each has the whole step for its word and for the finger.
+            padding: EdgeInsets.symmetric(
+              horizontal: PlusMenuList.side - (step - circle) / 2,
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final action in actions)
+                  Expanded(
+                    child: _AddCircle(
+                      action: action,
+                      size: circle,
+                      onTap: () => onChosen(action.run),
+                    ),
+                  ),
+              ],
+            ),
+          );
+        },
+      );
+}
+
+class _AddCircle extends StatelessWidget {
+  const _AddCircle({
+    required this.action,
+    required this.size,
+    required this.onTap,
+  });
+
+  static const double full = 56;
 
   final PlusAction action;
+  final double size;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return MergeSemantics(
-      child: Semantics(
-        button: true,
-        child: InkWell(
+  Widget build(BuildContext context) => Tooltip(
+        message: action.title,
+        excludeFromSemantics: true,
+        child: Semantics(
+          button: true,
+          label: action.title,
+          excludeSemantics: true,
           onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 64),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.lg,
-                vertical: AppSpacing.sm,
-              ),
-              child: Row(
-                spacing: AppSpacing.lg,
+          child: PressScale(
+            builder: (_, states) => GestureDetector(
+              // The word starts it as well.
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: Column(
                 children: [
-                  TintIcon(icon: action.icon),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(action.title, style: text.titleMedium),
-                        Text(
-                          action.line,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: text.bodySmall,
+                  Material(
+                    color: AppColors.leafSoft,
+                    shape: const CircleBorder(),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      statesController: states,
+                      splashColor: AppColors.lime.withValues(alpha: 0.24),
+                      highlightColor: AppColors.lime.withValues(alpha: 0.12),
+                      onTap: onTap,
+                      child: SizedBox.square(
+                        dimension: size,
+                        child: Icon(
+                          action.icon,
+                          size: 24,
+                          color: AppColors.leaf,
                         ),
-                      ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        action.word,
+                        maxLines: 1,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                              color: AppColors.ink,
+                              fontWeight: FontWeight.w600,
+                            ),
+                      ),
                     ),
                   ),
                 ],
@@ -397,7 +324,52 @@ class _Row extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
+      );
+}
+
+class _PlaceRow extends StatelessWidget {
+  const _PlaceRow({required this.place, required this.onTap});
+
+  final PlusPlace place;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+        child: Semantics(
+          button: true,
+          child: InkWell(
+            splashColor: AppColors.lime.withValues(alpha: 0.16),
+            highlightColor: AppColors.lime.withValues(alpha: 0.08),
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 52),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: PlusMenuList.side,
+                  vertical: AppSpacing.xs,
+                ),
+                child: Row(
+                  children: [
+                    TintIcon(icon: place.icon),
+                    const SizedBox(width: AppSpacing.lg),
+                    Expanded(
+                      child: Text(
+                        place.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      size: 24,
+                      color: AppColors.textSecondary,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
 }

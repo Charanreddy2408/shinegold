@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/router/app_router.dart';
 import '../../../data/models/farm.dart';
 import '../../../shared/providers/farm_data.dart';
-import '../../../shared/utils/distance_format.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/language_picker.dart';
 import '../../../shared/widgets/plus_menu.dart';
@@ -157,7 +156,7 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
     );
   }
 
-  List<PlusAction> _plus() {
+  PlusMenu _plus() {
     final l10n = context.l10n;
     void go(String page) => unawaited(context.push(page));
     final next = Today.from(
@@ -166,47 +165,65 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
       queued: ref.read(queuedVisitsProvider),
       now: DateTime.now(),
     ).toVisit.firstOrNull;
-    final away = next?.distanceKm;
-    return [
-      PlusAction(
-        icon: Icons.directions_walk_rounded,
-        title: l10n.startVisit,
-        line: next == null
-            ? l10n.plusVisitLine
-            : [
-                next.name,
-                if (away != null) l10n.kmAway(formatKm(away)),
-              ].join(' · '),
-        // No farm is waiting: any of them may still be visited.
-        run: () => next == null
-            ? switchExecutiveTab(ref, 1)
-            : unawaited(_startVisit(next)),
-      ),
-      PlusAction(
-        icon: Icons.add_location_alt_rounded,
-        title: l10n.onboardFarm,
-        line: l10n.plusFarmLine,
-        run: () => go(AppRoutes.onboardFarm),
-      ),
-      PlusAction(
-        icon: Icons.forum_rounded,
-        title: l10n.recordInteractionButton,
-        line: l10n.plusLeadLine,
-        run: () => go(AppRoutes.interactionNew),
-      ),
-      PlusAction(
-        icon: Icons.storefront_rounded,
-        title: l10n.newOrder,
-        line: l10n.plusOrderLine,
-        run: () => go(AppRoutes.storeNewOrder()),
-      ),
-      PlusAction(
-        icon: Icons.local_shipping_rounded,
-        title: l10n.planPickup,
-        line: l10n.plusPickupLine,
-        run: () => go(AppRoutes.procurementNew),
-      ),
-    ];
+    return PlusMenu(
+      add: [
+        PlusAction(
+          icon: Icons.play_arrow_rounded,
+          word: l10n.plusVisit,
+          title: [l10n.startVisit, if (next != null) next.name].join(' · '),
+          // No farm is waiting: any of them may still be visited.
+          run: () => next == null
+              ? switchExecutiveTab(ref, 1)
+              : unawaited(_startVisit(next)),
+        ),
+        PlusAction(
+          icon: Icons.add_location_alt_rounded,
+          word: l10n.plusFarm,
+          title: l10n.onboardFarm,
+          run: () => go(AppRoutes.onboardFarm),
+        ),
+        PlusAction(
+          icon: Icons.forum_rounded,
+          word: l10n.plusLead,
+          title: l10n.recordInteractionButton,
+          run: () => go(AppRoutes.interactionNew),
+        ),
+        PlusAction(
+          icon: Icons.local_mall_rounded,
+          word: l10n.plusOrder,
+          title: l10n.newOrder,
+          run: () => go(AppRoutes.storeNewOrder()),
+        ),
+        PlusAction(
+          icon: Icons.local_shipping_rounded,
+          word: l10n.plusPickup,
+          title: l10n.planPickup,
+          run: () => go(AppRoutes.procurementNew),
+        ),
+      ],
+      open: [
+        PlusPlace(
+          icon: Icons.forum_rounded,
+          title: l10n.interactions,
+          run: () => go(AppRoutes.interactions),
+        ),
+        PlusPlace(
+          icon: Icons.near_me_rounded,
+          title: l10n.farmInvitations,
+          run: () => go(AppRoutes.farmInvitations),
+        ),
+        PlusPlace(
+          icon: Icons.storefront_rounded,
+          title: l10n.storeTitle,
+          run: () => go(AppRoutes.store),
+        ),
+        PlusPlace(
+          icon: Icons.local_shipping_rounded,
+          title: l10n.procurement,
+          run: () => go(AppRoutes.procurement),
+        ),
+      ],
+    );
   }
 
   Future<void> _startVisit(Farm farm) async {

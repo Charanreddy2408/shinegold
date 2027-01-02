@@ -107,7 +107,8 @@ class _AdminShellState extends ConsumerState<AdminShell>
       context,
       words: words,
       withVisits: false,
-      onPerson: (person) => open(AdminExecutiveProfileScreen(executive: person)),
+      onPerson: (person) =>
+          open(AdminExecutiveProfileScreen(executive: person)),
       actions: [
         SearchAction(
           icon: Icons.add_location_alt_rounded,
@@ -153,41 +154,77 @@ class _AdminShellState extends ConsumerState<AdminShell>
     );
   }
 
-  List<PlusAction> _plus() {
+  PlusMenu _plus() {
     final l10n = context.l10n;
     void go(String page) => unawaited(context.push(page));
-    return [
-      PlusAction(
-        icon: Icons.add_location_alt_rounded,
-        title: l10n.createFarm,
-        line: l10n.plusFarmLine,
-        run: () => go(AppRoutes.adminCreateFarm),
-      ),
-      PlusAction(
-        icon: Icons.person_add_alt_1_rounded,
-        title: l10n.addExecutive,
-        line: l10n.plusExecutiveLine,
-        run: () => unawaited(addExecutive(context, ref)),
-      ),
-      PlusAction(
-        icon: Icons.forum_rounded,
-        title: l10n.recordInteractionButton,
-        line: l10n.plusLeadLine,
-        run: () => go(AppRoutes.interactionNew),
-      ),
-      PlusAction(
-        icon: Icons.storefront_rounded,
-        title: l10n.newOrder,
-        line: l10n.plusOrderLine,
-        run: () => go(AppRoutes.storeNewOrder()),
-      ),
-      PlusAction(
-        icon: Icons.local_shipping_rounded,
-        title: l10n.planPickup,
-        line: l10n.plusPickupLine,
-        run: () => go(AppRoutes.procurementNew),
-      ),
-    ];
+    void open(Widget page) =>
+        unawaited(Navigator.of(context).push(adminPageRoute<void>(page)));
+    return PlusMenu(
+      add: [
+        PlusAction(
+          icon: Icons.add_location_alt_rounded,
+          word: l10n.plusFarm,
+          title: l10n.createFarm,
+          run: () => go(AppRoutes.adminCreateFarm),
+        ),
+        PlusAction(
+          icon: Icons.person_add_alt_1_rounded,
+          word: l10n.plusExecutive,
+          title: l10n.addExecutive,
+          run: () => unawaited(addExecutive(context, ref)),
+        ),
+        PlusAction(
+          icon: Icons.forum_rounded,
+          word: l10n.plusLead,
+          title: l10n.recordInteractionButton,
+          run: () => go(AppRoutes.interactionNew),
+        ),
+        PlusAction(
+          icon: Icons.local_mall_rounded,
+          word: l10n.plusOrder,
+          title: l10n.newOrder,
+          run: () => go(AppRoutes.storeNewOrder()),
+        ),
+        PlusAction(
+          icon: Icons.local_shipping_rounded,
+          word: l10n.plusPickup,
+          title: l10n.planPickup,
+          run: () => go(AppRoutes.procurementNew),
+        ),
+      ],
+      open: [
+        PlusPlace(
+          icon: Icons.near_me_rounded,
+          title: l10n.nearbyFarms,
+          run: () => open(const AdminNearbyFarmsScreen()),
+        ),
+        PlusPlace(
+          icon: Icons.agriculture_rounded,
+          title: l10n.farmers,
+          run: () => open(const FarmersScreen()),
+        ),
+        PlusPlace(
+          icon: Icons.forum_rounded,
+          title: l10n.interactions,
+          run: () => go(AppRoutes.interactions),
+        ),
+        PlusPlace(
+          icon: Icons.storefront_rounded,
+          title: l10n.storeTitle,
+          run: () => go(AppRoutes.store),
+        ),
+        PlusPlace(
+          icon: Icons.local_shipping_rounded,
+          title: l10n.procurement,
+          run: () => go(AppRoutes.procurement),
+        ),
+        PlusPlace(
+          icon: Icons.lock_reset_rounded,
+          title: l10n.passwordResets,
+          run: () => open(const AdminPasswordResetScreen()),
+        ),
+      ],
+    );
   }
 
   void _backHome() {
