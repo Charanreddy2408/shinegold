@@ -1005,5 +1005,7 @@
   "takenAway": "రైతులకు ఇక కనిపించదు",
   "packsInOrder": "{count, plural, one{1 ప్యాక్} other{{count} ప్యాక్‌లు}}",
   "welcome": "స్వాగతం",
-  "newThisWeek": "+{count} ఈ వారం"
+  "newThisWeek": "+{count} ఈ వారం",
+  "farmsReadyThisWeek": "ఈ వారం {count} ఫారమ్‌లు కోతకు సిద్ధం",
+  "namesAndMore": "{names}, ఇంకా {count}"
 }

@@ -1,12 +1,17 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_10y.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../core/l10n/app_text.dart';
 import '../../data/models/harvest_reminder.dart';
+import '../../l10n/app_localizations.dart';
+import 'harvest_plan.dart';
 
 /// Local notifications for harvest reminders (5 days before harvest by default).
 class NotificationService {
@@ -19,6 +24,8 @@ class NotificationService {
   bool _initialized = false;
   static const _channelId = 'harvest_reminders';
   static const _notificationHour = 9;
+  static const _toldKey = 'harvests_told';
+  static const _overdueId = 0x7ffffffd;
 
   Future<void> initialize() async {
     if (_initialized) return;
@@ -94,64 +101,120 @@ class NotificationService {
     return true;
   }
 
-  Future<void> syncHarvestReminders(List<HarvestReminder> reminders) async {
+  /// One at a time: the app may ask again while the last answer is being set.
+  Future<void> _last = Future.value();
+
+  /// Sets the messages for the coming harvests. Returns how many of them the
+  /// phone had not heard of before.
+  Future<int> syncHarvestReminders(List<HarvestReminder> reminders) {
+    final sync = _last.then((_) => _sync(reminders));
+    _last = sync.then((_) {}, onError: (_) {});
+    return sync;
+  }
+
+  Future<int> _sync(List<HarvestReminder> reminders) async {
     await initialize();
-    if (kIsWeb) return;
+    if (kIsWeb) return 0;
 
-    await _plugin.cancelAll();
-
+    final prefs = await SharedPreferences.getInstance();
     final now = tz.TZDateTime.now(tz.local);
-
-    for (final reminder in reminders) {
-      if (reminder.farmId.isEmpty) continue;
-
-      var when = tz.TZDateTime(
+    final plan = HarvestPlan.from(
+      reminders,
+      told: _told(prefs),
+      now: now,
+      morningOf: (day) => tz.TZDateTime(
         tz.local,
-        reminder.remindOn.year,
-        reminder.remindOn.month,
-        reminder.remindOn.day,
+        day.year,
+        day.month,
+        day.day,
         _notificationHour,
+      ),
+    );
+    // Those already on the screen stay there until they are read.
+    await _plugin.cancelAllPendingNotifications();
+    for (final message in plan.messages) {
+      await _tell(message, now);
+    }
+    await prefs.setString(_toldKey, jsonEncode(plan.told));
+    return plan.added;
+  }
+
+  Future<void> _tell(HarvestMessage message, tz.TZDateTime now) async {
+    final at = message.at as tz.TZDateTime?;
+    final (:title, :body) = harvestWords(message, at ?? now, AppText.now);
+    final payload = message.farms.first.toPayload();
+    if (at == null) {
+      await _plugin.show(
+        id: _overdueId,
+        title: title,
+        body: body,
+        notificationDetails: _details(),
+        payload: payload,
       );
+      return;
+    }
 
-      // If remind day already passed but harvest is still upcoming, notify soon.
-      if (when.isBefore(now) && reminder.daysUntilHarvest >= 0) {
-        when = now.add(const Duration(minutes: 1));
-      }
-      if (when.isBefore(now)) continue;
-
-      final id = reminder.farmId.hashCode & 0x7fffffff;
-      final text = AppText.now;
-      final harvest = reminder.harvestDate;
-      // Counted from the day it is shown, not the day it is set.
-      final days = DateTime.utc(harvest.year, harvest.month, harvest.day)
-          .difference(DateTime.utc(when.year, when.month, when.day))
-          .inDays;
-      final date = DateFormat.yMMMd(text.localeName).format(harvest);
-      final crop = reminder.crop.trim();
-
-      Future<void> schedule(AndroidScheduleMode mode) => _plugin.zonedSchedule(
-            id: id,
-            title: text.harvestReminderTitle(days < 0 ? 0 : days),
-            body: [
-              reminder.farmName,
-              if (crop.isNotEmpty) crop,
-              date,
-            ].join(' · '),
-            scheduledDate: when,
-            notificationDetails: _details(),
-            androidScheduleMode: mode,
-            payload: reminder.toPayload(),
-          );
+    Future<void> schedule(AndroidScheduleMode mode) => _plugin.zonedSchedule(
+          id: at.year * 10000 + at.month * 100 + at.day,
+          title: title,
+          body: body,
+          scheduledDate: at,
+          notificationDetails: _details(),
+          androidScheduleMode: mode,
+          payload: payload,
+        );
+    try {
+      await schedule(AndroidScheduleMode.exactAllowWhileIdle);
+    } catch (_) {
+      // The phone may not allow exact alarms. A little late is fine.
       try {
-        await schedule(AndroidScheduleMode.exactAllowWhileIdle);
-      } catch (_) {
-        // The phone may not allow exact alarms. A little late is fine.
-        try {
-          await schedule(AndroidScheduleMode.inexactAllowWhileIdle);
-        } catch (e) {
-          debugPrint('Failed to schedule harvest reminder: $e');
-        }
+        await schedule(AndroidScheduleMode.inexactAllowWhileIdle);
+      } catch (e) {
+        debugPrint('Failed to schedule harvest reminder: $e');
       }
+    }
+  }
+
+  /// One farm by its name, more of them by their number.
+  @visibleForTesting
+  static ({String title, String body}) harvestWords(
+    HarvestMessage message,
+    DateTime shown,
+    AppLocalizations text,
+  ) {
+    final farms = message.farms;
+    if (farms.length > 1) {
+      final names = farms.take(3).map((f) => f.farmName).join(', ');
+      return (
+        title: text.farmsReadyThisWeek(farms.length),
+        body: farms.length > 3
+            ? text.namesAndMore(names, farms.length - 3)
+            : names,
+      );
+    }
+    final farm = farms.single;
+    final harvest = farm.harvestDate;
+    // Counted from the day it is shown, not the day it is set.
+    final days = DateTime.utc(harvest.year, harvest.month, harvest.day)
+        .difference(DateTime.utc(shown.year, shown.month, shown.day))
+        .inDays;
+    final crop = farm.crop.trim();
+    return (
+      title: text.harvestReminderTitle(days < 0 ? 0 : days),
+      body: [
+        farm.farmName,
+        if (crop.isNotEmpty) crop,
+        DateFormat.yMMMd(text.localeName).format(harvest),
+      ].join(' · '),
+    );
+  }
+
+  static Map<String, int> _told(SharedPreferences prefs) {
+    try {
+      final saved = jsonDecode(prefs.getString(_toldKey) ?? '{}') as Map;
+      return saved.cast<String, int>();
+    } catch (_) {
+      return {};
     }
   }
 
@@ -159,6 +222,12 @@ class NotificationService {
     await initialize();
     if (kIsWeb) return;
     await _plugin.cancelAll();
+    // Messages that had not come yet must be set again at the next sign-in.
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _toldKey,
+      jsonEncode(HarvestPlan.shown(_told(prefs), DateTime.now())),
+    );
   }
 
   /// One message right now, so the person sees that reminders arrive.

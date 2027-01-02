@@ -3657,4 +3657,14 @@ class AppLocalizationsKn extends AppLocalizations {
   String newThisWeek(int count) {
     return '+$count ಈ ವಾರ';
   }
+
+  @override
+  String farmsReadyThisWeek(int count) {
+    return 'ಈ ವಾರ $count ಫಾರ್ಮ್‌ಗಳು ಕೊಯ್ಲಿಗೆ ಸಿದ್ಧ';
+  }
+
+  @override
+  String namesAndMore(String names, int count) {
+    return '$names, ಇನ್ನೂ $count';
+  }
 }

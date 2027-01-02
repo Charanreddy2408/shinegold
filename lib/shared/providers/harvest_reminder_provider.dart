@@ -17,6 +17,8 @@ class HarvestReminderSync {
 
   final Ref _ref;
 
+  /// Returns how many harvests are new to this phone, or -1 when it did not
+  /// work.
   Future<int> sync() async {
     // Scheduled local notifications are unsupported on Flutter web.
     if (kIsWeb) return 0;
@@ -31,11 +33,13 @@ class HarvestReminderSync {
 
     try {
       final reminders = await _fetchReminders();
-      if (reminders.isNotEmpty) {
-        await NotificationService.instance.askPermission();
+      // Without permission nothing can be shown, so nothing counts as told.
+      if (reminders.isNotEmpty &&
+          !await NotificationService.instance.askPermission()) {
+        return 0;
       }
-      await NotificationService.instance.syncHarvestReminders(reminders);
-      return reminders.length;
+      return await NotificationService.instance
+          .syncHarvestReminders(reminders);
     } catch (e) {
       // Non-fatal — permission or network failures shouldn't block the UI.
       // ignore: avoid_print

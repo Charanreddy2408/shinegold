@@ -2126,5 +2126,24 @@
         "type": "int"
       }
     }
+  },
+  "farmsReadyThisWeek": "{count} farms are ready to harvest this week",
+  "@farmsReadyThisWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "namesAndMore": "{names} and {count} more",
+  "@namesAndMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

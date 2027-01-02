@@ -1005,5 +1005,7 @@
   "takenAway": "ರೈತರಿಗೆ ಇನ್ನು ಕಾಣುವುದಿಲ್ಲ",
   "packsInOrder": "{count, plural, one{1 ಪ್ಯಾಕ್} other{{count} ಪ್ಯಾಕ್‌ಗಳು}}",
   "welcome": "ಸ್ವಾಗತ",
-  "newThisWeek": "+{count} ಈ ವಾರ"
+  "newThisWeek": "+{count} ಈ ವಾರ",
+  "farmsReadyThisWeek": "ಈ ವಾರ {count} ಫಾರ್ಮ್‌ಗಳು ಕೊಯ್ಲಿಗೆ ಸಿದ್ಧ",
+  "namesAndMore": "{names}, ಇನ್ನೂ {count}"
 }
