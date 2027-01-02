@@ -3774,4 +3774,13 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get plusVisit => 'ಭೇಟಿ';
+
+  @override
+  String get comingUp => 'ಮುಂಬರುವವು';
+
+  @override
+  String get harvestDay => 'ಕೊಯ್ಲು';
+
+  @override
+  String get onboardedByYou => 'ಸೇರಿಸಿದವು';
 }

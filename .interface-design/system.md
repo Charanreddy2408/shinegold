@@ -93,6 +93,16 @@ company counts (`GlassBoard`): two big, three for the company, two for what is
 coming up. The sky and the field are really blurred behind it, so one pane on a
 page and never in a list. Words on the sheet stay on solid cards.
 
+The executive's home is its sibling (`GlassBoard.day`): the same pane, icons and
+colours, but on top stands the day itself (`DayHead`), how many farms are left
+and the ring. The sheet under it starts with the next farm (`NextVisit`): the
+pile, and in one row under the thumb the gold button with `SquareAction`s for
+ringing the farmer and finding the way. Then one calendar of pickups and
+harvests (`ComingUp`), the three places (`PlaceStrip`) and the graphs.
+
+- On a phone under 700 high the day gets smaller, so that the gold button stays
+  above the bar in every language.
+- A number on the glass leads to what it counts: another tab, or further down.
 - One pane. Thin lines keep the readings apart, never a pane on the pane.
 - The field rises behind the glass (`AppBackground.hero(hillsBehind:)`).
 - A number that is not known yet is a dash, never 0.
@@ -149,7 +159,7 @@ half way.
   drawn. With a screen reader it is a button. One on a page, at its foot.
 - `CardDeck`: what waits for somebody, as a pile to flick through. Only with
   real work in it, never as decoration.
-  On the executive's home it chooses: the button is for the farm on top. The
+  On the executive's home it chooses: the row below is for the farm on top. The
   first pile after the app opens leans aside once to show that it moves.
 - `RollingNumber`: a sum that changes while somebody looks at it. Not for
   numbers that only load.

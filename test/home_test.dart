@@ -7,6 +7,7 @@ import 'package:shine_gold/data/models/enums.dart';
 import 'package:shine_gold/data/models/executive.dart';
 import 'package:shine_gold/data/models/farm.dart';
 import 'package:shine_gold/data/models/pending_visit.dart';
+import 'package:shine_gold/data/models/pickup.dart';
 import 'package:shine_gold/data/models/visit.dart';
 import 'package:shine_gold/features/executive/home/home_screen.dart';
 import 'package:shine_gold/features/executive/home/today.dart';
@@ -14,8 +15,12 @@ import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/motion/card_deck.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
 import 'package:shine_gold/shared/providers/farm_data.dart';
+import 'package:shine_gold/shared/providers/procurement_data.dart';
 import 'package:shine_gold/shared/providers/saved_data.dart';
 import 'package:shine_gold/shared/utils/distance_format.dart';
+import 'package:shine_gold/shared/widgets/glass_board.dart';
+import 'package:shine_gold/shared/widgets/quick_action.dart';
+import 'package:shine_gold/shared/widgets/shine_buttons.dart';
 
 final _now = DateTime.now();
 
@@ -68,6 +73,15 @@ PendingVisit _queued(String farmId, DateTime at) => PendingVisit(
       checkoutLat: 0,
       checkoutLng: 0,
       checkoutAt: at,
+    );
+
+Pickup _pickup(String id, String farm, DateTime day) => Pickup(
+      id: id,
+      farmId: id,
+      farmName: farm,
+      farmerName: 'Ravi',
+      crop: 'Turmeric',
+      day: day,
     );
 
 void main() {
@@ -158,11 +172,14 @@ void main() {
       required Future<List<Farm>> Function() load,
       String locale = 'en',
       double width = 320,
+      double height = 2400,
+      double letters = 1.3,
+      List<Pickup> pickups = const [],
     }) async {
       final replies = SavedReplies(folder: () async => null);
-      tester.view.physicalSize = Size(width, 2400);
+      tester.view.physicalSize = Size(width, height);
       tester.view.devicePixelRatio = 1;
-      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      tester.platformDispatcher.textScaleFactorTestValue = letters;
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearAllTestValues);
       await tester.pumpWidget(
@@ -173,6 +190,9 @@ void main() {
             farmsProvider.overrideWith((_) => SavedNotifier(replies, load)),
             myVisitsProvider.overrideWith(
               (_) => SavedNotifier(replies, () async => <Visit>[]),
+            ),
+            pickupsProvider.overrideWith(
+              (_) => SavedNotifier(replies, () async => pickups),
             ),
             farmProvider.overrideWith(
               (_, id) => SavedNotifier(replies, () async => null),
@@ -276,6 +296,92 @@ void main() {
         );
       }
     });
+
+    testWidgets('pickups and harvests share one list, by day', (tester) async {
+      await pump(
+        tester,
+        width: 390,
+        letters: 1,
+        load: () async => [
+          _farm('h', name: 'Harvested', harvest: _now.add(const Duration(days: 4))),
+        ],
+        pickups: [
+          _pickup('late', 'Ninth', _now.add(const Duration(days: 9))),
+          _pickup('soon', 'Second', _now.add(const Duration(days: 2))),
+        ],
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Coming up'), findsOneWidget);
+      double at(String line) => tester.getTopLeft(find.textContaining(line)).dy;
+      expect(find.textContaining('Pickup · '), findsNWidgets(2));
+      expect(at('Second'), lessThan(at('Harvest · Jackfruit')));
+      expect(at('Harvest · Jackfruit'), lessThan(at('Ninth')));
+    });
+
+    testWidgets('the farmer and the way are beside the button, for the farm '
+        'on top', (tester) async {
+      await pump(
+        tester,
+        width: 390,
+        letters: 1,
+        load: () async => [_farm('a', name: 'A'), _farm('b', name: 'B')],
+      );
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Call Ravi'), findsOneWidget);
+      // These farms have no place on the map.
+      expect(find.byType(SquareAction), findsOneWidget);
+      expect(
+        tester.getSize(find.byType(SquareAction)).height,
+        tester.getSize(find.byType(ShinePrimaryButton)).height,
+      );
+    });
+
+    testWidgets('a number on the glass leads to its part of the page',
+        (tester) async {
+      await pump(
+        tester,
+        width: 390,
+        height: 700,
+        letters: 1,
+        load: () async => [
+          for (var i = 0; i < 4; i++)
+            _farm('$i', harvest: _now.add(Duration(days: i + 1))),
+        ],
+      );
+      await tester.pumpAndSettle();
+      final before = tester.getTopLeft(find.text('Farms you onboarded')).dy;
+      expect(before, greaterThan(700));
+      await tester.tap(find.text('Onboarded'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.getTopLeft(find.text('Farms you onboarded')).dy,
+        lessThan(700),
+      );
+    });
+
+    for (final locale in ['en', 'te', 'kn']) {
+      testWidgets('a small phone shows the whole button, $locale',
+          (tester) async {
+        await pump(
+          tester,
+          locale: locale,
+          width: 360,
+          height: 640,
+          letters: 1,
+          load: () async => [
+            for (var i = 0; i < 4; i++)
+              _farm('$i', km: 4, harvest: _now.add(const Duration(days: 2))),
+          ],
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(GlassBoard), findsOneWidget);
+        expect(
+          tester.getBottomLeft(find.byType(ShinePrimaryButton)).dy,
+          lessThan(640 - 16 - 64 - 8),
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
 
     testWidgets('no farms says what to do next', (tester) async {
       await pump(tester, load: () async => []);

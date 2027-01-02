@@ -59,3 +59,42 @@ class QuickAction extends StatelessWidget {
     );
   }
 }
+
+/// A smaller thing to do beside the main button of a page, as high as the
+/// button and with only its icon. [label] is for a long press and a screen
+/// reader, so only for what everybody knows by its picture.
+class SquareAction extends StatelessWidget {
+  const SquareAction({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => PressScale(
+        builder: (_, states) => DecoratedBox(
+          decoration: ShapeDecoration(
+            shape: AppTheme.shape(Corners.of(context, AppSpacing.radiusMd)),
+            shadows: AppColors.cardShadow,
+          ),
+          child: IconButton.outlined(
+            statesController: states,
+            style: IconButton.styleFrom(
+              foregroundColor: AppColors.leaf,
+              backgroundColor: AppColors.surfaceCard,
+              fixedSize: const Size.square(AppSpacing.buttonHeight),
+              side: const BorderSide(color: AppColors.hairline),
+              shape: AppTheme.shape(Corners.of(context, AppSpacing.radiusMd)),
+            ),
+            tooltip: label,
+            icon: Icon(icon, size: 24),
+            onPressed: onTap,
+          ),
+        ),
+      );
+}

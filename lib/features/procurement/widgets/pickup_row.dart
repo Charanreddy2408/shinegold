@@ -31,6 +31,7 @@ class PickupRow extends StatelessWidget {
     required this.onTap,
     this.forFarmer = false,
     this.onFarmPage = false,
+    this.amongOthers = false,
   });
 
   final Pickup pickup;
@@ -41,6 +42,9 @@ class PickupRow extends StatelessWidget {
 
   /// The farm is what the page is about; the row says what became of the load.
   final bool onFarmPage;
+
+  /// In a list with other things as well, so it says that it is a pickup.
+  final bool amongOthers;
 
   @override
   Widget build(BuildContext context) {
@@ -88,6 +92,7 @@ class PickupRow extends StatelessWidget {
                     ),
                     Text(
                       [
+                        if (amongOthers) l10n.plusPickup,
                         if (!forFarmer && !onFarmPage) pickup.crop,
                         if (weight.isNotEmpty) weight,
                         if (forFarmer && (planned || cancelled))

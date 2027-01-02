@@ -8,35 +8,39 @@ import 'package:intl/intl.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/enums.dart';
-import '../../../data/models/executive.dart';
 import '../../../data/models/farm.dart';
-import '../../../data/models/pickup.dart';
 import '../../../data/models/visit.dart';
-import '../../procurement/widgets/pickup_section.dart';
-import '../../../shared/providers/procurement_data.dart';
 import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
 import '../../../shared/providers/executive_tab_provider.dart';
 import '../../../shared/providers/farm_data.dart';
+import '../../../shared/providers/procurement_data.dart';
 import '../../../shared/utils/acres_format.dart';
-import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/charts.dart';
+import '../../../shared/widgets/farm_graphs.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/glass_board.dart';
 import '../../../shared/widgets/greeting_header.dart';
 import '../../../shared/widgets/link_row.dart';
-import '../../../shared/widgets/sky_field.dart';
+import '../../../shared/widgets/place_strip.dart';
 import '../../../shared/widgets/saved_notice.dart';
+import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
-import '../../../shared/widgets/stat_tile.dart';
-import 'day_card.dart';
+import 'coming_up.dart';
+import 'day_head.dart';
+import 'next_visit.dart';
 import 'today.dart';
 
+/// The executive's day: how much of it is left, the next farm with everything
+/// to do about it, and what is coming up. Built like the admin's dashboard, on
+/// one pane of glass, but about today instead of the company.
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -45,8 +49,10 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
-  static const _shown = 4;
+  static const _shown = 3;
 
+  final _ahead = GlobalKey();
+  final _brought = GlobalKey();
   bool _allOnboarded = false;
 
   @override
@@ -57,6 +63,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       unawaited(ref.read(farmsProvider.notifier).ensure());
       unawaited(ref.read(myVisitsProvider.notifier).ensure());
       unawaited(ref.read(executiveDashboardProvider.notifier).ensure());
+      unawaited(ref.read(pickupsProvider.notifier).ensure());
     });
   }
 
@@ -67,10 +74,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ref.read(pickupsProvider.notifier).refresh(),
       ]);
 
-  void _openFarm(String id) =>
-      unawaited(context.push(AppRoutes.farmDetail.replaceFirst(':id', id)));
+  void _go(String page) => unawaited(context.push(page));
 
-  void _onboard() => unawaited(context.push(AppRoutes.onboardFarm));
+  void _openFarm(String id) =>
+      _go(AppRoutes.farmDetail.replaceFirst(':id', id));
+
+  void _onboard() => _go(AppRoutes.onboardFarm);
 
   Future<void> _startVisit(Farm farm) async {
     final done = await context.push<bool>(
@@ -79,7 +88,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     if (done == true && mounted) bumpAppRefresh(ref);
   }
 
-  Today _today(List<Farm> farms) => Today.from(
+  /// Down to the part of this page that a number on the glass stands for.
+  void _show(GlobalKey part) {
+    final there = part.currentContext;
+    if (there == null) return;
+    unawaited(
+      Scrollable.ensureVisible(
+        there,
+        duration: AppMotion.reduced(context) ? Duration.zero : AppMotion.sheet,
+        curve: AppMotion.easeOut,
+      ),
+    );
+  }
+
+  Today _today(WidgetRef ref, List<Farm> farms) => Today.from(
         farms: farms,
         visits: ref.watch(myVisitsProvider).data ?? const [],
         queued: ref.watch(queuedVisitsProvider),
@@ -91,17 +113,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     // The next few farms are ready before they are tapped.
     ref.listen(farmsProvider.select((s) => s.data), (_, farms) {
       if (farms == null) return;
-      for (final farm in _nextFew(farms)) {
+      final next = Today.from(farms: farms, now: DateTime.now()).toVisit;
+      for (final farm in next.take(3)) {
         preloadFarm(ref, farm.id);
       }
     });
 
-    final farms = ref.watch(farmsProvider);
+    // Only what changes the whole page. Each part below looks after its own, so
+    // one answer does not make everything again.
+    final all = ref.watch(farmsProvider.select((s) => s.data));
+    final isFirstLoad = ref.watch(farmsProvider.select((s) => s.isFirstLoad));
     final name = ref.watch(currentUserProvider.select((u) => u?.name)) ?? '';
-
     final header = BrandGreetingHeader(name: name);
-    final all = farms.data;
-    if (all == null && !farms.isFirstLoad) {
+    if (all == null && !isFirstLoad) {
+      final farms = ref.watch(farmsProvider);
       return AppBackground(
         header: header,
         child: ShineEmptyState.error(
@@ -112,149 +137,178 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ),
       );
     }
-    final today = all == null ? null : _today(all);
     return AppBackground.hero(
       header: header,
+      hero: Consumer(builder: (_, ref, __) => _board(ref, all)),
+      hillsBehind: 110,
+      // A short phone keeps the gold button over the bar.
+      hillsBelow: DayHead.isShort(context) ? AppSpacing.lg : 40,
       onRefresh: _refresh,
-      inTurn: today == null,
-      hero: today == null
-          ? const HeroSkeleton()
-          : DayCard(
-              today: today,
-              hasFarms: all!.isNotEmpty,
-              onStart: (farm) => unawaited(_startVisit(farm)),
-              onOpen: (farm) => _openFarm(farm.id),
-              onAddFarm: _onboard,
-            ),
-      sheet: today == null ? const [_HomeSkeleton()] : _content(all!, today),
-    );
-  }
-
-  Iterable<Farm> _nextFew(List<Farm> farms) =>
-      Today.from(farms: farms, now: DateTime.now()).toVisit.take(3);
-
-  List<Widget> _content(List<Farm> farms, Today today) {
-    final l10n = context.l10n;
-    final queued = ref.watch(queuedVisitsProvider).length;
-    final dashboard = ref.watch(executiveDashboardProvider).data;
-    // These lie on the pile above, and the mark on top flies from there.
-    final onPile = {for (final f in today.toVisit) f.id};
-    final byId = {for (final f in farms) f.id: f};
-    final hasPickups = ref.watch(
-      pickupsProvider.select(
-        (saved) =>
-            saved.data?.any((p) => p.stage == PickupStage.planned) ?? false,
-      ),
-    );
-
-    return [
-      SavedNotice(saved: ref.watch(farmsProvider), onRetry: _refresh),
-      _tiles(farms, dashboard),
-      if (queued > 0) ...[
-        const SizedBox(height: AppSpacing.lg),
-        RowGroup(
-          children: [
-            LinkRow(
-              icon: Icons.cloud_upload_rounded,
-              title: l10n.visitsWaitingToSend(queued),
-              line: l10n.visitsWaitingHint,
-              onTap: () => switchExecutiveTab(ref, 2),
-            ),
-          ],
-        ),
-      ],
-      const PickupSection(openOnly: true, most: 2),
-      _weeks(),
-      if (today.harvestSoon.isNotEmpty) ...[
-        SectionHeader(title: l10n.harvestNextTwoWeeks),
-        RowGroup(
-          children: [
-            for (final farm in today.harvestSoon.take(_shown))
-              FarmRow(
-                id: farm.id,
-                name: farm.name,
-                farm: farm,
-                line: farm.crop,
-                trailing: shortDay(context, farm.harvestDate),
-                hero: !onPile.contains(farm.id),
-                onTouch: () => preloadFarm(ref, farm.id),
-                onTap: () => _openFarm(farm.id),
+      maxWidth: 1120,
+      inTurn: all == null,
+      sheet: all == null
+          ? const [_HomeSkeleton()]
+          : [
+              Consumer(
+                builder: (_, ref, __) => SavedNotice(
+                  saved: ref.watch(farmsProvider),
+                  onRetry: _refresh,
+                ),
               ),
-          ],
-        ),
-      ],
-      const SizedBox(height: AppSpacing.xxl),
-      RowGroup(
-        children: [
-          LinkRow(
-            icon: Icons.storefront_rounded,
-            title: l10n.storeTitle,
-            line: l10n.storeLine,
-            onTap: () => unawaited(context.push(AppRoutes.store)),
-          ),
-          LinkRow(
-            icon: Icons.forum_rounded,
-            title: l10n.interactions,
-            line: l10n.recordConversations,
-            onTap: () => unawaited(context.push(AppRoutes.interactions)),
-          ),
-          // With a pickup ahead, its own section above leads there.
-          if (!hasPickups)
-            LinkRow(
-              icon: Icons.local_shipping_rounded,
-              title: l10n.procurement,
-              line: l10n.procurementLine,
-              onTap: () => unawaited(context.push(AppRoutes.procurement)),
-            ),
-        ],
-      ),
-      if (dashboard != null && dashboard.onboardedFarms.isNotEmpty)
-        ..._onboarded(dashboard, byId),
-    ];
+              TwoColumns(
+                left: [
+                  Consumer(builder: (_, ref, __) => _work(ref, all)),
+                  Consumer(builder: (_, ref, __) => _weeks(ref)),
+                ],
+                right: [
+                  _places(),
+                  HarvestsAheadCard(all),
+                  Consumer(builder: (_, ref, __) => _onboarded(ref, all)),
+                ],
+              ),
+            ],
+    );
   }
 
-  Widget _tiles(List<Farm> farms, ExecutiveDashboard? dashboard) {
+  /// The day on top, and under it what the executive looks after.
+  Widget _board(WidgetRef ref, List<Farm>? farms) {
     final l10n = context.l10n;
-    final visits = ref.watch(myVisitsProvider).data ?? const [];
-    return StatGrid(
-      children: [
-        StatTile(
+    final noFarms = farms == null;
+    final today = noFarms ? null : _today(ref, farms);
+    final visits = ref.watch(myVisitsProvider);
+    final dashboard = ref.watch(executiveDashboardProvider);
+    final brought = dashboard.data?.onboardedFarmsCount;
+    return GlassBoard.day(
+      head: DayHead(today: today, hasFarms: farms?.isNotEmpty ?? true),
+      company: [
+        Reading(
           icon: Icons.eco_rounded,
           label: l10n.navFarms,
-          value: farms.length.toDouble(),
+          value: farms?.length.toDouble(),
+          waiting: noFarms,
           color: AppColors.chart1,
           onTap: () => switchExecutiveTab(ref, 1),
         ),
-        StatTile(
+        Reading(
           icon: Icons.landscape_rounded,
           label: l10n.totalAcres,
-          value: farms.fold(0, (sum, f) => sum + f.totalAcres),
+          value: farms?.fold<double>(0, (sum, f) => sum + f.totalAcres),
+          waiting: noFarms,
           write: formatAcres,
           color: AppColors.chart2,
         ),
-        StatTile(
-          icon: Icons.directions_walk_rounded,
+        Reading(
+          icon: Icons.fact_check_rounded,
           label: l10n.finishedVisits,
-          value: visits
-              .where((v) => v.status == VisitStatus.completed)
+          value: visits.data
+              ?.where((v) => v.status == VisitStatus.completed)
               .length
               .toDouble(),
+          waiting: visits.isFirstLoad,
           color: AppColors.chart5,
           onTap: () => switchExecutiveTab(ref, 2),
         ),
-        StatTile(
+      ],
+      ahead: [
+        Reading(
+          icon: Icons.event_available_rounded,
+          label: l10n.harvestSoon,
+          value: today?.harvestSoon.length.toDouble(),
+          waiting: noFarms,
+          color: AppColors.chart6,
+          onTap: today == null || today.harvestSoon.isEmpty
+              ? null
+              : () => _show(_ahead),
+        ),
+        Reading(
           icon: Icons.add_location_alt_rounded,
-          label: l10n.onboarded,
-          value: (dashboard?.onboardedFarmsCount ?? 0).toDouble(),
+          label: l10n.onboardedByYou,
+          value: brought?.toDouble(),
+          waiting: dashboard.isFirstLoad,
           color: AppColors.chart3,
-          onTap: _onboard,
+          onTap: brought == null
+              ? null
+              : brought == 0
+                  ? _onboard
+                  : () => _show(_brought),
         ),
       ],
+    );
+  }
+
+  /// What there is to do: now, when there is signal again, and on which day.
+  Widget _work(WidgetRef ref, List<Farm> farms) {
+    final l10n = context.l10n;
+    final today = _today(ref, farms);
+    final queued = ref.watch(queuedVisitsProvider).length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (today.toVisit.isNotEmpty)
+          NextVisit(
+            farms: today.toVisit,
+            onStart: (farm) => unawaited(_startVisit(farm)),
+            onOpen: (farm) => _openFarm(farm.id),
+          )
+        else if (farms.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+            child: ShinePrimaryButton(
+              icon: Icons.add_location_alt_rounded,
+              label: l10n.onboardFarm,
+              onPressed: _onboard,
+            ),
+          ),
+        if (queued > 0) ...[
+          const SizedBox(height: AppSpacing.lg),
+          RowGroup(
+            children: [
+              LinkRow(
+                icon: Icons.cloud_upload_rounded,
+                title: l10n.visitsWaitingToSend(queued),
+                line: l10n.visitsWaitingHint,
+                onTap: () => switchExecutiveTab(ref, 2),
+              ),
+            ],
+          ),
+        ],
+        ComingUp(
+          key: _ahead,
+          harvests: today.harvestSoon,
+          onOpenFarm: _openFarm,
+        ),
+      ],
+    );
+  }
+
+  Widget _places() {
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.xxl),
+      child: PlaceStrip(
+        places: [
+          (
+            icon: Icons.storefront_rounded,
+            title: l10n.storeTitle,
+            onTap: () => _go(AppRoutes.store),
+          ),
+          (
+            icon: Icons.forum_rounded,
+            title: l10n.interactions,
+            onTap: () => _go(AppRoutes.interactions),
+          ),
+          (
+            icon: Icons.local_shipping_rounded,
+            title: l10n.procurement,
+            onTap: () => _go(AppRoutes.procurement),
+          ),
+        ],
+      ),
     );
   }
 
   /// Finished visits, week by week. Left out until there is one to show.
-  Widget _weeks() {
+  Widget _weeks(WidgetRef ref) {
     final weeks = TrendSpan.weeks.starts(DateTime.now()).skip(2).toList();
     final counts = List<double>.filled(weeks.length, 0);
     for (final visit in ref.watch(myVisitsProvider).data ?? const <Visit>[]) {
@@ -268,12 +322,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         DateFormat.MMMd(Localizations.localeOf(context).toLanguageTag());
     return ChartCard(
       title: context.l10n.visitsEachWeek,
-      margin: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        AppSpacing.xxl,
-        AppSpacing.lg,
-        0,
-      ),
+      trailing:
+          counts.last > 0 ? ThisWeekPill(counts.last.round()) : null,
       child: ColumnChart(
         labels: [for (final week in weeks) day.format(week)],
         series: [counts],
@@ -283,66 +333,77 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  List<Widget> _onboarded(
-    ExecutiveDashboard dashboard,
-    Map<String, Farm> byId,
-  ) {
+  Widget _onboarded(WidgetRef ref, List<Farm> farms) {
+    final dashboard = ref.watch(executiveDashboardProvider).data;
+    final all = dashboard?.onboardedFarms ?? const [];
+    if (dashboard == null || all.isEmpty) return const SizedBox.shrink();
     final l10n = context.l10n;
-    final all = dashboard.onboardedFarms;
-    final shown = _allOnboarded ? all : all.take(3).toList();
-    return [
-      SectionHeader(
-        title: l10n.farmsYouOnboarded,
-        subtitle: l10n.farmsAndAcres(
-          dashboard.onboardedFarmsCount,
-          formatAcres(dashboard.onboardedAcresTotal),
+    final byId = {for (final f in farms) f.id: f};
+    final shown = _allOnboarded ? all : all.take(_shown).toList();
+    return Column(
+      key: _brought,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(
+          title: l10n.farmsYouOnboarded,
+          subtitle: l10n.farmsAndAcres(
+            dashboard.onboardedFarmsCount,
+            formatAcres(dashboard.onboardedAcresTotal),
+          ),
         ),
-      ),
-      RowGroup(
-        children: [
-          for (final farm in shown)
-            FarmRow(
-              id: farm.farmId,
-              name: farm.farmName,
-              farm: byId[farm.farmId],
-              line: farm.crop,
-              trailing: farm.totalAcres > 0
-                  ? l10n.acresLabel(formatAcres(farm.totalAcres))
-                  : '',
-              hero: false,
-              onTouch: () => preloadFarm(ref, farm.farmId),
-              onTap: () => _openFarm(farm.farmId),
-            ),
-          if (all.length > shown.length)
-            TextButton(
-              onPressed: () => setState(() => _allOnboarded = true),
-              child: Text(l10n.showAllCount(all.length)),
-            ),
-        ],
-      ),
-    ];
+        RowGroup(
+          children: [
+            for (final farm in shown)
+              FarmRow(
+                id: farm.farmId,
+                name: farm.farmName,
+                farm: byId[farm.farmId],
+                line: farm.crop,
+                trailing: farm.totalAcres > 0
+                    ? l10n.acresLabel(formatAcres(farm.totalAcres))
+                    : '',
+                // The mark on the pile above is the one that flies.
+                hero: false,
+                onTouch: () => preloadFarm(ref, farm.farmId),
+                onTap: () => _openFarm(farm.farmId),
+              ),
+            if (all.length > shown.length)
+              SizedBox(
+                height: AppSpacing.touchTarget,
+                child: TextButton(
+                  onPressed: () => setState(() => _allOnboarded = true),
+                  child: Text(l10n.showAllCount(all.length)),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
   }
 }
 
-/// Same shapes and heights as the loaded page, so nothing moves.
+/// The next farm, its button and what is coming up, in grey. Same places as
+/// the real ones, so nothing moves.
 class _HomeSkeleton extends StatelessWidget {
   const _HomeSkeleton();
 
   @override
-  Widget build(BuildContext context) => ShineShimmer(
-        child: Column(
-          children: [
-            StatGrid(
-              children: [
-                for (var i = 0; i < 4; i++)
-                  const SkeletonBone(height: 80, radius: AppSpacing.radiusLg),
-              ],
-            ),
-            const Padding(
-              padding: EdgeInsets.all(AppSpacing.lg),
-              child: SkeletonBone(height: 288, radius: AppSpacing.radiusLg),
-            ),
-          ],
+  Widget build(BuildContext context) => const ShineShimmer(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.lg,
+            children: [
+              SkeletonBone(height: 96, radius: AppSpacing.radiusLg),
+              SkeletonBone(
+                height: AppSpacing.buttonHeight,
+                radius: AppSpacing.radiusMd,
+              ),
+              SizedBox(height: AppSpacing.lg),
+              SkeletonBone(height: 144, radius: AppSpacing.radiusLg),
+            ],
+          ),
         ),
       );
 }

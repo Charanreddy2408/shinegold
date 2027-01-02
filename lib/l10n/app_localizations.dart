@@ -6323,6 +6323,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Visit'**
   String get plusVisit;
+
+  /// No description provided for @comingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get comingUp;
+
+  /// No description provided for @harvestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest'**
+  String get harvestDay;
+
+  /// No description provided for @onboardedByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Onboarded'**
+  String get onboardedByYou;
 }
 
 class _AppLocalizationsDelegate

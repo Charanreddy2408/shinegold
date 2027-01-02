@@ -3781,4 +3781,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plusVisit => 'Visit';
+
+  @override
+  String get comingUp => 'Coming up';
+
+  @override
+  String get harvestDay => 'Harvest';
+
+  @override
+  String get onboardedByYou => 'Onboarded';
 }

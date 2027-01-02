@@ -3779,4 +3779,13 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get plusVisit => 'సందర్శన';
+
+  @override
+  String get comingUp => 'రాబోయేవి';
+
+  @override
+  String get harvestDay => 'కోత';
+
+  @override
+  String get onboardedByYou => 'చేర్చినవి';
 }

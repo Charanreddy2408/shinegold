@@ -25,6 +25,7 @@ class AppBackground extends StatelessWidget {
     this.maxWidth = 760,
   })  : hero = null,
         hillsBehind = 0,
+        hillsBelow = 0,
         sheet = const [],
         sheetSlivers = const [],
         controller = null,
@@ -39,6 +40,7 @@ class AppBackground extends StatelessWidget {
     required this.sheet,
     required Future<void> Function() this.onRefresh,
     this.hillsBehind = 0,
+    this.hillsBelow = 40,
     this.sheetSlivers = const [],
     this.controller,
     this.showsWork = false,
@@ -52,6 +54,9 @@ class AppBackground extends StatelessWidget {
 
   /// How far the hills rise behind a [hero] of glass.
   final double hillsBehind;
+
+  /// How much of the field shows between the [hero] and the sheet.
+  final double hillsBelow;
   final List<Widget> sheet;
 
   /// More of the sheet, for lists too long to build at once.
@@ -161,6 +166,7 @@ class AppBackground extends StatelessWidget {
         slivers: [
           SliverToBoxAdapter(
             child: OverHills(
+              height: hillsBelow,
               behind: hillsBehind,
               child: OnSky(
                 child: SkeletonReveal(child: _column(hero!)),
