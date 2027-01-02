@@ -180,6 +180,30 @@ from beUI (beui.dev, MIT licence). The code is our own.
 - Never "0 farms" when the list could not be loaded (`Saved.caption`).
 - A refused weighing is kept with its reason. Nothing typed is ever lost.
 
+- A page looks for news by itself (`QuietRefresh`): when its tab or the app
+  comes back after a minute, and after something is saved. A pull does the same
+  and only stretches the page. What is on the screen stays, and nothing turns
+  round. Only where somebody waits for the answer itself is there a circle: a
+  payment, the state of the app (`showsWork`).
+- A button that looks again turns its own mark (`RefreshMark`) and says when it
+  has, or why it could not.
+- No location: say which of the four it is, with the button that puts it right
+  (`LocationAsk`).
+
+## Finding the way
+
+- Back from any tab goes to the first one, and from there out of the app. It
+  also puts the lists back as they were: no words, no filters.
+- The bar of a list says which list it looks in ("Search in farms"). When it
+  finds nothing it offers the same words to the universal search
+  (`SearchWider`).
+- The universal search finds farms, farmers, visits, actions, and for admins
+  the team.
+- The button beside a farm search opens the filters (`showFarmFilters`): size,
+  distance, crop. Its number says how many are on, and the gold button counts
+  the farms while they are chosen. Everything is worked out on the phone. A farm
+  that does not say its size or place is left out only when that is asked.
+
 ## Photos
 
 Real photos, not drawn scenes: the field and clouds (`ScenePictures`), and
@@ -187,6 +211,10 @@ banners (`PhotoBanner`, `ShinePhoto`). The photo keeps to one side and melts
 into light mist, and the words stand on the mist. Sources and licence are in the
 README next to the files. A picture of the farm itself always comes first.
 Nothing is drawn on a photo for decoration: no plants on the field.
+
+A person's own page opens on their photo, large, with the name and how to reach
+them under it (`PersonHead`), and the name moves into the bar once it has
+scrolled away. A tap opens any photo of a person large (`PersonPhoto`).
 
 The two people on the sign-in page (`assets/people`) are from a photo library.
 A real farmer and a real executive of Shine Gold are better, with their written
