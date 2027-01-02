@@ -24,6 +24,7 @@ import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/search_wider.dart';
+import '../../../shared/widgets/shine_bottom_nav.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/shine_toast.dart';
@@ -146,6 +147,7 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
             if (waiting.isNotEmpty)
               SliverToBoxAdapter(child: _waiting(waiting, farms)),
             ..._visits(saved.isFirstLoad, saved.error, all, waiting, farms),
+            const SliverToBoxAdapter(child: BarSpace()),
           ],
         ),
       ),

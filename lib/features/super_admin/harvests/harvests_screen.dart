@@ -25,6 +25,7 @@ import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/search_wider.dart';
+import '../../../shared/widgets/shine_bottom_nav.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
@@ -127,6 +128,7 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
             const SliverToBoxAdapter(
               child: SizedBox(height: AppSpacing.xxxl),
             ),
+            const SliverToBoxAdapter(child: BarSpace()),
           ],
         ),
       ),

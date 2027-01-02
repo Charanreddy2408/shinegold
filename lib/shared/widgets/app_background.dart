@@ -132,7 +132,7 @@ class AppBackground extends StatelessWidget {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: sheet,
+          children: [...sheet, if (sheetSlivers.isEmpty) const BarSpace()],
         ),
       ),
     );
@@ -202,6 +202,7 @@ class AppBackground extends StatelessWidget {
                 const SliverToBoxAdapter(
                   child: SizedBox(height: AppSpacing.xxxl),
                 ),
+                const SliverToBoxAdapter(child: BarSpace()),
                 // Down to the bottom of the screen, however little there is.
                 const SliverFillRemaining(
                   hasScrollBody: false,
@@ -239,6 +240,7 @@ class PageHeader extends StatelessWidget {
     this.subtitle,
     this.trailing,
     this.leading,
+    this.corner,
   }) : assert(
           title != null || titleWidget != null,
           'Provide either title or titleWidget',
@@ -249,6 +251,9 @@ class PageHeader extends StatelessWidget {
   final String? subtitle;
   final Widget? trailing;
   final Widget? leading;
+
+  /// In the corner of the page, after the search.
+  final Widget? corner;
 
   @override
   Widget build(BuildContext context) {
@@ -299,6 +304,7 @@ class PageHeader extends StatelessWidget {
                 tooltip: context.l10n.searchEverything,
                 icon: const Icon(Icons.search_rounded),
               ),
+            if (corner != null) corner!,
           ],
         ),
       ),

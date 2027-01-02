@@ -28,6 +28,7 @@ import '../../../shared/widgets/farm_filter_sheet.dart';
 import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/search_wider.dart';
+import '../../../shared/widgets/shine_bottom_nav.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/ux_components.dart';
@@ -137,6 +138,7 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
             if (saved.isFirstLoad || all.isNotEmpty)
               SliverFloatingHeader(child: _controls(all, query)),
             ..._body(saved.isFirstLoad, saved.error, all, query),
+            const SliverToBoxAdapter(child: BarSpace()),
           ],
         ),
       ),
