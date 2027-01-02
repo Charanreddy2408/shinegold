@@ -6,6 +6,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
+import 'animated_loading.dart';
 import 'shine_card.dart';
 
 /// One counted thing in a graph.
@@ -101,6 +102,103 @@ class _Grow extends StatelessWidget {
         duration: AppMotion.reduced(context) ? Duration.zero : AppMotion.reveal,
         curve: AppMotion.easeOut,
         builder: (_, value, __) => builder(value),
+      );
+}
+
+/// A [ChartCard] while its numbers are on their way. Put it in a
+/// [ShineShimmer].
+class ChartSkeleton extends StatelessWidget {
+  const ChartSkeleton.ring({super.key}) : _ring = true;
+  const ChartSkeleton.columns({super.key}) : _ring = false;
+
+  final bool _ring;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.lg,
+        AppSpacing.lg,
+        0,
+      ),
+      child: ShineCard(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.lg,
+          children: [
+            SkeletonLine(style: text.titleMedium, width: 128),
+            if (_ring)
+              Row(
+                spacing: AppSpacing.lg,
+                children: [
+                  const _RingBone(),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        for (final width in const [96.0, 72.0, 88.0])
+                          SizedBox(
+                            height: 32,
+                            child: Row(
+                              children: [
+                                const SkeletonBone(height: 12, width: 12),
+                                const SizedBox(width: AppSpacing.sm),
+                                Flexible(
+                                  child: SkeletonBone(height: 12, width: width),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              )
+            else
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                spacing: AppSpacing.sm,
+                children: [
+                  for (final height in const [84.0, 56.0, 32.0, 64.0, 40.0, 24.0])
+                    Expanded(
+                      child: Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: AppSpacing.sm,
+                          children: [
+                            SkeletonBone(height: height, width: 24),
+                            const SkeletonBone(height: 12, width: 24),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RingBone extends StatelessWidget {
+  const _RingBone();
+
+  @override
+  Widget build(BuildContext context) => const Stack(
+        alignment: Alignment.center,
+        children: [
+          SkeletonBone(height: 112, width: 112, radius: 56),
+          DecoratedBox(
+            decoration: ShapeDecoration(
+              color: AppColors.surfaceCard,
+              shape: CircleBorder(),
+            ),
+            child: SizedBox.square(dimension: 86),
+          ),
+        ],
       );
 }
 

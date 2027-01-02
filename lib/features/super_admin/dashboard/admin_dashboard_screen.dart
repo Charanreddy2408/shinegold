@@ -29,6 +29,7 @@ import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/greeting_header.dart';
 import '../../../shared/widgets/link_row.dart';
 import '../../../shared/widgets/saved_notice.dart';
+import '../../../shared/widgets/saved_page.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
@@ -150,7 +151,10 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
   /// Everything the company counts, each number opening its own list.
   Widget _board(List<Farm>? farms) {
     final l10n = context.l10n;
-    final stats = ref.watch(adminStatsProvider).data;
+    final savedStats = ref.watch(adminStatsProvider);
+    final stats = savedStats.data;
+    final noFarms = farms == null;
+    final noStats = savedStats.isFirstLoad;
     final week = ref.watch(adminWeekProvider).data;
     final now = DateTime.now();
     double? count(bool Function(Farm farm) test) =>
@@ -161,6 +165,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           icon: Icons.fact_check_rounded,
           label: l10n.finishedVisits,
           value: stats?.totalVisits.toDouble(),
+          waiting: noStats,
           thisWeek: week?.totalVisits ?? 0,
           color: AppColors.chart5,
         ),
@@ -168,6 +173,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           icon: Icons.landscape_rounded,
           label: l10n.totalAcres,
           value: farms?.fold<double>(0, (sum, f) => sum + f.totalAcres),
+          waiting: noFarms,
           write: formatAcres,
           color: AppColors.chart2,
           onTap: () => _open(const FarmsByStateScreen()),
@@ -178,6 +184,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           icon: Icons.eco_rounded,
           label: l10n.navFarms,
           value: farms?.length.toDouble(),
+          waiting: noFarms,
           color: AppColors.chart1,
           onTap: () => _openFarms(QuickFarmFilter.all),
         ),
@@ -185,6 +192,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           icon: Icons.agriculture_rounded,
           label: l10n.farmers,
           value: stats?.farmersOnboarded.toDouble(),
+          waiting: noStats,
           color: AppColors.chart4,
           onTap: () => _open(const FarmersScreen()),
         ),
@@ -192,6 +200,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           icon: Icons.badge_rounded,
           label: l10n.executives,
           value: stats?.totalExecutives.toDouble(),
+          waiting: noStats,
           color: AppColors.chart3,
           onTap: () => _switchTab(2),
         ),
@@ -201,6 +210,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           icon: Icons.directions_walk_rounded,
           label: l10n.farmsToVisit,
           value: count((f) => f.needsVisit),
+          waiting: noFarms,
           color: AppColors.chart5,
           onTap: () => _openFarms(QuickFarmFilter.toVisit),
         ),
@@ -208,6 +218,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           icon: Icons.event_available_rounded,
           label: l10n.harvestSoon,
           value: count((f) => harvestIsSoon(f, now)),
+          waiting: noFarms,
           color: AppColors.chart6,
           onTap: () => _openFarms(QuickFarmFilter.harvestSoon),
         ),
@@ -364,23 +375,21 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
   }
 }
 
-/// Same shapes and heights as the loaded page, so nothing moves.
+/// The first cards of the page in grey: the farms around you, how all farms
+/// stand, and the harvests ahead. Same places as the real ones.
 class _Skeleton extends StatelessWidget {
   const _Skeleton();
 
   @override
-  Widget build(BuildContext context) => ShineShimmer(
+  Widget build(BuildContext context) => const ShineShimmer(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-              child: Column(
-                spacing: AppSpacing.lg,
-                children: [
-                  SkeletonBone(height: 216, radius: AppSpacing.radiusLg),
-                  SkeletonBone(height: 168, radius: AppSpacing.radiusLg),
-                ],
-              ),
+            RowsSkeleton(count: 3),
+            SizedBox(height: AppSpacing.xs),
+            TwoColumns(
+              left: [ChartSkeleton.ring()],
+              right: [ChartSkeleton.columns()],
             ),
           ],
         ),

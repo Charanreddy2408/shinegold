@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../shared/motion/skeleton_reveal.dart';
 import '../../../shared/utils/cramped.dart';
 import '../../../shared/utils/l10n_ext.dart';
+import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/balanced_text.dart';
 import '../../../shared/widgets/glass_panel.dart';
 import '../../../shared/widgets/press_scale.dart';
@@ -18,6 +20,7 @@ class Reading {
     required this.value,
     required this.color,
     this.write,
+    this.waiting = false,
     this.thisWeek = 0,
     this.onTap,
   });
@@ -27,6 +30,10 @@ class Reading {
 
   /// Null while it is not known. Never shown as 0.
   final double? value;
+
+  /// The number is on its way for the first time. A grey shape keeps its place,
+  /// and a dash is only for what could not be loaded.
+  final bool waiting;
   final Color color;
   final String Function(double value)? write;
 
@@ -156,10 +163,18 @@ class _Number extends StatelessWidget {
   final Reading reading;
   final TextStyle? style;
 
+  /// Each number melts out of its own shape. In one for the whole pane the
+  /// glass itself would fade.
   @override
-  Widget build(BuildContext context) => reading.value == null
-      ? Text('–', style: style)
-      : CountUp(value: reading.value!, write: reading.write, style: style);
+  Widget build(BuildContext context) => SkeletonReveal(
+        child: switch (reading.value) {
+          final value? =>
+            CountUp(value: value, write: reading.write, style: style),
+          null when reading.waiting =>
+            ShineShimmer(child: SkeletonLine(style: style, width: 48)),
+          null => Text('–', style: style),
+        },
+      );
 }
 
 class _ReadingIcon extends StatelessWidget {

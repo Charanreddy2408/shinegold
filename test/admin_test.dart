@@ -37,6 +37,8 @@ import 'package:shine_gold/shared/providers/saved_data.dart';
 import 'package:shine_gold/shared/utils/farm_filters.dart';
 import 'package:shine_gold/shared/utils/india_map.dart';
 import 'package:shine_gold/shared/utils/location_coords.dart';
+import 'package:shine_gold/shared/widgets/animated_loading.dart';
+import 'package:shine_gold/shared/widgets/shine_card.dart';
 
 final _now = DateTime.now();
 
@@ -241,6 +243,41 @@ void main() {
       expect(tile('Total acres'), 7.5);
       expect(find.text('1 farm has no executive'), findsOneWidget);
       expect(find.textContaining('needs a new password'), findsNothing);
+    });
+
+    testWidgets('shows its own shapes while it loads, never a bare page',
+        (tester) async {
+      SavedNotifier<T> never<T>() => SavedNotifier<T>(
+            SavedReplies(folder: () async => null),
+            () => Completer<T>().future,
+          );
+      for (final scale in [1.0, 1.3]) {
+        await pump(
+          tester,
+          const AdminDashboardScreen(),
+          textScale: scale,
+          width: 320,
+          overrides: [
+            farmsProvider.overrideWith((_) => never()),
+            adminStatsProvider.overrideWith((_) => never()),
+          ],
+        );
+        expect(tester.takeException(), isNull);
+        // No dash: nothing has failed.
+        expect(find.text('–'), findsNothing);
+        expect(
+          find.descendant(
+            of: find.byType(GlassBoard),
+            matching: find.byType(SkeletonLine),
+          ),
+          findsNWidgets(7),
+        );
+        // The sheet is filled from side to side.
+        final cards = find.byType(ShineCard);
+        expect(cards, findsAtLeastNWidgets(3));
+        expect(tester.getSize(cards.first).width, 320 - 2 * 16);
+        await tester.pumpWidget(const SizedBox());
+      }
     });
 
     testWidgets('has no number for what it could not load', (tester) async {
