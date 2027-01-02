@@ -13,6 +13,7 @@ import '../../../data/models/executive.dart';
 import '../../../data/models/farm.dart';
 import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/auth_provider.dart';
+import '../../../shared/providers/back_home_provider.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/procurement_data.dart';
 import '../../../shared/providers/store_data.dart';
@@ -100,6 +101,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       ref.read(adminTabIndexProvider.notifier).state = index;
 
   void _openFarms(QuickFarmFilter filter) {
+    // All the farms the number stood for, whatever was chosen there before.
+    ref.read(backHomeProvider.notifier).state++;
     ref.read(adminFarmFilterProvider.notifier).state = filter;
     _switchTab(1);
   }
