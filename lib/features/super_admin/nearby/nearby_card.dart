@@ -1,9 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
@@ -20,6 +18,7 @@ import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/admin_ui.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/location_ask.dart';
 import '../../../shared/widgets/refresh_mark.dart';
 import '../../../shared/widgets/stat_tile.dart';
 import 'admin_nearby_farms_screen.dart';
@@ -43,25 +42,10 @@ class _NearbyCardState extends ConsumerState<NearbyCard> {
   /// Set by the button, so a fix that came by itself says nothing.
   bool _asked = false;
   bool _fresh = false;
-  bool _inSettings = false;
   Timer? _freshFor;
-  late final AppLifecycleListener _life;
-
-  @override
-  void initState() {
-    super.initState();
-    _life = AppLifecycleListener(
-      onResume: () {
-        if (!_inSettings) return;
-        _inSettings = false;
-        unawaited(_locate());
-      },
-    );
-  }
 
   @override
   void dispose() {
-    _life.dispose();
     _freshFor?.cancel();
     super.dispose();
   }
@@ -82,22 +66,6 @@ class _NearbyCardState extends ConsumerState<NearbyCard> {
       });
     }
     return found;
-  }
-
-  /// Some of it can only be put right in the phone's own settings. The card
-  /// looks again when the person comes back from there.
-  Future<void> _putRight(LocationProblem? problem) async {
-    final open = switch (problem) {
-      LocationProblem.off => Geolocator.openLocationSettings,
-      LocationProblem.blocked => Geolocator.openAppSettings,
-      _ => null,
-    };
-    if (open == null || kIsWeb) {
-      await _locate();
-      return;
-    }
-    _inSettings = true;
-    _inSettings = await open().catchError((Object _) => false);
   }
 
   @override
@@ -162,9 +130,9 @@ class _NearbyCardState extends ConsumerState<NearbyCard> {
         if (!near.hasPlace)
           location.loading
               ? const _Locating()
-              : _problem(problem)
+              : LocationAsk(onLocate: _locate)
         else if (_asked && problem != null && !location.loading)
-          _problem(problem),
+          LocationAsk(onLocate: _locate),
         if (near.hasPlace && near.farms.isEmpty)
           _Say(
             closest == null
@@ -200,26 +168,6 @@ class _NearbyCardState extends ConsumerState<NearbyCard> {
   }
 
   static String _km(Farm farm) => formatKm(farm.distanceKm!);
-
-  Widget _problem(LocationProblem? problem) {
-    final l10n = context.l10n;
-    return _Say(
-      switch (problem) {
-        null => l10n.turnOnLocationForNearest,
-        LocationProblem.off => l10n.locationIsOff,
-        LocationProblem.notAllowed ||
-        LocationProblem.blocked =>
-          l10n.locationNotAllowed,
-        LocationProblem.notFound => l10n.locationNotFound,
-      },
-      action: TextButton(
-        onPressed: () => unawaited(_putRight(problem)),
-        child: Text(
-          problem == LocationProblem.notFound ? l10n.retry : l10n.turnOnLabel,
-        ),
-      ),
-    );
-  }
 }
 
 /// The position is the phone's own, and it is followed.
@@ -259,30 +207,17 @@ class _LivePill extends StatelessWidget {
 }
 
 class _Say extends StatelessWidget {
-  const _Say(this.words, {this.action});
+  const _Say(this.words);
 
   final String words;
-  final Widget? action;
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: EdgeInsets.fromLTRB(
-          AppSpacing.lg,
-          AppSpacing.sm,
-          action == null ? AppSpacing.lg : AppSpacing.xs,
-          AppSpacing.sm,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.sm,
         ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                words,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ),
-            if (action != null) action!,
-          ],
-        ),
+        child: Text(words, style: Theme.of(context).textTheme.bodyMedium),
       );
 }
 
