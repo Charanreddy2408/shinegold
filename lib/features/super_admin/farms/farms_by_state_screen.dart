@@ -17,6 +17,7 @@ import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/choice_row.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_card.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
@@ -72,7 +73,7 @@ class _FarmsByStateScreenState extends ConsumerState<FarmsByStateScreen> {
                 : const _Skeleton()
             : map == null
                 ? const _Skeleton()
-                : RefreshIndicator(
+                : QuietRefresh(
                     onRefresh: _refresh,
                     child: _page(map, farms),
                   ),

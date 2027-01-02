@@ -12,6 +12,7 @@ import '../motion/rise.dart';
 import 'animated_loading.dart';
 import 'app_background.dart';
 import 'farm_row.dart';
+import 'quiet_refresh.dart';
 import 'sky_field.dart';
 import 'saved_notice.dart';
 import 'not_on_yet.dart';
@@ -38,6 +39,7 @@ class SavedPage<T> extends ConsumerStatefulWidget {
     this.skeleton,
     this.bottom,
     this.notYet,
+    this.showsWork = false,
   });
 
   final String? title;
@@ -66,6 +68,9 @@ class SavedPage<T> extends ConsumerStatefulWidget {
 
   /// What to say when the server does not have this part yet.
   final String? notYet;
+
+  /// See [QuietRefresh.showsWork].
+  final bool showsWork;
 
   @override
   ConsumerState<SavedPage<T>> createState() => _SavedPageState<T>();
@@ -128,6 +133,7 @@ class _SavedPageState<T> extends ConsumerState<SavedPage<T>> {
       return AppBackground.hero(
         header: header,
         onRefresh: _refresh,
+        showsWork: widget.showsWork,
         hero: data == null ? const HeroSkeleton() : widget.hero!(context, data),
         sheet: [
           SavedNotice(saved: saved, onRetry: _refresh),
@@ -140,8 +146,9 @@ class _SavedPageState<T> extends ConsumerState<SavedPage<T>> {
     }
     return AppBackground(
       header: header,
-      child: RefreshIndicator(
+      child: QuietRefresh(
         onRefresh: _refresh,
+        showsWork: widget.showsWork,
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [

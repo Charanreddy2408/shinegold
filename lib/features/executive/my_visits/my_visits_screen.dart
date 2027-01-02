@@ -21,6 +21,7 @@ import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/choice_row.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
@@ -126,7 +127,7 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
             loading: l10n.loading,
             loaded: l10n.visitCount(all.length + queued.length)),
       ),
-      child: RefreshIndicator(
+      child: QuietRefresh(
         onRefresh: _refresh,
         child: CustomScrollView(
           controller: _scroll,

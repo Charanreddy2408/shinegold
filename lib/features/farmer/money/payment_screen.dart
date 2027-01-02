@@ -166,6 +166,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
     return AppBackground.hero(
       header: _header,
       onRefresh: _ask,
+      showsWork: true,
       hero: Semantics(
         liveRegion: true,
         child: SunCard(

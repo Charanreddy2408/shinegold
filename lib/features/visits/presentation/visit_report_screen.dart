@@ -22,6 +22,7 @@ import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/bottom_action.dart';
 import '../../../shared/widgets/farm_row.dart';
 import '../../../shared/widgets/photo_gallery.dart';
+import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
@@ -101,7 +102,7 @@ class _VisitReportScreenState extends ConsumerState<VisitReportScreen> {
                     error: saved.error,
                     onRetry: _refresh,
                   )
-                : RefreshIndicator(
+                : QuietRefresh(
                     onRefresh: _refresh,
                     child: ListView(
                       physics: const AlwaysScrollableScrollPhysics(),

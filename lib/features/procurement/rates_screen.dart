@@ -15,6 +15,7 @@ import '../../shared/utils/l10n_ext.dart';
 import '../../shared/utils/money.dart';
 import '../../shared/widgets/app_background.dart';
 import '../../shared/widgets/bottom_action.dart';
+import '../../shared/widgets/quiet_refresh.dart';
 import '../../shared/widgets/saved_notice.dart';
 import '../../shared/widgets/shine_buttons.dart';
 import '../../shared/widgets/shine_card.dart';
@@ -81,7 +82,7 @@ class _RatesScreenState extends ConsumerState<RatesScreen> {
                     title: l10n.noRates,
                     subtitle: l10n.noRatesHelp,
                   )
-                : RefreshIndicator(
+                : QuietRefresh(
                     onRefresh: _refresh,
                     child: ListView(
                       padding: const EdgeInsets.all(AppSpacing.lg),

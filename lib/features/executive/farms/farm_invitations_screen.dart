@@ -17,6 +17,7 @@ import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_card.dart';
 import '../../../shared/widgets/farm_mark.dart';
+import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
@@ -90,7 +91,7 @@ class _FarmInvitationsScreenState extends ConsumerState<FarmInvitationsScreen> {
               : l10n.unassignedFarmsWithinKm(farms.length),
           leading: const BackButton(),
         ),
-        child: RefreshIndicator(
+        child: QuietRefresh(
           onRefresh: _refresh,
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),

@@ -12,6 +12,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/enums.dart';
 import '../../../data/models/farm.dart';
 import '../../../data/models/visit_form.dart';
+import '../../../shared/widgets/quiet_refresh.dart';
 import '../../procurement/widgets/pickup_section.dart';
 import '../../store/widgets/store_section.dart';
 import '../../../shared/providers/app_refresh_provider.dart';
@@ -195,7 +196,7 @@ class _FarmDetailScreenState extends ConsumerState<FarmDetailScreen> {
           subtitle: farm?.location,
         ),
         child: farm != null
-            ? RefreshIndicator(
+            ? QuietRefresh(
                 onRefresh: _refresh,
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),

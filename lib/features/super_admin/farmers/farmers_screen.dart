@@ -11,6 +11,7 @@ import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/app_background.dart';
+import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
 import '../../../shared/widgets/sliver_row_group.dart';
@@ -90,7 +91,7 @@ class _FarmersScreenState extends ConsumerState<FarmersScreen> {
           subtitle: saved.caption(
               loading: l10n.loading, loaded: l10n.farmerCount(all.length)),
         ),
-        child: RefreshIndicator(
+        child: QuietRefresh(
           onRefresh: _refresh,
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),

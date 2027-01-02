@@ -86,6 +86,7 @@ class _StatusScreenState extends ConsumerState<StatusScreen> {
           ),
         ),
         onRefresh: ref.read(appHealthProvider.notifier).check,
+        showsWork: true,
         hero: Padding(
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.lg,

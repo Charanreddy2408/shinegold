@@ -15,6 +15,7 @@ import '../../../shared/utils/distance_format.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_card.dart';
+import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
@@ -63,8 +64,11 @@ class _AdminNearbyFarmsScreenState
               : '${l10n.assignedFarmsCount(near.farms.length)} · '
                   '${l10n.withinKmRadius('${NearbyFarms.radiusKm}')}',
         ),
-        child: RefreshIndicator(
+        child: QuietRefresh(
           onRefresh: _refresh,
+          // The place follows by itself. Asking for it again could open the
+          // phone's question on the way back in.
+          onReturn: ref.read(farmsProvider.notifier).refresh,
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [

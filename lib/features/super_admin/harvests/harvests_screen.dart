@@ -22,6 +22,7 @@ import '../../../shared/utils/list_search.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
@@ -110,7 +111,7 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
         subtitle: saved.caption(
             loading: l10n.loading, loaded: l10n.harvestCount(farms.length)),
       ),
-      child: RefreshIndicator(
+      child: QuietRefresh(
         onRefresh: _refresh,
         child: CustomScrollView(
           controller: _scroll,

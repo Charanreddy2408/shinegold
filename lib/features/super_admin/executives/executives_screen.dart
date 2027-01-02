@@ -15,6 +15,7 @@ import '../../../shared/widgets/admin_ui.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/bottom_action.dart';
+import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
@@ -92,7 +93,7 @@ class _ExecutivesScreenState extends ConsumerState<ExecutivesScreen> {
           subtitle: saved.caption(
               loading: l10n.loading, loaded: l10n.executiveCount(team.length)),
         ),
-        child: RefreshIndicator(
+        child: QuietRefresh(
           onRefresh: _refresh,
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),

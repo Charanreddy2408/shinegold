@@ -59,6 +59,7 @@ class PaymentCheckScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final me = ref.watch(currentUserProvider)?.id;
     return SavedPage<List<StaffPayment>>(
+      showsWork: true,
       title: l10n.paymentShort,
       main: staffPaymentsProvider,
       notYet: l10n.storeNotOn,

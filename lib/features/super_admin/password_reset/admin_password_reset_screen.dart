@@ -15,6 +15,7 @@ import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/quick_action.dart';
+import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
@@ -129,7 +130,7 @@ class _AdminPasswordResetScreenState
           title: l10n.passwordResets,
           subtitle: l10n.passwordResetsSubtitle,
         ),
-        child: RefreshIndicator(
+        child: QuietRefresh(
           onRefresh: _refresh,
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),

@@ -23,6 +23,7 @@ import '../../../shared/utils/location_coords.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/choice_row.dart';
 import '../../../shared/widgets/farm_card.dart';
+import '../../../shared/widgets/quiet_refresh.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_empty_state.dart';
@@ -135,7 +136,7 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
           icon: const Icon(Icons.explore_outlined),
         ),
       ),
-      child: RefreshIndicator(
+      child: QuietRefresh(
         onRefresh: _refresh,
         child: CustomScrollView(
           controller: _scroll,

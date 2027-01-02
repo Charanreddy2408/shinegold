@@ -8,6 +8,7 @@ import '../motion/skeleton_reveal.dart';
 import '../utils/l10n_ext.dart';
 import 'balanced_text.dart';
 import 'sky_field.dart';
+import 'quiet_refresh.dart';
 import 'shine_bottom_nav.dart';
 
 /// Every page: a [header] on the sky, and under it, in front of the hills, the
@@ -26,6 +27,7 @@ class AppBackground extends StatelessWidget {
         sheet = const [],
         sheetSlivers = const [],
         controller = null,
+        showsWork = false,
         onRefresh = null;
 
   const AppBackground.hero({
@@ -37,6 +39,7 @@ class AppBackground extends StatelessWidget {
     this.hillsBehind = 0,
     this.sheetSlivers = const [],
     this.controller,
+    this.showsWork = false,
     this.maxWidth = 760,
   }) : child = const SizedBox.shrink();
 
@@ -52,6 +55,9 @@ class AppBackground extends StatelessWidget {
   final List<Widget> sheetSlivers;
   final ScrollController? controller;
   final Future<void> Function()? onRefresh;
+
+  /// See [QuietRefresh.showsWork].
+  final bool showsWork;
 
   /// Lines and cards stay readable on a laptop instead of stretching across.
   final double maxWidth;
@@ -130,8 +136,9 @@ class AppBackground extends StatelessWidget {
         ),
       ),
     );
-    return RefreshIndicator(
+    return QuietRefresh(
       onRefresh: onRefresh!,
+      showsWork: showsWork,
       child: CustomScrollView(
         controller: controller,
         physics: const AlwaysScrollableScrollPhysics(),
