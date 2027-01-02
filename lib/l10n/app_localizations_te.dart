@@ -3753,4 +3753,27 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get sortBy => 'క్రమం';
+
+  @override
+  String leadBy(String name) {
+    return '$name చేర్చారు';
+  }
+
+  @override
+  String get leadByYou => 'మీరు చేర్చారు';
+
+  @override
+  String get leadWhoAdded => 'ఎవరు చేర్చారు';
+
+  @override
+  String get leadsOfEverybody => 'అందరూ';
+
+  @override
+  String get you => 'మీరు';
+
+  @override
+  String get leadsOfTeamLine => 'మీ టీమ్ మాట్లాడిన రైతులు';
+
+  @override
+  String get leadsNotOn => 'అడ్మిన్‌ల కోసం లీడ్‌లు ఇంకా ఆన్ కాలేదు';
 }

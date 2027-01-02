@@ -3,21 +3,36 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shine_gold/core/network/api_exception.dart';
 import 'package:shine_gold/core/network/saved_replies.dart';
 import 'package:shine_gold/core/router/app_router.dart';
 import 'package:shine_gold/core/theme/app_theme.dart';
 import 'package:shine_gold/data/datasources/mock/mock_interaction_datasource.dart';
+import 'package:shine_gold/data/datasources/mock/mock_seed_data.dart';
 import 'package:shine_gold/data/models/enums.dart';
 import 'package:shine_gold/data/models/interaction.dart';
+import 'package:shine_gold/data/models/user.dart';
 import 'package:shine_gold/data/repositories/interaction_repository.dart';
-import 'package:shine_gold/features/executive/interactions/interaction_form_screen.dart';
-import 'package:shine_gold/features/executive/interactions/interactions_list_screen.dart';
+import 'package:shine_gold/features/leads/interaction_form_screen.dart';
+import 'package:shine_gold/features/leads/interactions_list_screen.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
+import 'package:shine_gold/shared/providers/admin_data.dart';
+import 'package:shine_gold/shared/providers/auth_provider.dart';
 import 'package:shine_gold/shared/providers/repository_providers.dart';
 import 'package:shine_gold/shared/providers/saved_data.dart';
 
 class _Leads extends InteractionRepository {
-  _Leads() : super(MockInteractionDataSource());
+  _Leads({String me = 'exec-1', this.refused})
+      : super(MockInteractionDataSource(userId: () => me));
+
+  /// What a server from before admins had leads answers.
+  final Object? refused;
+
+  @override
+  Future<List<FarmerInteraction>> listAll() async {
+    if (refused != null) throw refused!;
+    return super.listAll();
+  }
 
   int failures = 0;
   final keys = <String?>[];
@@ -42,6 +57,7 @@ Future<void> _pump(
   Size size = const Size(360, 1400),
   double scale = 1,
   Locale locale = const Locale('en'),
+  bool admin = false,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -53,7 +69,8 @@ Future<void> _pump(
     routes: [
       GoRoute(
         path: AppRoutes.interactions,
-        builder: (_, __) => const InteractionsListScreen(),
+        builder: (_, state) =>
+            InteractionsListScreen(by: state.uri.queryParameters['by']),
         routes: [
           GoRoute(
             path: 'new',
@@ -75,6 +92,15 @@ Future<void> _pump(
     ProviderScope(
       overrides: [
         interactionRepositoryProvider.overrideWithValue(leads),
+        if (admin) ...[
+          currentUserProvider.overrideWithValue(MockSeedData.superAdminUser),
+          teamProvider.overrideWith(
+            (_) => SavedNotifier(
+              SavedReplies(folder: () async => null),
+              () async => MockSeedData.executives,
+            ),
+          ),
+        ],
         savedRepliesProvider
             .overrideWithValue(SavedReplies(folder: () async => null)),
       ],
@@ -184,7 +210,92 @@ void main() {
     expect(find.text('No leads found'), findsOneWidget);
   });
 
+  testWidgets('an admin sees the leads of the team, and who added them',
+      (tester) async {
+    await _pump(tester, _Leads(me: 'admin-1'), admin: true);
+    expect(find.text('5 leads'), findsOneWidget);
+    final names = {for (final e in MockSeedData.executives) e.id: e.name};
+    expect(find.text('Added by ${names['exec-1']}'), findsNWidgets(3));
+    expect(find.text('Added by ${names['exec-2']}'), findsNWidgets(2));
+
+    // One person's leads only.
+    await tester.tap(find.byTooltip('Who added it'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(names['exec-2']!).last);
+    await tester.pumpAndSettle();
+    expect(find.text('${names['exec-2']} · 2 leads'), findsOneWidget);
+    expect(find.text('Savitri Bai'), findsOneWidget);
+    expect(find.text('Lakshmi Devi'), findsNothing);
+
+    // Theirs to read and to call about, not to change.
+    await tester.tap(find.text('Basavaraj Patil'));
+    await tester.pumpAndSettle();
+    expect(find.text('Call after the maize is sold.'), findsOneWidget);
+    expect(find.text('Call'), findsOneWidget);
+    expect(find.text('Save changes'), findsNothing);
+    expect(find.byType(TextField), findsNothing);
+  });
+
+  testWidgets('an admin adds a lead, and can change it', (tester) async {
+    final leads = _Leads(me: 'admin-1');
+    await _pump(tester, leads, admin: true);
+    await tester.tap(find.text('Add a lead'));
+    await tester.pumpAndSettle();
+    await _fill(tester);
+    await tester.tap(find.text('Save lead'));
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    expect(leads.created, hasLength(1));
+    expect(find.text('6 leads'), findsOneWidget);
+    expect(find.text('Added by you'), findsOneWidget);
+    await tester.tap(find.text('Ravi'));
+    await tester.pumpAndSettle();
+    expect(find.text('Save changes'), findsOneWidget);
+  });
+
+  testWidgets('a server that does not let admins in yet says so',
+      (tester) async {
+    final no = ApiException('Executive access required', statusCode: 403);
+    await _pump(
+      tester,
+      _Leads(me: 'admin-1', refused: no),
+      admin: true,
+    );
+    expect(
+      find.text('Leads for admins are not switched on yet'),
+      findsOneWidget,
+    );
+  });
+
+  test('admins and executives both open leads', () {
+    for (final user in [MockSeedData.superAdminUser, MockSeedData.executiveUser]) {
+      for (final at in [
+        AppRoutes.interactions,
+        AppRoutes.interactionNew,
+        AppRoutes.leadsOf('exec-1'),
+      ]) {
+        final session = AuthSession(token: 't', user: user);
+        expect(redirectFor(at, AsyncValue.data(session)), isNull);
+      }
+    }
+  });
+
   for (final locale in AppLocalizations.supportedLocales) {
+    testWidgets("an admin's leads fit a small phone ($locale)", (tester) async {
+      for (final at in ['', '/lead-5']) {
+        await _pump(
+          tester,
+          _Leads(me: 'admin-1'),
+          at: '${AppRoutes.interactions}$at',
+          size: const Size(320, 640),
+          scale: 1.3,
+          locale: locale,
+          admin: true,
+        );
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+
     testWidgets('leads fit a small phone with large text ($locale)',
         (tester) async {
       for (final at in ['', '/new', '/lead-1']) {

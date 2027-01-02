@@ -1028,5 +1028,12 @@
   "withinKm": "{km} ಕಿ.ಮೀ. ಒಳಗೆ",
   "showFarmsCount": "{count, plural, =0{ಯಾವ ಫಾರ್ಮ್ ಹೊಂದುವುದಿಲ್ಲ} =1{1 ಫಾರ್ಮ್ ತೋರಿಸಿ} other{{count} ಫಾರ್ಮ್‌ಗಳನ್ನು ತೋರಿಸಿ}}",
   "filtersOn": "ಫಿಲ್ಟರ್‌ಗಳು, {count} ಆನ್",
-  "sortBy": "ಕ್ರಮ"
+  "sortBy": "ಕ್ರಮ",
+  "leadBy": "{name} ಸೇರಿಸಿದ್ದಾರೆ",
+  "leadByYou": "ನೀವು ಸೇರಿಸಿದ್ದೀರಿ",
+  "leadWhoAdded": "ಯಾರು ಸೇರಿಸಿದರು",
+  "leadsOfEverybody": "ಎಲ್ಲರೂ",
+  "you": "ನೀವು",
+  "leadsOfTeamLine": "ನಿಮ್ಮ ತಂಡ ಮಾತನಾಡಿದ ರೈತರು",
+  "leadsNotOn": "ಅಡ್ಮಿನ್‌ಗಳಿಗೆ ಲೀಡ್‌ಗಳು ಇನ್ನೂ ಆನ್ ಆಗಿಲ್ಲ"
 }

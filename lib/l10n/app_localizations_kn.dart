@@ -3748,4 +3748,27 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get sortBy => 'ಕ್ರಮ';
+
+  @override
+  String leadBy(String name) {
+    return '$name ಸೇರಿಸಿದ್ದಾರೆ';
+  }
+
+  @override
+  String get leadByYou => 'ನೀವು ಸೇರಿಸಿದ್ದೀರಿ';
+
+  @override
+  String get leadWhoAdded => 'ಯಾರು ಸೇರಿಸಿದರು';
+
+  @override
+  String get leadsOfEverybody => 'ಎಲ್ಲರೂ';
+
+  @override
+  String get you => 'ನೀವು';
+
+  @override
+  String get leadsOfTeamLine => 'ನಿಮ್ಮ ತಂಡ ಮಾತನಾಡಿದ ರೈತರು';
+
+  @override
+  String get leadsNotOn => 'ಅಡ್ಮಿನ್‌ಗಳಿಗೆ ಲೀಡ್‌ಗಳು ಇನ್ನೂ ಆನ್ ಆಗಿಲ್ಲ';
 }

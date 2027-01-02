@@ -2198,5 +2198,19 @@
       }
     }
   },
-  "sortBy": "Sort by"
+  "sortBy": "Sort by",
+  "leadBy": "Added by {name}",
+  "@leadBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "leadByYou": "Added by you",
+  "leadWhoAdded": "Who added it",
+  "leadsOfEverybody": "Everybody",
+  "you": "You",
+  "leadsOfTeamLine": "Farmers your team has spoken to",
+  "leadsNotOn": "Leads for admins are not switched on yet"
 }

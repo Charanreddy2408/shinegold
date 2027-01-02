@@ -5,26 +5,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/network/api_exception.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../data/models/enums.dart';
-import '../../../data/models/interaction.dart';
-import '../../../shared/providers/auth_provider.dart';
-import '../../../shared/providers/farm_data.dart';
-import '../../../shared/providers/repository_providers.dart';
-import '../../../shared/services/answers_draft.dart';
-import '../../../shared/utils/contact_launcher.dart';
-import '../../../shared/utils/enum_l10n.dart';
-import '../../../shared/utils/interaction_timeline_label.dart';
-import '../../../shared/utils/l10n_ext.dart';
-import '../../../shared/widgets/animated_loading.dart';
-import '../../../shared/widgets/app_background.dart';
-import '../../../shared/widgets/choice_group.dart';
-import '../../../shared/widgets/shine_empty_state.dart';
-import '../../../shared/widgets/shine_toast.dart';
-import '../../../shared/widgets/step_form.dart';
-import '../../../shared/widgets/ux_components.dart';
+import '../../core/network/api_exception.dart';
+import '../../core/network/trouble.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../data/models/enums.dart';
+import '../../data/models/interaction.dart';
+import '../../shared/providers/auth_provider.dart';
+import '../../shared/providers/farm_data.dart';
+import '../../shared/providers/repository_providers.dart';
+import '../../shared/services/answers_draft.dart';
+import '../../shared/utils/contact_launcher.dart';
+import '../../shared/utils/enum_l10n.dart';
+import '../../shared/utils/interaction_timeline_label.dart';
+import '../../shared/utils/l10n_ext.dart';
+import '../../shared/widgets/animated_loading.dart';
+import '../../shared/widgets/app_background.dart';
+import '../../shared/widgets/choice_group.dart';
+import '../../shared/widgets/shine_empty_state.dart';
+import '../../shared/widgets/shine_toast.dart';
+import '../../shared/widgets/step_form.dart';
+import '../../shared/widgets/ux_components.dart';
 import 'lead_form.dart';
+import 'lead_page.dart';
+import 'lead_people.dart';
 import 'lead_words.dart';
 
 /// A lead opened by its id, also when the page is opened from a link and the
@@ -56,7 +59,11 @@ class _EditLeadScreenState extends ConsumerState<EditLeadScreen> {
     final saved = ref.watch(leadsProvider);
     final lead = _lead ??=
         saved.data?.where((lead) => lead.id == widget.id).firstOrNull;
-    if (lead != null) return InteractionFormScreen(existing: lead);
+    if (lead != null) {
+      return ref.watch(leadPeopleProvider).mayChange(lead)
+          ? InteractionFormScreen(existing: lead)
+          : LeadPage(lead: lead);
+    }
     final l10n = context.l10n;
     return Scaffold(
       body: AppBackground(
@@ -231,7 +238,12 @@ class _InteractionFormScreenState extends ConsumerState<InteractionFormScreen> {
       if (!mounted) return;
       setState(() {
         _saving = false;
-        _error = context.l10n.leadNotSaved(formatApiError(e));
+        // A server from before admins had leads refuses them.
+        final tooOld = Trouble.of(e) == Trouble.notAllowed &&
+            ref.read(leadPeopleProvider).isAdmin;
+        _error = context.l10n.leadNotSaved(
+          tooOld ? context.l10n.leadsNotOn : formatApiError(e),
+        );
       });
       unawaited(_keep());
     }

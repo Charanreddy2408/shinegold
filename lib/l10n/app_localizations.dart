@@ -6275,6 +6275,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sort by'**
   String get sortBy;
+
+  /// No description provided for @leadBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by {name}'**
+  String leadBy(String name);
+
+  /// No description provided for @leadByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by you'**
+  String get leadByYou;
+
+  /// No description provided for @leadWhoAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Who added it'**
+  String get leadWhoAdded;
+
+  /// No description provided for @leadsOfEverybody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody'**
+  String get leadsOfEverybody;
+
+  /// No description provided for @you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get you;
+
+  /// No description provided for @leadsOfTeamLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmers your team has spoken to'**
+  String get leadsOfTeamLine;
+
+  /// No description provided for @leadsNotOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads for admins are not switched on yet'**
+  String get leadsNotOn;
 }
 
 class _AppLocalizationsDelegate

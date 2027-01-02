@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../core/network/action_key.dart';
-import '../../../data/models/enums.dart';
-import '../../../data/models/interaction.dart';
-import '../../../l10n/app_localizations.dart';
-import '../../../shared/utils/contact_launcher.dart';
+import '../../core/network/action_key.dart';
+import '../../data/models/enums.dart';
+import '../../data/models/interaction.dart';
+import '../../l10n/app_localizations.dart';
+import '../../shared/utils/contact_launcher.dart';
 import 'lead_words.dart';
 
 enum LeadField { farmer, phone, place, acres, crop, otherCrop, when, ready, notes }

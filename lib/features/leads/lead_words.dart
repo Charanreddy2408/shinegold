@@ -1,5 +1,5 @@
-import '../../../data/models/interaction.dart';
-import '../../../l10n/app_localizations.dart';
+import '../../data/models/interaction.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Crops are stored and sent in English; only what is read is translated.
 const leadCrops = [

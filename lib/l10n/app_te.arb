@@ -1028,5 +1028,12 @@
   "withinKm": "{km} కి.మీ. లోపు",
   "showFarmsCount": "{count, plural, =0{ఏ ఫారమ్ సరిపోలేదు} =1{1 ఫారమ్ చూపించు} other{{count} ఫారమ్‌లు చూపించు}}",
   "filtersOn": "ఫిల్టర్‌లు, {count} ఆన్",
-  "sortBy": "క్రమం"
+  "sortBy": "క్రమం",
+  "leadBy": "{name} చేర్చారు",
+  "leadByYou": "మీరు చేర్చారు",
+  "leadWhoAdded": "ఎవరు చేర్చారు",
+  "leadsOfEverybody": "అందరూ",
+  "you": "మీరు",
+  "leadsOfTeamLine": "మీ టీమ్ మాట్లాడిన రైతులు",
+  "leadsNotOn": "అడ్మిన్‌ల కోసం లీడ్‌లు ఇంకా ఆన్ కాలేదు"
 }

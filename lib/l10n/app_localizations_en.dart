@@ -3755,4 +3755,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sortBy => 'Sort by';
+
+  @override
+  String leadBy(String name) {
+    return 'Added by $name';
+  }
+
+  @override
+  String get leadByYou => 'Added by you';
+
+  @override
+  String get leadWhoAdded => 'Who added it';
+
+  @override
+  String get leadsOfEverybody => 'Everybody';
+
+  @override
+  String get you => 'You';
+
+  @override
+  String get leadsOfTeamLine => 'Farmers your team has spoken to';
+
+  @override
+  String get leadsNotOn => 'Leads for admins are not switched on yet';
 }

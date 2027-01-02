@@ -12,8 +12,8 @@ import '../../features/auth/login_screen.dart';
 import '../../features/executive/checkin/checkin_screen.dart';
 import '../../features/executive/farm_detail/farm_detail_screen.dart';
 import '../../features/executive/farms/farm_invitations_screen.dart';
-import '../../features/executive/interactions/interaction_form_screen.dart';
-import '../../features/executive/interactions/interactions_list_screen.dart';
+import '../../features/leads/interaction_form_screen.dart';
+import '../../features/leads/interactions_list_screen.dart';
 import '../../features/executive/onboard_farm/farm_boundary_picker_screen.dart';
 import '../../features/executive/onboard_farm/onboard_farm_screen.dart';
 import '../../features/executive/shell/executive_shell.dart';
@@ -72,9 +72,12 @@ class AppRoutes {
   static const checkin = '/checkin/:farmId';
   static const visitDetail = '/visit/:id';
   static const farmInvitations = '/executive/invitations';
-  static const interactions = '/executive/interactions';
-  static const interactionNew = '/executive/interactions/new';
-  static const interactionEdit = '/executive/interactions/:id';
+
+  // Leads, for executives and admins
+  static const interactions = '/leads';
+  static const interactionNew = '/leads/new';
+  static const interactionEdit = '/leads/:id';
+  static String leadsOf(String personId) => '/leads?by=$personId';
   static const status = '/status';
   static const adminCreateFarm = '/admin/create-farm';
   static const procurement = '/procurement';
@@ -165,6 +168,7 @@ String? redirectFor(String loc, AsyncValue<AuthSession?> authState) {
         loc.startsWith('/visit') ||
         loc.startsWith(AppRoutes.procurement) ||
         loc.startsWith(AppRoutes.store) ||
+        loc.startsWith(AppRoutes.interactions) ||
         loc == AppRoutes.languageSetup) {
       return AppRoutes.login;
     }
@@ -300,28 +304,26 @@ final routerProvider = Provider<GoRouter>((ref) {
             parentNavigatorKey: rootNavigatorKey,
             builder: (_, __) => const FarmInvitationsScreen(),
           ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.interactions,
+        builder: (_, state) =>
+            InteractionsListScreen(by: state.uri.queryParameters['by']),
+        routes: [
           GoRoute(
-            path: 'interactions',
-            parentNavigatorKey: rootNavigatorKey,
-            builder: (_, __) => const InteractionsListScreen(),
-            routes: [
-              GoRoute(
-                path: 'new',
-                parentNavigatorKey: rootNavigatorKey,
-                builder: (_, __) => const InteractionFormScreen(),
-              ),
-              GoRoute(
-                path: ':id',
-                parentNavigatorKey: rootNavigatorKey,
-                builder: (_, state) {
-                  final existing = state.extra;
-                  return EditLeadScreen(
-                    id: state.pathParameters['id']!,
-                    lead: existing is FarmerInteraction ? existing : null,
-                  );
-                },
-              ),
-            ],
+            path: 'new',
+            builder: (_, __) => const InteractionFormScreen(),
+          ),
+          GoRoute(
+            path: ':id',
+            builder: (_, state) {
+              final existing = state.extra;
+              return EditLeadScreen(
+                id: state.pathParameters['id']!,
+                lead: existing is FarmerInteraction ? existing : null,
+              );
+            },
           ),
         ],
       ),
