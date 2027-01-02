@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shine_gold/core/theme/app_theme.dart';
 import 'package:shine_gold/data/datasources/mock/mock_seed_data.dart';
+import 'package:shine_gold/data/models/executive.dart';
 import 'package:shine_gold/features/search/search_match.dart';
 import 'package:shine_gold/features/search/search_sheet.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
@@ -47,6 +48,27 @@ void main() {
       }
       expect(matchesPhone('99', phone), isFalse);
       expect(matchesPhone('hill', phone), isFalse);
+    });
+
+    test('finds somebody of the team by name, ID or part of the number', () {
+      const team = [
+        Executive(
+          id: 'e1',
+          employeeId: 'EXEC001',
+          name: 'Ravi Kumar',
+          mobile: '9876543210',
+        ),
+        Executive(
+          id: 'e2',
+          employeeId: 'EXEC014',
+          name: 'Srinivas Rao',
+          mobile: '9440012345',
+        ),
+      ];
+      for (final typed in ['Srinivas', 'exec014', '014', '44001', 'rao']) {
+        expect(findTeam(team, typed).map((e) => e.id), ['e2'], reason: typed);
+      }
+      expect(findTeam(team, 'turmeric'), isEmpty);
     });
 
     test('works in Telugu and Kannada', () {
@@ -170,17 +192,17 @@ void main() {
       }
 
       await ctrlK();
-      expect(find.text('Search everything'), findsOneWidget);
+      expect(find.text('Universal search'), findsOneWidget);
       // Pressing it again must not stack a second sheet.
       await ctrlK();
-      expect(find.text('Search everything'), findsOneWidget);
+      expect(find.text('Universal search'), findsOneWidget);
 
       await tester.enterText(find.byType(TextField), 'add');
       await tester.pump();
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pumpAndSettle();
       expect(ran, 1);
-      expect(find.text('Search everything'), findsNothing);
+      expect(find.text('Universal search'), findsNothing);
 
       await ctrlK();
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);

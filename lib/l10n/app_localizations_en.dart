@@ -2369,10 +2369,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'WhatsApp did not open. Check that it is installed.';
 
   @override
-  String get searchEverything => 'Search everything';
+  String get searchEverything => 'Universal search';
 
   @override
-  String get searchEverythingHint => 'Farm, farmer or phone number';
+  String get searchEverythingHint => 'Farm, farmer, team, crop or phone';
 
   @override
   String get actionsLabel => 'Actions';
@@ -3709,4 +3709,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String searchWholeAppFor(String query) {
     return 'Search the whole app for “$query”';
   }
+
+  @override
+  String get searchEverythingHintNoTeam => 'Farm, farmer, crop or phone';
 }

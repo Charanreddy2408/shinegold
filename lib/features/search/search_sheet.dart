@@ -8,8 +8,10 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
+import '../../data/models/executive.dart';
 import '../../data/models/farm.dart';
 import '../../data/models/visit.dart';
+import '../../shared/providers/admin_data.dart';
 import '../../shared/providers/farm_data.dart';
 import '../../shared/utils/date_text.dart';
 import '../../shared/utils/l10n_ext.dart';
@@ -19,6 +21,7 @@ import '../../shared/widgets/key_hint.dart';
 import '../../shared/widgets/saved_notice.dart';
 import '../../shared/widgets/shine_empty_state.dart';
 import '../../shared/widgets/shine_sheet.dart';
+import '../../shared/widgets/user_avatar.dart';
 import 'search_match.dart';
 
 /// Something the search sheet can do, such as "Add a farm".
@@ -34,12 +37,14 @@ class SearchAction {
   final VoidCallback run;
 }
 
-/// One place to find any farm, farmer, visit or action.
+/// One place to find any farm, farmer, person of the team, visit or action.
+/// The team is only searched with [onPerson], for those who may see it.
 Future<void> showSearchEverything(
   BuildContext context, {
   required List<SearchAction> actions,
   required bool withVisits,
   String words = '',
+  ValueChanged<Executive>? onPerson,
 }) async {
   final chosen = await showShineSheet<VoidCallback>(
     context: context,
@@ -49,6 +54,7 @@ Future<void> showSearchEverything(
       actions: actions,
       withVisits: withVisits,
       words: words,
+      onPerson: onPerson,
       openPage: (path) => unawaited(context.push(path)),
     ),
   );
@@ -76,6 +82,7 @@ class _SearchBody extends ConsumerStatefulWidget {
     required this.actions,
     required this.withVisits,
     required this.words,
+    required this.onPerson,
     required this.openPage,
   });
 
@@ -84,6 +91,7 @@ class _SearchBody extends ConsumerStatefulWidget {
 
   /// What was already typed elsewhere.
   final String words;
+  final ValueChanged<Executive>? onPerson;
   final ValueChanged<String> openPage;
 
   @override
@@ -103,6 +111,9 @@ class _SearchBodyState extends ConsumerState<_SearchBody> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(ref.read(farmsProvider.notifier).ensure());
+      if (widget.onPerson != null) {
+        unawaited(ref.read(teamProvider.notifier).ensure());
+      }
       if (widget.withVisits) {
         unawaited(ref.read(myVisitsProvider.notifier).ensure());
       }
@@ -141,7 +152,24 @@ class _SearchBodyState extends ConsumerState<_SearchBody> {
         open: () => widget.openPage('/visit/${visit.id}'),
       );
 
-  List<(String, List<_Hit>)> _groups(List<Farm> farms, List<Visit> visits) {
+  _Hit _personHit(Executive person) => _Hit(
+        leading: UserAvatar(
+          name: person.name,
+          photoUrl: person.profilePhotoUrl,
+          radius: 20,
+        ),
+        title: person.name,
+        subtitle: [person.employeeId, person.mobile]
+            .where((s) => s.isNotEmpty)
+            .join(' · '),
+        open: () => widget.onPerson!(person),
+      );
+
+  List<(String, List<_Hit>)> _groups(
+    List<Farm> farms,
+    List<Executive> team,
+    List<Visit> visits,
+  ) {
     final l10n = context.l10n;
     final query = _query.text.trim();
     final actions = [
@@ -170,6 +198,10 @@ class _SearchBodyState extends ConsumerState<_SearchBody> {
           for (final f in findFarmers(farms, query).take(_perGroup))
             _farmHit(f, byFarmer: true),
         ],
+      ),
+      (
+        l10n.navTeam,
+        [for (final e in findTeam(team, query).take(_perGroup)) _personHit(e)],
       ),
       (
         l10n.navVisits,
@@ -208,7 +240,10 @@ class _SearchBodyState extends ConsumerState<_SearchBody> {
     final visits = widget.withVisits
         ? ref.watch(myVisitsProvider).data ?? const <Visit>[]
         : const <Visit>[];
-    final groups = _groups(farms.data ?? const [], visits)
+    final team = widget.onPerson == null
+        ? const <Executive>[]
+        : ref.watch(teamProvider).data ?? const <Executive>[];
+    final groups = _groups(farms.data ?? const [], team, visits)
         .where((g) => g.$2.isNotEmpty)
         .toList();
     final hits = [for (final (_, items) in groups) ...items];
@@ -230,7 +265,9 @@ class _SearchBodyState extends ConsumerState<_SearchBody> {
             onKeyEvent: (_, event) => _onKey(event, hits),
             child: ShineSearchBar(
               controller: _query,
-              hint: l10n.searchEverythingHint,
+              hint: widget.onPerson == null
+                  ? l10n.searchEverythingHintNoTeam
+                  : l10n.searchEverythingHint,
               autofocus: true,
               onChanged: (_) => setState(() => _selected = 0),
               onSubmitted: (_) {

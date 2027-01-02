@@ -14,7 +14,7 @@ import 'key_hint.dart';
 /// The one main navigation: a bar at the bottom of a phone, a rail at the side
 /// of a wide screen.
 ///
-/// [onSearch] opens "Search everything". It gets a button in every tab header on
+/// [onSearch] opens the universal search. It gets a button in every tab header on
 /// a phone, a place on the rail on a wide screen, and Ctrl+K, Cmd+K or /. The
 /// number keys open the tabs.
 class ShineShell extends StatefulWidget {

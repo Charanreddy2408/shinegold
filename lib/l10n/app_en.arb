@@ -1392,8 +1392,8 @@
     }
   },
   "whatsAppNotOpened": "WhatsApp did not open. Check that it is installed.",
-  "searchEverything": "Search everything",
-  "searchEverythingHint": "Farm, farmer or phone number",
+  "searchEverything": "Universal search",
+  "searchEverythingHint": "Farm, farmer, team, crop or phone",
   "actionsLabel": "Actions",
   "openLabel": "Open",
   "nothingMatches": "Nothing matches “{query}”",
@@ -2171,5 +2171,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchEverythingHintNoTeam": "Farm, farmer, crop or phone"
 }

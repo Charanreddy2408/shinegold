@@ -2377,10 +2377,10 @@ class AppLocalizationsTe extends AppLocalizations {
       'వాట్సాప్ తెరుచుకోలేదు. అది ఇన్‌స్టాల్ అయి ఉందో చూడండి.';
 
   @override
-  String get searchEverything => 'అన్నింటిలో వెతకండి';
+  String get searchEverything => 'ఏదైనా వెతకండి';
 
   @override
-  String get searchEverythingHint => 'ఫారమ్, రైతు లేదా ఫోన్ నంబర్';
+  String get searchEverythingHint => 'ఫారమ్, రైతు, టీమ్, పంట లేదా ఫోన్';
 
   @override
   String get actionsLabel => 'చర్యలు';
@@ -3713,4 +3713,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String searchWholeAppFor(String query) {
     return '“$query” కోసం యాప్ అంతా వెతకండి';
   }
+
+  @override
+  String get searchEverythingHintNoTeam => 'ఫారమ్, రైతు, పంట లేదా ఫోన్';
 }

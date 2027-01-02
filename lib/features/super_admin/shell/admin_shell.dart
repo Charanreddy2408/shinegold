@@ -16,6 +16,7 @@ import '../../../shared/widgets/language_picker.dart';
 import '../../../shared/widgets/shine_bottom_nav.dart';
 import '../../search/search_sheet.dart';
 import '../dashboard/admin_dashboard_screen.dart';
+import '../executives/admin_executive_profile_screen.dart';
 import '../executives/executives_screen.dart';
 import '../farmers/farmers_screen.dart';
 import '../farms/admin_farms_screen.dart';
@@ -110,6 +111,7 @@ class _AdminShellState extends ConsumerState<AdminShell>
       context,
       words: words,
       withVisits: false,
+      onPerson: (person) => open(AdminExecutiveProfileScreen(executive: person)),
       actions: [
         SearchAction(
           icon: Icons.add_location_alt_rounded,

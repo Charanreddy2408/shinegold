@@ -3950,13 +3950,13 @@ abstract class AppLocalizations {
   /// No description provided for @searchEverything.
   ///
   /// In en, this message translates to:
-  /// **'Search everything'**
+  /// **'Universal search'**
   String get searchEverything;
 
   /// No description provided for @searchEverythingHint.
   ///
   /// In en, this message translates to:
-  /// **'Farm, farmer or phone number'**
+  /// **'Farm, farmer, team, crop or phone'**
   String get searchEverythingHint;
 
   /// No description provided for @actionsLabel.
@@ -6221,6 +6221,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search the whole app for “{query}”'**
   String searchWholeAppFor(String query);
+
+  /// No description provided for @searchEverythingHintNoTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm, farmer, crop or phone'**
+  String get searchEverythingHintNoTeam;
 }
 
 class _AppLocalizationsDelegate

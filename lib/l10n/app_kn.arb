@@ -641,8 +641,8 @@
   "farmAddedToYours": "{farm} ಈಗ ನಿಮ್ಮ ಫಾರ್ಮ್‌ಗಳಲ್ಲಿದೆ",
   "phoneAppNotOpened": "ಫೋನ್ ಆ್ಯಪ್ ತೆರೆಯಲಿಲ್ಲ. {number} ಗೆ ನೀವೇ ಕರೆ ಮಾಡಿ.",
   "whatsAppNotOpened": "ವಾಟ್ಸಾಪ್ ತೆರೆಯಲಿಲ್ಲ. ಅದು ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆಯೇ ನೋಡಿ.",
-  "searchEverything": "ಎಲ್ಲದರಲ್ಲೂ ಹುಡುಕಿ",
-  "searchEverythingHint": "ಫಾರ್ಮ್, ರೈತ ಅಥವಾ ಫೋನ್ ಸಂಖ್ಯೆ",
+  "searchEverything": "ಏನು ಬೇಕಾದರೂ ಹುಡುಕಿ",
+  "searchEverythingHint": "ಫಾರ್ಮ್, ರೈತ, ತಂಡ, ಬೆಳೆ ಅಥವಾ ಫೋನ್",
   "actionsLabel": "ಕ್ರಿಯೆಗಳು",
   "openLabel": "ತೆರೆಯಿರಿ",
   "nothingMatches": "“{query}” ಗೆ ಯಾವುದೂ ಹೊಂದಿಕೆಯಾಗಿಲ್ಲ",
@@ -1019,5 +1019,6 @@
   "searchInTeam": "ತಂಡದಲ್ಲಿ ಹುಡುಕಿ",
   "searchInHarvests": "ಕೊಯ್ಲುಗಳಲ್ಲಿ ಹುಡುಕಿ",
   "searchInVisits": "ಭೇಟಿಗಳಲ್ಲಿ ಹುಡುಕಿ",
-  "searchWholeAppFor": "“{query}” ಗಾಗಿ ಇಡೀ ಆ್ಯಪ್‌ನಲ್ಲಿ ಹುಡುಕಿ"
+  "searchWholeAppFor": "“{query}” ಗಾಗಿ ಇಡೀ ಆ್ಯಪ್‌ನಲ್ಲಿ ಹುಡುಕಿ",
+  "searchEverythingHintNoTeam": "ಫಾರ್ಮ್, ರೈತ, ಬೆಳೆ ಅಥವಾ ಫೋನ್"
 }

@@ -987,8 +987,21 @@ void main() {
     await settle();
     await tester.tap(find.text('Search the whole app for “Hilltop”'));
     await settle();
-    expect(find.text('Search everything'), findsOneWidget);
+    expect(find.text('Universal search'), findsOneWidget);
     expect(find.widgetWithText(ListTile, 'Hilltop'), findsOneWidget);
+
+    // Somebody of the team, by a part of the number, opens on their own page.
+    await tester.enterText(find.byType(TextField).last, '98765 4321');
+    await settle();
+    expect(find.widgetWithText(ListTile, 'Ravi Kumar'), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(ListTile),
+        matching: find.text('Ravi Kumar'),
+      ),
+    );
+    await settle();
+    expect(find.byType(AdminExecutiveProfileScreen), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
   });

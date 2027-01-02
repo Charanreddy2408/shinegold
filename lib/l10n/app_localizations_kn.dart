@@ -2373,10 +2373,10 @@ class AppLocalizationsKn extends AppLocalizations {
       'ವಾಟ್ಸಾಪ್ ತೆರೆಯಲಿಲ್ಲ. ಅದು ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆಯೇ ನೋಡಿ.';
 
   @override
-  String get searchEverything => 'ಎಲ್ಲದರಲ್ಲೂ ಹುಡುಕಿ';
+  String get searchEverything => 'ಏನು ಬೇಕಾದರೂ ಹುಡುಕಿ';
 
   @override
-  String get searchEverythingHint => 'ಫಾರ್ಮ್, ರೈತ ಅಥವಾ ಫೋನ್ ಸಂಖ್ಯೆ';
+  String get searchEverythingHint => 'ಫಾರ್ಮ್, ರೈತ, ತಂಡ, ಬೆಳೆ ಅಥವಾ ಫೋನ್';
 
   @override
   String get actionsLabel => 'ಕ್ರಿಯೆಗಳು';
@@ -3708,4 +3708,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String searchWholeAppFor(String query) {
     return '“$query” ಗಾಗಿ ಇಡೀ ಆ್ಯಪ್‌ನಲ್ಲಿ ಹುಡುಕಿ';
   }
+
+  @override
+  String get searchEverythingHintNoTeam => 'ಫಾರ್ಮ್, ರೈತ, ಬೆಳೆ ಅಥವಾ ಫೋನ್';
 }

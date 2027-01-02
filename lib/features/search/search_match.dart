@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import '../../data/models/executive.dart';
 import '../../data/models/farm.dart';
 import '../../data/models/visit.dart';
 
@@ -43,6 +46,17 @@ List<Farm> findFarmers(List<Farm> farms, String query) => _best(
       (f) => matchesPhone(query, f.farmer.mobile)
           ? 3
           : matchScore(query, f.farmer.name),
+    );
+
+/// People of the team found by name, ID or phone number.
+List<Executive> findTeam(List<Executive> team, String query) => _best(
+      team,
+      (e) => matchesPhone(query, e.mobile)
+          ? 3
+          : math.max(
+              matchScore(query, e.name),
+              matchScore(query, e.employeeId),
+            ),
     );
 
 /// Visits found by farm name, newest first as given.

@@ -640,8 +640,8 @@
   "farmAddedToYours": "{farm} ఇప్పుడు మీ ఫారమ్‌లలో ఉంది",
   "phoneAppNotOpened": "ఫోన్ యాప్ తెరుచుకోలేదు. {number}కు మీరే కాల్ చేయండి.",
   "whatsAppNotOpened": "వాట్సాప్ తెరుచుకోలేదు. అది ఇన్‌స్టాల్ అయి ఉందో చూడండి.",
-  "searchEverything": "అన్నింటిలో వెతకండి",
-  "searchEverythingHint": "ఫారమ్, రైతు లేదా ఫోన్ నంబర్",
+  "searchEverything": "ఏదైనా వెతకండి",
+  "searchEverythingHint": "ఫారమ్, రైతు, టీమ్, పంట లేదా ఫోన్",
   "actionsLabel": "చర్యలు",
   "openLabel": "తెరవండి",
   "nothingMatches": "“{query}”కు ఏదీ సరిపోలలేదు",
@@ -1019,5 +1019,6 @@
   "searchInTeam": "టీమ్‌లో వెతకండి",
   "searchInHarvests": "కోతలలో వెతకండి",
   "searchInVisits": "సందర్శనలలో వెతకండి",
-  "searchWholeAppFor": "“{query}” కోసం యాప్ అంతా వెతకండి"
+  "searchWholeAppFor": "“{query}” కోసం యాప్ అంతా వెతకండి",
+  "searchEverythingHintNoTeam": "ఫారమ్, రైతు, పంట లేదా ఫోన్"
 }
