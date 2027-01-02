@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_theme.dart';
-import '../../../shared/motion/skeleton_reveal.dart';
-import '../../../shared/utils/cramped.dart';
-import '../../../shared/utils/l10n_ext.dart';
-import '../../../shared/widgets/animated_loading.dart';
-import '../../../shared/widgets/balanced_text.dart';
-import '../../../shared/widgets/glass_panel.dart';
-import '../../../shared/widgets/press_scale.dart';
-import '../../../shared/widgets/stat_tile.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_theme.dart';
+import '../motion/skeleton_reveal.dart';
+import '../utils/cramped.dart';
+import '../utils/l10n_ext.dart';
+import 'animated_loading.dart';
+import 'balanced_text.dart';
+import 'glass_panel.dart';
+import 'press_scale.dart';
+import 'stat_tile.dart';
 
 /// One number on the [GlassBoard].
 class Reading {
@@ -42,20 +42,30 @@ class Reading {
   final VoidCallback? onTap;
 }
 
-/// Everything the company counts, on one pane of glass: the two biggest
-/// numbers, the three that make up the company, and what is coming up. Thin
-/// lines keep them apart, never a pane on the pane.
+/// What a home page counts, on one pane of glass. For the admin: the two
+/// biggest numbers, the three that make up the company, and what is coming up.
+/// For an executive the day itself stands on top ([head]) instead of the big
+/// numbers. Thin lines keep them apart, never a pane on the pane.
 class GlassBoard extends StatelessWidget {
   const GlassBoard({
     super.key,
     required this.main,
     required this.company,
     required this.ahead,
-  });
+  }) : head = null;
+
+  const GlassBoard.day({
+    super.key,
+    required Widget this.head,
+    required this.company,
+    required this.ahead,
+  }) : main = const [];
 
   /// Seen on the glass without standing in front of the numbers.
   static const _line = Color(0x33034A28);
 
+  /// What the day is about, across the whole pane.
+  final Widget? head;
   final List<Reading> main;
   final List<Reading> company;
   final List<Reading> ahead;
@@ -73,21 +83,27 @@ class GlassBoard extends StatelessWidget {
             builder: (context, box) {
               Widget big(Reading r) => _Cell(r, big: true);
               Widget small(Reading r) => _Cell(r);
-              final rows = box.maxWidth > 620
-                  ? [
-                      [...main.map(big), ...company.map(big)],
-                      ahead.map(_Line.new).toList(),
-                    ]
-                  : isCramped(context)
-                      ? [
-                          main.map(big).toList(),
-                          for (final r in company.followedBy(ahead)) [_Line(r)],
-                        ]
-                      : [
-                          main.map(big).toList(),
-                          company.map(small).toList(),
-                          ahead.map(_Line.new).toList(),
-                        ];
+              final rows = [
+                if (head case final head?)
+                  [
+                    Padding(
+                      padding: const EdgeInsets.all(AppSpacing.sm),
+                      child: head,
+                    ),
+                  ],
+                if (box.maxWidth > 620) ...[
+                  [...main.map(big), ...company.map(big)],
+                  ahead.map(_Line.new).toList(),
+                ] else ...[
+                  if (main.isNotEmpty) main.map(big).toList(),
+                  if (isCramped(context))
+                    for (final r in company.followedBy(ahead)) [_Line(r)]
+                  else ...[
+                    company.map(small).toList(),
+                    ahead.map(_Line.new).toList(),
+                  ],
+                ],
+              ].where((row) => row.isNotEmpty).toList();
               return Column(
                 children: [
                   for (final (i, row) in rows.indexed) ...[
@@ -222,20 +238,9 @@ class _Cell extends StatelessWidget {
                     _ReadingIcon(reading),
                     _Number(reading, number),
                     if (reading.thisWeek > 0)
-                      DecoratedBox(
-                        decoration: const ShapeDecoration(
-                          shape: StadiumBorder(),
-                          color: Color(0xB3FFFFFF),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-                          child: Text(
-                            context.l10n.newThisWeek(reading.thisWeek),
-                            style: text.labelMedium?.copyWith(
-                              color: AppColors.leaf,
-                            ),
-                          ),
-                        ),
+                      ThisWeekPill(
+                        reading.thisWeek,
+                        color: const Color(0xB3FFFFFF),
                       ),
                   ],
                 ),
@@ -251,6 +256,29 @@ class _Cell extends StatelessWidget {
       ),
     );
   }
+}
+
+/// How many are new since Monday, beside the number they belong to.
+class ThisWeekPill extends StatelessWidget {
+  const ThisWeekPill(this.count, {super.key, this.color = AppColors.leafSoft});
+
+  final int count;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+        decoration: ShapeDecoration(shape: const StadiumBorder(), color: color),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+          child: Text(
+            context.l10n.newThisWeek(count),
+            style: Theme.of(context)
+                .textTheme
+                .labelMedium
+                ?.copyWith(color: AppColors.leaf),
+          ),
+        ),
+      );
 }
 
 /// The reading on one line, its number at the end.

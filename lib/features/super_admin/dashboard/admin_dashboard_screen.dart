@@ -26,7 +26,9 @@ import '../../../shared/widgets/admin_ui.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/charts.dart';
+import '../../../shared/widgets/farm_graphs.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/glass_board.dart';
 import '../../../shared/widgets/greeting_header.dart';
 import '../../../shared/widgets/link_row.dart';
 import '../../../shared/widgets/saved_notice.dart';
@@ -42,8 +44,6 @@ import '../farms/india_farm_map.dart';
 import '../nearby/nearby_card.dart';
 import '../password_reset/admin_password_reset_screen.dart';
 import '../profile/account_button.dart';
-import 'farm_graphs.dart';
-import 'glass_board.dart';
 
 /// The company at a glance. Every number here is counted, none is a guess.
 class AdminDashboardScreen extends ConsumerStatefulWidget {
@@ -166,7 +166,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                     Consumer(builder: (_, ref, __) => _states(ref, all)),
                   ],
                   right: [
-                    HarvestsAheadCard(all, _openHarvests),
+                    HarvestsAheadCard(all, onOpen: _openHarvests),
                     FarmHealthCard(all),
                     Consumer(builder: (_, ref, __) => _team(ref)),
                   ],

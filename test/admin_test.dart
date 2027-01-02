@@ -22,8 +22,8 @@ import 'package:shine_gold/data/repositories/executive_repository.dart';
 import 'package:shine_gold/data/repositories/farm_repository.dart';
 import 'package:shine_gold/features/executive/farm_detail/farm_detail_screen.dart';
 import 'package:shine_gold/features/super_admin/dashboard/admin_dashboard_screen.dart';
-import 'package:shine_gold/features/super_admin/dashboard/farm_graphs.dart';
-import 'package:shine_gold/features/super_admin/dashboard/glass_board.dart';
+import 'package:shine_gold/shared/widgets/farm_graphs.dart';
+import 'package:shine_gold/shared/widgets/glass_board.dart';
 import 'package:shine_gold/features/super_admin/executives/admin_executive_profile_screen.dart';
 import 'package:shine_gold/features/super_admin/farmers/farmers_screen.dart';
 import 'package:shine_gold/features/super_admin/farms/farms_by_state_screen.dart';
@@ -921,7 +921,7 @@ void main() {
           .widget<HarvestsAheadCard>(
             find.byType(HarvestsAheadCard, skipOffstage: false),
           )
-          .onOpen(DateTime(_now.year, _now.month + ahead));
+          .onOpen!(DateTime(_now.year, _now.month + ahead));
       await settle();
       expect(ref.read(adminTabIndexProvider), 3);
       expect(

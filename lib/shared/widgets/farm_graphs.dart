@@ -3,14 +3,14 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../data/models/enums.dart';
-import '../../../shared/motion/behind_opening.dart';
-import '../../../data/models/farm.dart';
-import '../../../shared/utils/acres_format.dart';
-import '../../../shared/utils/enum_l10n.dart';
-import '../../../shared/utils/l10n_ext.dart';
-import '../../../shared/widgets/charts.dart';
+import '../../core/theme/app_colors.dart';
+import '../../data/models/enums.dart';
+import '../motion/behind_opening.dart';
+import '../../data/models/farm.dart';
+import '../utils/acres_format.dart';
+import '../utils/enum_l10n.dart';
+import '../utils/l10n_ext.dart';
+import 'charts.dart';
 
 /// Two columns on a laptop, each as long as it needs. One column on a phone,
 /// where left and right take turns.
@@ -91,14 +91,14 @@ class FarmStatusCard extends StatelessWidget {
 
 /// How many farms are ready in each of the next six months.
 class HarvestsAheadCard extends StatelessWidget {
-  const HarvestsAheadCard(this.farms, this.onOpen, {super.key});
+  const HarvestsAheadCard(this.farms, {super.key, this.onOpen});
 
   static const _months = 6;
 
   final List<Farm> farms;
 
   /// Gets the month of the column that was tapped.
-  final ValueChanged<DateTime> onOpen;
+  final ValueChanged<DateTime>? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -132,7 +132,10 @@ class HarvestsAheadCard extends StatelessWidget {
                   .toDouble(),
           ],
         ],
-        onTap: (i) => onOpen(months[i]),
+        onTap: switch (onOpen) {
+          final open? => (i) => open(months[i]),
+          null => null,
+        },
       ),
     );
   }
