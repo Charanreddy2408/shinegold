@@ -12,6 +12,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/farm.dart';
+import '../../../shared/providers/back_home_provider.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/utils/date_text.dart';
 import '../../../shared/utils/enum_l10n.dart';
@@ -68,8 +69,15 @@ class _HarvestsScreenState extends ConsumerState<HarvestsScreen> {
     });
   }
 
+  /// This month again, all of it.
+  void _clear() {
+    _search.clear();
+    _show(DateUtils.dateOnly(DateTime.now()));
+  }
+
   @override
   Widget build(BuildContext context) {
+    ref.listen(backHomeProvider, (_, __) => _clear());
     final l10n = context.l10n;
     final saved = ref.watch(farmsProvider);
     final farms = [

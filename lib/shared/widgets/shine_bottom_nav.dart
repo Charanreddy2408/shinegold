@@ -24,6 +24,7 @@ class ShineShell extends StatefulWidget {
     required this.onTap,
     required this.items,
     required this.tabs,
+    required this.onBackHome,
     this.onSearch,
     this.busy,
   });
@@ -37,6 +38,10 @@ class ShineShell extends StatefulWidget {
 
   final int currentIndex;
   final ValueChanged<int> onTap;
+
+  /// The back button in any tab but the first. From the first it leaves the
+  /// app.
+  final VoidCallback onBackHome;
   final List<ShineNavItem> items;
 
   /// Kept alive, so a tab opens exactly as it was left. May be shorter than
@@ -140,7 +145,7 @@ class _ShineShellState extends State<ShineShell> {
           ),
         );
 
-    return Scaffold(
+    final page = Scaffold(
       backgroundColor: AppColors.canvas,
       body: !wide
           ? content
@@ -191,6 +196,13 @@ class _ShineShellState extends State<ShineShell> {
                 ),
               ),
             ),
+    );
+    return PopScope(
+      canPop: currentIndex == 0,
+      onPopInvokedWithResult: (left, _) {
+        if (!left) widget.onBackHome();
+      },
+      child: page,
     );
   }
 

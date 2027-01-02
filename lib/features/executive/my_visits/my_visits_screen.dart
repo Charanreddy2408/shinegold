@@ -12,6 +12,7 @@ import '../../../data/models/enums.dart';
 import '../../../data/models/farm.dart';
 import '../../../data/models/pending_visit.dart';
 import '../../../data/models/visit.dart';
+import '../../../shared/providers/back_home_provider.dart';
 import '../../../shared/providers/executive_tab_provider.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/visit_sync_provider.dart';
@@ -104,6 +105,7 @@ class _MyVisitsScreenState extends ConsumerState<MyVisitsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(backHomeProvider, (_, __) => _clear());
     final l10n = context.l10n;
     final saved = ref.watch(myVisitsProvider);
     final all = saved.data ?? const <Visit>[];

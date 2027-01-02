@@ -12,6 +12,7 @@ import '../../../data/models/enums.dart';
 import '../../../data/models/farm.dart';
 import '../../../shared/providers/admin_data.dart';
 import '../../../shared/providers/app_remote_config_provider.dart';
+import '../../../shared/providers/back_home_provider.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/utils/enum_l10n.dart';
 import '../../../shared/utils/farm_filters.dart';
@@ -70,6 +71,12 @@ class _AdminFarmsScreenState extends ConsumerState<AdminFarmsScreen> {
   void _choose(QuickFarmFilter filter) =>
       ref.read(adminFarmFilterProvider.notifier).state = filter;
 
+  void _clear() {
+    setState(_search.clear);
+    _choose(QuickFarmFilter.all);
+    _toTop();
+  }
+
   void _create() => unawaited(context.push(AppRoutes.adminCreateFarm));
 
   @override
@@ -78,6 +85,7 @@ class _AdminFarmsScreenState extends ConsumerState<AdminFarmsScreen> {
     final saved = ref.watch(farmsProvider);
     final all = saved.data ?? const <Farm>[];
     ref.listen(adminFarmFilterProvider, (_, __) => _toTop());
+    ref.listen(backHomeProvider, (_, __) => _clear());
     final query = FarmListQuery(
       text: _search.text,
       filter: ref.watch(adminFarmFilterProvider),
@@ -221,10 +229,7 @@ class _AdminFarmsScreenState extends ConsumerState<AdminFarmsScreen> {
           subtitle: l10n.tryAdjustingFilters,
           action: ShineSecondaryButton(
             label: l10n.clearFilters,
-            onPressed: () {
-              setState(_search.clear);
-              _choose(QuickFarmFilter.all);
-            },
+            onPressed: _clear,
           ),
         ),
       );

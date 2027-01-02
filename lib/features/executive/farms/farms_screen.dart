@@ -12,6 +12,7 @@ import '../../../data/models/enums.dart';
 import '../../../data/models/farm.dart';
 import '../../../shared/providers/app_remote_config_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
+import '../../../shared/providers/back_home_provider.dart';
 import '../../../shared/providers/executive_tab_provider.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/location_provider.dart';
@@ -108,6 +109,7 @@ class _FarmsScreenState extends ConsumerState<FarmsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(backHomeProvider, (_, __) => _clear());
     final l10n = context.l10n;
     final saved = ref.watch(farmsProvider);
     final all = saved.data ?? const <Farm>[];

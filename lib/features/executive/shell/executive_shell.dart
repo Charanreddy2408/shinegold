@@ -15,6 +15,7 @@ import '../onboard_farm/onboard_farm_screen.dart';
 import '../profile/executive_profile_screen.dart';
 import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
+import '../../../shared/providers/back_home_provider.dart';
 import '../../../shared/providers/executive_tab_provider.dart';
 import '../../../shared/providers/harvest_reminder_provider.dart';
 import '../../../shared/providers/location_provider.dart';
@@ -158,14 +159,23 @@ class _ExecutiveShellState extends ConsumerState<ExecutiveShell>
     ref.read(executiveTabIndexProvider.notifier).state = index;
   }
 
+  void _backHome(int from) {
+    if (from == 3 && ref.read(onboardUsesBackProvider)) return;
+    _onTabSelected(0);
+    ref.read(backHomeProvider.notifier).state++;
+  }
+
   @override
   Widget build(BuildContext context) {
+    // Kept while the shell is there, and forgotten with it.
+    ref.listen(onboardUsesBackProvider, (_, __) {});
     final tabIndex = ref.watch(executiveTabIndexProvider);
 
     return ShineShell(
       currentIndex: tabIndex,
       onTap: _onTabSelected,
       onSearch: _openSearch,
+      onBackHome: () => _backHome(tabIndex),
       busy: ValueListenableBuilder<bool>(
         valueListenable: ref.watch(visitSyncCoordinatorProvider).isSyncing,
         builder: (_, syncing, __) => SoftRefreshBar(visible: syncing),

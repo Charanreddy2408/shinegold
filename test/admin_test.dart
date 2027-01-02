@@ -27,10 +27,12 @@ import 'package:shine_gold/features/super_admin/executives/admin_executive_profi
 import 'package:shine_gold/features/super_admin/farmers/farmers_screen.dart';
 import 'package:shine_gold/features/super_admin/harvests/harvests_screen.dart';
 import 'package:shine_gold/features/super_admin/password_reset/admin_password_reset_screen.dart';
+import 'package:shine_gold/features/super_admin/shell/admin_shell.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/providers/admin_data.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
 import 'package:shine_gold/shared/providers/farm_data.dart';
+import 'package:shine_gold/shared/providers/harvest_reminder_provider.dart';
 import 'package:shine_gold/shared/providers/nearby_farms_provider.dart';
 import 'package:shine_gold/shared/providers/repository_providers.dart';
 import 'package:shine_gold/shared/providers/saved_data.dart';
@@ -124,6 +126,11 @@ class _Farms extends FarmRepository {
     await answer.future;
     return executiveIds;
   }
+}
+
+class _NoReminders implements HarvestReminderSync {
+  @override
+  Future<int> sync() async => 0;
 }
 
 class _Auth extends AuthRepository {
@@ -361,6 +368,70 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+  });
+
+  testWidgets('back goes to the dashboard first, and the lists are whole again',
+      (tester) async {
+    farms = [
+      _farm('1', name: 'Hilltop'),
+      _farm('2', name: 'Riverside', status: FarmVisitStatus.visited),
+    ];
+    var left = 0;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'SystemNavigator.pop') left++;
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    Future<void> settle() async {
+      for (var i = 0; i < 12; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    await pump(
+      tester,
+      const AdminShell(),
+      overrides: [
+        harvestReminderSyncProvider.overrideWith((_) => _NoReminders()),
+      ],
+    );
+    final ref = ProviderScope.containerOf(
+      tester.element(find.byType(AdminShell)),
+    );
+    for (final tab in [3, 2, 1]) {
+      ref.read(adminTabIndexProvider.notifier).state = tab;
+      await settle();
+      await tester.binding.handlePopRoute();
+      await settle();
+      expect(ref.read(adminTabIndexProvider), 0);
+      expect(left, 0);
+    }
+
+    ref.read(adminTabIndexProvider.notifier).state = 1;
+    ref.read(adminFarmFilterProvider.notifier).state = QuickFarmFilter.toVisit;
+    await settle();
+    await tester.enterText(find.byType(TextField), 'zzz');
+    await settle();
+    expect(find.text('Hilltop'), findsNothing);
+    await tester.binding.handlePopRoute();
+    await settle();
+    ref.read(adminTabIndexProvider.notifier).state = 1;
+    await settle();
+    expect(find.text('Hilltop'), findsOneWidget);
+    expect(find.text('Riverside'), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await settle();
+    await tester.binding.handlePopRoute();
+    expect(left, 1);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
   });
 
   test('farms with nobody looking after them can be listed', () {

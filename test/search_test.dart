@@ -77,6 +77,7 @@ void main() {
             builder: (context, _) => Builder(
               builder: (context) => ShineShell(
                 currentIndex: 0,
+                onBackHome: () {},
                 onTap: (_) {},
                 onSearch: () => showSearchEverything(
                   context,

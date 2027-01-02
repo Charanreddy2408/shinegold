@@ -18,50 +18,44 @@ class FarmerShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final tab = ref.watch(farmerTabProvider);
-    return PopScope(
-      // Back goes home first, then leaves the app.
-      canPop: tab == 0,
-      onPopInvokedWithResult: (left, _) {
-        if (!left) ref.read(farmerTabProvider.notifier).state = 0;
-      },
-      child: ShineShell(
-        currentIndex: tab,
-        onTap: (i) => ref.read(farmerTabProvider.notifier).state = i,
-        tabs: const [
-          FarmerHomeScreen(),
-          ShopScreen(),
-          MoneyScreen(),
-          MyFarmScreen(),
-          FarmerProfileScreen(),
-        ],
-        items: [
-          ShineNavItem(
-            icon: Icons.home_outlined,
-            activeIcon: Icons.home_rounded,
-            label: l10n.navHome,
-          ),
-          ShineNavItem(
-            icon: Icons.storefront_outlined,
-            activeIcon: Icons.storefront_rounded,
-            label: l10n.navShop,
-          ),
-          ShineNavItem(
-            icon: Icons.account_balance_wallet_outlined,
-            activeIcon: Icons.account_balance_wallet_rounded,
-            label: l10n.navMoney,
-          ),
-          ShineNavItem(
-            icon: Icons.eco_outlined,
-            activeIcon: Icons.eco_rounded,
-            label: l10n.navMyFarm,
-          ),
-          ShineNavItem(
-            icon: Icons.person_outline_rounded,
-            activeIcon: Icons.person_rounded,
-            label: l10n.navProfile,
-          ),
-        ],
-      ),
+    return ShineShell(
+      currentIndex: tab,
+      onTap: (i) => ref.read(farmerTabProvider.notifier).state = i,
+      onBackHome: () => ref.read(farmerTabProvider.notifier).state = 0,
+      tabs: const [
+        FarmerHomeScreen(),
+        ShopScreen(),
+        MoneyScreen(),
+        MyFarmScreen(),
+        FarmerProfileScreen(),
+      ],
+      items: [
+        ShineNavItem(
+          icon: Icons.home_outlined,
+          activeIcon: Icons.home_rounded,
+          label: l10n.navHome,
+        ),
+        ShineNavItem(
+          icon: Icons.storefront_outlined,
+          activeIcon: Icons.storefront_rounded,
+          label: l10n.navShop,
+        ),
+        ShineNavItem(
+          icon: Icons.account_balance_wallet_outlined,
+          activeIcon: Icons.account_balance_wallet_rounded,
+          label: l10n.navMoney,
+        ),
+        ShineNavItem(
+          icon: Icons.eco_outlined,
+          activeIcon: Icons.eco_rounded,
+          label: l10n.navMyFarm,
+        ),
+        ShineNavItem(
+          icon: Icons.person_outline_rounded,
+          activeIcon: Icons.person_rounded,
+          label: l10n.navProfile,
+        ),
+      ],
     );
   }
 }

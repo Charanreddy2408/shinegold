@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
 import '../../../shared/providers/admin_data.dart';
+import '../../../shared/providers/back_home_provider.dart';
 import '../../../shared/providers/harvest_reminder_provider.dart';
 import '../../../shared/providers/location_provider.dart';
 import '../../../shared/providers/nearby_farms_provider.dart';
@@ -152,11 +153,17 @@ class _AdminShellState extends ConsumerState<AdminShell>
     unawaited(showAdminMoreSheet(context, ref));
   }
 
+  void _backHome() {
+    ref.read(adminTabIndexProvider.notifier).state = 0;
+    ref.read(backHomeProvider.notifier).state++;
+  }
+
   @override
   Widget build(BuildContext context) {
     return ShineShell(
       currentIndex: ref.watch(adminTabIndexProvider),
       onSearch: _openSearch,
+      onBackHome: _backHome,
       onTap: (i) {
         if (i == 4) {
           _openMore();

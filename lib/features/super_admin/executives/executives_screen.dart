@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/executive.dart';
 import '../../../shared/providers/admin_data.dart';
+import '../../../shared/providers/back_home_provider.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/utils/list_search.dart';
 import '../../../shared/widgets/admin_ui.dart';
@@ -66,6 +67,7 @@ class _ExecutivesScreenState extends ConsumerState<ExecutivesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(backHomeProvider, (_, __) => setState(_search.clear));
     final l10n = context.l10n;
     final saved = ref.watch(teamProvider);
     final team = saved.data ?? const <Executive>[];

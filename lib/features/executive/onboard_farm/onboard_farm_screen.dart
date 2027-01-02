@@ -17,6 +17,7 @@ import '../../../data/models/farm.dart';
 import '../../../shared/models/farm_boundary.dart';
 import '../../../shared/providers/app_refresh_provider.dart';
 import '../../../shared/providers/auth_provider.dart';
+import '../../../shared/providers/back_home_provider.dart';
 import '../../../shared/providers/executive_tab_provider.dart';
 import '../../../shared/providers/farm_data.dart';
 import '../../../shared/providers/location_provider.dart';
@@ -171,9 +172,17 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen>
       ? _form.problem(field, context.l10n)
       : null;
 
+  /// Tells the tabs whether back belongs to the form: one step back, or
+  /// nothing at all while the farm is being saved.
+  void _claimBack() {
+    if (widget.isAdminCreate) return;
+    ref.read(onboardUsesBackProvider.notifier).state = _saving || _step > 0;
+  }
+
   void _goTo(int step, {bool animate = true}) {
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _step = step);
+    _claimBack();
     if (!_pages.hasClients) return;
     if (!animate || AppMotion.reduced(context)) {
       _pages.jumpToPage(step);
@@ -303,6 +312,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen>
       _saving = true;
       _error = null;
     });
+    _claimBack();
     try {
       final photos = [
         for (final photo in _form.photos)
@@ -347,6 +357,7 @@ class _OnboardFarmScreenState extends ConsumerState<OnboardFarmScreen>
         _saving = false;
         _error = l10n.farmNotSaved(formatApiError(e));
       });
+      _claimBack();
       unawaited(_keep());
     }
   }

@@ -323,6 +323,7 @@ void main() {
         tester,
         ShineShell(
           onSearch: () async {},
+          onBackHome: () {},
           currentIndex: 0,
           onTap: (_) {},
           tabs: const [Text('page')],
