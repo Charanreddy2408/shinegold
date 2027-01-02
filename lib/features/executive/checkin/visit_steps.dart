@@ -77,6 +77,7 @@ class MediaStep extends StatelessWidget {
     super.key,
     required this.photos,
     required this.recording,
+    required this.paused,
     required this.elapsed,
     required this.loudness,
     required this.voice,
@@ -85,10 +86,12 @@ class MediaStep extends StatelessWidget {
     required this.onAddPhoto,
     required this.onRemovePhoto,
     required this.onToggleVoice,
+    required this.onContinueVoice,
   });
 
   final List<XFile> photos;
   final bool recording;
+  final bool paused;
   final Duration elapsed;
   final Loudness loudness;
   final Duration? voice;
@@ -99,6 +102,7 @@ class MediaStep extends StatelessWidget {
   final VoidCallback onAddPhoto;
   final ValueChanged<int> onRemovePhoto;
   final VoidCallback onToggleVoice;
+  final VoidCallback onContinueVoice;
 
   @override
   Widget build(BuildContext context) {
@@ -124,11 +128,13 @@ class MediaStep extends StatelessWidget {
           padding: _sides,
           child: VoiceRecorder(
             recording: recording,
+            paused: paused,
             elapsed: elapsed,
             loudness: loudness,
             saved: voice,
             max: maxVoice,
             onToggle: onToggleVoice,
+            onContinue: onContinueVoice,
           ),
         ),
         if (voice != null && voicePath != null)

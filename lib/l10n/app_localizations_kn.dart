@@ -3667,4 +3667,14 @@ class AppLocalizationsKn extends AppLocalizations {
   String namesAndMore(String names, int count) {
     return '$names, ಇನ್ನೂ $count';
   }
+
+  @override
+  String get recordingPaused => 'ನಿಂತಿದೆ';
+
+  @override
+  String get recordingPausedWhy =>
+      'ಕರೆ ಮುಂತಾದ ಕಾರಣಕ್ಕೆ ಫೋನ್ ಸ್ವಲ್ಪ ಹೊತ್ತು ನಿಲ್ಲಿಸಿದೆ. ಏನೂ ಕಳೆದುಹೋಗಿಲ್ಲ.';
+
+  @override
+  String get continueRecording => 'ರೆಕಾರ್ಡಿಂಗ್ ಮುಂದುವರಿಸಿ';
 }

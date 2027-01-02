@@ -1007,5 +1007,8 @@
   "welcome": "స్వాగతం",
   "newThisWeek": "+{count} ఈ వారం",
   "farmsReadyThisWeek": "ఈ వారం {count} ఫారమ్‌లు కోతకు సిద్ధం",
-  "namesAndMore": "{names}, ఇంకా {count}"
+  "namesAndMore": "{names}, ఇంకా {count}",
+  "recordingPaused": "ఆగింది",
+  "recordingPausedWhy": "కాల్ వంటి కారణంతో ఫోన్ కాసేపు ఆపింది. ఏమీ పోలేదు.",
+  "continueRecording": "రికార్డింగ్ కొనసాగించండి"
 }

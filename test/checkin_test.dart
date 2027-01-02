@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shine_gold/core/theme/app_theme.dart';
+import 'package:shine_gold/features/executive/checkin/recorded_time.dart';
 import 'package:shine_gold/shared/widgets/shine_toast.dart';
 import 'package:shine_gold/data/datasources/mock/mock_farm_datasource.dart';
 import 'package:shine_gold/data/datasources/mock/mock_seed_data.dart';
@@ -431,13 +432,21 @@ void main() {
   testWidgets('the recorder says what it is doing', (tester) async {
     final loudness = Loudness();
     addTearDown(loudness.dispose);
-    Widget recorder({required bool on, Duration? saved}) => MaterialApp(
+    var goesOn = 0;
+    Widget recorder({
+      required bool on,
+      Duration? saved,
+      bool paused = false,
+    }) =>
+        MaterialApp(
           theme: AppTheme.app,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: VoiceRecorder(
               recording: on,
+              paused: paused,
+              onContinue: () => goesOn++,
               elapsed: const Duration(seconds: 65),
               loudness: loudness,
               saved: saved,
@@ -455,10 +464,31 @@ void main() {
       await tester.pump(VoiceWave.beat);
     }
     expect(loudness.heard, [0, 0.5, 1, 0]);
+    await tester.pumpWidget(recorder(on: true, paused: true));
+    expect(find.text('Paused'), findsOneWidget);
+    expect(find.textContaining('such as for a call'), findsOneWidget);
+    expect(find.byType(VoiceWave), findsNothing);
+    await tester.tap(find.text('Continue recording'));
+    expect(goesOn, 1);
     await tester
         .pumpWidget(recorder(on: false, saved: const Duration(seconds: 65)));
     expect(find.textContaining('Saved, 1:05'), findsOneWidget);
     expect(find.byType(VoiceWave), findsNothing);
+  });
+
+  test('only seconds that are really recorded count', () {
+    final start = DateTime(2027, 1, 2, 9);
+    DateTime after(int seconds) => start.add(Duration(seconds: seconds));
+    final time = RecordedTime()..start(start);
+    time.hold(after(12));
+    expect(time.running, isFalse);
+    expect(time.at(after(60)), const Duration(seconds: 12));
+    time
+      ..goOn(after(60))
+      ..goOn(after(70));
+    expect(time.at(after(168)), const Duration(seconds: 120));
+    time.start(after(200));
+    expect(time.at(after(201)), const Duration(seconds: 1));
   });
 
   test('answers older than a day are not brought back', () async {

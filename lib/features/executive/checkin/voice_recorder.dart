@@ -6,6 +6,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/icon_swap.dart';
 import '../../../shared/widgets/press_scale.dart';
+import '../../../shared/widgets/shine_buttons.dart';
 import '../../../shared/widgets/shine_card.dart';
 import 'voice_wave.dart';
 
@@ -18,14 +19,20 @@ class VoiceRecorder extends StatelessWidget {
   const VoiceRecorder({
     super.key,
     required this.recording,
+    this.paused = false,
     required this.elapsed,
     required this.loudness,
     required this.saved,
     required this.max,
     required this.onToggle,
+    this.onContinue,
   });
 
   final bool recording;
+
+  /// Held back by the phone, such as for a call. It says so, because a clock
+  /// that runs on over silence loses half the note.
+  final bool paused;
   final Duration elapsed;
 
   /// What the microphone hears, drawn while it records.
@@ -35,6 +42,7 @@ class VoiceRecorder extends StatelessWidget {
   final Duration? saved;
   final Duration max;
   final VoidCallback onToggle;
+  final VoidCallback? onContinue;
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +88,13 @@ class VoiceRecorder extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (recording)
-                        Text(l10n.recordingNow, style: text.titleMedium),
+                        Semantics(
+                          liveRegion: true,
+                          child: Text(
+                            paused ? l10n.recordingPaused : l10n.recordingNow,
+                            style: text.titleMedium,
+                          ),
+                        ),
                       Text(
                         recording
                             ? '${clockText(elapsed)} / ${clockText(max)}'
@@ -100,7 +114,16 @@ class VoiceRecorder extends StatelessWidget {
             ),
             if (recording) ...[
               const SizedBox(height: AppSpacing.sm),
-              VoiceWave(loudness: loudness),
+              if (paused) ...[
+                Text(l10n.recordingPausedWhy, style: text.bodyMedium),
+                const SizedBox(height: AppSpacing.sm),
+                ShineSecondaryButton(
+                  label: l10n.continueRecording,
+                  icon: Icons.mic_rounded,
+                  onPressed: onContinue,
+                ),
+              ] else
+                VoiceWave(loudness: loudness),
               const SizedBox(height: AppSpacing.sm),
               LinearProgressIndicator(
                 value:

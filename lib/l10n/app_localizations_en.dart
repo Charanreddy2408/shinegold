@@ -3668,4 +3668,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String namesAndMore(String names, int count) {
     return '$names and $count more';
   }
+
+  @override
+  String get recordingPaused => 'Paused';
+
+  @override
+  String get recordingPausedWhy =>
+      'The phone stopped it for a moment, such as for a call. Nothing is lost.';
+
+  @override
+  String get continueRecording => 'Continue recording';
 }

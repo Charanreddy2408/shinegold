@@ -2145,5 +2145,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "recordingPaused": "Paused",
+  "recordingPausedWhy": "The phone stopped it for a moment, such as for a call. Nothing is lost.",
+  "continueRecording": "Continue recording"
 }

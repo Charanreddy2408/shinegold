@@ -3672,4 +3672,14 @@ class AppLocalizationsTe extends AppLocalizations {
   String namesAndMore(String names, int count) {
     return '$names, ఇంకా $count';
   }
+
+  @override
+  String get recordingPaused => 'ఆగింది';
+
+  @override
+  String get recordingPausedWhy =>
+      'కాల్ వంటి కారణంతో ఫోన్ కాసేపు ఆపింది. ఏమీ పోలేదు.';
+
+  @override
+  String get continueRecording => 'రికార్డింగ్ కొనసాగించండి';
 }

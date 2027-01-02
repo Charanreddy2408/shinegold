@@ -40,6 +40,7 @@ import '../../../shared/widgets/shine_toast.dart';
 import '../../../shared/widgets/step_form.dart';
 import '../../../shared/widgets/ux_components.dart';
 import '../../visits/presentation/widgets/dynamic_visit_form.dart';
+import 'recorded_time.dart';
 import 'visit_steps.dart';
 import 'voice_wave.dart';
 
@@ -91,13 +92,17 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
   final _loudness = Loudness();
   StreamSubscription<Amplitude>? _hearing;
   AudioRecorder get _audioRecorder => _recorder ??= AudioRecorder();
+  StreamSubscription<RecordState>? _recorderState;
   bool _recording = false;
+
+  /// The phone holds the recording back for now.
+  bool _voicePaused = false;
+  final _recorded = RecordedTime();
   bool _stoppingVoice = false;
   Duration _elapsed = Duration.zero;
   Duration? _voice;
   String? _voicePath;
   String? _uploadedVoiceUrl;
-  Timer? _voiceLimitTimer;
   Timer? _voiceTickTimer;
 
   bool _starting = false;
@@ -212,8 +217,8 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
   void _clearVoiceTimers() {
     unawaited(_hearing?.cancel());
     _hearing = null;
-    _voiceLimitTimer?.cancel();
-    _voiceLimitTimer = null;
+    unawaited(_recorderState?.cancel());
+    _recorderState = null;
     _voiceTickTimer?.cancel();
     _voiceTickTimer = null;
   }
@@ -224,20 +229,61 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
     _hearing = _audioRecorder
         .onAmplitudeChanged(VoiceWave.beat)
         .listen((heard) => _loudness.hear(heard.current), onError: (_) {});
-    final startedAt = DateTime.now();
+    _recorderState = _audioRecorder
+        .onStateChanged()
+        .listen(_recorderChanged, onError: (_) {});
+    _recorded.start(DateTime.now());
     _elapsed = Duration.zero;
-    _voiceTickTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+    _voiceTickTimer = Timer.periodic(const Duration(milliseconds: 200), (_) {
       if (!mounted || !_recording) return;
-      final elapsed = DateTime.now().difference(startedAt);
-      setState(() => _elapsed = elapsed);
+      final elapsed = _recorded.at(DateTime.now());
+      if (elapsed.inSeconds != _elapsed.inSeconds) {
+        setState(() => _elapsed = elapsed);
+      }
       if (elapsed >= _maxVoice) {
         unawaited(_stopVoiceRecording(upload: true, autoStopped: true));
       }
     });
-    _voiceLimitTimer = Timer(_maxVoice, () {
-      if (!_recording) return;
-      unawaited(_stopVoiceRecording(upload: true, autoStopped: true));
-    });
+  }
+
+  /// A call or another app can take the microphone. The recorder goes on by
+  /// itself when it gets it back, and until then no time is counted.
+  void _recorderChanged(RecordState state) {
+    if (!mounted || !_recording || _stoppingVoice) return;
+    final now = DateTime.now();
+    switch (state) {
+      case RecordState.pause:
+        setState(() {
+          _recorded.hold(now);
+          _voicePaused = true;
+        });
+      case RecordState.record:
+        if (!_voicePaused) return;
+        setState(() {
+          _recorded.goOn(now);
+          _voicePaused = false;
+        });
+      case RecordState.stop:
+        // Ended by the phone. What was said until then is kept.
+        unawaited(_stopVoiceRecording(upload: true));
+    }
+  }
+
+  Future<void> _continueVoice() async {
+    try {
+      await _audioRecorder.resume();
+      // Some phones do not say that it goes on.
+      if (await _audioRecorder.isRecording()) {
+        _recorderChanged(RecordState.record);
+      }
+    } catch (e) {
+      if (!mounted) return;
+      showShineToast(
+        context,
+        context.l10n.recordingNotStarted(formatApiError(e)),
+        isError: true,
+      );
+    }
   }
 
   /// The name and place, from what is already on the phone when possible.
@@ -462,6 +508,8 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
       return const RecordConfig(encoder: AudioEncoder.wav);
     }
     return const RecordConfig(
+      // Left alone it stops for good at the first sound of a message.
+      audioInterruption: AudioInterruptionMode.pauseResume,
       encoder: AudioEncoder.aacLc,
       sampleRate: 44100,
       bitRate: 128000,
@@ -502,6 +550,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
       if (!mounted) return;
       setState(() {
         _recording = true;
+        _voicePaused = false;
         _voicePath = path;
         _voice = null;
         _uploadedVoiceUrl = null; // The new note replaces the old one.
@@ -522,13 +571,17 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
   }) async {
     if (!_recording || _stoppingVoice) return;
     _stoppingVoice = true;
-    final recordedFor = _elapsed;
+    final counted = _recorded.at(DateTime.now());
+    final recordedFor = counted > _maxVoice ? _maxVoice : counted;
     _clearVoiceTimers();
     try {
-      final path = await _audioRecorder.stop();
+      // No path when the phone had ended it already. The file is still there.
+      final path =
+          await _audioRecorder.stop() ?? (kIsWeb ? null : _voicePath);
       if (!mounted) return;
       setState(() {
         _recording = false;
+        _voicePaused = false;
         _voicePath = path;
         _voice = path == null || path.isEmpty ? null : recordedFor;
         _elapsed = Duration.zero;
@@ -546,6 +599,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
       if (!mounted) return;
       setState(() {
         _recording = false;
+        _voicePaused = false;
         _elapsed = Duration.zero;
       });
       showShineToast(
@@ -850,6 +904,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
                           MediaStep(
                             photos: _photos,
                             recording: _recording,
+                            paused: _voicePaused,
                             elapsed: _elapsed,
                             loudness: _loudness,
                             voice: _voice,
@@ -858,6 +913,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
                             onAddPhoto: _pickPhoto,
                             onRemovePhoto: _removePhoto,
                             onToggleVoice: _toggleVoiceRecording,
+                            onContinueVoice: _continueVoice,
                           ),
                           ReviewStep(
                             form: form,

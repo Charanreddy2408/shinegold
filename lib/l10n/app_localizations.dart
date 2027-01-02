@@ -6149,6 +6149,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{names} and {count} more'**
   String namesAndMore(String names, int count);
+
+  /// No description provided for @recordingPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get recordingPaused;
+
+  /// No description provided for @recordingPausedWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone stopped it for a moment, such as for a call. Nothing is lost.'**
+  String get recordingPausedWhy;
+
+  /// No description provided for @continueRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue recording'**
+  String get continueRecording;
 }
 
 class _AppLocalizationsDelegate
