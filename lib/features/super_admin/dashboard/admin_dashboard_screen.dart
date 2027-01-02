@@ -55,6 +55,9 @@ class AdminDashboardScreen extends ConsumerStatefulWidget {
 class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
   static const _shown = 3;
 
+  /// While the list of states is open. See [_openStates].
+  bool _marksStay = false;
+
   @override
   void initState() {
     super.initState();
@@ -82,6 +85,16 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
 
   void _open(Widget page) =>
       unawaited(Navigator.of(context).push(adminPageRoute<void>(page)));
+
+  /// The list of states holds the same farms, further down. Their pictures
+  /// would fall through the page on the way there and back.
+  Future<void> _openStates() async {
+    final page = adminPageRoute<void>(const FarmsByStateScreen());
+    setState(() => _marksStay = true);
+    unawaited(Navigator.of(context).push(page));
+    await page.completed;
+    if (mounted) setState(() => _marksStay = false);
+  }
 
   void _switchTab(int index) =>
       ref.read(adminTabIndexProvider.notifier).state = index;
@@ -131,7 +144,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       maxWidth: 1120,
       sheet: [
         SavedNotice(saved: farms, onRetry: _refresh),
-        if (all.isNotEmpty) const NearbyCard(),
+        if (all.isNotEmpty)
+          HeroMode(enabled: !_marksStay, child: const NearbyCard()),
         ..._needsYou(all),
         const SizedBox(height: AppSpacing.xs),
         if (all.isEmpty)
@@ -181,7 +195,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           waiting: noFarms,
           write: formatAcres,
           color: AppColors.chart2,
-          onTap: () => _open(const FarmsByStateScreen()),
+          onTap: _openStates,
         ),
       ],
       company: [
@@ -312,7 +326,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         0,
       ),
       child: ShineCard(
-        onTap: () => _open(const FarmsByStateScreen()),
+        onTap: _openStates,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.sm,

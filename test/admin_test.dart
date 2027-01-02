@@ -26,7 +26,9 @@ import 'package:shine_gold/features/super_admin/dashboard/farm_graphs.dart';
 import 'package:shine_gold/features/super_admin/dashboard/glass_board.dart';
 import 'package:shine_gold/features/super_admin/executives/admin_executive_profile_screen.dart';
 import 'package:shine_gold/features/super_admin/farmers/farmers_screen.dart';
+import 'package:shine_gold/features/super_admin/farms/farms_by_state_screen.dart';
 import 'package:shine_gold/features/super_admin/harvests/harvests_screen.dart';
+import 'package:shine_gold/features/super_admin/nearby/nearby_card.dart';
 import 'package:shine_gold/features/super_admin/password_reset/admin_password_reset_screen.dart';
 import 'package:shine_gold/features/super_admin/shell/admin_shell.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
@@ -34,6 +36,7 @@ import 'package:shine_gold/shared/providers/admin_data.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
 import 'package:shine_gold/shared/providers/farm_data.dart';
 import 'package:shine_gold/shared/providers/harvest_reminder_provider.dart';
+import 'package:shine_gold/shared/providers/location_provider.dart';
 import 'package:shine_gold/shared/providers/nearby_farms_provider.dart';
 import 'package:shine_gold/shared/providers/repository_providers.dart';
 import 'package:shine_gold/shared/providers/saved_data.dart';
@@ -41,6 +44,7 @@ import 'package:shine_gold/shared/utils/farm_filters.dart';
 import 'package:shine_gold/shared/utils/india_map.dart';
 import 'package:shine_gold/shared/utils/location_coords.dart';
 import 'package:shine_gold/shared/widgets/animated_loading.dart';
+import 'package:shine_gold/shared/widgets/refresh_mark.dart';
 import 'package:shine_gold/shared/widgets/shine_card.dart';
 
 final _now = DateTime.now();
@@ -127,6 +131,27 @@ class _Farms extends FarmRepository {
     await answer.future;
     return executiveIds;
   }
+}
+
+/// The phone as a test wants it: what it answers, and when.
+class _Place extends LocationNotifier {
+  _Place(this.answer);
+
+  LocationState answer;
+  var asked = 0;
+
+  @override
+  Future<void> requestLocation() async {
+    asked++;
+    state = state.copyWith(loading: true);
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    state = answer;
+  }
+
+  @override
+  Future<void> startPeriodicTracking({
+    Duration interval = const Duration(minutes: 3),
+  }) async {}
 }
 
 class _NoReminders implements HarvestReminderSync {
@@ -339,6 +364,114 @@ void main() {
       expect(find.text('3 km'), findsOneWidget);
       expect(find.text('4 km'), findsNothing);
       expect(find.text('Show all 5'), findsOneWidget);
+    });
+
+    testWidgets('looking again turns, and then says how it went',
+        (tester) async {
+      farms = [_farm('1')];
+      final place = _Place(const LocationState(permissionGranted: true));
+      final close = _farm('near').copyWith(distanceKm: 2);
+      await pump(
+        tester,
+        const AdminDashboardScreen(),
+        overrides: [
+          locationProvider.overrideWith((_) => place),
+          nearbyFarmsProvider.overrideWithValue(
+            NearbyFarms(farms: [close], closest: close, hasPlace: true),
+          ),
+        ],
+      );
+      double turned() => tester
+          .widget<RotationTransition>(
+            find.descendant(
+              of: find.byType(RefreshMark),
+              matching: find.byType(RotationTransition),
+            ),
+          )
+          .turns
+          .value;
+      final tick = find.byIcon(Icons.check_rounded);
+      Future<void> wait(int milliseconds) async {
+        for (var t = 0; t < milliseconds; t += 50) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+      }
+
+      await tester.tap(find.byType(RefreshMark));
+      await wait(400);
+      // The phone has answered long ago, and the arrow still goes round.
+      expect(turned(), inExclusiveRange(0, 1));
+      expect(tick, findsNothing);
+      await wait(1000);
+      expect(turned(), 0);
+      expect(tick, findsOneWidget);
+      expect(find.text('Updated just now'), findsOneWidget);
+      await wait(6000);
+      expect(tick, findsNothing);
+      expect(find.text('Updated just now'), findsNothing);
+
+      place.answer = const LocationState(problem: LocationProblem.off);
+      await tester.tap(find.byType(RefreshMark));
+      await wait(2000);
+      expect(tick, findsNothing);
+      expect(find.text('Location is off on this phone.'), findsOneWidget);
+      expect(find.text('Turn on'), findsOneWidget);
+      expect(find.text('2 km'), findsOneWidget);
+
+      place.answer = const LocationState(problem: LocationProblem.notFound);
+      await tester.tap(find.byType(RefreshMark));
+      await wait(2000);
+      expect(
+        find.text('The phone could not find where you are.'),
+        findsOneWidget,
+      );
+      place.answer = const LocationState();
+      await tester.tap(find.text('Retry'));
+      await wait(200);
+      expect(place.asked, 4);
+      expect(find.textContaining('could not find'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('no farm picture falls into the list of states',
+        (tester) async {
+      farms = [_farm('1')];
+      final close = farms.single.copyWith(distanceKm: 2);
+      await pump(
+        tester,
+        const AdminDashboardScreen(),
+        overrides: [
+          nearbyFarmsProvider.overrideWithValue(
+            NearbyFarms(farms: [close], closest: close, hasPlace: true),
+          ),
+          indiaMapProvider.overrideWith((_) async => const IndiaMap([])),
+        ],
+      );
+      bool flies() => tester
+          .widgetList<HeroMode>(
+            find.ancestor(
+              of: find.byType(NearbyCard, skipOffstage: false),
+              matching: find.byType(HeroMode, skipOffstage: false),
+            ),
+          )
+          .every((mode) => mode.enabled);
+      expect(flies(), isTrue);
+      final board = tester.widget<GlassBoard>(find.byType(GlassBoard));
+      board.main.last.onTap!();
+      await tester.pump();
+      expect(flies(), isFalse);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(FarmsByStateScreen), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pump();
+      expect(flies(), isFalse);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump();
+      expect(find.byType(FarmsByStateScreen), findsNothing);
+      // To a farm's own page its picture flies as before.
+      expect(flies(), isTrue);
     });
 
     testWidgets('asks for nothing when nothing is waiting', (tester) async {

@@ -216,5 +216,5 @@ class _AdminFormFieldState extends State<AdminFormField> {
   }
 }
 
-Route<T> adminPageRoute<T>(Widget page) =>
+PageRoute<T> adminPageRoute<T>(Widget page) =>
     MaterialPageRoute<T>(builder: (_) => page);
