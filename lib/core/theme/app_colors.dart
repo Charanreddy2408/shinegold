@@ -119,6 +119,12 @@ class AppColors {
     BoxShadow(color: Color(0x14084526), blurRadius: 24, offset: Offset(0, -4)),
   ];
 
+  /// Under what floats over the page: the navigation and its bubble.
+  static const List<BoxShadow> floatShadow = [
+    BoxShadow(color: Color(0x14084526), blurRadius: 4, offset: Offset(0, 1)),
+    BoxShadow(color: Color(0x33084526), blurRadius: 32, offset: Offset(0, 8)),
+  ];
+
   /// Under the main button.
   static const List<BoxShadow> sunShadow = [
     BoxShadow(color: Color(0x59E59A00), blurRadius: 18, offset: Offset(0, 8)),

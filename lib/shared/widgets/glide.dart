@@ -17,6 +17,9 @@ enum PillLook {
 
   /// On a page: filters and answers, so the one gold thing stays the button.
   leaf,
+
+  /// The tab you are on, beside a gold plus.
+  soft,
 }
 
 /// The one mark of a choice: a pill that slides behind the chosen item.
@@ -142,12 +145,12 @@ class _PillPainter extends CustomPainter {
       color: switch (look) {
         PillLook.gold => null,
         PillLook.white => AppColors.surfaceCard,
-        PillLook.leaf => AppColors.leafSoft,
+        PillLook.leaf || PillLook.soft => AppColors.leafSoft,
       },
       shadows: switch (look) {
         PillLook.gold => AppColors.chosenShadow,
         PillLook.white => AppColors.cardShadow,
-        PillLook.leaf => const [],
+        PillLook.leaf || PillLook.soft => const [],
       },
       shape: AppTheme.shape(
         radius,
