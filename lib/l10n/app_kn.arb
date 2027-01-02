@@ -1010,5 +1010,8 @@
   "namesAndMore": "{names}, ಇನ್ನೂ {count}",
   "recordingPaused": "ನಿಂತಿದೆ",
   "recordingPausedWhy": "ಕರೆ ಮುಂತಾದ ಕಾರಣಕ್ಕೆ ಫೋನ್ ಸ್ವಲ್ಪ ಹೊತ್ತು ನಿಲ್ಲಿಸಿದೆ. ಏನೂ ಕಳೆದುಹೋಗಿಲ್ಲ.",
-  "continueRecording": "ರೆಕಾರ್ಡಿಂಗ್ ಮುಂದುವರಿಸಿ"
+  "continueRecording": "ರೆಕಾರ್ಡಿಂಗ್ ಮುಂದುವರಿಸಿ",
+  "locationIsOff": "ಈ ಫೋನ್‌ನಲ್ಲಿ ಲೊಕೇಶನ್ ಆಫ್ ಆಗಿದೆ.",
+  "locationNotAllowed": "ನಿಮ್ಮ ಲೊಕೇಶನ್ ಬಳಸಲು ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿ ಇಲ್ಲ.",
+  "locationNotFound": "ನೀವು ಎಲ್ಲಿದ್ದೀರಿ ಎಂದು ಫೋನ್‌ಗೆ ತಿಳಿಯಲಿಲ್ಲ."
 }

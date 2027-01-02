@@ -3678,4 +3678,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get continueRecording => 'Continue recording';
+
+  @override
+  String get locationIsOff => 'Location is off on this phone.';
+
+  @override
+  String get locationNotAllowed => 'The app may not use your location.';
+
+  @override
+  String get locationNotFound => 'The phone could not find where you are.';
 }

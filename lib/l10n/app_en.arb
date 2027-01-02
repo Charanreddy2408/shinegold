@@ -2148,5 +2148,8 @@
   },
   "recordingPaused": "Paused",
   "recordingPausedWhy": "The phone stopped it for a moment, such as for a call. Nothing is lost.",
-  "continueRecording": "Continue recording"
+  "continueRecording": "Continue recording",
+  "locationIsOff": "Location is off on this phone.",
+  "locationNotAllowed": "The app may not use your location.",
+  "locationNotFound": "The phone could not find where you are."
 }

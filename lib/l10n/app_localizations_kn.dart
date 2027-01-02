@@ -3677,4 +3677,13 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get continueRecording => 'ರೆಕಾರ್ಡಿಂಗ್ ಮುಂದುವರಿಸಿ';
+
+  @override
+  String get locationIsOff => 'ಈ ಫೋನ್‌ನಲ್ಲಿ ಲೊಕೇಶನ್ ಆಫ್ ಆಗಿದೆ.';
+
+  @override
+  String get locationNotAllowed => 'ನಿಮ್ಮ ಲೊಕೇಶನ್ ಬಳಸಲು ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿ ಇಲ್ಲ.';
+
+  @override
+  String get locationNotFound => 'ನೀವು ಎಲ್ಲಿದ್ದೀರಿ ಎಂದು ಫೋನ್‌ಗೆ ತಿಳಿಯಲಿಲ್ಲ.';
 }

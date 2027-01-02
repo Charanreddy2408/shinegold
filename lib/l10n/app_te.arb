@@ -1010,5 +1010,8 @@
   "namesAndMore": "{names}, ఇంకా {count}",
   "recordingPaused": "ఆగింది",
   "recordingPausedWhy": "కాల్ వంటి కారణంతో ఫోన్ కాసేపు ఆపింది. ఏమీ పోలేదు.",
-  "continueRecording": "రికార్డింగ్ కొనసాగించండి"
+  "continueRecording": "రికార్డింగ్ కొనసాగించండి",
+  "locationIsOff": "ఈ ఫోన్‌లో లొకేషన్ ఆఫ్‌లో ఉంది.",
+  "locationNotAllowed": "మీ లొకేషన్ వాడటానికి యాప్‌కు అనుమతి లేదు.",
+  "locationNotFound": "మీరు ఎక్కడ ఉన్నారో ఫోన్ కనుగొనలేకపోయింది."
 }

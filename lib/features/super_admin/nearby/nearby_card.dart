@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
@@ -18,19 +20,88 @@ import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/admin_ui.dart';
 import '../../../shared/widgets/animated_loading.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/refresh_mark.dart';
 import '../../../shared/widgets/stat_tile.dart';
 import 'admin_nearby_farms_screen.dart';
 
 /// The farms around the admin, following them as they travel. Always there:
 /// with nothing close it names the nearest farm, and without a position it
 /// offers to turn location on.
-class NearbyCard extends ConsumerWidget {
+class NearbyCard extends ConsumerStatefulWidget {
   const NearbyCard({super.key});
 
+  @override
+  ConsumerState<NearbyCard> createState() => _NearbyCardState();
+}
+
+class _NearbyCardState extends ConsumerState<NearbyCard> {
   static const _shown = 3;
 
+  /// How long the card says that it has just looked.
+  static const _justNow = Duration(seconds: 6);
+
+  /// Set by the button, so a fix that came by itself says nothing.
+  bool _asked = false;
+  bool _fresh = false;
+  bool _inSettings = false;
+  Timer? _freshFor;
+  late final AppLifecycleListener _life;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void initState() {
+    super.initState();
+    _life = AppLifecycleListener(
+      onResume: () {
+        if (!_inSettings) return;
+        _inSettings = false;
+        unawaited(_locate());
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _life.dispose();
+    _freshFor?.cancel();
+    super.dispose();
+  }
+
+  Future<bool> _locate() async {
+    _freshFor?.cancel();
+    setState(() {
+      _asked = true;
+      _fresh = false;
+    });
+    await ref.read(locationProvider.notifier).requestLocation();
+    if (!mounted) return false;
+    final found = ref.read(locationProvider).problem == null;
+    setState(() => _fresh = found);
+    if (found) {
+      _freshFor = Timer(_justNow, () {
+        if (mounted) setState(() => _fresh = false);
+      });
+    }
+    return found;
+  }
+
+  /// Some of it can only be put right in the phone's own settings. The card
+  /// looks again when the person comes back from there.
+  Future<void> _putRight(LocationProblem? problem) async {
+    final open = switch (problem) {
+      LocationProblem.off => Geolocator.openLocationSettings,
+      LocationProblem.blocked => Geolocator.openAppSettings,
+      _ => null,
+    };
+    if (open == null || kIsWeb) {
+      await _locate();
+      return;
+    }
+    _inSettings = true;
+    _inSettings = await open().catchError((Object _) => false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final near = ref.watch(nearbyFarmsProvider);
@@ -41,6 +112,7 @@ class NearbyCard extends ConsumerWidget {
     // With large text the name of the card needs the room.
     final live = location.hasFix && !isCramped(context);
     final closest = near.closest;
+    final problem = location.problem;
     final shown = near.farms.isNotEmpty
         ? near.farms.take(_shown).toList()
         : [if (closest != null) closest];
@@ -67,36 +139,33 @@ class NearbyCard extends ConsumerWidget {
                       child: Text(l10n.nearbyFarms, style: text.titleMedium),
                     ),
                     Text(
-                      [
-                        l10n.withinKmRadius(radius),
-                        if (near.fromHome) l10n.measuredFromHome,
-                        if (at != null) DateFormat.jm(locale).format(at),
-                      ].join(' · '),
+                      _asked && location.loading
+                          ? l10n.locating
+                          : _fresh
+                              ? l10n.updatedJustNow
+                              : [
+                                  l10n.withinKmRadius(radius),
+                                  if (near.fromHome) l10n.measuredFromHome,
+                                  if (at != null)
+                                    DateFormat.jm(locale).format(at),
+                                ].join(' · '),
                       style: text.bodySmall,
                     ),
                   ],
                 ),
               ),
               if (live) const _LivePill(),
-              IconButton(
-                tooltip: l10n.refresh,
-                onPressed: location.loading ? null : () => _locate(ref),
-                icon: const Icon(Icons.refresh_rounded),
-              ),
+              RefreshMark(busy: location.loading, onRefresh: _locate),
             ],
           ),
         ),
         if (!near.hasPlace)
           location.loading
               ? const _Locating()
-              : _Say(
-                  l10n.turnOnLocationForNearest,
-                  action: TextButton(
-                    onPressed: () => _locate(ref),
-                    child: Text(l10n.turnOnLabel),
-                  ),
-                )
-        else if (near.farms.isEmpty)
+              : _problem(problem)
+        else if (_asked && problem != null && !location.loading)
+          _problem(problem),
+        if (near.hasPlace && near.farms.isEmpty)
           _Say(
             closest == null
                 ? l10n.noFarmsWithinKmLocation(radius)
@@ -132,8 +201,25 @@ class NearbyCard extends ConsumerWidget {
 
   static String _km(Farm farm) => formatKm(farm.distanceKm!);
 
-  void _locate(WidgetRef ref) =>
-      unawaited(ref.read(locationProvider.notifier).requestLocation());
+  Widget _problem(LocationProblem? problem) {
+    final l10n = context.l10n;
+    return _Say(
+      switch (problem) {
+        null => l10n.turnOnLocationForNearest,
+        LocationProblem.off => l10n.locationIsOff,
+        LocationProblem.notAllowed ||
+        LocationProblem.blocked =>
+          l10n.locationNotAllowed,
+        LocationProblem.notFound => l10n.locationNotFound,
+      },
+      action: TextButton(
+        onPressed: () => unawaited(_putRight(problem)),
+        child: Text(
+          problem == LocationProblem.notFound ? l10n.retry : l10n.turnOnLabel,
+        ),
+      ),
+    );
+  }
 }
 
 /// The position is the phone's own, and it is followed.

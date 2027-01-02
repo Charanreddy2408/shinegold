@@ -6167,6 +6167,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue recording'**
   String get continueRecording;
+
+  /// No description provided for @locationIsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off on this phone.'**
+  String get locationIsOff;
+
+  /// No description provided for @locationNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'The app may not use your location.'**
+  String get locationNotAllowed;
+
+  /// No description provided for @locationNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone could not find where you are.'**
+  String get locationNotFound;
 }
 
 class _AppLocalizationsDelegate

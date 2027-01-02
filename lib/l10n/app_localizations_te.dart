@@ -3682,4 +3682,13 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get continueRecording => 'రికార్డింగ్ కొనసాగించండి';
+
+  @override
+  String get locationIsOff => 'ఈ ఫోన్‌లో లొకేషన్ ఆఫ్‌లో ఉంది.';
+
+  @override
+  String get locationNotAllowed => 'మీ లొకేషన్ వాడటానికి యాప్‌కు అనుమతి లేదు.';
+
+  @override
+  String get locationNotFound => 'మీరు ఎక్కడ ఉన్నారో ఫోన్ కనుగొనలేకపోయింది.';
 }

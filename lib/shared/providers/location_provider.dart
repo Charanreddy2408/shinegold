@@ -4,33 +4,52 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 
+/// Why the phone would not say where it is.
+enum LocationProblem {
+  /// Location is switched off for the whole phone.
+  off,
+
+  /// The person said no, and can be asked again.
+  notAllowed,
+
+  /// Only the phone's settings can allow it now.
+  blocked,
+
+  /// Allowed and on, but no position was found.
+  notFound,
+}
+
 class LocationState {
   const LocationState({
     this.position,
     this.permissionGranted = false,
     this.loading = false,
-    this.failed = false,
+    this.problem,
   });
 
   final Position? position;
   final bool permissionGranted;
   final bool loading;
-  /// The phone would not say where it is.
-  final bool failed;
+
+  /// What went wrong the last time. There may still be an older [position].
+  final LocationProblem? problem;
 
   bool get hasFix => position != null;
+
+  /// Nothing to measure from.
+  bool get failed => problem != null && !hasFix;
 
   LocationState copyWith({
     Position? position,
     bool? permissionGranted,
     bool? loading,
-    bool failed = false,
+    LocationProblem? problem,
   }) =>
       LocationState(
         position: position ?? this.position,
         permissionGranted: permissionGranted ?? this.permissionGranted,
         loading: loading ?? this.loading,
-        failed: failed,
+        problem: problem,
       );
 }
 
@@ -80,13 +99,14 @@ class LocationNotifier extends StateNotifier<LocationState> {
           position: lastKnown,
           permissionGranted: true,
           loading: false,
+          problem: LocationProblem.off,
         );
         return;
       }
       state = state.copyWith(
         loading: false,
         permissionGranted: false,
-        failed: true,
+        problem: LocationProblem.off,
       );
       return;
     }
@@ -100,7 +120,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
       state = state.copyWith(
         loading: false,
         permissionGranted: false,
-        failed: true,
+        problem: LocationProblem.blocked,
       );
       return;
     }
@@ -109,7 +129,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
       state = state.copyWith(
         loading: false,
         permissionGranted: false,
-        failed: true,
+        problem: LocationProblem.notAllowed,
       );
       return;
     }
@@ -125,6 +145,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
       }
 
       Position? position;
+      var stale = false;
       try {
         // Web: the browser permission prompt eats into the time limit, so give
         // it longer before falling back.
@@ -144,6 +165,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
             ),
           );
         } catch (_) {
+          stale = true;
           position = lastKnown ?? await _lastKnownPosition();
         }
       }
@@ -153,6 +175,7 @@ class LocationNotifier extends StateNotifier<LocationState> {
           position: position,
           permissionGranted: true,
           loading: false,
+          problem: stale ? LocationProblem.notFound : null,
         );
         return;
       }
@@ -162,17 +185,13 @@ class LocationNotifier extends StateNotifier<LocationState> {
         position: state.position,
         permissionGranted: true,
         loading: false,
-        failed: state.position == null,
+        problem: LocationProblem.notFound,
       );
     } catch (_) {
-      if (state.position != null) {
-        state = state.copyWith(loading: false, permissionGranted: true);
-        return;
-      }
-      state = const LocationState(
-        permissionGranted: true,
+      state = state.copyWith(
         loading: false,
-        failed: true,
+        permissionGranted: true,
+        problem: LocationProblem.notFound,
       );
     }
   }
