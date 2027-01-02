@@ -20,8 +20,8 @@ Only the logo's colours: its greens, lime, yellow, gold and amber, and darker
 or paler steps of them. No blue, teal, purple or pink anywhere. Red is the one
 colour from outside.
 
-- **Gold** (`sunGradient`, ink text): the one main button of a page, and the tab
-  you are on. Nothing else is solid gold, except days and rays that are done and
+- **Gold** (`sunGradient`, ink text): the one main button of a page, and the
+  plus of the navigation. Nothing else is solid gold, except days and rays that are done and
   a visit that is going on.
 - **Leaf**: links, lines you can act on, and a chosen filter or answer.
 - **Icons at the start of a row** (`TintIcon`) are all the same: leaf on
@@ -41,10 +41,11 @@ colour from outside.
 One pill (`Glide`). It slides to the new choice in 280 ms, front edge first, and
 turns round from wherever it is. It has three looks (`PillLook`):
 
-- gold for where you are: the navigation, farmer/staff, the language
+- gold for where you are: the farmer's navigation, farmer/staff, the language
 - white on the sky (`SkyTabs.quiet`)
 - soft green with a leaf edge for filters and answers on a page (`ChoiceRow`,
-  `PlantScale`, the grade), so the one gold thing there stays the button
+  `PlantScale`, the grade), so the one gold thing there stays the button. Also
+  for the tab you are on where the navigation has a gold plus
 
 Answers that stand on their own look the same (`ShineChoice`), and a chosen one
 takes no more room than before.
@@ -192,6 +193,19 @@ from beUI (beui.dev, MIT licence). The code is our own.
 
 ## Finding the way
 
+- Executives and admins have a white capsule that floats over the page, with two
+  tabs on each side of a gold plus. The plus turns into a cross, the page goes
+  dim, and a small bubble grows out of it with what can be started
+  (`showPlusMenu`). Back, the cross or a tap beside it closes it. On a wide
+  screen the plus stands at the top of the rail. Pages in the tabs end with a
+  `BarSpace`, and have no button of their own at the bottom for what the plus
+  already starts.
+- The admin's photo in the corner of the dashboard opens their account and the
+  rest of the app (`showAccountSheet`). An executive's profile is a tab.
+- Everybody's leads open at `/leads`. An admin sees who added each one, and
+  changes only their own.
+- Every farm has a harvest message of its own, for admins and executives. Each
+  harvest date is told once.
 - Back from any tab goes to the first one, and from there out of the app. It
   also puts the lists back as they were: no words, no filters.
 - The bar of a list says which list it looks in ("Search in farms"). When it
