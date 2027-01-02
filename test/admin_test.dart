@@ -31,6 +31,7 @@ import 'package:shine_gold/features/super_admin/harvests/harvests_screen.dart';
 import 'package:shine_gold/features/super_admin/nearby/nearby_card.dart';
 import 'package:shine_gold/features/super_admin/password_reset/admin_password_reset_screen.dart';
 import 'package:shine_gold/features/super_admin/shell/admin_shell.dart';
+import 'package:shine_gold/features/visits/presentation/widgets/my_visit_rows.dart';
 import 'package:shine_gold/l10n/app_localizations.dart';
 import 'package:shine_gold/shared/providers/admin_data.dart';
 import 'package:shine_gold/shared/providers/auth_provider.dart';
@@ -44,8 +45,12 @@ import 'package:shine_gold/shared/utils/farm_filters.dart';
 import 'package:shine_gold/shared/utils/india_map.dart';
 import 'package:shine_gold/shared/utils/location_coords.dart';
 import 'package:shine_gold/shared/widgets/animated_loading.dart';
+import 'package:shine_gold/shared/widgets/balanced_text.dart';
+import 'package:shine_gold/shared/widgets/profile_page.dart';
 import 'package:shine_gold/shared/widgets/refresh_mark.dart';
 import 'package:shine_gold/shared/widgets/shine_card.dart';
+import 'package:shine_gold/shared/widgets/stat_tile.dart';
+import 'package:shine_gold/shared/widgets/user_avatar.dart';
 
 final _now = DateTime.now();
 
@@ -267,10 +272,11 @@ void main() {
       await pump(tester, const AdminDashboardScreen());
 
       final board = tester.widget<GlassBoard>(find.byType(GlassBoard));
-      double? tile(String label) =>
-          [...board.main, ...board.company, ...board.ahead]
-              .singleWhere((reading) => reading.label == label)
-              .value;
+      double? tile(String label) => [
+            ...board.main,
+            ...board.company,
+            ...board.ahead
+          ].singleWhere((reading) => reading.label == label).value;
       expect(tile('Farms'), 3);
       expect(tile('Farms to visit'), 1);
       expect(tile('Total acres'), 7.5);
@@ -681,6 +687,88 @@ void main() {
       await tester.pumpAndSettle(const Duration(seconds: 6));
     });
 
+    for (final locale in ['en', 'te', 'kn']) {
+      testWidgets(
+          'has the person on top, and the name in the bar later, '
+          '$locale', (tester) async {
+        final person = _mani.copyWith(status: ExecutiveStatus.blocked);
+        team = [person];
+        farms = [for (var i = 0; i < 9; i++) _farm('$i')];
+        await pump(
+          tester,
+          AdminExecutiveProfileScreen(executive: person),
+          locale: locale,
+          width: 320,
+          textScale: 1.3,
+          overrides: [
+            executiveVisitsProvider.overrideWith(
+              (_, id) => SavedNotifier<List<Visit>>(
+                SavedReplies(folder: () async => null),
+                () async => [
+                  for (var i = 0; i < 30; i++)
+                    Visit(
+                      id: 'v$i',
+                      farmId: '1',
+                      farmName: 'Farm 1',
+                      executiveId: 'e2',
+                      executiveName: person.name,
+                      startedAt: _now.subtract(Duration(days: i)),
+                      status: VisitStatus.completed,
+                    ),
+                ],
+              ),
+            ),
+          ],
+        );
+        await tester.pump(const Duration(seconds: 1));
+        expect(tester.takeException(), isNull);
+        final l10n = lookupAppLocalizations(Locale(locale));
+        double top(Finder what) => tester.getTopLeft(what).dy;
+        final large = find.descendant(
+          of: find.byType(PersonHead),
+          matching: find.byType(BalancedText),
+        );
+        final order = [
+          top(find.byType(UserAvatar).first),
+          top(large),
+          top(find.text(l10n.blockedLabel)),
+          top(find.textContaining('EXEC002')),
+          top(find.text(person.mobile)),
+          top(find.text(l10n.whatsapp)),
+          top(find.byType(StatGrid)),
+        ];
+        expect(order, [...order]..sort());
+
+        double inBar() => tester
+            .widget<AnimatedOpacity>(
+              find.descendant(
+                of: find.byType(NameInBar),
+                matching: find.byType(AnimatedOpacity),
+              ),
+            )
+            .opacity;
+        expect(inBar(), 0);
+        await tester.drag(
+          find.byType(CustomScrollView),
+          const Offset(0, -500),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(inBar(), 1);
+        for (var i = 0; i < 12; i++) {
+          await tester.drag(
+            find.byType(CustomScrollView),
+            const Offset(0, -600),
+          );
+          await tester.pump();
+          expect(tester.takeException(), isNull);
+        }
+        expect(find.byType(MyVisitRow), findsWidgets);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 5));
+      });
+    }
+
     testWidgets('says so when it did not work', (tester) async {
       final repository = _Executives()..refusal = Exception('No signal');
       await pump(
@@ -801,8 +889,7 @@ void main() {
     expect(find.text('Hilltop'), findsOneWidget);
   });
 
-  testWidgets('a column of harvests ahead opens its own month',
-      (tester) async {
+  testWidgets('a column of harvests ahead opens its own month', (tester) async {
     DateTime month(int ahead) => DateTime(_now.year, _now.month + ahead, 12);
     farms = [
       _farm('1', name: 'Hilltop', harvest: month(2)),

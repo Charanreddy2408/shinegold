@@ -24,6 +24,8 @@ class AppBackground extends StatelessWidget {
   })  : hero = null,
         hillsBehind = 0,
         sheet = const [],
+        sheetSlivers = const [],
+        controller = null,
         onRefresh = null;
 
   const AppBackground.hero({
@@ -33,6 +35,8 @@ class AppBackground extends StatelessWidget {
     required this.sheet,
     required Future<void> Function() this.onRefresh,
     this.hillsBehind = 0,
+    this.sheetSlivers = const [],
+    this.controller,
     this.maxWidth = 760,
   }) : child = const SizedBox.shrink();
 
@@ -43,6 +47,10 @@ class AppBackground extends StatelessWidget {
   /// How far the hills rise behind a [hero] of glass.
   final double hillsBehind;
   final List<Widget> sheet;
+
+  /// More of the sheet, for lists too long to build at once.
+  final List<Widget> sheetSlivers;
+  final ScrollController? controller;
   final Future<void> Function()? onRefresh;
 
   /// Lines and cards stay readable on a laptop instead of stretching across.
@@ -112,9 +120,9 @@ class AppBackground extends StatelessWidget {
   Widget _slidingSheet() {
     final content = _column(
       Padding(
-        padding: const EdgeInsets.only(
+        padding: EdgeInsets.only(
           top: AppSpacing.lg,
-          bottom: AppSpacing.xxxl,
+          bottom: sheetSlivers.isEmpty ? AppSpacing.xxxl : 0,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -125,6 +133,7 @@ class AppBackground extends StatelessWidget {
     return RefreshIndicator(
       onRefresh: onRefresh!,
       child: CustomScrollView(
+        controller: controller,
         physics: const AlwaysScrollableScrollPhysics(),
         // The page lies over the foot of the hills.
         paintOrder: SliverPaintOrder.lastIsTop,
@@ -137,34 +146,65 @@ class AppBackground extends StatelessWidget {
               ),
             ),
           ),
-          // At least down to the bottom of the screen, however little is on it.
-          SliverLayoutBuilder(
-            builder: (_, box) => SliverToBoxAdapter(
-              child: Container(
-                constraints: BoxConstraints(
-                  minHeight: math.max(
-                    0,
-                    box.viewportMainAxisExtent - box.precedingScrollExtent,
+          if (sheetSlivers.isNotEmpty)
+            _longSheet(content)
+          else
+            // At least down to the bottom of the screen, however little is on it.
+            SliverLayoutBuilder(
+              builder: (_, box) => SliverToBoxAdapter(
+                child: Container(
+                  constraints: BoxConstraints(
+                    minHeight: math.max(
+                      0,
+                      box.viewportMainAxisExtent - box.precedingScrollExtent,
+                    ),
                   ),
-                ),
-                decoration: const BoxDecoration(
-                  color: AppColors.canvas,
-                  borderRadius: _corners,
-                ),
-                child: ClipRRect(
-                  borderRadius: _corners,
-                  child: SkeletonReveal(
-                    ground: AppColors.canvas,
-                    child: content,
+                  decoration: const BoxDecoration(
+                    color: AppColors.canvas,
+                    borderRadius: _corners,
+                  ),
+                  child: ClipRRect(
+                    borderRadius: _corners,
+                    child: SkeletonReveal(
+                      ground: AppColors.canvas,
+                      child: content,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );
   }
+
+  Widget _longSheet(Widget start) => SliverLayoutBuilder(
+        builder: (_, box) => DecoratedSliver(
+          decoration: const BoxDecoration(
+            color: AppColors.canvas,
+            borderRadius: _corners,
+          ),
+          sliver: SliverPadding(
+            padding: EdgeInsets.symmetric(
+              horizontal: math.max(0, (box.crossAxisExtent - maxWidth) / 2),
+            ),
+            sliver: SliverMainAxisGroup(
+              slivers: [
+                SliverToBoxAdapter(child: start),
+                ...sheetSlivers,
+                const SliverToBoxAdapter(
+                  child: SizedBox(height: AppSpacing.xxxl),
+                ),
+                // Down to the bottom of the screen, however little there is.
+                const SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: SizedBox.shrink(),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
 }
 
 /// What scrolls off the page goes softly, not at a line.

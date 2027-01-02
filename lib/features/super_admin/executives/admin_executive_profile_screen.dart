@@ -22,6 +22,7 @@ import '../../../shared/utils/l10n_ext.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/choice_row.dart';
 import '../../../shared/widgets/farm_row.dart';
+import '../../../shared/widgets/profile_page.dart';
 import '../../../shared/widgets/quick_action.dart';
 import '../../../shared/widgets/saved_notice.dart';
 import '../../../shared/widgets/setting_row.dart';
@@ -56,6 +57,8 @@ class _AdminExecutiveProfileScreenState
   ];
 
   final _search = TextEditingController();
+  final _scroll = ScrollController();
+  final _name = GlobalKey();
   VisitStatus? _filter;
   bool _allFarms = false;
 
@@ -75,6 +78,7 @@ class _AdminExecutiveProfileScreenState
   @override
   void dispose() {
     _search.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -160,136 +164,113 @@ class _AdminExecutiveProfileScreenState
 
     return Scaffold(
       backgroundColor: AppColors.canvas,
-      body: AppBackground(
+      body: AppBackground.hero(
         header: PageHeader(
           leading: const BackButton(),
-          title: person.name,
-          subtitle: person.employeeId,
+          titleWidget: NameInBar(
+            name: person.name,
+            large: _name,
+            scroll: _scroll,
+          ),
           trailing: IconButton(
             tooltip: l10n.moreOptions,
             icon: const Icon(Icons.more_vert_rounded),
             onPressed: () => unawaited(_more(person)),
           ),
         ),
-        child: RefreshIndicator(
-          onRefresh: _refresh,
-          child: CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            slivers: [
-              SliverToBoxAdapter(
-                child: SavedNotice(saved: visits, onRetry: _refresh),
-              ),
-              SliverToBoxAdapter(child: _identity(person)),
-              SliverToBoxAdapter(child: _farms(farms, person)),
-              ..._visits(visits.isFirstLoad, visits.error, visits.data, {
-                for (final f in farms) f.id: f,
-              }),
-              const SliverToBoxAdapter(
-                child: SizedBox(height: AppSpacing.xxxl),
-              ),
-            ],
+        controller: _scroll,
+        onRefresh: _refresh,
+        hero: PersonHead(
+          nameKey: _name,
+          name: person.name,
+          role: '${l10n.fieldExecutive} · ${person.employeeId}',
+          line: person.mobile,
+          photo: UserAvatar(
+            name: person.name,
+            photoUrl: person.profilePhotoUrl,
+            radius: 56,
           ),
+          mark: person.status == ExecutiveStatus.blocked
+              ? ShineTag(
+                  label: l10n.blockedLabel,
+                  tone: ShineTone.problem,
+                  icon: Icons.block_rounded,
+                )
+              : null,
+        ),
+        sheet: [
+          SavedNotice(saved: visits, onRetry: _refresh),
+          if (person.mobile.isNotEmpty) _reach(person),
+          _counts(person),
+          _farms(farms, person),
+        ],
+        sheetSlivers: _visits(visits.isFirstLoad, visits.error, visits.data, {
+          for (final f in farms) f.id: f,
+        }),
+      ),
+    );
+  }
+
+  Widget _reach(Executive person) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        0,
+        AppSpacing.lg,
+        AppSpacing.lg,
+      ),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.sm,
+          children: [
+            Expanded(
+              child: QuickAction(
+                icon: Icons.call_rounded,
+                label: l10n.call,
+                onTap: () => unawaited(
+                  ContactLauncher.callOrSnack(context, person.mobile),
+                ),
+              ),
+            ),
+            Expanded(
+              child: QuickAction(
+                icon: Icons.chat_rounded,
+                label: l10n.whatsapp,
+                onTap: () => unawaited(
+                  ContactLauncher.whatsappOrSnack(
+                    context,
+                    person.mobile,
+                    message: l10n.whatsappGreeting(person.name),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _identity(Executive person) {
+  Widget _counts(Executive person) {
     final l10n = context.l10n;
-    final text = Theme.of(context).textTheme;
-    return Column(
-      spacing: AppSpacing.lg,
+    return StatGrid(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg,
-            AppSpacing.sm,
-            AppSpacing.lg,
-            0,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.lg,
-            children: [
-              Row(
-                spacing: AppSpacing.lg,
-                children: [
-                  UserAvatar(
-                    name: person.name,
-                    photoUrl: person.profilePhotoUrl,
-                    radius: 36,
-                  ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: AppSpacing.xs,
-                      children: [
-                        if (person.mobile.isNotEmpty)
-                          Text(person.mobile, style: text.titleMedium),
-                        if (person.status == ExecutiveStatus.blocked)
-                          ShineTag(
-                            label: l10n.blockedLabel,
-                            tone: ShineTone.problem,
-                            icon: Icons.block_rounded,
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              if (person.mobile.isNotEmpty)
-                IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: AppSpacing.sm,
-                    children: [
-                      Expanded(
-                        child: QuickAction(
-                          icon: Icons.call_rounded,
-                          label: l10n.call,
-                          onTap: () => unawaited(
-                            ContactLauncher.callOrSnack(context, person.mobile),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: QuickAction(
-                          icon: Icons.chat_rounded,
-                          label: l10n.whatsapp,
-                          onTap: () => unawaited(
-                            ContactLauncher.whatsappOrSnack(
-                              context,
-                              person.mobile,
-                              message: l10n.whatsappGreeting(person.name),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
+        StatTile(
+          icon: Icons.directions_walk_rounded,
+          label: l10n.finishedVisits,
+          value: person.totalVisits.toDouble(),
+          color: AppColors.chart1,
         ),
-        StatGrid(
-          children: [
-            StatTile(
-              icon: Icons.directions_walk_rounded,
-              label: l10n.finishedVisits,
-              value: person.totalVisits.toDouble(),
-              color: AppColors.chart1,
-            ),
-            StatTile(
-              icon: Icons.add_location_alt_rounded,
-              label: person.onboardedFarmsCount == 0
-                  ? l10n.onboarded
-                  : '${l10n.onboarded}\n'
-                      '${l10n.acresLabel(formatAcres(person.onboardedAcresTotal))}',
-              value: person.onboardedFarmsCount.toDouble(),
-              color: AppColors.chart3,
-            ),
-          ],
+        StatTile(
+          icon: Icons.add_location_alt_rounded,
+          label: person.onboardedFarmsCount == 0
+              ? l10n.onboarded
+              : '${l10n.onboarded}\n'
+                  '${l10n.acresLabel(formatAcres(person.onboardedAcresTotal))}',
+          value: person.onboardedFarmsCount.toDouble(),
+          color: AppColors.chart3,
         ),
       ],
     );
